@@ -11,8 +11,6 @@
   },
   "dependencies": {
     "@yworks/react-yfiles-process-mining": "^1.0.2",
-    "devextreme": "24.2.5",
-    "devextreme-react": "24.2.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "yfiles": "file:lib/yfiles-26.0.3.tgz"
