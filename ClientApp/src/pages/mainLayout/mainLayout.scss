@@ -20,14 +20,52 @@
     }
 
     .dx-drawer-panel-content {
-        background-color: black;
+        background-color: #101010;
+        overflow: hidden;
+    }
+
+    &.shrunk {
+        .dx-drawer-panel-content {
+            width: 56px;
+        }
+    }
+
+    &.expanded {
+        .dx-drawer-panel-content {
+            width: 260px;
+        }
+    }
+}
+
+.menu-content {
+    height: 100%;
+    width: 100%;
+    background-color: #101010;
+    color: white;
+    display: flex;
+    flex-direction: column;
+
+    .menu-header {
+        padding: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        
+        h2 {
+            margin: 0;
+            font-size: 18px;
+            color: white;
+        }
+    }
+
+    .navigation-menu {
+        flex: 1;
+        overflow-y: auto;
     }
 }
 
 .main-content {
     width: 100%;
     height: 100%;
-    background-color: white;
+    background-color: #FBFBFB;
 }
 
 .with-footer {
@@ -58,7 +96,8 @@
 }
 
 .dx-drawer-panel-content {
-    background-color: #101010
+    background-color: #101010;
+    transition: width 0.3s ease-in-out;
 }
 
 .decision-pool-button-0443 {

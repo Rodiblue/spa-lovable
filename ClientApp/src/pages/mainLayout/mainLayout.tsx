@@ -3,6 +3,7 @@ import Drawer from 'devextreme-react/drawer';
 import ScrollView from 'devextreme-react/scroll-view';
 import { sizes, subscribe, unsubscribe } from '../../utils/media-query';
 import { menuPreInitPatch } from '../../utils/patches';
+import { NavigationMenu } from '../../components/pages/mainLayout/NavigationMenu/NavigationMenu';
 import './mainLayout.scss';
 
 interface IMainPageProps {
@@ -16,6 +17,7 @@ interface IMainPageState {
     menuRevealMode?: any;
     minMenuSize: number;
     current_place: string;
+    isExpanded: boolean;
 }
 
 // eslint-disable-next-line @typescript-eslint/naming-convention
@@ -26,10 +28,11 @@ class MainLayout extends React.Component<IMainPageProps, IMainPageState> {
     constructor(props: IMainPageProps) {
         super(props);
         this.state = {
-            isMenuOpened: false,
+            isMenuOpened: true,
             temporaryMenuOpened: false,
             ...this.drawerConfig,
             current_place: '',
+            isExpanded: false
         };
         this.menuPatch = menuPreInitPatch(this);
     }
@@ -77,14 +80,23 @@ class MainLayout extends React.Component<IMainPageProps, IMainPageState> {
         };
     }
 
-    navigationClick = () => {
-        const menu: any = !this.state.isMenuOpened
-            ? {
-                temporaryMenuOpened: false,
-                isMenuOpened: false
-            }
-            : {};
-        this.setState(menu);
+    toggleMenu = () => {
+        console.log("TOGGLE");
+        this.setState(prevState => ({
+            isExpanded: !prevState.isExpanded,
+            isMenuOpened: true
+        }));
+    };
+
+    renderMenu = () => {
+        return (
+            <div className="menu-content" onClick={this.toggleMenu}>
+                <div className="menu-header">
+                    <h2>Menu</h2>
+                </div>
+                <NavigationMenu />
+            </div>
+        );
     };
 
     render() {
@@ -93,13 +105,14 @@ class MainLayout extends React.Component<IMainPageProps, IMainPageState> {
             menuMode,
             isShaderEnabled,
             menuRevealMode,
-            minMenuSize
+            minMenuSize,
+            isExpanded
         } = this.state;
 
         return (
             <div className={'side-nav-outer-toolbar'}>
                 <Drawer
-                    className={`${this.menuPatch.cssClass} drawer-container`}
+                    className={`${this.menuPatch.cssClass} drawer-container ${isExpanded ? 'expanded' : 'shrunk'}`}
                     position={'before'}
                     closeOnOutsideClick={this.closeDrawer}
                     openedStateMode={menuMode}
@@ -108,7 +121,7 @@ class MainLayout extends React.Component<IMainPageProps, IMainPageState> {
                     maxSize={260}
                     shading={isShaderEnabled}
                     opened={isMenuOpened}
-                    template={'menu'}
+                    render={this.renderMenu}
                 >
                     <div className="main-content">
                         <ScrollView className={'with-footer'}>
@@ -121,7 +134,6 @@ class MainLayout extends React.Component<IMainPageProps, IMainPageState> {
             </div>
         );
     }
-
 }
 
 export { MainLayout };

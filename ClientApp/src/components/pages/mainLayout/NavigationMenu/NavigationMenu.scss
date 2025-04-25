@@ -1,0 +1,37 @@
+.navigation-menu {
+    .dx-list {
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 16px;
+            
+            i {
+                font-size: 18px;
+                width: 24px;
+            }
+            
+            .menu-item-text {
+                margin-left: 16px;
+                white-space: nowrap;
+                overflow: hidden;
+            }
+        }
+    }
+}
+
+// Handle transition between shrunk and expanded states
+.drawer-container {
+    .dx-drawer-shrink {
+        .menu-item-text {
+            opacity: 0;
+            transition: opacity 0.2s ease-out;
+        }
+    }
+
+    .dx-drawer-expanded {
+        .menu-item-text {
+            opacity: 1;
+            transition: opacity 0.2s ease-in;
+        }
+    }
+}
