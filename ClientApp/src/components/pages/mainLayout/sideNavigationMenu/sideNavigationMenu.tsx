@@ -3,27 +3,53 @@ import styles from './sideNavigationMenu.module.scss';
 import { BottomMenu } from './bottomMenu/bottomMenu';
 import { MenuTree } from './menuTree/menuTree';
 
-interface ISideNavigationMenuProps {
+// Types
+type MenuItem = {
+    id: number;
+    text: string;
+    path: string;
+};
+
+type UserMenuItem = {
+    id: string;
+    text: string;
+};
+
+type User = {
+    name: string;
+    email: string;
+};
+
+interface SideNavigationMenuProps {
     compactMode: boolean;
     className: string;
     selectedItem: string;
     onItemClick: (path: string) => void;
-    items: Array<{ id: number; text: string; path: string }>;
-    userMenuItems: Array<{ id: string; text: string }>;
-    user: { name: string; email: string };
+    items: MenuItem[];
+    userMenuItems: UserMenuItem[];
+    user: User;
     toggleMenu: () => void;
     isMenuOpened: boolean;
 }
 
-export const SideNavigationMenu: React.FC<ISideNavigationMenuProps> = (props) => {
+export const SideNavigationMenu: React.FC<SideNavigationMenuProps> = (props) => {
+    const menuClasses = [
+        props.className,
+        styles['side-navigation-menu-3498101'],
+        props.compactMode ? styles['compactMode'] : ''
+    ].filter(Boolean).join(' ');
+
     return (
         <div
-            className={`${props.className} ${props.compactMode ? `${styles['side-navigation-menu-3498101']} ${styles['compactMode']}` : styles['side-navigation-menu-3498101']}`}
+            className={menuClasses}
             onClick={props.toggleMenu}
+            role="navigation"
+            aria-label="Main navigation"
         >
             <div className={styles['side-bar-content']}>
                 <div className={styles['logo-container']}>
-                    <a href="/#/spheres">
+                    <a href="/#/spheres" aria-label="Home">
+                        {/* Logo content can be added here */}
                     </a>
                 </div>
                 <MenuTree
@@ -41,4 +67,4 @@ export const SideNavigationMenu: React.FC<ISideNavigationMenuProps> = (props) =>
             />
         </div>
     );
-}
+};
