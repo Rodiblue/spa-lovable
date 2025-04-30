@@ -1,0 +1,156 @@
+// Variables
+$drawer-panel-width: 260px;
+$drawer-panel-min-width: 56px;
+$drawer-panel-bg-color: #101010;
+$drawer-panel-shadow: 2px 0px 10px rgba(0, 0, 0, 0.25);
+$main-bg-color: #FBFBFB;
+$white: #FFFFFF;
+$border-color: rgba(255, 255, 255, 0.1);
+$transition-duration: 0.3s;
+$decision-pool-button-size: 40px;
+$decision-pool-button-hover-size: 50px;
+$decision-pool-button-color: #35FCBD;
+$decision-pool-button-border: #D0D5DD;
+$decision-pool-button-shadow: 0px 2px 10px rgb(0, 0, 0, 0.25);
+
+// Mixins
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+@mixin full-size {
+    width: 100%;
+    height: 100%;
+}
+
+@mixin transition($property) {
+    transition: $property $transition-duration ease-in-out;
+}
+
+// Main Layout
+.side-nav-outer-toolbar {
+    @include full-size;
+    @include flex-column;
+}
+
+// Drawer Container
+.drawer-container {
+    flex: 1;
+    display: flex;
+
+    .dx-drawer {
+        @include full-size;
+    }
+
+    .dx-drawer-content {
+        width: 100%;
+        padding: 0;
+    }
+
+    .dx-drawer-panel-content {
+        background-color: $drawer-panel-bg-color;
+        overflow: hidden;
+        @include transition(width);
+        z-index: var(--link-side-bar-z-index);
+        box-shadow: $drawer-panel-shadow;
+    }
+
+    &.shrunk {
+        .dx-drawer-panel-content {
+            width: $drawer-panel-min-width;
+        }
+    }
+
+    &.expanded {
+        .dx-drawer-panel-content {
+            width: $drawer-panel-width;
+        }
+    }
+}
+
+// Menu Content
+.menu-content {
+    @include full-size;
+    @include flex-column;
+    background-color: $drawer-panel-bg-color;
+    color: $white;
+
+    .menu-header {
+        padding: 16px;
+        border-bottom: 1px solid $border-color;
+        
+        h2 {
+            margin: 0;
+            font-size: 18px;
+            color: $white;
+        }
+    }
+
+    .navigation-menu {
+        flex: 1;
+        overflow-y: auto;
+    }
+}
+
+// Main Content
+.main-content {
+    @include full-size;
+    background-color: $main-bg-color;
+}
+
+.with-footer {
+    @include full-size;
+    min-height: 100%;
+}
+
+.content {
+    padding: 20px;
+}
+
+// Logo
+.logo-inside-sidepanel {
+    width: 246px;
+    height: 50px;
+    background: #D7E3E2;
+    box-shadow: 10px 5px 5px 5px lightgrey;
+    position: absolute;
+    bottom: 0;
+}
+
+// Decision Pool Button
+.decision-pool-button-0443 {
+    position: absolute;
+    right: 10px;
+    bottom: 60px;
+    width: $decision-pool-button-size;
+    height: $decision-pool-button-size;
+    border-radius: 50%;
+    border: 1px solid $decision-pool-button-border;
+    background-color: $decision-pool-button-color;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: $decision-pool-button-shadow;
+    @include transition(all);
+
+    .svg-busket {
+        path {
+            fill: #333333;
+        }
+    }
+
+    &:hover {
+        cursor: pointer;
+        right: 5px;
+        bottom: 55px;
+        width: $decision-pool-button-hover-size;
+        height: $decision-pool-button-hover-size;
+
+        .svg-busket {
+            width: 30px;
+            height: 30px;
+        }
+    }
+}
