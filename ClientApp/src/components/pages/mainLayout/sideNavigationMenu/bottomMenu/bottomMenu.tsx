@@ -1,11 +1,22 @@
 import React from 'react';
 import styles from './bottomMenu.module.scss';
 
+// Types
+type UserMenuItem = {
+    id: string;
+    text: string;
+};
+
+type User = {
+    name: string;
+    email: string;
+};
+
 interface IBottomMenuProps {
     compactMode: boolean;
     openMenu: () => void;
-    userMenuItems: Array<{ id: string; text: string }>;
-    user: { name: string; email: string };
+    userMenuItems: UserMenuItem[];
+    user: User;
 }
 
 export const BottomMenu: React.FC<IBottomMenuProps> = (props) => {
