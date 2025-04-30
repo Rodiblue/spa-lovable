@@ -60,8 +60,7 @@ const useDrawerConfig = () => {
 };
 
 const MainLayout: React.FC = () => {
-    const [isMenuOpened, setIsMenuOpened] = useState(true);
-    const [isExpanded, setIsExpanded] = useState(false);
+    const [isMenuOpened, setIsMenuOpened] = useState(false);
     const drawerConfig = useDrawerConfig();
     
     // Create a component object for menuPreInitPatch
@@ -89,8 +88,7 @@ const MainLayout: React.FC = () => {
     };
 
     const toggleMenu = () => {
-        setIsExpanded(prev => !prev);
-        setIsMenuOpened(true);
+        setIsMenuOpened(prev => !prev);
     };
 
     const handleItemClick = (path: string) => {
@@ -100,7 +98,7 @@ const MainLayout: React.FC = () => {
     return (
         <div className={'side-nav-outer-toolbar'}>
             <Drawer
-                className={`${menuPatch.cssClass} drawer-container ${isExpanded ? 'expanded' : 'shrunk'}`}
+                className={`${menuPatch.cssClass} drawer-container ${isMenuOpened ? 'expanded' : 'shrunk'}`}
                 position={'before'}
                 closeOnOutsideClick={closeDrawer}
                 openedStateMode={drawerConfig.menuMode}
