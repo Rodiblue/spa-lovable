@@ -1,0 +1,91 @@
+body {
+    .bottom-menu {
+        background-color: #ffffff;
+        width: 244px;
+        height: 45px;
+        margin: 8px;
+        border: var(--link-border-one);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        transition: all 400ms;
+        .buttons-container {
+          width: 58px;
+          height: 24px;
+          display: flex;
+          justify-content: space-between;
+          .massage-bell {
+            path {
+              fill: #B9B7B7;
+            }
+          }
+        }
+        .user-panel-infor {
+          display: flex;
+          width: 162px;
+          justify-content: space-between;
+          align-items: center;
+            .account-name {
+              width: 124px;
+              height: 24px;
+              color: #353E4B;
+              font-weight: 600;
+              font-size: 12px;
+              line-height: 24px;
+              text-align: center;
+              overflow: hidden;
+            }
+            .account-image {
+                width: 35px;
+                height: 35px;
+                border-radius: 50%;
+                background-color: #ffffff;
+                overflow: hidden;
+                position: relative;
+                .img-container {
+                  position: absolute;
+                }
+                .user-image {
+                  width: 100%;
+                  height: 100%;
+                  border-radius: 50%;
+                  // background: url("https://avatars.dicebear.com/api/identicon/random.svg") no-repeat #fff ;
+                  background-size: cover;
+                }
+            }
+        }
+    }
+
+    .bottom-menu.compact-mode {
+        margin: 8px;
+        width: 40px;
+        height: 123px;
+        flex-direction: column;
+        .buttons-container {
+          width: 24px;
+          height: 58px;
+          flex-direction: column;
+        }
+        .user-panel-infor {
+          width: 35px;
+          height: 35px;
+          .account-name {
+            width: 0px;
+          }
+          .account-image {
+            width: 35px;
+            height: 35px;
+            .user-image {
+            }
+          }
+          :hover {
+            cursor: pointer;
+          }
+        }
+    }
+}
+
+body.light {
+
+}

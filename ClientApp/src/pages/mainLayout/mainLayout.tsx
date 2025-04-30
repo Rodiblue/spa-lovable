@@ -3,8 +3,8 @@ import Drawer from 'devextreme-react/drawer';
 import ScrollView from 'devextreme-react/scroll-view';
 import { sizes, subscribe, unsubscribe } from '../../utils/media-query';
 import { menuPreInitPatch } from '../../utils/patches';
-import { NavigationMenu } from '../../components/pages/mainLayout/NavigationMenu/NavigationMenu';
 import './mainLayout.scss';
+import { SideNavigationMenu } from '../../components/pages/mainLayout/sideNavigationMenu/sideNavigationMenu';
 
 interface IMainPageProps {
 }
@@ -90,12 +90,24 @@ class MainLayout extends React.Component<IMainPageProps, IMainPageState> {
 
     renderMenu = () => {
         return (
-            <div className="menu-content" onClick={this.toggleMenu}>
-                <div className="menu-header">
-                    <h2>Menu</h2>
-                </div>
-                <NavigationMenu />
-            </div>
+            <SideNavigationMenu
+                toggleMenu={() => this.setState({ isMenuOpened: !this.state.isMenuOpened })}
+                isMenuOpened={this.state.isMenuOpened}
+                items={[
+                    { id: 1, text: 'Home', path: '/home' },
+                    { id: 2, text: 'About', path: '/about' },
+                    { id: 3, text: 'Contact', path: '/contact' }
+                ]}
+                compactMode={!this.state.isMenuOpened}
+                selectedItem={'/home'}
+                className={'dx-swatch-additional'}
+                onItemClick={(path) => console.log('Clicked:', path)}
+                userMenuItems={[
+                    { id: 'profile', text: 'Profile' },
+                    { id: 'logout', text: 'Logout' }
+                ]}
+                user={{ name: 'John Doe', email: 'john@example.com' }}
+            />
         );
     };
 
