@@ -1,233 +1,262 @@
+// Variables
+$menu-width: 260px;
+$menu-compact-width: 56px;
+$menu-height: calc(100vh - 211.5px);
+$menu-compact-height: calc(100vh - 299px);
+$menu-padding: 0px 20px;
+$menu-compact-padding: 0px 8px;
+
+// Tree Element Variables
+$tree-element-width: 220px;
+$tree-element-compact-width: 40px;
+$tree-element-height: 40px;
+$tree-element-padding: 8px 12px 7px 12px;
+$tree-element-compact-padding: 8px 8px 7px 8px;
+$tree-element-margin-bottom: 8px;
+$tree-element-border-radius: 6px;
+$tree-element-border-color: #343E4A;
+
+// Colors
+$text-color: #B9B7B7;
+$hover-bg-color: #408F6F38;
+$hover-text-color: #0ED9A9;
+$active-bg-color: #F0FFFA;
+$active-text-color: #408F6F;
+$selected-text-color: #343E4A;
+$decision-board-bg: #202334;
+$decision-board-hover-bg: #FFFFFF;
+
+// Typography
+$font-family: "Plus Jakarta Sans", sans-serif;
+$font-size: 16px;
+$line-height: 24px;
+$font-weight: 600;
+
+// Scrollbar
+$scrollbar-width: 10px;
+$scrollbar-track-bg: #b9b7b734;
+$scrollbar-thumb-bg: #343E4A;
+$scrollbar-border-radius: 10px 0px 0px 10px;
+
+// Mixins
+@mixin flex-row {
+    display: flex;
+    flex-direction: row;
+}
+
+@mixin text-styles {
+    line-height: $line-height;
+    font-size: $font-size;
+    font-family: $font-family;
+    font-weight: $font-weight;
+    text-align: left;
+    font-style: normal;
+    font-optical-sizing: auto;
+    color: $text-color;
+}
+
+@mixin hover-states {
+    &:hover {
+        background-color: $hover-bg-color;
+        .icon-container {
+            svg > path, svg > g > path {
+                fill: $hover-text-color;
+            }
+        }
+        .text-container {
+            color: $hover-text-color;
+        }
+    }
+}
+
+@mixin selected-states {
+    &.selected {
+        background-color: $active-bg-color;
+        .icon-container {
+            svg > path, svg > g > path {
+                fill: $selected-text-color;
+            }
+        }
+        .text-container {
+            color: $selected-text-color;
+        }
+    }
+}
+
+// Tree Element Base Styles
 .tree-element-type-one {
-    width: 220px;
-    height: 40px;
-    padding: 8px 12px 7px 12px;
-    display: flex;
-    flex-direction: row;
-    border-radius: 6px;
+    width: $tree-element-width;
+    height: $tree-element-height;
+    padding: $tree-element-padding;
+    @include flex-row;
+    border-radius: $tree-element-border-radius;
     background-color: transparent;
     border: none;
-    border-bottom: 1px solid #343E4A;
-    margin-bottom: 8px;
+    border-bottom: 1px solid $tree-element-border-color;
+    margin-bottom: $tree-element-margin-bottom;
     overflow: hidden;
-    .icon-container {
-      margin-right: 8px;
-    }
-    .text-container {
-        line-height: 24px;
-        font-size: 16px;
-        font-family: "Plus Jakarta Sans", sans-serif;
-        font-weight: 600;
-        text-align: left;
-        font-style: normal;
-        font-optical-sizing: auto;
-        color: #B9B7B7;
-        text-overflow: ellipsis;
-        width: 164px;
-    }
-}
-.tree-element-type-one:hover {
-    background-color: #408F6F38;
-    .icon-container {
-        svg > path {
-            fill: #0ED9A9;
-        }
-    }
-    .text-container {
-        color: #0ED9A9;
-    }
-}
-.tree-element-type-one:active {
-    background-color: #F0FFFA;
-    .icon-container {
-        svg > path {
-            fill: #408F6F;
-        }
-    }
-    .text-container {
-        color: #408F6F;
-    }
-}
-.tree-element-type-one.selected {
-    background-color: #F0FFFA;
-    .icon-container {
-        svg > path {
-            fill: #343E4A;
-        }
-    }
-    .text-container {
-        color: #343E4A;
-    }
-}
 
-.decision-board-button {
-    background-color: #202334;
-}
-.decision-board-button:hover {
-    background-color: #FFFFFF;
-    .icon-container {
-        svg > path {
-            fill: #343E4A;
-        }
-    }
-    .text-container {
-        color: #343E4A;
-    }
-}
-.tree-element-type-one.selected.decision-board-button {
-    background-color: #F0FFFA;
-    .icon-container {
-        svg > path {
-            fill: #343E4A;
-        }
-    }
-    .text-container {
-        color: #343E4A;
-    }
-}
-
-.tree-element-type-two {
-    background-color: #343E4A;
-    width: 220px;
-    min-height: 40px;
-    padding: 8px 28px 8px 12px;
-    display: flex;
-    flex-direction: row;
-    border-radius: 6px;
-    border: none;
-    overflow: hidden;
-    margin-bottom: 8px;
-    .text-container {
-        line-height: 24px;
-        font-size: 16px;
-        font-family: "Plus Jakarta Sans", sans-serif;
-        font-weight: 600;
-        text-align: left;
-        font-style: normal;
-        font-optical-sizing: auto;
-        color: #B9B7B7;
-        width: 180px;
-        text-overflow: ellipsis;
-    }
-}
-.tree-element-type-two.empty {
-    min-height: 8px;
-    width: 40px;
-    height: 8px;
-    padding: 0px;
-}
-
-.tree-element-type-three {
-    margin-left: 36px;
-    width: 184px;
-    height: 40px;
-    padding: 8px 12px 8px 12px;
-    display: flex;
-    flex-direction: row;
-    border-radius: 6px;
-    background-color: transparent;
-    border: none;
-    margin-bottom: 8px;
-    overflow: hidden;
     .icon-container {
         margin-right: 8px;
     }
+
     .text-container {
-        line-height: 24px;
-        font-size: 16px;
-        font-family: "Plus Jakarta Sans", sans-serif;
-        font-weight: 600;
-        text-align: left;
-        font-style: normal;
-        font-optical-sizing: auto;
-        color: #B9B7B7;
+        @include text-styles;
+        text-overflow: ellipsis;
+        width: 164px;
+    }
+
+    @include hover-states;
+    @include selected-states;
+
+    &:active {
+        background-color: $active-bg-color;
+        .icon-container {
+            svg > path {
+                fill: $active-text-color;
+            }
+        }
+        .text-container {
+            color: $active-text-color;
+        }
+    }
+
+    &.decision-board-button {
+        background-color: $decision-board-bg;
+
+        &:hover {
+            background-color: $decision-board-hover-bg;
+            .icon-container {
+                svg > path {
+                    fill: $selected-text-color;
+                }
+            }
+            .text-container {
+                color: $selected-text-color;
+            }
+        }
+
+        &.selected {
+            background-color: $active-bg-color;
+            .icon-container {
+                svg > path {
+                    fill: $selected-text-color;
+                }
+            }
+            .text-container {
+                color: $selected-text-color;
+            }
+        }
+    }
+}
+
+// Tree Element Type Two
+.tree-element-type-two {
+    background-color: $tree-element-border-color;
+    width: $tree-element-width;
+    min-height: $tree-element-height;
+    padding: 8px 28px 8px 12px;
+    @include flex-row;
+    border-radius: $tree-element-border-radius;
+    border: none;
+    overflow: hidden;
+    margin-bottom: $tree-element-margin-bottom;
+
+    .text-container {
+        @include text-styles;
+        width: 180px;
+        text-overflow: ellipsis;
+    }
+
+    &.empty {
+        min-height: 8px;
+        width: $tree-element-compact-width;
+        height: 8px;
+        padding: 0px;
+    }
+}
+
+// Tree Element Type Three
+.tree-element-type-three {
+    margin-left: 36px;
+    width: 184px;
+    height: $tree-element-height;
+    padding: $tree-element-padding;
+    @include flex-row;
+    border-radius: $tree-element-border-radius;
+    background-color: transparent;
+    border: none;
+    margin-bottom: $tree-element-margin-bottom;
+    overflow: hidden;
+
+    .icon-container {
+        margin-right: 8px;
+    }
+
+    .text-container {
+        @include text-styles;
         width: 128px;
         text-overflow: ellipsis;
     }
-}
-.tree-element-type-three:hover {
-    background-color: #408F6F38;
-    .icon-container {
-        svg > path {
-            fill: #0ED9A9;
-        }
-        svg > g > path {
-            fill: #0ED9A9;
-        }
-    }
-    .text-container {
-        color: #0ED9A9;
-    }
-}
-.tree-element-type-three.selected {
-    background-color: #F0FFFA;
-    .icon-container {
-        svg > path {
-            fill: #408F6F;
-        }
-        svg > g > path {
-            fill: #408F6F;
-        }
-    }
-    .text-container {
-        color: #408F6F;
-    }
+
+    @include hover-states;
+    @include selected-states;
 }
 
-// ----------------------
-
+// Menu Tree Container
 .menu-tree-container {
-    width: 260px;
-    height: calc(100vh - 211.5px);
-    padding: 0px 20px;
+    width: $menu-width;
+    height: $menu-height;
+    padding: $menu-padding;
     overflow-y: auto;
     overflow-x: hidden;
-}
-.menu-tree-container.compact-mode {
-    width: 56px;
-    height: calc(100vh - 299px);
-    display: flex;
-    flex-direction: column;
-    padding: 0px 8px;
-    .tree-element-type-one {
-        width: 40px;
-        padding: 8px 8px 7px 8px;
-    }
-    .tree-element-type-two {
-        width: 40px;
-        height: 8px;
-        min-height: 8px;
-        padding: 0px;
-        .text-container {
-            color: transparent
+
+    &.compact-mode {
+        width: $menu-compact-width;
+        height: $menu-compact-height;
+        @include flex-row;
+        padding: $menu-compact-padding;
+
+        .tree-element-type-one {
+            width: $tree-element-compact-width;
+            padding: $tree-element-compact-padding;
+        }
+
+        .tree-element-type-two {
+            width: $tree-element-compact-width;
+            height: 8px;
+            min-height: 8px;
+            padding: 0px;
+            .text-container {
+                color: transparent;
+            }
+        }
+
+        .tree-element-type-three {
+            width: 30px;
+            height: 30px;
+            margin: 0px 5px 8px 5px;
+            padding: 3px;
         }
     }
-    .tree-element-type-three {
-        width: 30px;
-        height: 30px;
-        margin: 0px 5px 8px 5px;
-        padding: 3px;
-    }
 }
 
-// ---
-
+// Scrollbar Styles
 .scrollbar-style {
-    // scrollbar-width: thin;
-    // scrollbar-color: red rgba(0, 255, 255, 0.418);
-}
-.scrollbar-style::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-    // background-color: var(--content-color);
-}
-.scrollbar-style::-webkit-scrollbar-track {
-    background-color: #b9b7b734;
-    border-radius: 10px 0px 0px 10px;
-}
-.scrollbar-style::-webkit-scrollbar-thumb {
-    background-color: #343E4A;
-    border-radius: 10px 0px 0px 10px;
-    width: 10px;
-    height: 10px;
+    &::-webkit-scrollbar {
+        width: $scrollbar-width;
+        height: $scrollbar-width;
+    }
+
+    &::-webkit-scrollbar-track {
+        background-color: $scrollbar-track-bg;
+        border-radius: $scrollbar-border-radius;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: $scrollbar-thumb-bg;
+        border-radius: $scrollbar-border-radius;
+        width: $scrollbar-width;
+        height: $scrollbar-width;
+    }
 }
