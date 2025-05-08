@@ -1,0 +1,55 @@
+.settings-popup {
+    width: 244px;
+    height: 100px;
+    position: absolute;
+    top: -100px;
+    left: 8px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 8px;
+    z-index: 100;
+    border: var(--link-border-one);
+    .theme-button-container {
+        width: 100%;
+        height: 45px;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #D0D5DD;
+        .theme-text {
+            color: #353E4B;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .theme-switching {
+            height: 25px;
+            width: 56px;
+            background-color: #eee;
+            border-radius: 12.5px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.16);
+            position: relative;
+            .switcher-mark {
+                width: 19px;
+                height: 19px;
+                position: absolute;
+                background-color: #FFFFFF;
+                top: 3px;
+                transition: left 0.4s;
+                border-radius: 50%;
+                box-shadow: 1px 1px 3px rgba(0,0,0,.16);
+            }
+        }
+    }
+}
+
+.settings-space {
+    z-index: 90;
+    width: 260px;
+    height: 116px;
+    position: absolute;
+    top: -108px;
+    left: 0px;
+    background-color: red;
+    opacity: 50%;
+    border-radius: 8px;
+}
