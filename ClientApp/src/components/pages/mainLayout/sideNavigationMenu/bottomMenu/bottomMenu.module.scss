@@ -1,5 +1,5 @@
 // Variables
-$menu-background: #ffffff;
+$menu-background: var(--gray-8);
 $menu-width: 244px;
 $menu-height: 45px;
 $menu-margin: 8px;
@@ -12,12 +12,12 @@ $button-container-height: 24px;
 $user-panel-width: 162px;
 $account-name-width: 124px;
 $account-name-height: 24px;
-$account-name-color: #353E4B;
+$account-name-color: var(--dark-5);
 $account-name-font-size: 12px;
 $account-name-line-height: 24px;
 
 $account-image-size: 35px;
-$icon-fill-color: #B9B7B7;
+$icon-fill-color: var(--gray-4);
 
 // Mixins
 @mixin flex-center {

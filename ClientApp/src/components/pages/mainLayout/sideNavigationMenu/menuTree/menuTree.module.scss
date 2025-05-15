@@ -14,17 +14,17 @@ $tree-element-padding: 8px 12px 7px 12px;
 $tree-element-compact-padding: 8px 8px 7px 8px;
 $tree-element-margin-bottom: 8px;
 $tree-element-border-radius: 6px;
-$tree-element-border-color: #343E4A;
+$tree-element-border-color: var(--dark-5);
 
 // Colors
-$text-color: #B9B7B7;
-$hover-bg-color: #408F6F38;
-$hover-text-color: #0ED9A9;
-$active-bg-color: #F0FFFA;
-$active-text-color: #408F6F;
-$selected-text-color: #343E4A;
-$decision-board-bg: #202334;
-$decision-board-hover-bg: #FFFFFF;
+$text-color: var(--gray-4);
+$hover-bg-color: var(--base-accent-2);
+$hover-text-color: var(--base-accent);
+$active-bg-color: var(--gray-8);
+$active-text-color: var(--base-accent-2);
+$selected-text-color: var(--dark-5);
+$decision-board-bg: var(--dark-4);
+$decision-board-hover-bg: var(--gray-8);
 
 // Typography
 $font-family: "Plus Jakarta Sans", sans-serif;
@@ -34,8 +34,8 @@ $font-weight: 600;
 
 // Scrollbar
 $scrollbar-width: 10px;
-$scrollbar-track-bg: #b9b7b734;
-$scrollbar-thumb-bg: #343E4A;
+$scrollbar-track-bg: rgba(var(--gray-4), 0.2);
+$scrollbar-thumb-bg: var(--dark-5);
 $scrollbar-border-radius: 10px 0px 0px 10px;
 
 // Mixins
