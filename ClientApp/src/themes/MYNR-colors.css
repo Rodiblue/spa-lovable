@@ -1,0 +1,32 @@
+:root {
+  --base-accent: #0ED9A9;
+  --base-accent-2: #0B2F29;
+  --base-accent-3: #4CD9B5;
+  --base-accent-4: #78CBB2;
+  --base-accent-5: #E0F0EA;
+  --dark-1: #1A1A1A;
+  --dark-2: #2E2E2E;
+  --dark-3: #07080B;
+  --dark-4: #202334;
+  --dark-5: #343E4A;
+  --gray-1: #4B4B4B;
+  --gray-2: #6E6E6E;
+  --gray-3: #999999;
+  --gray-4: #BDBDBD;
+  --gray-5: #E0E0E0;
+  --gray-6: #F0F0F0;
+  --gray-7: #FBFBFB;
+  --gray-8: #FFFFFF;
+  --blue-1: #326DAB;
+  --blue-2: #3A9FF1;
+  --blue-3: #E9F4FA;
+  --purple-1: #5E3CAF;
+  --purple-2: #7C3AED;
+  --purple-3: #E4DAF8;
+  --red-1: #A93A3A;
+  --red-2: #D83349;
+  --red-3: #EEC2CA;
+  --yellow-1: #AFA632;
+  --yellow-2: #D4C742;
+  --yellow-3: #F7F4C9;
+}
