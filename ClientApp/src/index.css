@@ -2,7 +2,7 @@
 
 :root {
   font-family: "Plus Jakarta Sans", Inter, sans-serif;
-  line-height: 1.5;
+  line-height: 1;
   font-weight: 400;
 
   color-scheme: light dark;
@@ -33,18 +33,55 @@ body {
 }
 
 h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-weight: 700;
+  font-size: 30px;
   color: var(--dark-1);
 }
 
+h2 {
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+}
+
+h3 {
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+h4 {
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.body-regular {
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.body-medium {
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.body-small {
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+}
+
 button {
+  font-family: Inter, "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
   border-radius: var(--dx-border-radius);
   border: var(--dx-border-width) solid transparent;
   padding: 0.6em 1.2em;
-  font-size: var(--dx-font-size);
-  font-weight: 500;
-  font-family: inherit;
   background-color: var(--base-accent);
   color: var(--gray-8);
   cursor: pointer;
@@ -57,6 +94,24 @@ button:hover {
 button:focus,
 button:focus-visible {
   outline: 4px auto var(--base-accent-3);
+}
+
+.label {
+  font-family: Inter, "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.tag {
+  font-family: Inter, "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.other {
+  font-family: Inter, "Plus Jakarta Sans", sans-serif;
+  font-weight: 500;
+  font-size: 10px;
 }
 
 @media (prefers-color-scheme: light) {
