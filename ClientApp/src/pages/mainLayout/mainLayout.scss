@@ -1,16 +1,16 @@
 // Variables
 $drawer-panel-width: 260px;
 $drawer-panel-min-width: 56px;
-$drawer-panel-bg-color: #101010;
+$drawer-panel-bg-color: var(--dark-3);
 $drawer-panel-shadow: 2px 0px 10px rgba(0, 0, 0, 0.25);
-$main-bg-color: #FBFBFB;
-$white: #FFFFFF;
+$main-bg-color: var(--gray-7);
+$white: var(--gray-8);
 $border-color: rgba(255, 255, 255, 0.1);
 $transition-duration: 0.3s;
 $decision-pool-button-size: 40px;
 $decision-pool-button-hover-size: 50px;
-$decision-pool-button-color: #35FCBD;
-$decision-pool-button-border: #D0D5DD;
+$decision-pool-button-color: var(--base-accent);
+$decision-pool-button-border: var(--gray-4);
 $decision-pool-button-shadow: 0px 2px 10px rgb(0, 0, 0, 0.25);
 
 // Mixins
