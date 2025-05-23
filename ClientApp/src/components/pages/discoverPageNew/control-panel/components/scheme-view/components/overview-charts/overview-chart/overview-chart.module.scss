@@ -1,0 +1,25 @@
+.overview-chart {
+    padding: 15px;
+    position: relative;
+    background-color: #FFFFFF;
+    border: 0.3px solid #B9B7B8;
+    border-radius: 8px;
+    .text-one {
+        margin-bottom: 0px;
+        font-size: 15px;
+        color: #737373;
+        margin-top: 10px;
+    }
+    .text-two {
+        font-weight: 500;
+        font-size:  20px;
+        margin-top: 0px;
+    }
+    .total-number {
+        font-weight: 600;
+        font-size: 26px;
+        position: absolute;
+        top: 0px;
+        right: 15px;
+    }
+}
