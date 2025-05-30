@@ -1,0 +1,30 @@
+// Variables
+$spacing-unit: 20px;
+$container-height: 100vh;
+$container-width: 100%;
+$text-color: #333;
+$background-color: #fff;
+
+// Main container
+.logout-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: $container-height;
+    width: $container-width;
+    background-color: $background-color;
+    padding: $spacing-unit;
+}
+
+// Header section
+.logout-header {
+    text-align: center;
+    margin-bottom: $spacing-unit;
+    
+    div {
+        font-size: 24px;
+        color: $text-color;
+        font-weight: 500;
+    }
+}
