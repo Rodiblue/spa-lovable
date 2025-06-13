@@ -4,10 +4,10 @@ import { useSelector } from 'react-redux';
 import { _t } from '../../../../localization';
 import { LoginIndicator } from './loginIndicator';
 import styles from './loginForm.module.scss';
-import LogoPlanet from '../../assets/mynr_logoPlanet_white_default.png';
-import LogoMynr from '../../assets/mynr_logo.png';
-import logo from '../../assets/mynr_logo.png';
-import landingPage from '../../assets/login-page/landing_page.svg';
+import LogoPlanet from '../../../../assets/mynr_logoPlanet_white_default.png';
+import LogoMynr from '../../../../assets/mynr_logo.png';
+import logo from '../../../../assets/mynr_logo.png';
+import landingPage from '../../../../assets/login-page/landing_page.svg';
 
 interface LoginFormProps {
     onLoginClick: () => Promise<void>;

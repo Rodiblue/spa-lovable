@@ -18,7 +18,7 @@ import {
 } from 'devextreme-react/validator';
 import { IUserRegistration } from '../../../../models';
 import { _t } from '../../../../localization';
-import LogoMynr from '../../assets/mynr_logo.png';
+import LogoMynr from '../../../../assets/mynr_logo.png';
 import styles from './registerForm.module.scss';
 import { ValueChangedEvent as TextBoxValueChangedEvent } from 'devextreme/ui/text_box';
 import { ValueChangedEvent as DateBoxValueChangedEvent } from 'devextreme/ui/date_box';

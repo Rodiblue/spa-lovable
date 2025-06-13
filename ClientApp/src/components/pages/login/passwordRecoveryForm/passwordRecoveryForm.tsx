@@ -8,7 +8,7 @@ import { Popup } from 'devextreme-react/popup';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { _t } from '../../../../localization';
-import LogoMynr from '../../assets/mynr_logo.png';
+import LogoMynr from '../../../../assets/mynr_logo.png';
 import styles from './passwordRecoveryForm.module.scss';
 
 interface RootState {
