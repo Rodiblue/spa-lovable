@@ -11,6 +11,9 @@ import { IJwt, IUser, IUserRegistration } from './models';
 import { API } from './api';
 import { RootState } from './redux/reducers';
 
+import { licenseKey } from './devextreme-license';
+import config from 'devextreme/core/config';
+
 interface IAppProps {
   loggedIn: boolean;
   user: IUser;
@@ -22,6 +25,10 @@ interface IAppProps {
   register: (registration: IUserRegistration) => Promise<void>;
   setLocale: (locale: string) => void;
 }
+
+config({
+  licenseKey
+});
 
 function App({
   loggedIn,
