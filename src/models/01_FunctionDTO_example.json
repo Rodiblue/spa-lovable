@@ -1,0 +1,226 @@
+{
+    "id": "898fa5c7-d9a8-45ab-ba4b-fd2b38095539", // neue Id
+    "name": "ABC Analysis Baugruppen TEST slo",
+    "function_label": null,
+    "description": "ABC Analysis Baugruppen mit Filter und chart2",
+    "filename": "abc_analysis_parts.py",
+    "csFunctionCategoryId": 2,
+    "csFunctionCategoryName": "entity",
+    "csFunctionParameters": [
+        {
+            "id": "010e2152-326d-47fb-9e0f-6c0adafafb76",
+            "parameterNo": 1,
+            "parameterGroup": 1,
+            "parameterName": "analysis_table",
+            "isRequired": true,
+            "defaultValue": "typen",
+            "csFunctionParameterTypeId": 11,
+            "csFunctionParameterTypeType": "table_name"
+        },
+        {
+            "id": "ec2a547e-64d9-42cd-bc52-9720d21e92a5",
+            "parameterNo": 2,
+            "parameterGroup": 1,
+            "parameterName": "analysis_table_filter",
+            "isRequired": false,
+            "defaultValue": "",
+            "csFunctionParameterTypeId": 14,
+            "csFunctionParameterTypeType": "table_filter"
+        },
+        {
+            "id": "7ebd7d03-4208-4a60-85d3-2654b4dc0a56",
+            "parameterNo": 3,
+            "parameterGroup": 1,
+            "parameterName": "analysis_column",
+            "isRequired": true,
+            "defaultValue": "stueckzahl",
+            "csFunctionParameterTypeId": 5,
+            "csFunctionParameterTypeType": "column_number"
+        },
+        {
+            "id": "d986dbf4-fc40-4f34-b118-7faea8cc9a84",
+            "parameterNo": 4,
+            "parameterGroup": 1,
+            "parameterName": "a_range",
+            "isRequired": true,
+            "defaultValue": "0.3",
+            "csFunctionParameterTypeId": 2,
+            "csFunctionParameterTypeType": "value_number"
+        },
+        {
+            "id": "db17b4b6-8fea-4f0c-b113-14f4d15f3a8d",
+            "parameterNo": 5,
+            "parameterGroup": 1,
+            "parameterName": "b_range",
+            "isRequired": true,
+            "defaultValue": "0.4",
+            "csFunctionParameterTypeId": 2,
+            "csFunctionParameterTypeType": "value_number"
+        },
+        {
+            "id": "5c748c6b-fcb2-4d59-9e8a-2df23c00bbac",
+            "parameterNo": 6,
+            "parameterGroup": 1,
+            "parameterName": "view_column_list",
+            "isRequired": false,
+            "defaultValue": "[typenname]",
+            "csFunctionParameterTypeId": 7,
+            "csFunctionParameterTypeType": "column_list"
+        },
+        {
+            "id": "3349ddef-8c9c-47d3-a4b7-ebfe9a1cc90a",
+            "parameterNo": 7,
+            "parameterGroup": 2,
+            "parameterName": "analysis_table2",
+            "isRequired": true,
+            "defaultValue": "baugruppen",
+            "csFunctionParameterTypeId": 11,
+            "csFunctionParameterTypeType": "table_name"
+        },
+        {
+            "id": "c0e677f9-2d63-4812-bf36-5180b9ee4ef2",
+            "parameterNo": 8,
+            "parameterGroup": 2,
+            "parameterName": "analysis_table2_filter",
+            "isRequired": false,
+            "defaultValue": "",
+            "csFunctionParameterTypeId": 14,
+            "csFunctionParameterTypeType": "table_filter"
+        },
+        {
+            "id": "9caa2de5-5128-44d5-8463-8e94672b459f",
+            "parameterNo": 9,
+            "parameterGroup": 2,
+            "parameterName": "analysis_table2_index_column",
+            "isRequired": true,
+            "defaultValue": "teilenummer",
+            "csFunctionParameterTypeId": 4,
+            "csFunctionParameterTypeType": "column_text"
+        },
+        {
+            "id": "5a1c4f30-33ea-42f4-add2-322012b20722",
+            "parameterNo": 10,
+            "parameterGroup": 3,
+            "parameterName": "analysis_relation_table_table2",
+            "isRequired": true,
+            "defaultValue": "baugruppen_typen",
+            "csFunctionParameterTypeId": 11,
+            "csFunctionParameterTypeType": "table_name"
+        },
+        {
+            "id": "c5a9e109-5c06-41c2-90b2-33139eee21f7",
+            "parameterNo": 11,
+            "parameterGroup": 1,
+            "parameterName": "analysis_result_column_name",
+            "isRequired": true,
+            "defaultValue": "teilezuwachs",
+            "csFunctionParameterTypeId": 1,
+            "csFunctionParameterTypeType": "value_text"
+        }
+    ],
+    "csFunctionMapping": {
+        "analysis_table": "analysis_table",
+        "analysis_table_filter": "analysis_table_filter",
+        "analysis_column": "analysis_column"
+    },
+    "workspaceId": "00000000-0000-0000-0000-000000000000" // workspace eintragen
+}
+
+{
+    "@id": "9549af54-7e97-4d79-ac2c-c00a6d46b9b7",
+    "@name": "lkjhgfdsasf",
+    "@function_label": "customizedrange",
+    "@description": "hdgfgsdassafdghjtklöl",
+    "@filename": "customized_range.py",
+    "@csFunctionCategoryId": 2,
+    "@csFunctionCategoryName": "entity",
+    "@csFunctionParameters": [
+        {
+            "id": "8fca5b19-55ab-49ba-9d06-b5dee393e742",
+            "parameterNo": 1,
+            "parameterGroup": 1,
+            "parameterName": "analysis_table",
+            "displayParameterName": "Entity",
+            "isRequired": true,
+            "defaultValue": "",
+            "csFunctionParameterTypeId": 11,
+            "csFunctionParameterTypeType": "table_name"
+        },
+        {
+            "id": "d8d072af-725b-40ec-920a-c586fc060888",
+            "parameterNo": 2,
+            "parameterGroup": 1,
+            "parameterName": "analysis_table_filter",
+            "displayParameterName": "Entity-Filter",
+            "isRequired": false,
+            "defaultValue": "",
+            "csFunctionParameterTypeId": 14,
+            "csFunctionParameterTypeType": "table_filter"
+        },
+        {
+            "id": "968f30d2-aa53-49ef-8a27-35f6bbf55386",
+            "parameterNo": 3,
+            "parameterGroup": 1,
+            "parameterName": "column_product",
+            "displayParameterName": "Product-Column",
+            "isRequired": true,
+            "defaultValue": "",
+            "csFunctionParameterTypeId": 4,
+            "csFunctionParameterTypeType": "column_text"
+        },
+        {
+            "id": "9ff5b07b-c66f-4929-b9d9-42782496e548",
+            "parameterNo": 4,
+            "parameterGroup": 1,
+            "parameterName": "column_customer",
+            "displayParameterName": "Orderer-Column",
+            "isRequired": true,
+            "defaultValue": "",
+            "csFunctionParameterTypeId": 4,
+            "csFunctionParameterTypeType": "column_text"
+        },
+        {
+            "id": "131284eb-3893-4e0a-a969-8bf702eb15dc",
+            "parameterNo": 5,
+            "parameterGroup": 1,
+            "parameterName": "analysis_column",
+            "displayParameterName": "Analysis-Column",
+            "isRequired": true,
+            "defaultValue": "",
+            "csFunctionParameterTypeId": 5,
+            "csFunctionParameterTypeType": "column_number"
+        },
+        {
+            "id": "8f3d8a07-dda0-4404-a1a2-81d56325ccee",
+            "parameterNo": 6,
+            "parameterGroup": 1,
+            "parameterName": "customized_range",
+            "displayParameterName": "Customized-Range(0-100)",
+            "isRequired": true,
+            "defaultValue": "90",
+            "csFunctionParameterTypeId": 2,
+            "csFunctionParameterTypeType": "value_number"
+        }
+    ],
+    "@csFunctionMapping": {
+        "analysis_table": "analysis_table",
+        "analysis_table_filter": "analysis_table_filter",
+        "column_product": "column_product"
+    },
+    {
+        "column_customer": "column_customer"
+    },
+    {
+        "analysis_column": "analysis_column"
+    },
+    {
+        "customized_range": "customized_range"
+    },
+    {
+        "script_function_id": "1ec36825-6eaa-4d2c-acc7-9dd221369f2d"
+    }
+],
+"@workspaceId": "17f06f9b-d3f6-c3cf-be43-08d8c11ef215",
+"@isUserDefined": true,
+"@isTemplate": false
+}
