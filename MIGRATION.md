@@ -143,7 +143,7 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
 | **Bundler / Build Tool** | Webpack | esbuild + Rollup |
 | **Development Server** | Slower rebuilds due to bundling | Instant server start and hot module replacement |
 | **Configuration** | Complex, Webpack-based, requires ejecting for custom config | Lightweight, configurable via `vite.config.ts` without ejecting |
-| **Static Assets** | Public folder, `process.env.PUBLIC_URL` | Direct imports, no `PUBLIC_URL` |
+| **Static Assets** | Public folder, `import.meta.env.PUBLIC_URL` | Direct imports, no `PUBLIC_URL` |
 | **File Serving** | Serves files from memory | Serves files directly from disk |
 | **Plugin Ecosystem** | Limited to CRA plugins | Rich plugin ecosystem with Rollup plugins |
 | **Environment Variables** | Uses `.env`, `REACT_APP_` prefix | Uses `.env`, `VITE_` prefix |
