@@ -2,17 +2,18 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Provider } from 'react-redux'
 import { BrowserRouter } from 'react-router-dom'
-import './themes/dx.generic.MYNR-theme.css';
-import './themes/MYNR-theme-extended.css';
-import './index.css'
+import './index.scss'
 import { App } from './App.tsx'
 import { store } from './redux/store/store'
+import { ThemeProvider } from './providers/ThemeProvider.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={store}>
       <BrowserRouter>
-        <App />
+        <ThemeProvider>
+          <App/>
+        </ThemeProvider>
       </BrowserRouter>
     </Provider>
   </StrictMode>,
