@@ -4,8 +4,10 @@ import ScrollView from 'devextreme-react/scroll-view';
 import { sizes, subscribe, unsubscribe } from '../../utils/media-query';
 import { menuPreInitPatch } from '../../utils/patches';
 import './mainLayout.scss';
+import styles from './mainLayout.module.scss';
 import { Routes, Route } from 'react-router-dom';
 import { SideNavigationMenu } from '../../components/pages/mainLayout/sideNavigationMenu/sideNavigationMenu';
+import { Header } from '../../components/pages/mainLayout/header/header';
 
 type DrawerConfig = {
     menuMode: 'overlap' | 'shrink' | 'push';
@@ -60,7 +62,7 @@ const useDrawerConfig = () => {
     return config;
 };
 
-const MainLayout: React.FC = () => {
+export const MainLayout: React.FC = () => {
     const [isMenuOpened, setIsMenuOpened] = useState(false);
     const drawerConfig = useDrawerConfig();
     
@@ -97,44 +99,45 @@ const MainLayout: React.FC = () => {
     };
 
     return (
-        <div className={'side-nav-outer-toolbar'}>
-            <Drawer
-                className={`${menuPatch.cssClass} drawer-container ${isMenuOpened ? 'expanded' : 'shrunk'}`}
-                position={'before'}
-                closeOnOutsideClick={closeDrawer}
-                openedStateMode={drawerConfig.menuMode}
-                revealMode={drawerConfig.menuRevealMode}
-                minSize={drawerConfig.minMenuSize}
-                maxSize={260}
-                shading={drawerConfig.isShaderEnabled}
-                opened={isMenuOpened}
-                render={() => (
-                    <SideNavigationMenu
-                        toggleMenu={toggleMenu}
-                        isMenuOpened={isMenuOpened}
-                        items={menuItems}
-                        compactMode={!isMenuOpened}
-                        selectedItem={'/home'}
-                        className={'dx-swatch-additional'}
-                        onItemClick={handleItemClick}
-                        userMenuItems={userMenuItems}
-                        user={user}
-                    />
-                )}
-            >
-                <div className="main-content">
-                    <ScrollView className={'with-footer'}>
-                        <div className={'content'}>
-                            <Routes>
-                                <Route path="/*" element={<h1>Main Content Area</h1>} />
-                                <Route path="*" element={<></>} />
-                            </Routes>
-                        </div>
-                    </ScrollView>
-                </div>
-            </Drawer>
+        <div className={styles['main-layout']}>
+            <Header/>
         </div>
+        // <div className={'side-nav-outer-toolbar'}>
+        //     <Drawer
+        //         className={`${menuPatch.cssClass} drawer-container ${isMenuOpened ? 'expanded' : 'shrunk'}`}
+        //         position={'before'}
+        //         closeOnOutsideClick={closeDrawer}
+        //         openedStateMode={drawerConfig.menuMode}
+        //         revealMode={drawerConfig.menuRevealMode}
+        //         minSize={drawerConfig.minMenuSize}
+        //         maxSize={260}
+        //         shading={drawerConfig.isShaderEnabled}
+        //         opened={isMenuOpened}
+        //         render={() => (
+        //             <SideNavigationMenu
+        //                 toggleMenu={toggleMenu}
+        //                 isMenuOpened={isMenuOpened}
+        //                 items={menuItems}
+        //                 compactMode={!isMenuOpened}
+        //                 selectedItem={'/home'}
+        //                 className={'dx-swatch-additional'}
+        //                 onItemClick={handleItemClick}
+        //                 userMenuItems={userMenuItems}
+        //                 user={user}
+        //             />
+        //         )}
+        //     >
+        //         <div className="main-content">
+        //             <ScrollView className={'with-footer'}>
+        //                 <div className={'content'}>
+        //                     <Routes>
+        //                         <Route path="/*" element={<h1>Main Content Area</h1>} />
+        //                         <Route path="*" element={<></>} />
+        //                     </Routes>
+        //                 </div>
+        //             </ScrollView>
+        //         </div>
+        //     </Drawer>
+        // </div>
     );
 };
-
-export { MainLayout };
