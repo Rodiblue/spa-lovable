@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { bindActionCreators } from '@reduxjs/toolkit/react';
 import { connect } from 'react-redux';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import './App.css';
+import './App.scss';
 import { MainLayout } from './pages/mainLayout/mainLayout';
 import { localeActions } from './redux/actions/locale.action';
 import { userActions } from './redux/actions/user.action';
