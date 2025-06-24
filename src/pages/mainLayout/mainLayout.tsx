@@ -4,6 +4,7 @@ import ScrollView from 'devextreme-react/scroll-view';
 import { sizes, subscribe, unsubscribe } from '../../utils/media-query';
 import { menuPreInitPatch } from '../../utils/patches';
 import './mainLayout.scss';
+import { Routes, Route } from 'react-router-dom';
 import { SideNavigationMenu } from '../../components/pages/mainLayout/sideNavigationMenu/sideNavigationMenu';
 
 type DrawerConfig = {
@@ -124,7 +125,10 @@ const MainLayout: React.FC = () => {
                 <div className="main-content">
                     <ScrollView className={'with-footer'}>
                         <div className={'content'}>
-                            <h1>Main Content Area</h1>
+                            <Routes>
+                                <Route path="/*" element={<h1>Main Content Area</h1>} />
+                                <Route path="*" element={<></>} />
+                            </Routes>
                         </div>
                     </ScrollView>
                 </div>
