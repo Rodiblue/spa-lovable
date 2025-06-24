@@ -8,6 +8,7 @@ import styles from './mainLayout.module.scss';
 import { Routes, Route } from 'react-router-dom';
 import { SideNavigationMenu } from '../../components/pages/mainLayout/sideNavigationMenu/sideNavigationMenu';
 import { Header } from '../../components/pages/mainLayout/header/header';
+import { SideMenu } from '../../components/pages/mainLayout/sideMenu/sideMenu';
 
 type DrawerConfig = {
     menuMode: 'overlap' | 'shrink' | 'push';
@@ -101,6 +102,15 @@ export const MainLayout: React.FC = () => {
     return (
         <div className={styles['main-layout']}>
             <Header/>
+            <div className={styles['body']}>
+                <SideMenu/>
+                    <div className={styles['content']}>
+                        <Routes>
+                            <Route path="/*" element={<h1>Main Content Area</h1>} />
+                            <Route path="*" element={<></>} />
+                        </Routes>
+                    </div>
+            </div>
         </div>
         // <div className={'side-nav-outer-toolbar'}>
         //     <Drawer
