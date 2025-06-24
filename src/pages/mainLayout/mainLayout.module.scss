@@ -4,6 +4,7 @@
     background-color: #FFFFFF;
     display: flex;
     flex-direction: column;
+
     .body {
         display: flex;
         flex-direction: row;
@@ -11,5 +12,11 @@
         width: auto;
         flex-grow: 1;
         position: relative;
+
+        .content {
+            width: auto;
+            height: auto;
+            flex-grow: 1;
+        }
     }
 }
