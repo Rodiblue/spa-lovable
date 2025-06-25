@@ -9,6 +9,8 @@ import { Routes, Route } from 'react-router-dom';
 import { SideNavigationMenu } from '../../components/pages/mainLayout/sideNavigationMenu/sideNavigationMenu';
 import { Header } from '../../components/pages/mainLayout/header/header';
 import { SideMenu } from '../../components/pages/mainLayout/sideMenu/sideMenu';
+import { routes } from '../../app-routes';
+import { MainPage } from '../main/main';
 
 type DrawerConfig = {
     menuMode: 'overlap' | 'shrink' | 'push';
@@ -57,6 +59,7 @@ const useDrawerConfig = () => {
         };
 
         subscribe(updateConfig);
+        console.log(routes)
         return () => unsubscribe(updateConfig);
     }, []);
 
@@ -83,22 +86,6 @@ export const MainLayout: React.FC = () => {
     
     const menuPatch = menuPreInitPatch(menuComponent);
 
-    const closeDrawer = () => {
-        if (!drawerConfig.isShaderEnabled || !isMenuOpened) {
-            return false;
-        }
-        setIsMenuOpened(false);
-        return true;
-    };
-
-    const toggleMenu = () => {
-        setIsMenuOpened(prev => !prev);
-    };
-
-    const handleItemClick = (path: string) => {
-        console.log('Clicked:', path);
-    };
-
     return (
         <div className={styles['main-layout']}>
             <SideMenu/>
@@ -106,8 +93,10 @@ export const MainLayout: React.FC = () => {
                 <Header/>
                 <div className={styles['content']}>
                     <Routes>
-                        <Route path="/*" element={<h1>Main Content Area</h1>} />
-                        <Route path="*" element={<></>} />
+                        <Route 
+                            path={'/main'} 
+                            element={<MainPage/>} 
+                        />
                     </Routes>
                 </div>
             </div>
