@@ -101,15 +101,15 @@ export const MainLayout: React.FC = () => {
 
     return (
         <div className={styles['main-layout']}>
-            <Header/>
+            <SideMenu/>
             <div className={styles['body']}>
-                <SideMenu/>
-                    <div className={styles['content']}>
-                        <Routes>
-                            <Route path="/*" element={<h1>Main Content Area</h1>} />
-                            <Route path="*" element={<></>} />
-                        </Routes>
-                    </div>
+                <Header/>
+                <div className={styles['content']}>
+                    <Routes>
+                        <Route path="/*" element={<h1>Main Content Area</h1>} />
+                        <Route path="*" element={<></>} />
+                    </Routes>
+                </div>
             </div>
         </div>
         // <div className={'side-nav-outer-toolbar'}>
