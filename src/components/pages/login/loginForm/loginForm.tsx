@@ -60,12 +60,11 @@ const LoginForm: React.FC<LoginFormProps> = ({ onLoginClick }) => {
 
     return (
         <div className={styles['page-container']} ref={containerRef}>
-            <Button
-                className={`dx-button ${styles['top-right-button']}`}
+            <button className={styles['top-right-button']}
                 onClick={() => window.location.href = 'https://www.mynr.io/'}
             >
                 <img src={landingPage} alt="Landing Page Logo" />
-            </Button>
+            </button>
 
             <div className={styles['left-half-image']}>
                 <img src={LogoPlanet} alt="Logo Planet" />
@@ -75,12 +74,12 @@ const LoginForm: React.FC<LoginFormProps> = ({ onLoginClick }) => {
                 <img className={styles['mynr-logo']} src={LogoMynr} alt="Logo Mynr" />
                 <div className={styles['big-text']}>{_t('welcome_to_mynr')}</div>
                 <div className={styles['small-text']}>{_t('mynr_motto')}</div>
-                <Button
+                <button
                     className={styles['login-button']}
-                    type="default"
-                    text={_t('start')}
                     onClick={handleLoginClick}
-                />
+                >
+                    {_t('start')}
+                </button>
             </div>
 
             <div className={styles['copyright-text']}>
