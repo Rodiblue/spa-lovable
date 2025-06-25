@@ -52,6 +52,13 @@ $text-shadow:
     font-size: 16px;
     width: 320px;
     height: 44px;
+    font-weight: 500;
+    background-color: #35fcbd;
+    color: #FFFFFF;
+    border-radius: 4px;
+  }
+  .login-button:hover {
+    background-color: #78CBB2;
   }
 }
 
@@ -65,29 +72,36 @@ $text-shadow:
   border-radius: 50%;
   box-shadow: 1px 1px 3px $shadow-color;
   z-index: 5;
+  overflow: hidden;
 
   &:hover {
-    background-color: $hover-color;
+    background-color: #0ed9aa17;
   }
 
-  :global(.dx-button-content) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  img {
+    margin-top: -36px;
+    margin-left: -44px;
   }
 }
 
 // Left half image
 .left-half-image {
+  @keyframes pulse {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
   position: absolute;
-  left: -600px;
-  top: -300px;
-  transform: rotate(90deg);
-  height: 1200px;
-  width: 1200px;
+  left: -470px;
+  top: -150px;
+  height: 830px;
+  width: 830px;
   overflow: hidden;
+  animation: pulse 60s infinite linear;
+
 
   img {
+    margin-top: -185px;
+    margin-left: -185px;
     width: 1200px;
     height: 1200px;
   }
