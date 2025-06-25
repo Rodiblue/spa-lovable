@@ -10,7 +10,6 @@ export const ThemeProvider: React.FC<IThemeProviderProps> = (props: any) => {
     const [theme, set_theme] = useLocalStorage("theme" ,"gray");
 
     React.useEffect(() => {
-        console.log(theme);
         if (theme === "dark") {
             document.body.classList.add("dark");
         } 

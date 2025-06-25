@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { bindActionCreators } from '@reduxjs/toolkit/react';
 import { connect } from 'react-redux';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import './App.scss';
 import { MainLayout } from './pages/mainLayout/mainLayout';
 import { localeActions } from './redux/actions/locale.action';
@@ -40,6 +40,7 @@ function App({
   setLocale,
   ...props
 }: IAppProps) {
+  const navigate = useNavigate();
   useEffect(() => {
     // Set initial locale
     setLocale(navigator.language);
@@ -50,7 +51,12 @@ function App({
 
     // Attempt local login
     logInLocal();
+
   }, [setLocale, loginRedirectSuccess, logOut, logInLocal]);
+
+  useEffect(() => {
+    navigate('/main');
+  }, [loggedIn])
 
   return (
     <Routes>

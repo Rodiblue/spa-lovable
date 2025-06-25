@@ -12,7 +12,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
         <div className={`${styles['side-menu']}${isSideMenu ? ` ${styles['opened']}` : ''}`}
             onClick={(e: any) => {setIsSideMenu(!isSideMenu)}}
         >
-            
+
         </div>
     );
 };
