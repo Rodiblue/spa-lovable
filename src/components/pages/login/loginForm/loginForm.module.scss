@@ -84,12 +84,12 @@ $text-shadow:
   }
 }
 
-// Left half image
+@keyframes pulse {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
 .left-half-image {
-  @keyframes pulse {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
   position: absolute;
   left: -470px;
   top: -150px;
@@ -97,7 +97,6 @@ $text-shadow:
   width: 830px;
   overflow: hidden;
   animation: pulse 60s infinite linear;
-
 
   img {
     margin-top: -185px;
