@@ -2,6 +2,7 @@ import React from 'react';
 import styles from './sideMenu.module.scss';
 import { MynrButton } from '../../../templates/mynrButton/mynrButton';
 import { DataPopup } from './components/data-popup/data-popup';
+import { useNavigate } from 'react-router-dom';
 
 interface ISideMenuProps {
 }
@@ -10,6 +11,8 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     // STATE
     const [isSideMenu, setIsSideMenu] = React.useState<boolean>(true);
     const [isDataPopupOpened, setIsDataPopupOpened] = React.useState<boolean>(true);
+    const [activePopup, setActivePopup] = React.useState<string | null>(null);
+    const navigate = useNavigate();
 
     // Method to toggle side menu
     const handleSideMenuContentClick = (e: any) => {
@@ -22,9 +25,16 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     };
 
     // Method for button click (stops propagation and toggles data popup)
-    const handleButtonClick = (e: any) => {
+    const handleButtonClick = (type: string) => (e: any) => {
         e.stopPropagation();
-        toggleDataPopup(e);
+        if (type === 'sphere' || type === 'workplace') {
+            setActivePopup(type);
+            setIsDataPopupOpened(true);
+        } else if (type === 'cockpit') {
+            navigate('/cockpit');
+        } else if (type === 'decisionpool') {
+            navigate('/decisionpool');
+        }
     };
 
     return (
@@ -34,26 +44,26 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                 onClick={handleSideMenuContentClick}
             >
                 <MynrButton
-                    onClick={handleButtonClick}
+                    onClick={handleButtonClick('sphere')}
                     text='Sphere space'
                     buttonSize='large'
                 />
                 <MynrButton
-                    onClick={handleButtonClick}
+                    onClick={handleButtonClick('workplace')}
                     text='Workplace'
                     buttonSize='medium'
                     buttonColor='negative'
                     buttonStyle='secondary'
                 />
                 <MynrButton
-                    onClick={handleButtonClick}
+                    onClick={handleButtonClick('cockpit')}
                     text='Steering cockpit'
                     buttonSize='XS'
                     buttonColor='positive'
                     buttonStyle='secondary'
                 />
                 <MynrButton
-                    onClick={handleButtonClick}
+                    onClick={handleButtonClick('decisionpool')}
                     text='Decision pool'
                     buttonSize='small'
                     buttonColor='positive'
@@ -63,6 +73,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
             <DataPopup
                 isDataPopupOpened={isDataPopupOpened}
                 setIsDataPopupOpened={setIsDataPopupOpened}
+                activePopup={activePopup}
             />
         </div>
     );
