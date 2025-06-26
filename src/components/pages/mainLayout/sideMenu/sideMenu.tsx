@@ -11,38 +11,49 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     const [isSideMenu, setIsSideMenu] = React.useState<boolean>(true);
     const [isDataPopupOpened, setIsDataPopupOpened] = React.useState<boolean>(true);
 
-    const changeIsDataPopupOpened = (e: any) => {
+    // Method to toggle side menu
+    const handleSideMenuContentClick = (e: any) => {
+        setIsSideMenu(!isSideMenu);
+    };
+
+    // Method to toggle data popup
+    const toggleDataPopup = (e: any) => {
         setIsDataPopupOpened(!isDataPopupOpened);
+    };
+
+    // Method for button click (stops propagation and toggles data popup)
+    const handleButtonClick = (e: any) => {
+        e.stopPropagation();
+        toggleDataPopup(e);
     };
 
     return (
         <div className={`${styles['side-menu']}${isSideMenu ? ` ${styles['opened']}` : ''}`}
-            onClick={(e: any) => {setIsSideMenu(!isSideMenu)}}
         >
             <div className={styles['content']}
-                onClick={(e: any) => {console.log('TEST')}}
+                onClick={handleSideMenuContentClick}
             >
                 <MynrButton
-                    onClick={changeIsDataPopupOpened}
+                    onClick={handleButtonClick}
                     text='Sphere space'
                     buttonSize='large'
                 />
                 <MynrButton
-                    onClick={changeIsDataPopupOpened}
+                    onClick={handleButtonClick}
                     text='Workplace'
                     buttonSize='medium'
                     buttonColor='negative'
                     buttonStyle='secondary'
                 />
                 <MynrButton
-                    onClick={changeIsDataPopupOpened}
+                    onClick={handleButtonClick}
                     text='Steering cockpit'
                     buttonSize='XS'
                     buttonColor='positive'
                     buttonStyle='secondary'
                 />
                 <MynrButton
-                    onClick={changeIsDataPopupOpened}
+                    onClick={handleButtonClick}
                     text='Decision pool'
                     buttonSize='small'
                     buttonColor='positive'
