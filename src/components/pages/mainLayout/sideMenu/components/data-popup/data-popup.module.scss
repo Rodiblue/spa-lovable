@@ -16,8 +16,6 @@
         transition: opacity 0.7s;
     }
     .data-popup {
-        width: 300px;
-        height: 200px;
         position: absolute;
         top: 150px;
         left: 0px;
@@ -26,8 +24,10 @@
         .content {
             z-index: 991;
             position: relative;
-            width: 100%;
-            height: 100%;
+            min-width: 300px;
+            min-height: 200px;
+            max-width: calc(100% - 20px);
+            max-height: calc(100% - 90px);
         }
     }
     .data-popup::before {

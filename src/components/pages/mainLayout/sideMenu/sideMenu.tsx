@@ -7,12 +7,18 @@ import { useNavigate } from 'react-router-dom';
 interface ISideMenuProps {
 }
 
+export enum EPopupContentType {
+    SPHERE_SPACE,
+    WORKPLACE_SPACE
+}
+
 export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     // STATE
     const [isSideMenu, setIsSideMenu] = React.useState<boolean>(true);
     const [isDataPopupOpened, setIsDataPopupOpened] = React.useState<boolean>(true);
     const [activePopup, setActivePopup] = React.useState<string | null>(null);
     const navigate = useNavigate();
+    const [popupContentType, setPopupContentType] = React.useState<EPopupContentType>(EPopupContentType.SPHERE_SPACE);
 
     // Method to toggle side menu
     const handleSideMenuContentClick = (e: any) => {
@@ -74,6 +80,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                 isDataPopupOpened={isDataPopupOpened}
                 setIsDataPopupOpened={setIsDataPopupOpened}
                 activePopup={activePopup}
+                popupContentType={popupContentType}
             />
         </div>
     );

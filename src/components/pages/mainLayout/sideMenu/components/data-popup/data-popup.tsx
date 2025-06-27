@@ -1,13 +1,15 @@
 import React from 'react';
 import styles from './data-popup.module.scss';
+import { SphereSpace } from './components/sphereSpace/sphereSpace';
+import { EPopupContentType } from '../../sideMenu';
 
 interface IDataPopupProps {
     isDataPopupOpened: boolean;
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
     activePopup: string | null;
+    popupContentType: EPopupContentType;
 }
 
-const SpherePopupContent = () => <div>Sphere Space Content</div>;
 const WorkplacePopupContent = () => <div>Workplace Content</div>;
 
 export const DataPopup: React.FC<IDataPopupProps> = (props) => {
@@ -23,13 +25,25 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
         e.stopPropagation();
     };
 
+    const getContentComponent = (): JSX.Element => {
+        switch (props.popupContentType) {
+            case EPopupContentType.SPHERE_SPACE:
+                return (<SphereSpace/>);
+            case EPopupContentType.WORKPLACE_SPACE:
+                return (<></>);
+            default:
+                return <></>
+        }
+    };
+
     return (
         <div className={`${styles['container']}${props.isDataPopupOpened ? ` ${styles['opened']}` : ''}`}>
             <div className={styles['data-popup-wrap']} onClick={handleWrapClick}/>
             <div className={styles['data-popup']} onClick={handlePopupClick}>
                 <div className={styles['content']}>
-                    {props.activePopup === 'sphere' && <SpherePopupContent />}
+                    {/* {props.activePopup === 'sphere' && <SpherePopupContent />} */}
                     {props.activePopup === 'workplace' && <WorkplacePopupContent />}
+                    {getContentComponent()}
                 </div>
             </div>
         </div>
