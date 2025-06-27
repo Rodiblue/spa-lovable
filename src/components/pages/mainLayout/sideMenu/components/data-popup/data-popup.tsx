@@ -28,7 +28,9 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
     const getContentComponent = (): JSX.Element => {
         switch (props.popupContentType) {
             case EPopupContentType.SPHERE_SPACE:
-                return (<SphereSpace/>);
+                return (<SphereSpace
+                    setIsDataPopupOpened={props.setIsDataPopupOpened}
+                />);
             case EPopupContentType.WORKPLACE_SPACE:
                 return (<></>);
             default:
