@@ -38,11 +38,8 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     };
 
     return (
-        <div className={`${styles['side-menu']}${isSideMenu ? ` ${styles['opened']}` : ''}`}
-        >
-            <div className={styles['content']}
-                onClick={handleSideMenuContentClick}
-            >
+        <div className={`${styles['side-menu']}${isSideMenu ? ` ${styles['opened']}` : ''}`}>
+            <div className={styles['content']} onClick={handleSideMenuContentClick}>
                 <MynrButton
                     onClick={handleButtonClick('sphere')}
                     text='Sphere space'

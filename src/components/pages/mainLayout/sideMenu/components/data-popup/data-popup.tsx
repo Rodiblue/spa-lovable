@@ -1,14 +1,13 @@
 import React from 'react';
 import styles from './data-popup.module.scss';
+import Spheres from '../../../../../../pages/spheres/spheres';
+import Workplace from '../../../../../../pages/workplace/workplace';
 
 interface IDataPopupProps {
     isDataPopupOpened: boolean;
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
     activePopup: string | null;
 }
-
-const SpherePopupContent = () => <div>Sphere Space Content</div>;
-const WorkplacePopupContent = () => <div>Workplace Content</div>;
 
 export const DataPopup: React.FC<IDataPopupProps> = (props) => {
 
@@ -28,8 +27,8 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
             <div className={styles['data-popup-wrap']} onClick={handleWrapClick}/>
             <div className={styles['data-popup']} onClick={handlePopupClick}>
                 <div className={styles['content']}>
-                    {props.activePopup === 'sphere' && <SpherePopupContent />}
-                    {props.activePopup === 'workplace' && <WorkplacePopupContent />}
+                    {props.activePopup === 'sphere' && <Spheres />}
+                    {props.activePopup === 'workplace' && <Workplace />}
                 </div>
             </div>
         </div>

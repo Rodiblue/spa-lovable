@@ -1,0 +1,109 @@
+.spheres {
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    &-header {
+        display: flex;
+        flex-direction: row;
+        gap: 14px;
+
+        &-content {
+            display: flex;
+            flex-direction: row;
+            gap: 8px;
+            flex: 1;
+
+            &-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 4px;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                background: var(--Secondary-50, #F7FAFD);
+                color: var(--Text-primary, #07080B);
+
+                img {
+                    width: 24px;
+                    height: 24px;
+                }
+            }
+
+            &-info {
+                padding: 0 10px;
+
+                &-title{
+                    // font-family: Source Sans 3;
+                    font-weight: 700;
+                    font-size: 19px;
+                    line-height: 100%;
+                    vertical-align: middle;
+                    color: var(--Text-primary, #07080B);
+                }
+
+                &-description {
+                    // font-family: Source Sans 3;
+                    font-weight: 500;
+                    font-size: 15px;
+                    line-height: 20px;
+                    vertical-align: middle;
+                    color: var(--Gray-400, #A6A6A6);                   
+                }
+            }
+        }
+
+        &-exit-button {
+            display: flex;
+
+            button {
+                color: var(--Text-primary, #07080B);
+                width: 24px;
+                height: 24px;
+                gap: 8px;
+                border-radius: 4px;
+                padding: 6px 8px;
+                
+                img {
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+        }
+    }
+
+    &-content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+}
+
+.spheres-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: 400px; /* Adjust as needed for your layout */
+    overflow-y: auto;
+    padding-right: 4px;
+
+    /* Custom scrollbar for better UX */
+    scrollbar-width: thin;
+    scrollbar-color: #d1d5db #f3f4f6;
+
+    &::-webkit-scrollbar {
+        width: 8px;
+    }
+    &::-webkit-scrollbar-thumb {
+        background: #d1d5db;
+        border-radius: 4px;
+    }
+    &::-webkit-scrollbar-track {
+        background: #f3f4f6;
+        border-radius: 4px;
+    }
+}
