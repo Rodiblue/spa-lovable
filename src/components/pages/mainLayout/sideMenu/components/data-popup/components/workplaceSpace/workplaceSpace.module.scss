@@ -1,0 +1,17 @@
+.workplace-space {
+    width: 200px;
+    height: 200px;
+    position: relative;
+}
+.workplace-space::before {
+    z-index: 1990;
+    content: '';
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    border-radius: 0px 8px 8px 0px;
+    background-color: #a12b2b;
+        border: 3.5px solid #e0e0e0;
+}

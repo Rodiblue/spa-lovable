@@ -2,6 +2,7 @@ import React from 'react';
 import styles from './data-popup.module.scss';
 import { SphereSpace } from './components/sphereSpace/sphereSpace';
 import { EPopupContentType } from '../../sideMenu';
+import { WorkplaceSpace } from './components/workplaceSpace/workplaceSpace';
 
 interface IDataPopupProps {
     isDataPopupOpened: boolean;
@@ -32,7 +33,7 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
                     setIsDataPopupOpened={props.setIsDataPopupOpened}
                 />);
             case EPopupContentType.WORKPLACE_SPACE:
-                return (<></>);
+                return (<WorkplaceSpace/>);
             default:
                 return <></>
         }
