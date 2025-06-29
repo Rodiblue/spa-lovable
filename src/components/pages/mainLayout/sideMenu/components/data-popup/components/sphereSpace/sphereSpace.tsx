@@ -28,15 +28,27 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     const solutions: IWorkspace[] = useSelector((state: RootState) => state.appData.solutions);
     // STATE
     const [cardsType, setCardsType] = React.useState<ECardsType>(ECardsType.GRID);
-    const [searchText, setSearchText] = React.useState<string>('');
+    const [filteringProjects, setFilteringProjects] = React.useState<IProject[]>(projects);
 
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        setSearchText(event.target.value);
+        const newFilteringProjects: IProject[] = [];
+        projects.forEach((project: IProject) => {
+            if (project.name.startsWith(event.target.value)) {
+                newFilteringProjects.push(project);
+            }
+        });
+        setFilteringProjects(newFilteringProjects);
     };
 
     const getSphereComponents = (): JSX.Element[] => {
         const sphereComponents: JSX.Element[] = [];
-        projects.forEach((project: IProject, index: number) => {
+        filteringProjects.forEach((project: IProject, index: number) => {
+            let solutionsAmount: number = 0;
+            project.workspaces.forEach((solution: IWorkspace) => {
+                if (!solution.isSolution) {
+                    solutionsAmount++;
+                }
+            });
             sphereComponents.push(
                 <div className={`${styles['card']}${cardsType === ECardsType.LIST ? ` ${styles['list-style']}` : ''}`}
                     key={index}
@@ -57,7 +69,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                                 </div>
                                 <div className={styles['data-column']}>
                                     <div className={styles['title']}>Analyses</div>
-                                    <div className={styles['text']}>{0}</div>
+                                    <div className={styles['text']}>{solutionsAmount}</div>
                                 </div>
                             </div>
                             <div className={styles['split-row']}></div>
@@ -69,6 +81,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                                 buttonSize='small'
                                 buttonStyle='tertiary'
                                 buttonColor='primary-color'
+                                width='100%'
                             />
                         </div>
                     </div>
@@ -76,6 +89,18 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
             );
         });
         return sphereComponents;
+    };
+
+    const getCommonSolutionsAmount = (): number => {
+        let commonSolutionsAmount: number = 0;
+        projects.forEach((project: IProject) => {
+            project.workspaces.forEach((solution: IWorkspace) => {
+                if (!solution.isSolution) {
+                    commonSolutionsAmount++;
+                }
+            })
+        });
+        return commonSolutionsAmount;
     };
 
     return (
@@ -112,7 +137,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                             <InformationIcon/>
                         </div>
                         <div className={styles['text']}>Analyses</div>
-                        <div className={styles['value']}>{solutions.length}</div>
+                        <div className={styles['value']}>{getCommonSolutionsAmount()}</div>
                     </div>
                 </div>
                 <div className={styles['after-part']}>

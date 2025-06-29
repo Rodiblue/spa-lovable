@@ -9,6 +9,7 @@ interface IMynrButtonProps {
     text?: string;
     buttonColor?: 'primary-color' | 'negative' | 'positive';
     buttonStyle?: 'primary' | 'secondary' | 'tertiary';
+    width?: string;
 }
 
 export const MynrButton: React.FC<IMynrButtonProps> = (
@@ -20,6 +21,7 @@ export const MynrButton: React.FC<IMynrButtonProps> = (
         text,
         buttonColor = 'positive',
         buttonStyle = 'primary',
+        width
     }
 ) => {
 
@@ -27,6 +29,7 @@ export const MynrButton: React.FC<IMynrButtonProps> = (
     return (
         <button className={`${styles['mynr-button']} ${styles[buttonSize]} ${styles[iconPosition]} ${styles[buttonColor]} ${styles[buttonStyle]}`}
             onClick={onClick}
+            style={width !== undefined ? {width: width} : {}}
         >
             {iconPosition === 'before' && icon !== undefined ?
                 <div className={styles['icon-container']}>{icon}</div>
