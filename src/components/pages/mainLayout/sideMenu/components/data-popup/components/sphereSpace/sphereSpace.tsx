@@ -7,10 +7,11 @@ import PlusIcon from './../../../../../../../../assets/sideMenu/plus-20.svg';
 import SearchIcon from './../../../../../../../../assets/sideMenu/search-02-24.svg';
 import GridIcon from './../../../../../../../../assets/sideMenu/grid-16.svg';
 import ListIcon from './../../../../../../../../assets/sideMenu/list-16.svg';
+import OutlineIcon from './../../../../../../../../assets/sideMenu/outline-24.svg';
 import { MynrButton } from '../../../../../../../templates/mynrButton/mynrButton';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../../../../../redux/reducers';
-import { Button, DataGrid } from 'devextreme-react';
+import { IProject, IWorkspace } from '../../../../../../../../models';
 
 interface ISphereSpaceProps {
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
@@ -23,7 +24,8 @@ const enum ECardsType {
 
 export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     // REDUX
-    const isAiAssistentPopupVisible: boolean = useSelector((state: RootState) => state.aiAssistentPage.isAiAssistentPopupVisible);
+    const projects: IProject[] = useSelector((state: RootState) => state.appData.projects);
+    const solutions: IWorkspace[] = useSelector((state: RootState) => state.appData.solutions);
     // STATE
     const [cardsType, setCardsType] = React.useState<ECardsType>(ECardsType.GRID);
     const [searchText, setSearchText] = React.useState<string>('');
@@ -32,8 +34,48 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
         setSearchText(event.target.value);
     };
 
-    const getSpheresComponents = (): JSX.Element[] => {
-        return [];
+    const getSphereComponents = (): JSX.Element[] => {
+        const sphereComponents: JSX.Element[] = [];
+        projects.forEach((project: IProject, index: number) => {
+            sphereComponents.push(
+                <div className={`${styles['card']}${cardsType === ECardsType.LIST ? ` ${styles['list-style']}` : ''}`}
+                    key={index}
+                >
+                    <div className={styles['card-content']}>
+                        <div className={styles['image-container']}></div>
+                        <div className={styles['info-container']}>
+                            <div className={styles['title-row']}>
+                                <div className={styles['title']}>{project.name}</div>
+                                <button className={styles['edit-button']}>
+                                    <OutlineIcon/>
+                                </button>
+                            </div>
+                            <div className={styles['info-row']}>
+                                <div className={styles['data-column']}>
+                                    <div className={styles['title']}>Created</div>
+                                    <div className={styles['text']}>2 month ago</div>
+                                </div>
+                                <div className={styles['data-column']}>
+                                    <div className={styles['title']}>Analyses</div>
+                                    <div className={styles['text']}>{0}</div>
+                                </div>
+                            </div>
+                            <div className={styles['split-row']}></div>
+                        </div>
+                        <div className={styles['buttons-container']}>
+                            <MynrButton
+                                onClick={(e: any) => {}}
+                                text='Launch'
+                                buttonSize='small'
+                                buttonStyle='tertiary'
+                                buttonColor='primary-color'
+                            />
+                        </div>
+                    </div>
+                </div>
+            );
+        });
+        return sphereComponents;
     };
 
     return (
@@ -63,14 +105,14 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                             <InformationIcon/>
                         </div>
                         <div className={styles['text']}>Spheres</div>
-                        <div className={styles['value']}>0</div>
+                        <div className={styles['value']}>{projects.length}</div>
                     </div>
                     <div className={styles['info-card']}>
                         <div className={styles['icon-container']}>
                             <InformationIcon/>
                         </div>
                         <div className={styles['text']}>Analyses</div>
-                        <div className={styles['value']}>0</div>
+                        <div className={styles['value']}>{solutions.length}</div>
                     </div>
                 </div>
                 <div className={styles['after-part']}>
@@ -144,6 +186,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                 </div>
             </div>
             <div className={styles['cards-section']}>
+                {getSphereComponents()}
             </div>
         </div>
     );
