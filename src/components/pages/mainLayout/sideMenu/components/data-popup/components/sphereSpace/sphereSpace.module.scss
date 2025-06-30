@@ -285,7 +285,6 @@
         box-shadow: 0px 82px 23px 0px rgba(122, 127, 133, 0.00), 0px 3px 7px 0px rgba(122, 127, 133, 0.10);
     }
     .cards-section {
-        min-height: 224px;
         height: 224px;
         width: 100%;
         display: flex;
@@ -313,7 +312,13 @@
                     width: 100%;
                     height: 90px;
                     position: relative;
-                    background-color: #b1b1b147;
+                    img {
+                        border-radius: 4px;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        overflow: hidden;
+                    }
                 }
                 .info-container {
                     width: 100%;
@@ -388,7 +393,7 @@
                     }
                 }
                 .buttons-container {
-
+                    position: relative;
                 }
             }   
         }
@@ -404,6 +409,61 @@
             background-color: #FBFBFB;
             border: 0.5px solid #e0e0e0;
             box-sizing: border-box;
+        }
+    }
+    .cards-section.list-style {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        .card {
+            height: 69px;
+            width: 600px;
+            .card-content {
+                height: 52px;
+                width: 100%;
+                flex-direction: row;
+                .image-container, img {
+                    width: 32px;
+                    height: 32px;
+                }
+                .info-container {
+                    flex-grow: 1;
+                    .title-row {
+                        margin-bottom: 1px;
+                    }
+                    .info-row {
+                        .data-column {
+                            flex-grow: 0;
+                            width: 120px;
+                            .text {
+                                line-height: 16px;
+                            }
+                        }
+                    }
+                }
+                .buttons-container {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-end;
+                    gap: 4px;
+                    .edit-button {
+                        width: 24px;
+                        height: 24px;
+                        border-radius: 4px;
+                        padding: 0px;
+                        background-color: transparent;
+                        border: none;
+                        svg {
+                            transform: rotate(90deg);
+                        }
+                    }
+                    .edit-button:hover {
+                        background-color: #F0F0F0;
+                    }
+                    .edit-button:active {
+                        background-color: #E0F0EA;
+                    }
+                }
+            }
         }
     }
 }

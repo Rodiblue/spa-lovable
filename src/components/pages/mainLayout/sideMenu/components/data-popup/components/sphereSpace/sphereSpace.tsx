@@ -9,9 +9,11 @@ import GridIcon from './../../../../../../../../assets/sideMenu/grid-16.svg';
 import ListIcon from './../../../../../../../../assets/sideMenu/list-16.svg';
 import OutlineIcon from './../../../../../../../../assets/sideMenu/outline-24.svg';
 import { MynrButton } from '../../../../../../../templates/mynrButton/mynrButton';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../../../../../redux/reducers';
 import { IProject, IWorkspace } from '../../../../../../../../models';
+import { projectActions } from '../../../../../../../../redux/actions/project.action';
+import { fileManagerActions } from '../../../../../../../../redux/actions/fileManager.action';
 
 interface ISphereSpaceProps {
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
@@ -24,20 +26,26 @@ const enum ECardsType {
 
 export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     // REDUX
+    const dispatch = useDispatch();
     const projects: IProject[] = useSelector((state: RootState) => state.appData.projects);
-    const solutions: IWorkspace[] = useSelector((state: RootState) => state.appData.solutions);
+    const selectProject = (project: IProject) => {
+        dispatch(projectActions.selectProject(project));
+    }
+    const loadFilesAsync = (projectId: string, showMessage: boolean = false) => {
+        dispatch(fileManagerActions.loadFilesAsync(projectId, showMessage));
+    }
     // STATE
     const [cardsType, setCardsType] = React.useState<ECardsType>(ECardsType.GRID);
-    const [filteringProjects, setFilteringProjects] = React.useState<IProject[]>(projects);
+    const [searchText, setSearchText] = React.useState<string>('');
+    const [filteringProjects, setFilteringProjects] = React.useState<IProject[]>([]);
 
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const newFilteringProjects: IProject[] = [];
-        projects.forEach((project: IProject) => {
-            if (project.name.startsWith(event.target.value)) {
-                newFilteringProjects.push(project);
-            }
-        });
-        setFilteringProjects(newFilteringProjects);
+        setSearchText(event.target.value);
+    };
+
+    const OnSelectProjectClick = (project: IProject) => {
+        selectProject(project);
+        loadFilesAsync(project.id);
     };
 
     const getSphereComponents = (): JSX.Element[] => {
@@ -50,17 +58,26 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                 }
             });
             sphereComponents.push(
-                <div className={`${styles['card']}${cardsType === ECardsType.LIST ? ` ${styles['list-style']}` : ''}`}
+                <div className={styles['card']}
                     key={index}
                 >
                     <div className={styles['card-content']}>
-                        <div className={styles['image-container']}></div>
+                        <div className={styles['image-container']}>
+                            <img
+                                src={project.imageData !== null ? project.imageData : ''}
+                                alt="Wrong Link"
+                            />
+                        </div>
                         <div className={styles['info-container']}>
                             <div className={styles['title-row']}>
                                 <div className={styles['title']}>{project.name}</div>
-                                <button className={styles['edit-button']}>
-                                    <OutlineIcon/>
-                                </button>
+                                {cardsType === ECardsType.GRID ?
+                                    <button className={styles['edit-button']}>
+                                        <OutlineIcon/>
+                                    </button>
+                                    :
+                                    <></>
+                                }
                             </div>
                             <div className={styles['info-row']}>
                                 <div className={styles['data-column']}>
@@ -72,13 +89,24 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                                     <div className={styles['text']}>{solutionsAmount}</div>
                                 </div>
                             </div>
-                            <div className={styles['split-row']}></div>
+                            {cardsType === ECardsType.GRID ?
+                                <div className={styles['split-row']}></div>
+                                :
+                                <></>
+                            }
                         </div>
                         <div className={styles['buttons-container']}>
+                            {cardsType === ECardsType.LIST ?
+                                <button className={styles['edit-button']}>
+                                    <OutlineIcon/>
+                                </button>
+                                :
+                                <></>
+                            }
                             <MynrButton
-                                onClick={(e: any) => {}}
+                                onClick={(e: any) => {OnSelectProjectClick(project)}}
                                 text='Launch'
-                                buttonSize='small'
+                                buttonSize={cardsType === ECardsType.LIST ? 'XS' : 'small'}
                                 buttonStyle='tertiary'
                                 buttonColor='primary-color'
                                 width='100%'
@@ -102,6 +130,19 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
         });
         return commonSolutionsAmount;
     };
+    
+    React.useEffect(() => {
+        let newFilteringProjects: IProject[] = [];
+        projects.forEach((project: IProject) => {
+            if (project.name.toLowerCase().startsWith(searchText.toLowerCase())) {
+                newFilteringProjects.push(project);
+            }
+        });
+        if (searchText === '') {
+            newFilteringProjects = projects;
+        }
+        setFilteringProjects(newFilteringProjects);
+    }, [searchText, projects]);
 
     return (
         <div className={styles['sphere-space']}>
@@ -210,7 +251,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                     </div>
                 </div>
             </div>
-            <div className={styles['cards-section']}>
+            <div className={`${styles['cards-section']}${cardsType === ECardsType.LIST ? ` ${styles['list-style']}` : ''}`}>
                 {getSphereComponents()}
             </div>
         </div>
