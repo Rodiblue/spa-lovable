@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './workplaceSpace.module.scss';
 import { MynrButton } from '../../../../../../../templates/mynrButton/mynrButton';
-import LayersIcon from './../../../../../../../../assets/sideMenu/layers.svg';
+import LayersIcon from './../../../../../../../../assets/sideMenu/stack-simple-24.svg';
 import RemoveIcon from './../../../../../../../../assets/sideMenu/remove-16.svg';
 import PlusIcon from './../../../../../../../../assets/sideMenu/plus-20.svg';
 import SearchIcon from './../../../../../../../../assets/sideMenu/search-02-24.svg';
@@ -9,8 +9,10 @@ import GridIcon from './../../../../../../../../assets/sideMenu/grid-16.svg';
 import ListIcon from './../../../../../../../../assets/sideMenu/list-16.svg';
 import OutlineIcon from './../../../../../../../../assets/sideMenu/outline-24.svg';
 import { IProject, IWorkspace } from '../../../../../../../../models';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../../../../../redux/reducers';
+import { workspaceActions } from '../../../../../../../../redux/actions/workspace.action';
+import { dataGraphActions } from '../../../../../../../../redux/actions';
 
 interface IWorkplaceSpaceProps {
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
@@ -23,7 +25,14 @@ const enum ECardsType {
 
 export const WorkplaceSpace: React.FC<IWorkplaceSpaceProps> = (props) => {
     // REDUX
+    const dispatch = useDispatch();
     const selectedProject: IProject | undefined = useSelector((state: RootState) => state.appData.selectedProject);
+    const selectWorkspace = (project: IProject, workspace: IWorkspace) => {
+        dispatch(workspaceActions.selectWorkspace(project, workspace));
+    }
+    const getDataGraphInstances = (workspaceId: string, showMessage: boolean = false) => {
+        dispatch(dataGraphActions.getDataGraphInstances(workspaceId, showMessage));
+    }
     // STATE
     const [cardsType, setCardsType] = React.useState<ECardsType>(ECardsType.GRID);
     const [searchText, setSearchText] = React.useState<string>('');
@@ -31,6 +40,79 @@ export const WorkplaceSpace: React.FC<IWorkplaceSpaceProps> = (props) => {
 
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setSearchText(event.target.value);
+    };
+
+    const onSelctedWorkplaceClick = (solution: IWorkspace) => {
+        if (true) {
+            selectWorkspace(selectedProject!, solution)
+            getDataGraphInstances(solution.id);
+        }
+    };
+
+    const getWorkplaceComponents = (): JSX.Element[] => {
+        const sphereComponents: JSX.Element[] = [];
+        filteringSolutions.forEach((solution: IWorkspace, index: number) => {
+            sphereComponents.push(
+                <div className={styles['card']}
+                    key={index}
+                >
+                    <div className={styles['card-content']}>
+                        <div className={styles['info-container']}>
+                            <div className={styles['title-row']}>
+                                <div className={styles['before-part']}>
+                                    <div className={styles['title']}>{solution.name}</div>
+                                    <div className={styles['description']}>{solution.name}</div>
+                                </div>
+                                <div className={styles['after-part']}>
+                                    {cardsType === ECardsType.GRID ?
+                                        <button className={styles['edit-button']}>
+                                            <OutlineIcon/>
+                                        </button>
+                                        :
+                                        <></>
+                                    }
+                                </div>
+                            </div>
+                            {cardsType === ECardsType.GRID ?
+                                <div className={styles['split-row']}></div>
+                                :
+                                <></>
+                            }
+                        </div>
+                        <div className={styles['buttons-container']}>
+                            <div className={styles['before-part']}>
+                                {cardsType === ECardsType.LIST ?
+                                    <button className={styles['edit-button']}>
+                                        <OutlineIcon/>
+                                    </button>
+                                    :
+                                    <></>
+                                }
+                            </div>
+                            <div className={styles['after-part']}>
+                                <MynrButton
+                                    onClick={(e: any) => {onSelctedWorkplaceClick(solution)}}
+                                    text='Data pipeline'
+                                    buttonSize={cardsType === ECardsType.LIST ? 'XS' : 'small'}
+                                    buttonStyle='primary'
+                                    buttonColor='primary-color'
+                                    // width='100%'
+                                />
+                                <MynrButton
+                                    onClick={(e: any) => {onSelctedWorkplaceClick(solution)}}
+                                    text='Launch'
+                                    buttonSize={cardsType === ECardsType.LIST ? 'XS' : 'small'}
+                                    buttonStyle='tertiary'
+                                    buttonColor='primary-color'
+                                    // width='100%'
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        });
+        return sphereComponents;
     };
 
     React.useEffect(() => {
@@ -148,9 +230,9 @@ export const WorkplaceSpace: React.FC<IWorkplaceSpaceProps> = (props) => {
                     </div>
                 </div>
             </div>
-            {/* <div className={`${styles['cards-section']}${cardsType === ECardsType.LIST ? ` ${styles['list-style']}` : ''}`}>
-                {getSphereComponents()}
-            </div> */}
+            <div className={`${styles['cards-section']}${cardsType === ECardsType.LIST ? ` ${styles['list-style']}` : ''}`}>
+                {getWorkplaceComponents()}
+            </div>
         </div>
     );
 };

@@ -10,6 +10,7 @@ interface IMynrButtonProps {
     buttonColor?: 'primary-color' | 'negative' | 'positive';
     buttonStyle?: 'primary' | 'secondary' | 'tertiary';
     width?: string;
+    style?: any;
 }
 
 export const MynrButton: React.FC<IMynrButtonProps> = (
@@ -24,7 +25,6 @@ export const MynrButton: React.FC<IMynrButtonProps> = (
         width
     }
 ) => {
-
 
     return (
         <button className={`${styles['mynr-button']} ${styles[buttonSize]} ${styles[iconPosition]} ${styles[buttonColor]} ${styles[buttonStyle]}`}

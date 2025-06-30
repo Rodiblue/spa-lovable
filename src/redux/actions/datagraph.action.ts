@@ -27,7 +27,7 @@ export const dataGraphActions = {
  * @param {boolean} showMessage Whether to show alert/message
  * @returns {Function} Async action function
  */
-function getDataGraphInstances(workspaceId: string, showMessage: boolean = false): Function {
+function getDataGraphInstances(workspaceId: string, showMessage: boolean = false): any {
     return async (dispatch: Function) => {
         dispatch(getDataGraphInstancesRequested());
 

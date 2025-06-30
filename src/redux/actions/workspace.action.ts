@@ -27,7 +27,7 @@ export const workspaceActions = {
  * @param {IWorkspace} workspace Workspace object
  * @returns {object} Action object
  */
-function selectWorkspace(project: IProject, workspace: IWorkspace): Function {
+function selectWorkspace(project: IProject, workspace: IWorkspace): any {
     return (dispatch: Function) => {
         // project = selectedProject
         // check consistency: project.id must be equal to workspace.projectId
