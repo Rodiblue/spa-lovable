@@ -33,9 +33,14 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     // Method for button click (stops propagation and toggles data popup)
     const handleButtonClick = (type: string) => (e: any) => {
         e.stopPropagation();
-        if (type === 'sphere' || type === 'workplace') {
+        if (type === 'sphere') {
             setActivePopup(type);
             setIsDataPopupOpened(true);
+            setPopupContentType(EPopupContentType.SPHERE_SPACE);
+        } else if (type === 'workplace') {
+            setActivePopup(type);
+            setIsDataPopupOpened(true);
+            setPopupContentType(EPopupContentType.WORKPLACE_SPACE);
         } else if (type === 'cockpit') {
             navigate('/cockpit');
         } else if (type === 'decisionpool') {
@@ -81,6 +86,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                 setIsDataPopupOpened={setIsDataPopupOpened}
                 activePopup={activePopup}
                 popupContentType={popupContentType}
+                setPopupContentType={setPopupContentType}
             />
         </div>
     );

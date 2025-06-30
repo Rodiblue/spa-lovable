@@ -14,9 +14,11 @@ import { RootState } from '../../../../../../../../redux/reducers';
 import { IProject, IWorkspace } from '../../../../../../../../models';
 import { projectActions } from '../../../../../../../../redux/actions/project.action';
 import { fileManagerActions } from '../../../../../../../../redux/actions/fileManager.action';
+import { EPopupContentType } from '../../../../sideMenu';
 
 interface ISphereSpaceProps {
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
+    setPopupContentType: (popupContentType: EPopupContentType) => void;
 }
 
 const enum ECardsType {
@@ -46,6 +48,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     const OnSelectProjectClick = (project: IProject) => {
         selectProject(project);
         loadFilesAsync(project.id);
+        props.setPopupContentType(EPopupContentType.WORKPLACE_SPACE);
     };
 
     const getSphereComponents = (): JSX.Element[] => {

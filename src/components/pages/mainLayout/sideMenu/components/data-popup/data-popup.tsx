@@ -9,9 +9,8 @@ interface IDataPopupProps {
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
     activePopup: string | null;
     popupContentType: EPopupContentType;
+    setPopupContentType: (popupContentType: EPopupContentType) => void;
 }
-
-const WorkplacePopupContent = () => <div>Workplace Content</div>;
 
 export const DataPopup: React.FC<IDataPopupProps> = (props) => {
 
@@ -31,9 +30,12 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
             case EPopupContentType.SPHERE_SPACE:
                 return (<SphereSpace
                     setIsDataPopupOpened={props.setIsDataPopupOpened}
+                    setPopupContentType={props.setPopupContentType}
                 />);
             case EPopupContentType.WORKPLACE_SPACE:
-                return (<WorkplaceSpace/>);
+                return (<WorkplaceSpace
+                    setIsDataPopupOpened={props.setIsDataPopupOpened}
+                />);
             default:
                 return <></>
         }
@@ -44,8 +46,6 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
             <div className={styles['data-popup-wrap']} onClick={handleWrapClick}/>
             <div className={styles['data-popup']} onClick={handlePopupClick}>
                 <div className={styles['content']}>
-                    {/* {props.activePopup === 'sphere' && <SpherePopupContent />} */}
-                    {props.activePopup === 'workplace' && <WorkplacePopupContent />}
                     {getContentComponent()}
                 </div>
             </div>
