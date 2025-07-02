@@ -14,7 +14,7 @@ export const fileManagerActions = {
 };
 
 
-function loadFilesAsync(projectId: string, showMessage: boolean = false) {
+function loadFilesAsync(projectId: string, showMessage: boolean = false): any {
     return async (dispatch: Function) => {
         dispatch(loadFilesRequested(projectId));
 

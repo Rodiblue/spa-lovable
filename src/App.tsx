@@ -52,7 +52,11 @@ function App({
     // Attempt local login
     logInLocal();
 
-  }, [setLocale, loginRedirectSuccess, logOut, logInLocal]);
+  }, []);
+
+  useEffect(() => {
+
+  }, [])
 
   useEffect(() => {
     navigate('/main');
