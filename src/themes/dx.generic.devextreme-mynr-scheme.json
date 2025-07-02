@@ -1,0 +1,66 @@
+{
+    "items": [
+        {
+            "key": "$base-accent",
+            "value": "rgba(14, 217, 169, 1)"
+        },
+        {
+            "key": "$base-text-color",
+            "value": "rgba(38, 38, 38, 1)"
+        },
+        {
+            "key": "$base-bg",
+            "value": "rgba(251, 251, 251, 1)"
+        },
+        {
+            "key": "$base-border-color",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$base-warning",
+            "value": "rgba(255, 203, 0, 1)"
+        },
+        {
+            "key": "$base-danger",
+            "value": "rgba(216, 51, 73, 1)"
+        },
+        {
+            "key": "$base-focus-color",
+            "value": "rgba(248, 248, 248, 1)"
+        },
+        {
+            "key": "$base-border-radius",
+            "value": "8px"
+        },
+        {
+            "key": "$badge-color",
+            "value": "rgba(248, 248, 248, 1)"
+        },
+        {
+            "key": "$badge-bg",
+            "value": "rgba(6, 122, 94, 1)"
+        },
+        {
+            "key": "$base-success",
+            "value": "rgba(8, 171, 132, 1)"
+        },
+        {
+            "key": "$base-font-family",
+            "value": "\"Helvetica Neue\", \"Segoe UI\", helvetica, verdana, sans-serif"
+        },
+        {
+            "key": "$base-label-color",
+            "value": "rgba(115, 115, 115, 1)"
+        },
+        {
+            "key": "$base-link-color",
+            "value": "rgba(8, 171, 132, 1)"
+        }
+    ],
+    "baseTheme": "generic.greenmist",
+    "outputColorScheme": "devextreme-mynr-scheme",
+    "makeSwatch": false,
+    "version": "24.2.8",
+    "widgets": [],
+    "removeExternalResources": false
+}
