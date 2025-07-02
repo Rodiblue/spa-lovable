@@ -7,7 +7,6 @@ import { WorkplaceSpace } from './components/workplaceSpace/workplaceSpace';
 interface IDataPopupProps {
     isDataPopupOpened: boolean;
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
-    activePopup: string | null;
     popupContentType: EPopupContentType;
     setPopupContentType: (popupContentType: EPopupContentType) => void;
 }
@@ -32,7 +31,11 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
                     setIsDataPopupOpened={props.setIsDataPopupOpened}
                     setPopupContentType={props.setPopupContentType}
                 />);
-            case EPopupContentType.WORKPLACE_SPACE:
+            case EPopupContentType.ANALYSIS_SPACE:
+                return (<WorkplaceSpace
+                    setIsDataPopupOpened={props.setIsDataPopupOpened}
+                />);
+            case EPopupContentType.ACCOUNT_SETTINGS:
                 return (<WorkplaceSpace
                     setIsDataPopupOpened={props.setIsDataPopupOpened}
                 />);
