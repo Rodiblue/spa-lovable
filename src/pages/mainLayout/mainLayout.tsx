@@ -59,7 +59,6 @@ const useDrawerConfig = () => {
         };
 
         subscribe(updateConfig);
-        console.log(routes)
         return () => unsubscribe(updateConfig);
     }, []);
 
