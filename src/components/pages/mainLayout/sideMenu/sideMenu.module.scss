@@ -6,7 +6,7 @@
     position: relative;
     box-sizing: border-box;
     padding: 10px 0px 10px 6px;
-    background-color: #FBFBFB;
+    background-color: var(--Gray-50);
     .content {
         box-sizing: border-box;
         position: relative;
@@ -54,7 +54,7 @@
                 text-align: left;
                 font-size: 11px;
                 font-weight: 500;
-                color: #737373;
+                color: var(--Gray-600);
                 box-sizing: border-box;
                 opacity: 0;
                 padding: 0px 20px 0px 10px;
@@ -77,6 +77,9 @@
                     .icon-container, .arrow-container {
                         width: 20px;
                         height: 20px;
+                        svg > path {
+                            fill: var(--Gray-700);
+                        }
                     }
                     .arrow-container {
                         width: 20px;
@@ -95,7 +98,7 @@
                         text-overflow: ellipsis;
                         white-space: nowrap;
                         overflow: hidden;
-                        color: #595959;
+                        color: var(--Gray-700);
                         transition: opacity 0.5s;
                         opacity: 0;
                     }
@@ -104,18 +107,15 @@
                     background-color: #F2F2F2;
                 }
                 .selected, .selected:hover {
-                    background-color: #E0F0EA;
+                    background-color: var(--Primary-100);
                     .icon-container {
-                        svg > path {
-                            fill: #07080B;
-                        }
                     }
                     .text {
-                        color: #07080B;
+                        color: var(--Gray-900);
                     }
                     .arrow-container {
                         svg > path {
-                            fill: #07080B;
+                            fill: var(--Gray-900);
                         }
                     }
                 }
@@ -137,9 +137,9 @@
             position: absolute;
             bottom: 9.5px;
             left: 0px;
-            width: calc(100% - 10px);
+            width: calc(100% - 6px);
             height: 0.5px;
-            background-color: #e0e0e0;
+            background-color: var(--Gray-200);
             box-sizing: border-box;
         }
         .account-settings-section {
@@ -151,15 +151,18 @@
             .user-container {
                 display: flex;
                 flex-direction: row;
-                gap: 6px;
+                gap: 10px;
                 box-sizing: border-box;
                 .user-icon {
                     width: 32px;
                     height: 32px;
                     border-radius: 50%;
-                    background-color: #D9D9D9;
+                    background-color: var(--Gray-200);
                     padding: 6px;
                     box-sizing: border-box;
+                    svg > path {
+                        fill: var(--Gray-700);
+                    }
                 }
                 .user-name {
                     text-align: left;
@@ -169,7 +172,7 @@
                     text-overflow: ellipsis;
                     white-space: nowrap;
                     overflow: hidden;
-                    color: #595959;
+                    color: var(--Gray-700);
                     flex-grow: 1;
                     transition: opacity 0.5s;
                     opacity: 0;
@@ -178,7 +181,7 @@
         }
     }
 }
-.opened::before {
+.side-menu::before {
     content: '';
     position: absolute;
     top: 0px;
@@ -215,6 +218,9 @@
                     }
                 }
             }
+        }
+        .section::before {
+            width: calc(100% - 10px);
         }
         .account-settings-section {
             padding: 8px 20px 8px 10px;

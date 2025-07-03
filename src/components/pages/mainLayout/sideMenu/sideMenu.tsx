@@ -2,7 +2,8 @@ import React from 'react';
 import styles from './sideMenu.module.scss';
 import { DataPopup } from './components/data-popup/data-popup';
 import { useNavigate } from 'react-router-dom';
-import LogoIcon from './../../../../assets/MYNR-01 1.svg';
+import LogoGrayIcon from './../../../../assets/MYNR-01 1.svg';
+import LogoDarkIcon from './../../../../assets/MYNR-01 2.svg';
 import ArrowIcon from './../../../../assets/sideMenu/Arrow_right-20.svg';
 import SphereIcon from './../../../../assets/sideMenu/Stack-20.svg';
 import AnalysisIcon from './../../../../assets/sideMenu/GitMerge-20.svg';
@@ -15,6 +16,7 @@ import UserIcon from './../../../../assets/sideMenu/User-20.svg';
 import { IProject, IWorkspace } from '../../../../models';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
+import { ThemeContext } from '../../../../providers/ThemeProvider';
 
 interface ISideMenuProps {
 }
@@ -32,6 +34,7 @@ export enum EPageContentType {
 }
 
 export const SideMenu: React.FC<ISideMenuProps> = (props) => {
+    const [theme] = React.useContext(ThemeContext);
     // REDUX
     const selectedProject: IProject | undefined = useSelector((state: RootState) => state.appData.selectedProject);
     const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
@@ -87,7 +90,11 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
             >
                 <div className={styles['header']}>
                     <div className={styles['logo-image-comtainer']}>
-                        <LogoIcon/>
+                        {theme === 'gray' ?
+                            <LogoGrayIcon/>
+                            :
+                            <LogoDarkIcon/>
+                        }
                     </div>
                     <div className={styles['icon-container']}>
                         {/* <MynrButton

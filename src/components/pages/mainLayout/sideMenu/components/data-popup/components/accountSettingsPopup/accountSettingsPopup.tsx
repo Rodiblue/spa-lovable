@@ -5,14 +5,22 @@ import UserIcon from './../../../../../../../../assets/sideMenu/User-20.svg';
 import ArrowIcon from './../../../../../../../../assets/sideMenu/Arrow_right-20.svg';
 import LanguageIcon from './../../../../../../../../assets/sideMenu/GlobeHemisphereEast-24.svg';
 import SignOutIcon from './../../../../../../../../assets/sideMenu/SignOut 2-24.svg';
+import { ThemeContext } from '../../../../../../../../providers/ThemeProvider';
 
 interface IAccountSettingsPopupProps {
 }
 
-export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = (props) => {
-    // STATE
-    const [testTheme, setTestTheme] = React.useState<boolean>(false);
+export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => {
+    const [theme, set_theme] = React.useContext(ThemeContext);
 
+    const onChangeThemeClick = (e: any) => {
+        e.stopPropagation();
+        if (theme === "gray") {
+            set_theme('dark')
+        } else {
+            set_theme('gray')
+        }
+    };
 
     return (
         <div className={styles['account-settings-popup']}>
@@ -65,8 +73,8 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = (props
                             <div className={styles['text']}>Dark mode</div>
                         </div>
                         <div className={styles['after-part']}>
-                            <div className={testTheme ? styles['theme-switcher'] : `${styles['theme-switcher']} ${styles['dark-theme']}`}
-                                onClick={(e: any) => {setTestTheme(!testTheme)}}
+                            <div className={theme === 'gray' ? styles['theme-switcher'] : `${styles['theme-switcher']} ${styles['dark-theme']}`}
+                                onClick={onChangeThemeClick}
                             >
                                 <div className={styles['dark-circle']}>
                                     {/* <div className={styles['white-circle']}></div> */}
