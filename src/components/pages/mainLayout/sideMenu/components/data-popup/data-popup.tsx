@@ -3,11 +3,11 @@ import styles from './data-popup.module.scss';
 import { SphereSpace } from './components/sphereSpace/sphereSpace';
 import { EPopupContentType } from '../../sideMenu';
 import { WorkplaceSpace } from './components/workplaceSpace/workplaceSpace';
+import { AccountSettingsPopup } from './components/accountSettingsPopup/accountSettingsPopup';
 
 interface IDataPopupProps {
     isDataPopupOpened: boolean;
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
-    activePopup: string | null;
     popupContentType: EPopupContentType;
     setPopupContentType: (popupContentType: EPopupContentType) => void;
 }
@@ -32,10 +32,12 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
                     setIsDataPopupOpened={props.setIsDataPopupOpened}
                     setPopupContentType={props.setPopupContentType}
                 />);
-            case EPopupContentType.WORKPLACE_SPACE:
+            case EPopupContentType.ANALYSIS_SPACE:
                 return (<WorkplaceSpace
                     setIsDataPopupOpened={props.setIsDataPopupOpened}
                 />);
+            case EPopupContentType.ACCOUNT_SETTINGS:
+                return (<AccountSettingsPopup/>);
             default:
                 return <></>
         }

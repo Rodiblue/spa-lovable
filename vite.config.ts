@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr';
+import pluginChecker from 'vite-plugin-checker';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -9,6 +10,7 @@ export default defineConfig({
     svgr({
       svgrOptions: { exportType: 'default', ref: true, svgo: false, titleProp: true },
       include: '**/*.svg',
-    })
+    }),
+    pluginChecker({ typescript: true })
   ],
 })
