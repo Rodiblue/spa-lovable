@@ -136,3 +136,23 @@ button:focus-visible {
     background-color: var(--dx-component-color-bg);
   }
 }
+
+body {
+  --Primary-100: #E0F0EA;
+
+  --Gray-50: #FBFBFB;
+  --Gray-200: #D9D9D9;
+  --Gray-600: #737373;
+  --Gray-700: #595959;
+  --Gray-900: #262626;
+}
+
+.dark {
+  --Primary-100: #067A5E;
+  
+  --Gray-50: #262626;
+  --Gray-200: #595959;
+  --Gray-600: #BFBFBF;
+  --Gray-700: #D9D9D9;
+  --Gray-900: #F8F8F8;
+}
