@@ -1,6 +1,5 @@
 import React from 'react';
 import styles from './sideMenu.module.scss';
-import { MynrButton } from '../../../templates/mynrButton/mynrButton';
 import { DataPopup } from './components/data-popup/data-popup';
 import { useNavigate } from 'react-router-dom';
 import LogoIcon from './../../../../assets/MYNR-01 1.svg';

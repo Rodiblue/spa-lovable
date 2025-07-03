@@ -48,7 +48,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     const OnSelectProjectClick = (project: IProject) => {
         selectProject(project);
         loadFilesAsync(project.id);
-        props.setPopupContentType(EPopupContentType.WORKPLACE_SPACE);
+        props.setPopupContentType(EPopupContentType.ANALYSIS_SPACE);
     };
 
     const getSphereComponents = (): JSX.Element[] => {
