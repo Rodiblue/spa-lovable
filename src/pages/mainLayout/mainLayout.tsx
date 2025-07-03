@@ -93,6 +93,14 @@ export const MainLayout: React.FC = () => {
                 <div className={styles['content']}>
                     <Routes>
                         <Route 
+                            path={'/space_selection'} 
+                            element={<MainPage/>} 
+                        />
+                        <Route
+                            path={'/sphere/:sphere_name/analysis/:analysis_name/workplace'} 
+                            element={<MainPage/>} 
+                        />
+                        <Route 
                             path={'/main'} 
                             element={<MainPage/>} 
                         />
