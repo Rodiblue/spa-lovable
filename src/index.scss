@@ -144,6 +144,7 @@ body {
   --Primary-700: #034939;
 
   --Gray-50: #FBFBFB;
+  --Gray-100: #F2F2F2;
   --Gray-200: #D9D9D9;
   --Gray-400: #A6A6A6;
   --Gray-600: #737373;
@@ -155,18 +156,31 @@ body {
   --Secondary-200: #BFD9F2;
   --Secondary-300: #408CD9;
   --Secondary-400: #15406A;
+  --Secondary-600: #07080B;
 
   --Background: #FEFEFE;
 }
 
 .dark {
+  --Primary-white: #FFFFFF;
   --Primary-100: #067A5E;
+  --Primary-600: #E0F0EA;
+  --Primary-700: #F5FFFC;
   
   --Gray-50: #262626;
+  --Gray-100: #404040;
   --Gray-200: #595959;
+  --Gray-400: #8C8C8C;
   --Gray-600: #BFBFBF;
   --Gray-700: #D9D9D9;
   --Gray-900: #F8F8F8;
+
+  --Secondary-50: #07080B;
+  --Secondary-100: #0D2640;
+  --Secondary-200:  #15406A;
+  --Secondary-300:  #408CD9;
+  --Secondary-400:  #BFD9F2;
+  --Secondary-600: #F8F8F8;
 
   --Background: #121212;
 }
