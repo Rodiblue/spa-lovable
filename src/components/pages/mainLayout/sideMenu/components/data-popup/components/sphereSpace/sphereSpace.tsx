@@ -15,6 +15,7 @@ import { IProject, IWorkspace } from '../../../../../../../../models';
 import { projectActions } from '../../../../../../../../redux/actions/project.action';
 import { fileManagerActions } from '../../../../../../../../redux/actions/fileManager.action';
 import { EPopupContentType } from '../../../../sideMenu';
+import DefaultIcon from './../../../../../../../../assets/sideMenu/Card picture.svg';
 
 interface ISphereSpaceProps {
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
@@ -66,10 +67,17 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                 >
                     <div className={styles['card-content']}>
                         <div className={styles['image-container']}>
-                            <img
-                                src={project.imageData !== null ? project.imageData : ''}
-                                alt="Wrong Link"
-                            />
+                            {
+                                project.imageData !== null ?
+                                <img
+                                    src={project.imageData}
+                                    alt="Wrong Link"
+                                />
+                                :
+                                <div className={styles['icon-container']}>
+                                    <DefaultIcon/>
+                                </div>
+                            }
                         </div>
                         <div className={styles['info-container']}>
                             <div className={styles['title-row']}>
