@@ -318,6 +318,14 @@
                         height: 100%;
                         object-fit: cover;
                         overflow: hidden;
+                        font-size: 10px;
+                    }
+                    .icon-container {
+                        width: 32px;
+                        height: 32px;
+                        position: relative;
+                        overflow: hidden;
+                        border-radius: 4px;
                     }
                 }
                 .info-container {
@@ -424,6 +432,14 @@
                 .image-container, img {
                     width: 32px;
                     height: 32px;
+                    .icon-container {
+                        svg {
+                            position: absolute;
+                            top: -29px;
+                            left: -86px;
+                            transform: scale(0.38);
+                        }
+                    }
                 }
                 .info-container {
                     flex-grow: 1;
