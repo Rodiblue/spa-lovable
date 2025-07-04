@@ -1,0 +1,178 @@
+.workplace-page {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    overflow-y: auto;
+    overflow-x: hidden;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: var(--Background);
+    .content {
+        max-width: 780px;
+        width: 100%;
+        position: relative;
+        .header {
+            padding: 10px 0px;
+            margin-bottom: 16px;
+            padding: 0px 10px;
+            .loader {
+                display: flex;
+                align-items: center;
+                height: 28px;
+                .loading-line {
+                    width: 60px;
+                    background: var(--Primary-600, #067A5E);
+                    border-radius: 2px;
+                    height: 2px;
+                }
+            }
+            .title {
+                text-align: left;
+                color: var(--Secondary-600, #07080B);
+                font-size: 27px;
+                font-weight: 700;
+                line-height: 38px;
+            }
+            .description {
+                text-align: left;
+                color: var(--Gray-500, #8C8C8C);
+                font-size: 13px;
+                font-weight: 500;
+                line-height: 18px;
+            }
+        }
+        .input-area {
+            position: relative;
+            margin-bottom: 16px;
+            .text-area {
+                position: relative;
+                min-height: 118px;
+                display: flex;
+                width: 100%;
+                padding: 16px 20px 58px 16px;
+                border: 1px solid var(--Gray-300, #BFBFBF);
+                cursor: text;
+                height: auto;
+                border-radius: 8px;
+                line-height: 21px;
+                font-size: 15px;
+                font-weight: 300;
+                color: #07080B;
+                outline: none;
+                box-sizing: border-box;
+                text-align: left;
+                text-wrap: wrap;
+                box-shadow: 0px 82px 23px 0px rgba(122, 127, 133, 0.00), 0px 53px 21px 0px rgba(122, 127, 133, 0.01), 0px 30px 18px 0px rgba(122, 127, 133, 0.05), 0px 13px 13px 0px rgba(122, 127, 133, 0.09), 0px 3px 7px 0px rgba(122, 127, 133, 0.10);
+            }
+            .text-area:focus {
+                border-color: var(--Primary-700, #034939);
+                .start-text {
+                    visibility: hidden;
+                }
+            }
+            .start-text {
+                position: absolute;
+                top: 19px;
+                left: 20px;
+                color: var(--Gray-400, #A6A6A6);
+                font-size: 11px;
+                font-weight: 500;
+                line-height: 16px;
+            }
+            .button-container {
+                position: absolute;
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+        .prompt-section {
+            padding-bottom: 60px;
+            position: relative;
+            .title {
+                padding: 0px 10px 12px 10px;
+                color: var(--Gray-600, #737373);
+                font-size: 13px;
+                font-weight: 700;
+                line-height: 19px;
+                text-align: left;
+            }
+            .prompt-container {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 10px;
+                .prompt {
+                    position: relative;
+                    display: flex;
+                    flex-direction: row;
+                    gap: 6px;
+                    padding: 5px 6px;
+                    cursor: pointer;
+                    background: var(--Primary-white, #FFF);
+                    border-radius: 8px;
+                    .icon-container {
+                        padding: 3px;
+                        width: 30px;
+                        height: 30px;
+                        border-radius: 8px;
+                        background: var(--Secondary-50, #F7FAFD);
+                        box-sizing: border-box;
+                    }
+                    .text {
+                        padding: 6px 10px;
+                        color: var(--Gray-700);
+                        font-size: 13px;
+                        font-weight: 500;
+                        line-height: 18px;
+                    }
+                }
+                .prompt::before {
+                    content: '';
+                    position: absolute;
+                    top: 0px;
+                    left: 0px;
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 8px;
+                    border: 0.5px solid var(--Gray-200, #BFBFBF);
+                    box-sizing: border-box;
+                }
+                .prompt:hover {
+                    .icon-container {
+                        svg > path {
+                            fill: var(--Secondary-400);
+                        }
+                    }
+                    .text {
+                        color: var(--Secondary-400);
+                        // font-weight: 700;
+                    }
+                }
+                .prompt:hover::before {
+                    border-color: var(--Secondary-300);
+                }
+                .selected {
+                    background: var(--Secondary-100);
+                    .icon-container {
+                        background: var(--Secondary-200);
+                        svg > path {
+                            fill: var(--Secondary-400);
+                        }
+                    }
+                }
+            }
+        }
+        .prompt-section::before {
+            content: '';
+            position: absolute;
+            bottom: 30px;
+            left: 0px;
+            width: 100%;
+            height: 0.5px;
+            background-color: var(--Gray-200, #D9D9D9);
+            box-sizing: border-box;
+        }
+    }
+}

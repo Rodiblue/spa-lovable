@@ -138,13 +138,25 @@ button:focus-visible {
 }
 
 body {
+  --Primary-white: #FFFFFF;
   --Primary-100: #E0F0EA;
+  --Primary-600: #067A5E;
+  --Primary-700: #034939;
 
   --Gray-50: #FBFBFB;
   --Gray-200: #D9D9D9;
+  --Gray-400: #A6A6A6;
   --Gray-600: #737373;
   --Gray-700: #595959;
   --Gray-900: #262626;
+
+  --Secondary-50: #F7FAFD;
+  --Secondary-100: #EAF2FB;
+  --Secondary-200: #BFD9F2;
+  --Secondary-300: #408CD9;
+  --Secondary-400: #15406A;
+
+  --Background: #FEFEFE;
 }
 
 .dark {
@@ -155,4 +167,6 @@ body {
   --Gray-600: #BFBFBF;
   --Gray-700: #D9D9D9;
   --Gray-900: #F8F8F8;
+
+  --Background: #121212;
 }
