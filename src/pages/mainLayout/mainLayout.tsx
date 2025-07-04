@@ -11,6 +11,7 @@ import { Header } from '../../components/pages/mainLayout/header/header';
 import { SideMenu } from '../../components/pages/mainLayout/sideMenu/sideMenu';
 import { routes } from '../../app-routes';
 import { MainPage } from '../main/main';
+import { WorkplacePage } from '../workplace/workplace';
 
 type DrawerConfig = {
     menuMode: 'overlap' | 'shrink' | 'push';
@@ -98,7 +99,7 @@ export const MainLayout: React.FC = () => {
                         />
                         <Route
                             path={'/sphere/:sphere_name/analysis/:analysis_name/workplace'} 
-                            element={<MainPage/>} 
+                            element={<WorkplacePage/>} 
                         />
                         <Route 
                             path={'/main'} 
