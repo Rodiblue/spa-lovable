@@ -5,7 +5,6 @@ import { _t } from "../../../localization";
 import styles from "./welcomePage.module.scss";
 import LogoMynr from "../../../assets/mynr_logo_light_default.svg";
 import { MynrButton } from "../../../components/templates/mynrButton/mynrButton.tsx";
-import { My } from "devextreme-react/cjs/popup";
 
 interface WelcomePageProps {
   subtitle?: string;
@@ -27,6 +26,7 @@ const WelcomePage: React.FC<WelcomePageProps> = ({
   };
 
   return (
+    <div className={styles.pageContainer}>
     <div className={styles.page}>
       <div
         className={`${styles.background_slider} ${
@@ -37,13 +37,11 @@ const WelcomePage: React.FC<WelcomePageProps> = ({
         <div
           className={`${styles.holder} ${isAnimated ? styles.animated : ""}`}
         >
-          <button
+          <div
             className={styles.logoButton}
-            onClick={() => window.open("https://www.mynr.io/", "_blank")}
-            aria-label="mynr.io - click to navigate"
           >
             <img src={LogoMynr} alt="mynr logo" className={styles.title} />
-          </button>
+          </div>
           <h2 className={styles.subtitle}>{subtitle}</h2>
           {showButton && (
             <div
@@ -54,13 +52,14 @@ const WelcomePage: React.FC<WelcomePageProps> = ({
               <MynrButton
                 buttonSize="large"
                 buttonStyle="primary"
-                text="Start"
+                text={_t('start')}
                 onClick={handleStartClick}
               />
             </div>
           )}
         </div>
       </div>
+    </div>
     </div>
   );
 };
