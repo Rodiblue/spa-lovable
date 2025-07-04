@@ -138,7 +138,7 @@ export const WorkplaceSpace: React.FC<IWorkplaceSpaceProps> = (props) => {
                         <LayersIcon/>
                     </div>
                     <div className={styles['text-container']}>
-                        <div className={styles['title']}>Analyses</div>
+                        <div className={styles['title']}>Analysis</div>
                         <div className={styles['description']}>Manage your analyses on the Customer - {selectedProject !== undefined ? selectedProject.name : ''}</div>
                     </div>
                 </div>

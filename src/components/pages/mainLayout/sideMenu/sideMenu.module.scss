@@ -86,6 +86,10 @@
                         height: 20px;
                         transition: rotate 0.5s, opacity 0.5s;
                         opacity: 0;
+                        overflow: hidden;
+                        svg {
+                            transition:  transform 0.5s;
+                        }
                     }
                     .text {
                         height: 20px;
@@ -106,9 +110,12 @@
                 .navigate-button:hover {
                     background-color: var(--Gray-100);
                 }
-                .selected, .selected:hover {
+                .selected-page, .selected-page:hover {
                     background-color: var(--Primary-100);
                     .icon-container {
+                        svg > path {
+                            fill: var(--Gray-900);
+                        }
                     }
                     .text {
                         color: var(--Gray-900);
@@ -119,7 +126,7 @@
                         }
                     }
                 }
-                .selected::before {
+                .selected-page::before {
                     content: '';
                     position: absolute;
                     top: 7px;
@@ -127,7 +134,37 @@
                     width: 2px;
                     height: 18px;
                     border-radius: 0px 2px 2px 0px;
-                    background-color: #067A5E;
+                    background-color: var(--Primary-600);
+                    box-sizing: border-box;
+                }
+                .selected-popup, .selected-popup:hover {
+                    background-color: var(--Secondary-100);
+                    .icon-container {
+                        svg > path {
+                            fill: var(--Gray-900);
+                        }
+                    }
+                    .text {
+                        color: var(--Gray-900);
+                    }
+                    .arrow-container {
+                        svg {
+                            transform: rotate(180deg);
+                        }
+                        svg > path {
+                            fill: var(--Gray-900);
+                        }
+                    }
+                }
+                .selected-popup::before {
+                    content: '';
+                    position: absolute;
+                    top: 7px;
+                    left: 0px;
+                    width: 2px;
+                    height: 18px;
+                    border-radius: 0px 2px 2px 0px;
+                    background-color: var(--Secondary-400);
                     box-sizing: border-box;
                 }
             }
@@ -143,11 +180,13 @@
             box-sizing: border-box;
         }
         .account-settings-section {
-            width: 100%;
+            width: calc(100% - 8px);
             position: relative;
-            padding: 8px 10px 8px 4px;
+            padding: 8px 4px;
             box-sizing: border-box;
             transition: padding 0.5s;
+            margin-right: 6px;
+            border-radius: 4px;
             .user-container {
                 display: flex;
                 flex-direction: row;
@@ -176,6 +215,22 @@
                     flex-grow: 1;
                     transition: opacity 0.5s;
                     opacity: 0;
+                }
+            }
+        }
+        .account-settings-section:hover {
+            background-color: var(--Gray-100);
+        }
+        .selected-popup, .selected-popup:hover {
+            background-color: var(--Secondary-100);
+            .user-container {
+                .user-icon {
+                    svg > path {
+                        fill: var(--Gray-900);
+                    }
+                }
+                .user-name {
+                    color: var(--Gray-900);
                 }
             }
         }
@@ -223,7 +278,9 @@
             width: calc(100% - 10px);
         }
         .account-settings-section {
-            padding: 8px 20px 8px 10px;
+            width: calc(100% - 10px);
+            padding: 8px 10px 8px 10px;
+            margin-right: 10px;
             .user-container {
                 .user-name {
                     opacity: 1;
