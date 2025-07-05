@@ -24,13 +24,15 @@ interface ISideMenuProps {
 export enum EPopupContentType {
     SPHERE_SPACE,
     ANALYSIS_SPACE,
-    ACCOUNT_SETTINGS
+    ACCOUNT_SETTINGS,
+    NONE
 }
 
 export enum EPageContentType {
     WORKPLACE_PAGE,
-    WTEERING_COCKPIT_PAGE,
-    DECISION_POOL_PAGE
+    STEERING_COCKPIT_PAGE,
+    DECISION_POOL_PAGE,
+    EMPTY_SPACE
 }
 
 export const SideMenu: React.FC<ISideMenuProps> = (props) => {
@@ -43,7 +45,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     const [isDataPopupOpened, setIsDataPopupOpened] = React.useState<boolean>(true);
     const navigate = useNavigate();
     const [popupContentType, setPopupContentType] = React.useState<EPopupContentType>(EPopupContentType.SPHERE_SPACE);
-    // const [pageContentType, setPageContentType] = React.useState<EPageContentType>(EPageContentType.WORKPLACE_PAGE);
+    const [pageContentType, setPageContentType] = React.useState<EPageContentType>(EPageContentType.EMPTY_SPACE);
 
     // Method to toggle side menu
     const handleSideMenuContentClick = (e: any) => {
@@ -65,20 +67,41 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     const handleButtonClick = (type: string) => (e: any) => {
         e.stopPropagation();
         if (type === 'sphere') {
-            setIsDataPopupOpened(true);
-            setPopupContentType(EPopupContentType.SPHERE_SPACE);
+            let newIsDataPopupOpened: boolean = true;
+            let newPopupContentType: EPopupContentType = EPopupContentType.SPHERE_SPACE;
+            if (isDataPopupOpened && popupContentType === EPopupContentType.SPHERE_SPACE) {
+                newIsDataPopupOpened = false;
+                newPopupContentType = EPopupContentType.NONE;
+            }
+            setIsDataPopupOpened(newIsDataPopupOpened);
+            setPopupContentType(newPopupContentType);
         } else if (type === 'analysis') {
-            setIsDataPopupOpened(true);
-            setPopupContentType(EPopupContentType.ANALYSIS_SPACE);
+            let newIsDataPopupOpened: boolean = true;
+            let newPopupContentType: EPopupContentType = EPopupContentType.ANALYSIS_SPACE;
+            if (isDataPopupOpened && popupContentType === EPopupContentType.ANALYSIS_SPACE) {
+                newIsDataPopupOpened = false;
+                newPopupContentType = EPopupContentType.NONE;
+            }
+            setIsDataPopupOpened(newIsDataPopupOpened);
+            setPopupContentType(newPopupContentType);
         } else if (type === 'workplace') {
+            setPageContentType(EPageContentType.WORKPLACE_PAGE);
             navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
         } else if (type === 'steering-cockpit') {
-            navigate('/cockpit');
-        } else if (type === 'decisionpool') {
-            navigate('/decisionpool');
+            setPageContentType(EPageContentType.STEERING_COCKPIT_PAGE);
+            // navigate('/cockpit');
+        } else if (type === 'decision-pool') {
+            setPageContentType(EPageContentType.DECISION_POOL_PAGE);
+            // navigate('/decisionpool');
         } else if (type === 'account-settings') {
-            setIsDataPopupOpened(true);
-            setPopupContentType(EPopupContentType.ACCOUNT_SETTINGS);
+            let newIsDataPopupOpened: boolean = true;
+            let newPopupContentType: EPopupContentType = EPopupContentType.ACCOUNT_SETTINGS;
+            if (isDataPopupOpened && popupContentType === EPopupContentType.ACCOUNT_SETTINGS) {
+                newIsDataPopupOpened = false;
+                newPopupContentType = EPopupContentType.NONE;
+            }
+            setIsDataPopupOpened(newIsDataPopupOpened);
+            setPopupContentType(newPopupContentType);
         }
     };
 
@@ -108,7 +131,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                 </div>
                 <div className={styles['section']}>
                     <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${true ? ` ${styles['selected']}` : ''}`}
+                        <button className={`${styles['navigate-button']}${popupContentType === EPopupContentType.SPHERE_SPACE ? ` ${styles['selected-popup']}` : ''}`}
                             onClick={handleButtonClick('sphere')}
                         >
                             <div className={styles['icon-container']}>
@@ -119,7 +142,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                         </button>
                     </div>
                     <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${false ? ` ${styles['selected']}` : ''}`}
+                        <button className={`${styles['navigate-button']}${popupContentType === EPopupContentType.ANALYSIS_SPACE ? ` ${styles['selected-popup']}` : ''}`}
                             onClick={handleButtonClick('analysis')}
                         >
                             <div className={styles['icon-container']}>
@@ -133,7 +156,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                 <div className={styles['section']}>
                     <div className={styles['title']}>Navigation</div>
                     <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${false ? ` ${styles['selected']}` : ''}`}
+                        <button className={`${styles['navigate-button']}${pageContentType === EPageContentType.WORKPLACE_PAGE ? ` ${styles['selected-page']}` : ''}`}
                             onClick={handleButtonClick('workplace')}
                         >
                             <div className={styles['icon-container']}>
@@ -143,7 +166,9 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                         </button>
                     </div>
                     <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${false ? ` ${styles['selected']}` : ''}`}>
+                        <button className={`${styles['navigate-button']}${pageContentType === EPageContentType.STEERING_COCKPIT_PAGE ? ` ${styles['selected-page']}` : ''}`}
+                            onClick={handleButtonClick('steering-cockpit')}
+                        >
                             <div className={styles['icon-container']}>
                                 <SteeringCockpitIcon/>
                             </div>
@@ -151,7 +176,9 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                         </button>
                     </div>
                     <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${false ? ` ${styles['selected']}` : ''}`}>
+                        <button className={`${styles['navigate-button']}${pageContentType === EPageContentType.DECISION_POOL_PAGE ? ` ${styles['selected-page']}` : ''}`}
+                            onClick={handleButtonClick('decision-pool')}
+                        >
                             <div className={styles['icon-container']}>
                                 <DecisionPoolIcon/>
                             </div>
@@ -163,7 +190,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                 <div className={styles['section']}>
                     <div className={styles['title']}>Core</div>
                     <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${false ? ` ${styles['selected']}` : ''}`}>
+                        <button className={`${styles['navigate-button']}${false ? ` ${styles['selected-popup']}` : ''}`}>
                             <div className={styles['icon-container']}>
                                 <DataModelIcon/>
                             </div>
@@ -171,7 +198,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                         </button>
                     </div>
                     <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${false ? ` ${styles['selected']}` : ''}`}>
+                        <button className={`${styles['navigate-button']}${false ? ` ${styles['selected-popup']}` : ''}`}>
                             <div className={styles['icon-container']}>
                                 <ConnectIcon/>
                             </div>
@@ -179,7 +206,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                         </button>
                     </div>
                 </div>
-                <div className={styles['account-settings-section']}>
+                <div className={`${styles['account-settings-section']}${popupContentType === EPopupContentType.ACCOUNT_SETTINGS ? ` ${styles['selected-popup']}` : ''}`}>
                     <div className={styles['user-container']}
                         onClick={handleButtonClick('account-settings')}
                     >
