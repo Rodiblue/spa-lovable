@@ -1,3 +1,4 @@
+import { WelcomePage } from '../../components/pages/welcomePage/welcomePage';
 import { LoginForm } from '../../components/pages/login/loginForm/loginForm';
 import { LogoutForm } from '../../components/pages/login/logoutForm/logoutForm';
 import { PasswordRecoveryForm } from '../../components/pages/login/passwordRecoveryForm/passwordRecoveryForm';
@@ -10,6 +11,41 @@ interface LoginPageProps {
     register: (registration: IUserRegistration) => Promise<void>;
     [key: string]: any; // For any additional props that might be passed
 }
+
+const LoginPage: React.FC<LoginPageProps> = (props) => (
+    <Routes>
+        <Route 
+            path="/" 
+            element={<WelcomePage />} 
+        />
+        <Route 
+            path="/login" 
+            element={<WelcomePage />} 
+        />
+        <Route 
+            path="/loginprocessing" 
+            element={<WelcomePage />} 
+        />
+        <Route 
+            path="/logout" 
+            element={<LogoutForm />} 
+        />
+        <Route 
+            path="/recovery" 
+            element={<PasswordRecoveryForm />} 
+        />
+        <Route 
+            path="/register" 
+            element={<RegisterForm {...props} onRegisterClick={props.register} />} 
+        />
+        <Route 
+            path="*" 
+            element={<Navigate to="/login" replace />} 
+        />
+    </Routes>
+);
+
+/*
 
 const LoginPage: React.FC<LoginPageProps> = (props) => (
     <Routes>
@@ -43,5 +79,7 @@ const LoginPage: React.FC<LoginPageProps> = (props) => (
         />
     </Routes>
 );
+
+*/
 
 export default LoginPage;
