@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './workplaceSpace.module.scss';
+import styles from './analysisSpace.module.scss';
 import { MynrButton } from '../../../../../../../templates/mynrButton/mynrButton';
 import LayersIcon from './../../../../../../../../assets/sideMenu/stack-simple-24.svg';
 import RemoveIcon from './../../../../../../../../assets/sideMenu/remove-16.svg';
@@ -14,7 +14,7 @@ import { RootState } from '../../../../../../../../redux/reducers';
 import { workspaceActions } from '../../../../../../../../redux/actions/workspace.action';
 import { dataGraphActions } from '../../../../../../../../redux/actions';
 
-interface IWorkplaceSpaceProps {
+interface IAnalysisSpaceProps {
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
 }
 
@@ -23,7 +23,7 @@ const enum ECardsType {
     LIST
 }
 
-export const WorkplaceSpace: React.FC<IWorkplaceSpaceProps> = (props) => {
+export const AnalysisSpace: React.FC<IAnalysisSpaceProps> = (props) => {
     // REDUX
     const dispatch = useDispatch();
     const selectedProject: IProject | undefined = useSelector((state: RootState) => state.appData.selectedProject);

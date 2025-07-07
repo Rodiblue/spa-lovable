@@ -14,12 +14,14 @@ import { RootState } from '../../../../../../../../redux/reducers';
 import { IProject, IWorkspace } from '../../../../../../../../models';
 import { projectActions } from '../../../../../../../../redux/actions/project.action';
 import { fileManagerActions } from '../../../../../../../../redux/actions/fileManager.action';
-import { EPopupContentType } from '../../../../sideMenu';
+import { EPageContentType, EPopupContentType } from '../../../../sideMenu';
 import DefaultIcon from './../../../../../../../../assets/sideMenu/Card picture.svg';
+import { dataGraphActions, workspaceActions } from '../../../../../../../../redux/actions';
 
 interface ISphereSpaceProps {
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
     setPopupContentType: (popupContentType: EPopupContentType) => void;
+    setPageContentType: (pageContentType: EPageContentType) => void;
 }
 
 const enum ECardsType {
@@ -31,8 +33,15 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     // REDUX
     const dispatch = useDispatch();
     const projects: IProject[] = useSelector((state: RootState) => state.appData.projects);
+    const selectedProject: IProject | undefined = useSelector((state: RootState) => state.appData.selectedProject);
     const selectProject = (project: IProject) => {
         dispatch(projectActions.selectProject(project));
+    }
+    const selectWorkspace = (project: IProject, workspace: IWorkspace) => {
+        dispatch(workspaceActions.selectWorkspace(project, workspace));
+    }
+    const getDataGraphInstances = (workspaceId: string, showMessage: boolean = false) => {
+        dispatch(dataGraphActions.getDataGraphInstances(workspaceId, showMessage));
     }
     const loadFilesAsync = (projectId: string, showMessage: boolean = false) => {
         dispatch(fileManagerActions.loadFilesAsync(projectId, showMessage));
@@ -49,7 +58,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     const OnSelectProjectClick = (project: IProject) => {
         selectProject(project);
         loadFilesAsync(project.id);
-        props.setPopupContentType(EPopupContentType.ANALYSIS_SPACE);
+        // props.setPopupContentType(EPopupContentType.ANALYSIS_SPACE);
     };
 
     const getSphereComponents = (): JSX.Element[] => {
@@ -116,7 +125,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                             }
                             <MynrButton
                                 onClick={(e: any) => {OnSelectProjectClick(project)}}
-                                text='Launch'
+                                text={selectedProject !== undefined && selectedProject === project ? 'Selected' : 'Launch'}
                                 buttonSize={cardsType === ECardsType.LIST ? 'XS' : 'small'}
                                 buttonStyle='tertiary'
                                 buttonColor='primary-color'
@@ -155,6 +164,24 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
         setFilteringProjects(newFilteringProjects);
     }, [searchText, projects]);
 
+    React.useEffect(() => {
+        if (selectedProject !== undefined) {
+            let newSelectedSolution: IWorkspace | undefined = undefined;
+            console.log(selectedProject)
+            selectedProject.workspaces.forEach((solution: IWorkspace) => {
+                if (!solution.isSolution) {
+                    newSelectedSolution = solution;
+                }
+            })
+            if (newSelectedSolution !== undefined) {
+                selectWorkspace(selectedProject!, newSelectedSolution)
+                getDataGraphInstances((newSelectedSolution as IWorkspace).id);
+                props.setPageContentType(EPageContentType.WORKPLACE_PAGE);
+                props.setIsDataPopupOpened(false);
+            }
+        }
+    }, [selectedProject]);
+
     return (
         <div className={styles['sphere-space']}>
             <div className={styles['header']}>
@@ -164,12 +191,12 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                     </div>
                     <div className={styles['text-container']}>
                         <div className={styles['title']}>Sphere space</div>
-                        <div className={styles['description']}>Manage your workspace spheres and analyses</div>
+                        <div className={styles['description']}>Manage your workspace spheres and analysis</div>
                     </div>
                 </div>
                 <div className={styles['after-part']}>
                     <button className={styles['close-button']}
-                        onClick={(e: any) => {props.setIsDataPopupOpened(false)}}
+                        onClick={(e: any) => {selectedProject !== undefined ? props.setIsDataPopupOpened(false) : null}}
                     >
                         <RemoveIcon/>
                     </button>

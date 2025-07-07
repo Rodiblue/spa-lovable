@@ -67,15 +67,18 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     const handleButtonClick = (type: string) => (e: any) => {
         e.stopPropagation();
         if (type === 'sphere') {
-            let newIsDataPopupOpened: boolean = true;
-            let newPopupContentType: EPopupContentType = EPopupContentType.SPHERE_SPACE;
-            if (isDataPopupOpened && popupContentType === EPopupContentType.SPHERE_SPACE) {
-                newIsDataPopupOpened = false;
-                newPopupContentType = EPopupContentType.NONE;
+            if (selectedProject !== undefined) {
+                let newIsDataPopupOpened: boolean = true;
+                let newPopupContentType: EPopupContentType = EPopupContentType.SPHERE_SPACE;
+                if (isDataPopupOpened && popupContentType === EPopupContentType.SPHERE_SPACE) {
+                    newIsDataPopupOpened = false;
+                    newPopupContentType = EPopupContentType.NONE;
+                }
+                setIsDataPopupOpened(newIsDataPopupOpened);
+                setPopupContentType(newPopupContentType);
             }
-            setIsDataPopupOpened(newIsDataPopupOpened);
-            setPopupContentType(newPopupContentType);
-        } else if (type === 'analysis') {
+        } 
+        else if (type === 'analysis') {
             let newIsDataPopupOpened: boolean = true;
             let newPopupContentType: EPopupContentType = EPopupContentType.ANALYSIS_SPACE;
             if (isDataPopupOpened && popupContentType === EPopupContentType.ANALYSIS_SPACE) {
@@ -84,7 +87,8 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
             }
             setIsDataPopupOpened(newIsDataPopupOpened);
             setPopupContentType(newPopupContentType);
-        } else if (type === 'workplace') {
+        } 
+        else if (type === 'workplace') {
             setPageContentType(EPageContentType.WORKPLACE_PAGE);
             navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
         } else if (type === 'steering-cockpit') {
@@ -137,11 +141,11 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                             <div className={styles['icon-container']}>
                                 <SphereIcon/>
                             </div>
-                            <div className={styles['text']}>Customer -Case G</div>
+                            <div className={styles['text']}>{selectedProject === undefined ? 'Spheres' : selectedProject.name}</div>
                             <div className={styles['arrow-container']}><ArrowIcon/></div>
                         </button>
                     </div>
-                    <div className={styles['button-container']}>
+                    {/* <div className={styles['button-container']}>
                         <button className={`${styles['navigate-button']}${popupContentType === EPopupContentType.ANALYSIS_SPACE ? ` ${styles['selected-popup']}` : ''}`}
                             onClick={handleButtonClick('analysis')}
                         >
@@ -151,7 +155,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                             <div className={styles['text']}>Analysis 1</div>
                             <div className={styles['arrow-container']}><ArrowIcon/></div>
                         </button>
-                    </div>
+                    </div> */}
                 </div>
                 <div className={styles['section']}>
                     <div className={styles['title']}>Navigation</div>
@@ -222,6 +226,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                 setIsDataPopupOpened={setIsDataPopupOpened}
                 popupContentType={popupContentType}
                 setPopupContentType={setPopupContentType}
+                setPageContentType={setPageContentType}
             />
         </div>
     );
