@@ -1,23 +1,31 @@
 import React from 'react';
 import styles from './data-popup.module.scss';
 import { SphereSpace } from './components/sphereSpace/sphereSpace';
-import { EPopupContentType } from '../../sideMenu';
+import { EPageContentType, EPopupContentType } from '../../sideMenu';
 import { AnalysisSpace } from './components/workplaceSpace/analysisSpace';
 import { AccountSettingsPopup } from './components/accountSettingsPopup/accountSettingsPopup';
+import { IProject } from '../../../../../../models';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../../../../../redux/reducers';
 
 interface IDataPopupProps {
     isDataPopupOpened: boolean;
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
     popupContentType: EPopupContentType;
     setPopupContentType: (popupContentType: EPopupContentType) => void;
+    setPageContentType: (pageContentType: EPageContentType) => void;
 }
 
 export const DataPopup: React.FC<IDataPopupProps> = (props) => {
+    // STATE
+    const selectedProject: IProject | undefined = useSelector((state: RootState) => state.appData.selectedProject);
 
     // Method to handle click on data-popup-wrap (closes popup)
     const handleWrapClick = (e: any) => {
         e.stopPropagation();
-        props.setIsDataPopupOpened(false);
+        if (selectedProject !== undefined) {
+            props.setIsDataPopupOpened(false);
+        }
     };
 
     // Method to handle click on data-popup (does nothing, just stops propagation)
@@ -31,6 +39,7 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
                 return (<SphereSpace
                     setIsDataPopupOpened={props.setIsDataPopupOpened}
                     setPopupContentType={props.setPopupContentType}
+                    setPageContentType={props.setPageContentType}
                 />);
             case EPopupContentType.ANALYSIS_SPACE:
                 return (<AnalysisSpace

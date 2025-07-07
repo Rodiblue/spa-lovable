@@ -67,14 +67,16 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     const handleButtonClick = (type: string) => (e: any) => {
         e.stopPropagation();
         if (type === 'sphere') {
-            let newIsDataPopupOpened: boolean = true;
-            let newPopupContentType: EPopupContentType = EPopupContentType.SPHERE_SPACE;
-            if (isDataPopupOpened && popupContentType === EPopupContentType.SPHERE_SPACE) {
-                newIsDataPopupOpened = false;
-                newPopupContentType = EPopupContentType.NONE;
+            if (selectedProject !== undefined) {
+                let newIsDataPopupOpened: boolean = true;
+                let newPopupContentType: EPopupContentType = EPopupContentType.SPHERE_SPACE;
+                if (isDataPopupOpened && popupContentType === EPopupContentType.SPHERE_SPACE) {
+                    newIsDataPopupOpened = false;
+                    newPopupContentType = EPopupContentType.NONE;
+                }
+                setIsDataPopupOpened(newIsDataPopupOpened);
+                setPopupContentType(newPopupContentType);
             }
-            setIsDataPopupOpened(newIsDataPopupOpened);
-            setPopupContentType(newPopupContentType);
         } 
         else if (type === 'analysis') {
             let newIsDataPopupOpened: boolean = true;
@@ -224,6 +226,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                 setIsDataPopupOpened={setIsDataPopupOpened}
                 popupContentType={popupContentType}
                 setPopupContentType={setPopupContentType}
+                setPageContentType={setPageContentType}
             />
         </div>
     );
