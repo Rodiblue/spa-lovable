@@ -37,13 +37,13 @@ export enum EPageContentType {
 
 export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     const [theme] = React.useContext(ThemeContext);
+    const navigate = useNavigate();
     // REDUX
     const selectedProject: IProject | undefined = useSelector((state: RootState) => state.appData.selectedProject);
     const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
     // STATE
     const [isSideMenuOpened, setIsSideMenuOpened] = React.useState<boolean>(true);
     const [isDataPopupOpened, setIsDataPopupOpened] = React.useState<boolean>(true);
-    const navigate = useNavigate();
     const [popupContentType, setPopupContentType] = React.useState<EPopupContentType>(EPopupContentType.SPHERE_SPACE);
     const [pageContentType, setPageContentType] = React.useState<EPageContentType>(EPageContentType.EMPTY_SPACE);
 

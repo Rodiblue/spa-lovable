@@ -1,28 +1,31 @@
-import React, { useEffect, useRef, useState } from "react";
-import Button from "devextreme-react/button";
-import { useSelector } from "react-redux";
-import { _t } from "../../../localization";
+import React, { useState } from "react";
+import { _t } from "../../../../localization/index.ts";
 import styles from "./welcomePage.module.scss";
-import LogoMynr from "../../../assets/mynr_logo_light_default.svg";
-import { MynrButton } from "../../../components/templates/mynrButton/mynrButton.tsx";
+import LogoMynr from "../../../../assets/mynr_logo_light_default.svg";
+import { MynrButton } from "../../../templates/mynrButton/mynrButton.tsx";
 
 interface WelcomePageProps {
   subtitle?: string;
+  onLoginClick: () => Promise<void>;
 }
 
 const WelcomePage: React.FC<WelcomePageProps> = ({
   subtitle = _t("mynr_motto"),
+  onLoginClick
 }) => {
-  const [isAnimated, setIsAnimated] = useState(false);
-  const [startClicked, setStartClicked] = useState(false);
-  const [showButton, setShowButton] = useState(true);
+  // STATE
+  const [isAnimated] = useState(false);
+  const [startClicked] = useState(false);
+  const [showButton] = useState(true);
 
-  const handleStartClick = () => {
-    setStartClicked(true);
-    setIsAnimated(true);
-    setTimeout(() => {
-      setShowButton(false);
-    }, 600);
+  const handleStartClick = async () => {
+    // Animation logic
+    // setStartClicked(true);
+    // setIsAnimated(true);
+    // setTimeout(() => {
+    //   setShowButton(false);
+    // }, 600);
+    await onLoginClick();
   };
 
   return (
@@ -40,7 +43,7 @@ const WelcomePage: React.FC<WelcomePageProps> = ({
           <div
             className={styles.logoButton}
           >
-            <img src={LogoMynr} alt="mynr logo" className={styles.title} />
+            <LogoMynr/>
           </div>
           <h2 className={styles.subtitle}>{subtitle}</h2>
           {showButton && (
