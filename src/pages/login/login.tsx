@@ -1,5 +1,4 @@
-import { WelcomePage } from '../../components/pages/welcomePage/welcomePage';
-import { LoginForm } from '../../components/pages/login/loginForm/loginForm';
+import { WelcomePage } from '../../components/pages/login/welcomePage/welcomePage';
 import { LogoutForm } from '../../components/pages/login/logoutForm/logoutForm';
 import { PasswordRecoveryForm } from '../../components/pages/login/passwordRecoveryForm/passwordRecoveryForm';
 import { RegisterForm } from '../../components/pages/login/registerForm/registerForm';
@@ -16,15 +15,15 @@ const LoginPage: React.FC<LoginPageProps> = (props) => (
     <Routes>
         <Route 
             path="/" 
-            element={<WelcomePage />} 
+            element={<WelcomePage onLoginClick={props.logIn}/>} 
         />
         <Route 
             path="/login" 
-            element={<WelcomePage />} 
+            element={<WelcomePage onLoginClick={props.logIn}/>} 
         />
         <Route 
             path="/loginprocessing" 
-            element={<WelcomePage />} 
+            element={<WelcomePage onLoginClick={props.logIn}/>} 
         />
         <Route 
             path="/logout" 
