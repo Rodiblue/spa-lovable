@@ -25,6 +25,7 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
         e.stopPropagation();
         if (selectedProject !== undefined) {
             props.setIsDataPopupOpened(false);
+            props.setPopupContentType(EPopupContentType.NONE);
         }
     };
 

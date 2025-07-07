@@ -47,6 +47,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
         dispatch(fileManagerActions.loadFilesAsync(projectId, showMessage));
     }
     // STATE
+    const [selectedProjectOnStart] = React.useState<IProject | undefined>(selectedProject);
     const [cardsType, setCardsType] = React.useState<ECardsType>(ECardsType.GRID);
     const [searchText, setSearchText] = React.useState<string>('');
     const [filteringProjects, setFilteringProjects] = React.useState<IProject[]>([]);
@@ -58,7 +59,6 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     const OnSelectProjectClick = (project: IProject) => {
         selectProject(project);
         loadFilesAsync(project.id);
-        // props.setPopupContentType(EPopupContentType.ANALYSIS_SPACE);
     };
 
     const getSphereComponents = (): JSX.Element[] => {
@@ -165,9 +165,9 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     }, [searchText, projects]);
 
     React.useEffect(() => {
-        if (selectedProject !== undefined) {
+        console.log(selectedProject)
+        if (selectedProject !== undefined && selectedProjectOnStart !== selectedProject) {
             let newSelectedSolution: IWorkspace | undefined = undefined;
-            console.log(selectedProject)
             selectedProject.workspaces.forEach((solution: IWorkspace) => {
                 if (!solution.isSolution) {
                     newSelectedSolution = solution;
@@ -178,6 +178,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                 getDataGraphInstances((newSelectedSolution as IWorkspace).id);
                 props.setPageContentType(EPageContentType.WORKPLACE_PAGE);
                 props.setIsDataPopupOpened(false);
+                props.setPopupContentType(EPopupContentType.NONE);
             }
         }
     }, [selectedProject]);
