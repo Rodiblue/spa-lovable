@@ -17,6 +17,7 @@ import { fileManagerActions } from '../../../../../../../../redux/actions/fileMa
 import { EPageContentType, EPopupContentType } from '../../../../sideMenu';
 import DefaultIcon from './../../../../../../../../assets/sideMenu/Card picture.svg';
 import { dataGraphActions, workspaceActions } from '../../../../../../../../redux/actions';
+import { useNavigate } from 'react-router-dom';
 
 interface ISphereSpaceProps {
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
@@ -30,6 +31,7 @@ const enum ECardsType {
 }
 
 export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
+    const navigate = useNavigate();
     // REDUX
     const dispatch = useDispatch();
     const projects: IProject[] = useSelector((state: RootState) => state.appData.projects);
@@ -37,6 +39,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     const selectProject = (project: IProject) => {
         dispatch(projectActions.selectProject(project));
     }
+    const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
     const selectWorkspace = (project: IProject, workspace: IWorkspace) => {
         dispatch(workspaceActions.selectWorkspace(project, workspace));
     }
@@ -47,6 +50,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
         dispatch(fileManagerActions.loadFilesAsync(projectId, showMessage));
     }
     // STATE
+    const [selectedProjectOnStart] = React.useState<IProject | undefined>(selectedProject);
     const [cardsType, setCardsType] = React.useState<ECardsType>(ECardsType.GRID);
     const [searchText, setSearchText] = React.useState<string>('');
     const [filteringProjects, setFilteringProjects] = React.useState<IProject[]>([]);
@@ -58,7 +62,6 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     const OnSelectProjectClick = (project: IProject) => {
         selectProject(project);
         loadFilesAsync(project.id);
-        // props.setPopupContentType(EPopupContentType.ANALYSIS_SPACE);
     };
 
     const getSphereComponents = (): JSX.Element[] => {
@@ -150,6 +153,12 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
         });
         return commonSolutionsAmount;
     };
+
+    const getStringWithoutSpace = (value: string): string => {
+        let stringWithoutSpace: string = '';
+        value.split(' ').forEach((element: string, index: number) => {index > 0 ? stringWithoutSpace = stringWithoutSpace + '_' + element : stringWithoutSpace = stringWithoutSpace + element})
+        return stringWithoutSpace;
+    };
     
     React.useEffect(() => {
         let newFilteringProjects: IProject[] = [];
@@ -165,9 +174,9 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     }, [searchText, projects]);
 
     React.useEffect(() => {
-        if (selectedProject !== undefined) {
+        console.log(selectedProject)
+        if (selectedProject !== undefined && selectedProjectOnStart !== selectedProject) {
             let newSelectedSolution: IWorkspace | undefined = undefined;
-            console.log(selectedProject)
             selectedProject.workspaces.forEach((solution: IWorkspace) => {
                 if (!solution.isSolution) {
                     newSelectedSolution = solution;
@@ -178,6 +187,8 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                 getDataGraphInstances((newSelectedSolution as IWorkspace).id);
                 props.setPageContentType(EPageContentType.WORKPLACE_PAGE);
                 props.setIsDataPopupOpened(false);
+                props.setPopupContentType(EPopupContentType.NONE);
+                navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
             }
         }
     }, [selectedProject]);
