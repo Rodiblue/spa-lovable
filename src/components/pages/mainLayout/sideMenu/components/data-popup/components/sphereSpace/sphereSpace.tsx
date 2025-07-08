@@ -17,6 +17,7 @@ import { fileManagerActions } from '../../../../../../../../redux/actions/fileMa
 import { EPageContentType, EPopupContentType } from '../../../../sideMenu';
 import DefaultIcon from './../../../../../../../../assets/sideMenu/Card picture.svg';
 import { dataGraphActions, workspaceActions } from '../../../../../../../../redux/actions';
+import { useNavigate } from 'react-router-dom';
 
 interface ISphereSpaceProps {
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
@@ -30,6 +31,7 @@ const enum ECardsType {
 }
 
 export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
+    const navigate = useNavigate();
     // REDUX
     const dispatch = useDispatch();
     const projects: IProject[] = useSelector((state: RootState) => state.appData.projects);
@@ -37,6 +39,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     const selectProject = (project: IProject) => {
         dispatch(projectActions.selectProject(project));
     }
+    const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
     const selectWorkspace = (project: IProject, workspace: IWorkspace) => {
         dispatch(workspaceActions.selectWorkspace(project, workspace));
     }
@@ -150,6 +153,12 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
         });
         return commonSolutionsAmount;
     };
+
+    const getStringWithoutSpace = (value: string): string => {
+        let stringWithoutSpace: string = '';
+        value.split(' ').forEach((element: string, index: number) => {index > 0 ? stringWithoutSpace = stringWithoutSpace + '_' + element : stringWithoutSpace = stringWithoutSpace + element})
+        return stringWithoutSpace;
+    };
     
     React.useEffect(() => {
         let newFilteringProjects: IProject[] = [];
@@ -179,6 +188,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                 props.setPageContentType(EPageContentType.WORKPLACE_PAGE);
                 props.setIsDataPopupOpened(false);
                 props.setPopupContentType(EPopupContentType.NONE);
+                navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
             }
         }
     }, [selectedProject]);

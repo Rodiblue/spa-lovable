@@ -6,7 +6,7 @@ import LogoGrayIcon from './../../../../assets/MYNR-01 1.svg';
 import LogoDarkIcon from './../../../../assets/MYNR-01 2.svg';
 import ArrowIcon from './../../../../assets/sideMenu/Arrow_right-20.svg';
 import SphereIcon from './../../../../assets/sideMenu/Stack-20.svg';
-import AnalysisIcon from './../../../../assets/sideMenu/GitMerge-20.svg';
+// import AnalysisIcon from './../../../../assets/sideMenu/GitMerge-20.svg';
 import WorkplaceIcon from './../../../../assets/sideMenu/CirclesFour-20.svg';
 import SteeringCockpitIcon from './../../../../assets/sideMenu/ChartLine-20.svg';
 import DecisionPoolIcon from './../../../../assets/sideMenu/BoxArrowDown-20.svg';
@@ -51,11 +51,6 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     const handleSideMenuContentClick = (e: any) => {
         setIsSideMenuOpened(!isSideMenuOpened);
     };
-
-    // Method to toggle data popup
-    // const toggleDataPopup = (e: any) => {
-    //     setIsDataPopupOpened(!isDataPopupOpened);
-    // };
 
     const getStringWithoutSpace = (value: string): string => {
         let stringWithoutSpace: string = '';
