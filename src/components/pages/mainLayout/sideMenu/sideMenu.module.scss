@@ -199,8 +199,13 @@
                     background-color: var(--Gray-200);
                     padding: 6px;
                     box-sizing: border-box;
+                    overflow: hidden;
+                    position: relative;
                     svg > path {
                         fill: var(--Gray-700);
+                    }
+                    img {
+                        position: absolute;
                     }
                 }
                 .user-name {

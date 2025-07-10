@@ -6,21 +6,55 @@ import ArrowIcon from './../../../../../../../../assets/sideMenu/Arrow_right-20.
 import LanguageIcon from './../../../../../../../../assets/sideMenu/GlobeHemisphereEast-24.svg';
 import SignOutIcon from './../../../../../../../../assets/sideMenu/SignOut 2-24.svg';
 import { ThemeContext } from '../../../../../../../../providers/ThemeProvider';
+import { useDispatch, useSelector } from 'react-redux';
+import { IUser } from '../../../../../../../../models';
+import { RootState } from '../../../../../../../../redux/reducers';
+import { useLocalStorage } from '../../../../../../../../hooks/useLocalStorage';
+import { useNavigate } from 'react-router-dom';
+import { userActions } from '../../../../../../../../redux/actions';
 
 interface IAccountSettingsPopupProps {
 }
 
 export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => {
     const [theme, set_theme] = React.useContext(ThemeContext);
+    const navigate = useNavigate();
+    // REDUX
+    const dispatch = useDispatch();
+    const user: IUser = useSelector((state: RootState) => state.authentication.user);
+    const logout = () => {
+        dispatch(userActions.logout());
+    }
+    //
+    const [usersSettings] = useLocalStorage("users-settings", '[]');
+    const [userSettings, setUserSettings] = React.useState<any>(null);
 
     const onChangeThemeClick = (e: any) => {
         e.stopPropagation();
+        console.log(userSettings)
         if (theme === "gray") {
             set_theme('dark')
         } else {
             set_theme('gray')
         }
     };
+
+    const onLogoutClick = (e: any) => {
+        navigate('/logout');
+        logout();
+    };
+
+    React.useEffect(() => {
+        const parse_users_settings: any = JSON.parse(usersSettings);
+        console.log(parse_users_settings)
+        if (parse_users_settings.length !== 0) {
+            parse_users_settings.forEach((user_one: any) => {
+                if (user_one.id === user.id) {
+                    setUserSettings(user_one);
+                }
+            });
+        }
+    }, []);
 
     return (
         <div className={styles['account-settings-popup']}>
@@ -30,10 +64,18 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                     <div className={styles['before-part']}>
                         <div className={styles['user-icon']}>
                             <UserIcon/>
+                            {userSettings !== null ?
+                                <img
+                                    style={{objectFit: userSettings.object_fit_type, left: `${userSettings.left}px`, top: `${userSettings.top}px`}}
+                                    src={userSettings.url} width={userSettings.size} height={userSettings.size}
+                                ></img>
+                                :
+                                <></>
+                            }
                         </div>
                         <div className={styles['info-container']}>
-                            <div className={styles['user-name']}>Mynr team</div>
-                            <div className={styles['user-team']}>MYNR Product Mining GmbH</div>
+                            <div className={styles['user-name']}>{user.firstname + ' ' + user.lastname}</div>
+                            <div className={styles['user-team']}>{'MYNR Product Mining GmbH ( test )'}</div>
                         </div>
                     </div>
                     <div className={styles['after-part']}>
@@ -50,8 +92,8 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
             <div className={`${styles['row']} ${styles['row-two']}`}>
                 <div className={styles['title']}>Contact</div>
                 <div className={styles['info-container']}>
-                    <div className={styles['user-login']}>{'solutions@mynr.io'}</div>
-                    <div className={styles['user-number']}>{'(123) 456-789'}</div>
+                    <div className={styles['user-login']}>{user.email}</div>
+                    <div className={styles['user-number']}>{'(123) 456-789 ( test )'}</div>
                 </div>
             </div>
             <div className={`${styles['row']} ${styles['row-three']}`}>
@@ -96,7 +138,9 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                 </div>
             </div>
             <div className={`${styles['row']} ${styles['row-five']}`}>
-                <button className={styles['log-out-button']}>
+                <button className={styles['log-out-button']}
+                    onClick={onLogoutClick}
+                >
                     <div className={styles['text']}>Log out</div>
                     <div className={styles['icon-container']}>
                         <SignOutIcon/>
