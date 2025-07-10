@@ -142,17 +142,17 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
         return sphereComponents;
     };
 
-    const getCommonSolutionsAmount = (): number => {
-        let commonSolutionsAmount: number = 0;
-        projects.forEach((project: IProject) => {
-            project.workspaces.forEach((solution: IWorkspace) => {
-                if (!solution.isSolution) {
-                    commonSolutionsAmount++;
-                }
-            })
-        });
-        return commonSolutionsAmount;
-    };
+    // const getCommonSolutionsAmount = (): number => {
+    //     let commonSolutionsAmount: number = 0;
+    //     projects.forEach((project: IProject) => {
+    //         project.workspaces.forEach((solution: IWorkspace) => {
+    //             if (!solution.isSolution) {
+    //                 commonSolutionsAmount++;
+    //             }
+    //         })
+    //     });
+    //     return commonSolutionsAmount;
+    // };
 
     const getStringWithoutSpace = (value: string): string => {
         let stringWithoutSpace: string = '';
@@ -222,13 +222,13 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                         <div className={styles['text']}>Spheres</div>
                         <div className={styles['value']}>{projects.length}</div>
                     </div>
-                    <div className={styles['info-card']}>
+                    {/* <div className={styles['info-card']}>
                         <div className={styles['icon-container']}>
                             <InformationIcon/>
                         </div>
                         <div className={styles['text']}>Analyses</div>
                         <div className={styles['value']}>{getCommonSolutionsAmount()}</div>
-                    </div>
+                    </div> */}
                 </div>
                 <div className={styles['after-part']}>
                     <MynrButton

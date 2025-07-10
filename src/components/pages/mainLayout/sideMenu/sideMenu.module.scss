@@ -240,7 +240,8 @@
     content: '';
     position: absolute;
     top: 0px;
-    right: 0px;
+    right: 0.1px;
+    transition: right 0.5s;
     width: 0.5px;
     height: 100%;
     background-color: var(--Gray-200);
@@ -288,4 +289,7 @@
             }
         }
     }
+}
+.opened::before {
+    right: 0px;
 }
