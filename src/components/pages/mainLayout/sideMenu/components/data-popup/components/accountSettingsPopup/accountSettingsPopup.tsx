@@ -13,6 +13,7 @@ import { useLocalStorage } from '../../../../../../../../hooks/useLocalStorage';
 import { useNavigate } from 'react-router-dom';
 import { userActions } from '../../../../../../../../redux/actions';
 import { ChangeUserIconPopup } from './components/changeUserIconPopup/changeUserIconPopup';
+import { ReactSVG } from 'react-svg';
 
 interface IAccountSettingsPopupProps {
 }
@@ -65,7 +66,7 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                 <div className={styles['content']}>
                     <div className={styles['before-part']}>
                         <div className={styles['user-icon']}>
-                            <UserIcon/>
+                            <ReactSVG src={UserIcon}/>
                             {userSettings !== null ?
                                 <img
                                     style={{objectFit: userSettings.object_fit_type, left: `${userSettings.left}px`, top: `${userSettings.top}px`}}
@@ -105,7 +106,7 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                         <div className={styles['text']}>Change password</div>
                     </div>
                     <div className={styles['after-part']}>
-                        <ArrowIcon/>
+                        <ReactSVG src={ArrowIcon}/>
                     </div>
                 </div>
             </div>
@@ -129,7 +130,7 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                     <div className={styles['info-row']}>
                         <div className={styles['before-part']}>
                             <div className={styles['icon-container']}>
-                                <LanguageIcon/>
+                                <ReactSVG src={LanguageIcon}/>
                             </div>
                             <div className={styles['text']}>Language</div>
                         </div>
@@ -145,13 +146,14 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                 >
                     <div className={styles['text']}>Log out</div>
                     <div className={styles['icon-container']}>
-                        <SignOutIcon/>
+                        <ReactSVG src={SignOutIcon}/>
                     </div>
                 </button>
             </div>
             <ChangeUserIconPopup
                 isChangeUserIconPopupVisible={isChangeUserIconPopupVisible}
                 setIsChangeUserIconPopupVisible={setIsChangeUserIconPopupVisible}
+                setUserSettings={setUserSettings}
             />
         </div>
     );

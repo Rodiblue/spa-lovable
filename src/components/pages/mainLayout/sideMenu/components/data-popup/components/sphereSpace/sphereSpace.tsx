@@ -15,9 +15,10 @@ import { IProject, IWorkspace } from '../../../../../../../../models';
 import { projectActions } from '../../../../../../../../redux/actions/project.action';
 import { fileManagerActions } from '../../../../../../../../redux/actions/fileManager.action';
 import { EPageContentType, EPopupContentType } from '../../../../sideMenu';
-import DefaultIcon from './../../../../../../../../assets/sideMenu/Card picture.svg';
+import DefaultIcon from './../../../../../../../../assets/sideMenu/card_picture.svg';
 import { dataGraphActions, workspaceActions } from '../../../../../../../../redux/actions';
 import { useNavigate } from 'react-router-dom';
+import { ReactSVG } from 'react-svg';
 
 interface ISphereSpaceProps {
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
@@ -87,7 +88,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                                 />
                                 :
                                 <div className={styles['icon-container']}>
-                                    <DefaultIcon/>
+                                    <ReactSVG src={DefaultIcon}/>
                                 </div>
                             }
                         </div>
@@ -96,7 +97,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                                 <div className={styles['title']}>{project.name}</div>
                                 {cardsType === ECardsType.GRID ?
                                     <button className={styles['edit-button']}>
-                                        <OutlineIcon/>
+                                        <ReactSVG src={OutlineIcon}/>
                                     </button>
                                     :
                                     <></>
@@ -121,7 +122,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                         <div className={styles['buttons-container']}>
                             {cardsType === ECardsType.LIST ?
                                 <button className={styles['edit-button']}>
-                                    <OutlineIcon/>
+                                    <ReactSVG src={OutlineIcon}/>
                                 </button>
                                 :
                                 <></>
@@ -198,7 +199,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
             <div className={styles['header']}>
                 <div className={styles['before-part']}>
                     <div className={styles['section-icon-container']}>
-                        <LayersIcon/>
+                        <ReactSVG src={LayersIcon}/>
                     </div>
                     <div className={styles['text-container']}>
                         <div className={styles['title']}>Sphere space</div>
@@ -209,7 +210,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                     <button className={styles['close-button']}
                         onClick={(e: any) => {selectedProject !== undefined ? props.setIsDataPopupOpened(false) : null}}
                     >
-                        <RemoveIcon/>
+                        <ReactSVG src={RemoveIcon}/>
                     </button>
                 </div>
             </div>
@@ -217,7 +218,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                 <div className={styles['before-part']}>
                     <div className={styles['info-card']}>
                         <div className={styles['icon-container']}>
-                            <InformationIcon/>
+                            <ReactSVG src={InformationIcon}/>
                         </div>
                         <div className={styles['text']}>Spheres</div>
                         <div className={styles['value']}>{projects.length}</div>
@@ -236,7 +237,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                         buttonColor='primary-color'
                         buttonStyle='secondary'
                         text={'Add new'}
-                        icon={<PlusIcon/>}
+                        icon={<ReactSVG src={PlusIcon}/>}
                         onClick={(e: any) => {}}
                     />
                 </div>
@@ -250,7 +251,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                                     onClick={(e: any) => {setCardsType(ECardsType.GRID)}}
                                 >
                                     <div className={styles['icon-container']}>
-                                        <GridIcon/>
+                                        <ReactSVG src={GridIcon}/>
                                     </div>
                                     <div className={styles['text']}>Grid</div>
                                 </button>
@@ -258,7 +259,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                                     onClick={(e: any) => {setCardsType(ECardsType.LIST)}}
                                 >
                                     <div className={styles['icon-container']}>
-                                        <ListIcon/>
+                                        <ReactSVG src={ListIcon}/>
                                     </div>
                                     <div className={styles['text']}>List</div>
                                 </button>
@@ -267,13 +268,13 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                                         <div className={styles['black-type']}>
                                             <button className={`${styles['grid-button-black-theme']}`}>
                                                 <div className={styles['icon-container']}>
-                                                    <GridIcon/>
+                                                    <ReactSVG src={GridIcon}/>
                                                 </div>
                                                 <div className={styles['text']}>Grid</div>
                                             </button>
                                             <button className={`${styles['grid-button-black-theme']}`}>
                                                 <div className={styles['icon-container']}>
-                                                    <ListIcon/>
+                                                    <ReactSVG src={ListIcon}/>
                                                 </div>
                                                 <div className={styles['text']}>List</div>
                                             </button>
@@ -287,7 +288,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                         <div className={styles['search-box']}>
                             <div className={styles['search-box-content']}>
                                 <div className={styles['icon-container']}>
-                                    <SearchIcon/>
+                                    <ReactSVG src={SearchIcon}/>
                                 </div>
                                 <input type={'text'}
                                     id={'sphere-search-panel'}

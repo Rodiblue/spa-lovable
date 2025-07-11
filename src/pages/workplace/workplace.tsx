@@ -8,16 +8,17 @@ import PricingOptimizIcon from './../../assets/sideMenu/CurrencyCircleDollar-24.
 import CrossSellingAnalysisIcon from './../../assets/sideMenu/LinkSimpleHorizontal-24.svg';
 import ModularizationApproachIcon from './../../assets/sideMenu/SquaresFour-24.svg';
 import PortfolioSimplificationIcon from './../../assets/sideMenu/BagSimple-24.svg';
+import { ReactSVG } from 'react-svg';
 
 interface IWorkplacePageProps {
 }
 
 const promptList: {icon: JSX.Element; text: string;}[] = [
-    {icon: <PhaseOutIcon/>, text: 'Phase out case'},
-    {icon: <PricingOptimizIcon/>, text: 'Pricing optimization'},
-    {icon: <CrossSellingAnalysisIcon/>, text: 'Cross Selling Analysis'},
-    {icon: <ModularizationApproachIcon/>, text: 'Modularization Approach'},
-    {icon: <PortfolioSimplificationIcon/>, text: 'Portfolio Simplification'},
+    {icon: <ReactSVG src={PhaseOutIcon}/>, text: 'Phase out case'},
+    {icon: <ReactSVG src={PricingOptimizIcon}/>, text: 'Pricing optimization'},
+    {icon: <ReactSVG src={CrossSellingAnalysisIcon}/>, text: 'Cross Selling Analysis'},
+    {icon: <ReactSVG src={ModularizationApproachIcon}/>, text: 'Modularization Approach'},
+    {icon: <ReactSVG src={PortfolioSimplificationIcon}/>, text: 'Portfolio Simplification'},
 ];
 
 export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
@@ -107,10 +108,9 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                             onClick={(e: any) => {setInputText(null); setSelectedPrompt(''); supportingData.textBoxComponent!.textContent = '';}}
                             buttonColor={'primary-color'}
                             text={'Solve it'}
-                            icon={<DataModelIcon/>}
+                            icon={<ReactSVG src={DataModelIcon}/>}
                         /> 
                     </div>
-                    
                 </div>
                 <div className={styles['prompt-section']}>
                     <div className={styles['title']}>Or choose a predefined path:</div>
