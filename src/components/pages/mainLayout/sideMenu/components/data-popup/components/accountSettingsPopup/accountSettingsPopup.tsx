@@ -12,6 +12,7 @@ import { RootState } from '../../../../../../../../redux/reducers';
 import { useLocalStorage } from '../../../../../../../../hooks/useLocalStorage';
 import { useNavigate } from 'react-router-dom';
 import { userActions } from '../../../../../../../../redux/actions';
+import { ChangeUserIconPopup } from './components/changeUserIconPopup/changeUserIconPopup';
 
 interface IAccountSettingsPopupProps {
 }
@@ -19,15 +20,16 @@ interface IAccountSettingsPopupProps {
 export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => {
     const [theme, set_theme] = React.useContext(ThemeContext);
     const navigate = useNavigate();
+    const [usersSettings] = useLocalStorage("users-settings", '[]');
     // REDUX
     const dispatch = useDispatch();
     const user: IUser = useSelector((state: RootState) => state.authentication.user);
     const logout = () => {
         dispatch(userActions.logout());
     }
-    //
-    const [usersSettings] = useLocalStorage("users-settings", '[]');
+    // STATE
     const [userSettings, setUserSettings] = React.useState<any>(null);
+    const [isChangeUserIconPopupVisible, setIsChangeUserIconPopupVisible] = React.useState<boolean>(false);
 
     const onChangeThemeClick = (e: any) => {
         e.stopPropagation();
@@ -80,7 +82,7 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                     </div>
                     <div className={styles['after-part']}>
                         <MynrButton
-                            onClick={(e: any) => {}}
+                            onClick={(e: any) => {setIsChangeUserIconPopupVisible(true)}}
                             buttonStyle='secondary'
                             buttonColor='primary-color'
                             buttonSize='small'
@@ -147,6 +149,10 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                     </div>
                 </button>
             </div>
+            <ChangeUserIconPopup
+                isChangeUserIconPopupVisible={isChangeUserIconPopupVisible}
+                setIsChangeUserIconPopupVisible={setIsChangeUserIconPopupVisible}
+            />
         </div>
     );
 };
