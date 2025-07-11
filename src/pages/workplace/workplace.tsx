@@ -9,6 +9,8 @@ import CrossSellingAnalysisIcon from './../../assets/sideMenu/LinkSimpleHorizont
 import ModularizationApproachIcon from './../../assets/sideMenu/SquaresFour-24.svg';
 import PortfolioSimplificationIcon from './../../assets/sideMenu/BagSimple-24.svg';
 
+import { useNavigate, useParams } from 'react-router-dom';
+
 interface IWorkplacePageProps {
 }
 
@@ -80,10 +82,18 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
         }
     }, [])
 
+    const navigate = useNavigate();
+    const { sphere_name, analysis_name } = useParams();
+
     return (
         <div className={styles['workplace-page']}>
             <div className={styles['content']}>
                 <div className={styles['header']}>
+                    <MynrButton
+                        onClick={() => navigate(`/sphere/${sphere_name}/analysis/${analysis_name}/overview`)}
+                        text="Go to Overview"
+                        buttonColor="primary-color"
+                    />
                     <div className={styles['loader']}>
                         <div className={styles['loading-line']}></div>
                     </div>
