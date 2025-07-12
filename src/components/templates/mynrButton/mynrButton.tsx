@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import styles from './mynrButton.module.scss';
 
 interface IMynrButtonProps {
     buttonSize?: 'XS' | 'small' | 'medium' | 'large';
     onClick: (e: any) => any;
-    icon?: JSX.Element;
+    icon?: ReactNode;
     iconPosition?: 'before' | 'after';
     text?: string;
     buttonColor?: 'primary-color' | 'negative' | 'positive';
@@ -25,6 +25,10 @@ export const MynrButton: React.FC<IMynrButtonProps> = (
         width
     }
 ) => {
+
+    React.useEffect(() => {
+        console.log(icon)
+    })
 
     return (
         <button className={`${styles['mynr-button']} ${styles[buttonSize]} ${styles[iconPosition]} ${styles[buttonColor]} ${styles[buttonStyle]}`}
