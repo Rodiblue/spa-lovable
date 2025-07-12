@@ -1,13 +1,13 @@
 import React from 'react';
 import styles from './workplace.module.scss';
 import { MynrButton } from '../../components/templates/mynrButton/mynrButton';
-import DataModelIcon from './../../assets/sideMenu/FediverseLogo-20.svg';
+import DataModelIcon from './../../assets/sideMenu/FediverseLogo-20.svg?react';
 
-import PhaseOutIcon from './../../assets/sideMenu/Cube-24.svg';
-import PricingOptimizIcon from './../../assets/sideMenu/CurrencyCircleDollar-24.svg';
-import CrossSellingAnalysisIcon from './../../assets/sideMenu/LinkSimpleHorizontal-24.svg';
-import ModularizationApproachIcon from './../../assets/sideMenu/SquaresFour-24.svg';
-import PortfolioSimplificationIcon from './../../assets/sideMenu/BagSimple-24.svg';
+import PhaseOutIcon from './../../assets/sideMenu/Cube-24.svg?react';
+import PricingOptimizIcon from './../../assets/sideMenu/CurrencyCircleDollar-24.svg?react';
+import CrossSellingAnalysisIcon from './../../assets/sideMenu/LinkSimpleHorizontal-24.svg?react';
+import ModularizationApproachIcon from './../../assets/sideMenu/SquaresFour-24.svg?react';
+import PortfolioSimplificationIcon from './../../assets/sideMenu/BagSimple-24.svg?react';
 
 interface IWorkplacePageProps {
 }

@@ -66,14 +66,14 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                     <div className={styles['before-part']}>
                         <div className={styles['user-icon']}>
                             <UserIcon/>
-                            {userSettings !== null ?
+                            {/* {userSettings !== null ?
                                 <img
                                     style={{objectFit: userSettings.object_fit_type, left: `${userSettings.left}px`, top: `${userSettings.top}px`}}
                                     src={userSettings.url} width={userSettings.size} height={userSettings.size}
                                 ></img>
                                 :
                                 <></>
-                            }
+                            } */}
                         </div>
                         <div className={styles['info-container']}>
                             <div className={styles['user-name']}>{user.firstname + ' ' + user.lastname}</div>
