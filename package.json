@@ -24,10 +24,10 @@
     "react-dom": "^18.2.0",
     "react-redux": "^9.2.0",
     "react-router-dom": "^7.4.0",
-    "react-svg": "^16.3.0",
     "react-toastify": "^11.0.5",
     "uuid": "^11.1.0",
     "vite-plugin-checker": "^0.9.3",
+    "vite-plugin-svgr": "^4.3.0",
     "yfiles": "file:lib/yfiles-26.0.3.tgz"
   },
   "devDependencies": {
