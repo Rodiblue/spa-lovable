@@ -2,17 +2,17 @@ import React from 'react';
 import styles from './sideMenu.module.scss';
 import { DataPopup } from './components/data-popup/data-popup';
 import { useNavigate } from 'react-router-dom';
-import LogoGrayIcon from './../../../../assets/MYNR-01 1.svg';
-import LogoDarkIcon from './../../../../assets/MYNR-01 2.svg';
-import ArrowIcon from './../../../../assets/sideMenu/Arrow_right-20.svg';
-import SphereIcon from './../../../../assets/sideMenu/Stack-20.svg';
+import LogoGrayIcon from './../../../../assets/MYNR-01 1.svg?react';
+import LogoDarkIcon from './../../../../assets/MYNR-01 2.svg?react';
+import ArrowIcon from './../../../../assets/sideMenu/Arrow_right-20.svg?react';
+import SphereIcon from './../../../../assets/sideMenu/Stack-20.svg?react';
 // import AnalysisIcon from './../../../../assets/sideMenu/GitMerge-20.svg';
-import WorkplaceIcon from './../../../../assets/sideMenu/CirclesFour-20.svg';
-import SteeringCockpitIcon from './../../../../assets/sideMenu/ChartLine-20.svg';
-import DecisionPoolIcon from './../../../../assets/sideMenu/BoxArrowDown-20.svg';
-import DataModelIcon from './../../../../assets/sideMenu/FediverseLogo-20.svg';
-import ConnectIcon from './../../../../assets/sideMenu/Database-20.svg';
-import UserIcon from './../../../../assets/sideMenu/User-20.svg';
+import WorkplaceIcon from './../../../../assets/sideMenu/CirclesFour-20.svg?react';
+import SteeringCockpitIcon from './../../../../assets/sideMenu/ChartLine-20.svg?react';
+import DecisionPoolIcon from './../../../../assets/sideMenu/BoxArrowDown-20.svg?react';
+import DataModelIcon from './../../../../assets/sideMenu/FediverseLogo-20.svg?react';
+import ConnectIcon from './../../../../assets/sideMenu/Database-20.svg?react';
+import UserIcon from './../../../../assets/sideMenu/User-20.svg?react';
 import { IProject, IUser, IWorkspace } from '../../../../models';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
@@ -36,7 +36,7 @@ export enum EPageContentType {
     EMPTY_SPACE
 }
 
-export const SideMenu: React.FC<ISideMenuProps> = (props) => {
+export const SideMenu: React.FC<ISideMenuProps> = () => {
     const [theme] = React.useContext(ThemeContext);
     const navigate = useNavigate();
     // REDUX
@@ -53,7 +53,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     const [userSettings, setUserSettings] = React.useState<any>(null);
 
     // Method to toggle side menu
-    const handleSideMenuContentClick = (e: any) => {
+    const handleSideMenuContentClick = () => {
         setIsSideMenuOpened(!isSideMenuOpened);
     };
 
@@ -230,14 +230,14 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                     >
                         <div className={styles['user-icon']}>
                             <UserIcon/>
-                            {userSettings !== null ?
+                            {/* {userSettings !== null ?
                                 <img
                                     style={{objectFit: userSettings.object_fit_type, left: `${userSettings.left}px`, top: `${userSettings.top}px`}}
                                     src={userSettings.url} width={userSettings.size} height={userSettings.size}
                                 ></img>
                                 :
                                 <></>
-                            }
+                            } */}
                         </div>
                         <div className={styles['user-name']}>{user.firstname + ' ' + user.lastname}</div>
                     </div>

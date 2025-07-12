@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { _t } from "../../../../localization/index.ts";
 import styles from "./welcomePage.module.scss";
-import LogoMynr from "../../../../assets/mynr_logo_light_default.svg";
+import LogoMynr from "../../../../assets/mynr_logo_light_default.svg?react";
 import { MynrButton } from "../../../templates/mynrButton/mynrButton.tsx";
 
 interface WelcomePageProps {

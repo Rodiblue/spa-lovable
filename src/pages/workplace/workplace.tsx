@@ -1,13 +1,13 @@
 import React from 'react';
 import styles from './workplace.module.scss';
 import { MynrButton } from '../../components/templates/mynrButton/mynrButton';
-import DataModelIcon from './../../assets/sideMenu/FediverseLogo-20.svg';
+import DataModelIcon from './../../assets/sideMenu/FediverseLogo-20.svg?react';
 
-import PhaseOutIcon from './../../assets/sideMenu/Cube-24.svg';
-import PricingOptimizIcon from './../../assets/sideMenu/CurrencyCircleDollar-24.svg';
-import CrossSellingAnalysisIcon from './../../assets/sideMenu/LinkSimpleHorizontal-24.svg';
-import ModularizationApproachIcon from './../../assets/sideMenu/SquaresFour-24.svg';
-import PortfolioSimplificationIcon from './../../assets/sideMenu/BagSimple-24.svg';
+import PhaseOutIcon from './../../assets/sideMenu/Cube-24.svg?react';
+import PricingOptimizIcon from './../../assets/sideMenu/CurrencyCircleDollar-24.svg?react';
+import CrossSellingAnalysisIcon from './../../assets/sideMenu/LinkSimpleHorizontal-24.svg?react';
+import ModularizationApproachIcon from './../../assets/sideMenu/SquaresFour-24.svg?react';
+import PortfolioSimplificationIcon from './../../assets/sideMenu/BagSimple-24.svg?react';
 
 interface IWorkplacePageProps {
 }
@@ -30,7 +30,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
     const [inputText, setInputText] = React.useState<string | null>(null);
     const [selectedPrompt, setSelectedPrompt] = React.useState<string>('');
 
-    const changeSelectedPrompt = (prompt: string) => (e: any) => {
+    const changeSelectedPrompt = (prompt: string) => () => {
         if (prompt === selectedPrompt) {
             setSelectedPrompt('');
             supportingData.textBoxComponent!.textContent = null;
@@ -61,13 +61,13 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
         return promptComponents;
     };
 
-    const onTextBoxFocusChange = (e: any) => {
+    const onTextBoxFocusChange = () => {
         if (inputText === null) {
             setInputText('');
         }
     };
 
-    const keyUpHandler = (e: any) => {
+    const keyUpHandler = () => {
         setInputText(supportingData.textBoxComponent!.textContent);
     };
 
@@ -104,13 +104,12 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                     }
                     <div className={styles['button-container']}>
                         <MynrButton
-                            onClick={(e: any) => {setInputText(null); setSelectedPrompt(''); supportingData.textBoxComponent!.textContent = '';}}
+                            onClick={() => {setInputText(null); setSelectedPrompt(''); supportingData.textBoxComponent!.textContent = '';}}
                             buttonColor={'primary-color'}
                             text={'Solve it'}
                             icon={<DataModelIcon/>}
                         /> 
                     </div>
-                    
                 </div>
                 <div className={styles['prompt-section']}>
                     <div className={styles['title']}>Or choose a predefined path:</div>
