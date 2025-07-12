@@ -33,7 +33,6 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
 
     const onChangeThemeClick = (e: any) => {
         e.stopPropagation();
-        console.log(userSettings)
         if (theme === "gray") {
             set_theme('dark')
         } else {
@@ -48,7 +47,6 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
 
     React.useEffect(() => {
         const parse_users_settings: any = JSON.parse(usersSettings);
-        console.log(parse_users_settings)
         if (parse_users_settings.length !== 0) {
             parse_users_settings.forEach((user_one: any) => {
                 if (user_one.id === user.id) {

@@ -65,18 +65,17 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
 
     // Method for button click (stops propagation and toggles data popup)
     const handleButtonClick = (type: string) => (e: any) => {
+        console.log('111')
         e.stopPropagation();
         if (type === 'sphere') {
             let newIsDataPopupOpened: boolean = true;
-            let newPopupContentType: EPopupContentType = EPopupContentType.SPHERE_SPACE;
             if (isDataPopupOpened && popupContentType === EPopupContentType.SPHERE_SPACE) {
                 if (selectedProject !== undefined) {
                     newIsDataPopupOpened = false;
-                    newPopupContentType = EPopupContentType.NONE;
                 }
             }
             setIsDataPopupOpened(newIsDataPopupOpened);
-            setPopupContentType(newPopupContentType);
+            setPopupContentType(EPopupContentType.SPHERE_SPACE);
         } 
         // else if (type === 'analysis') {
         //     let newIsDataPopupOpened: boolean = true;
@@ -99,21 +98,18 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
             // navigate('/decisionpool');
         } else if (type === 'account-settings') {
             let newIsDataPopupOpened: boolean = true;
-            let newPopupContentType: EPopupContentType = EPopupContentType.ACCOUNT_SETTINGS;
             if (isDataPopupOpened && popupContentType === EPopupContentType.ACCOUNT_SETTINGS) {
                 if (selectedProject !== undefined) {
                     newIsDataPopupOpened = false;
-                    newPopupContentType = EPopupContentType.NONE;
                 }
             }
             setIsDataPopupOpened(newIsDataPopupOpened);
-            setPopupContentType(newPopupContentType);
+            setPopupContentType(EPopupContentType.ACCOUNT_SETTINGS);
         }
     };
     
     React.useEffect(() => {
         const parse_users_settings: any = JSON.parse(usersSettings);
-        console.log(parse_users_settings)
         if (parse_users_settings.length !== 0) {
             parse_users_settings.forEach((user_one: any) => {
                 if (user_one.id === user.id) {
@@ -149,7 +145,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                 </div>
                 <div className={styles['section']}>
                     <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${popupContentType === EPopupContentType.SPHERE_SPACE ? ` ${styles['selected-popup']}` : ''}`}
+                        <button className={`${styles['navigate-button']}${popupContentType === EPopupContentType.SPHERE_SPACE && isDataPopupOpened ? ` ${styles['selected-popup']}` : ''}`}
                             onClick={handleButtonClick('sphere')}
                         >
                             <div className={styles['icon-container']}>

@@ -26,10 +26,6 @@ export const MynrButton: React.FC<IMynrButtonProps> = (
     }
 ) => {
 
-    React.useEffect(() => {
-        console.log(icon)
-    })
-
     return (
         <button className={`${styles['mynr-button']} ${styles[buttonSize]} ${styles[iconPosition]} ${styles[buttonColor]} ${styles[buttonStyle]}`}
             onClick={onClick}
