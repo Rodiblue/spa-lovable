@@ -1,10 +1,10 @@
 import React from 'react';
 import styles from './accountSettingsPopup.module.scss';
 import { MynrButton } from '../../../../../../../templates/mynrButton/mynrButton';
-import UserIcon from './../../../../../../../../assets/sideMenu/User-20.svg';
-import ArrowIcon from './../../../../../../../../assets/sideMenu/Arrow_right-20.svg';
-import LanguageIcon from './../../../../../../../../assets/sideMenu/GlobeHemisphereEast-24.svg';
-import SignOutIcon from './../../../../../../../../assets/sideMenu/SignOut 2-24.svg';
+import UserIcon from './../../../../../../../../assets/sideMenu/User-20.svg?react';
+import ArrowIcon from './../../../../../../../../assets/sideMenu/Arrow_right-20.svg?react';
+import LanguageIcon from './../../../../../../../../assets/sideMenu/GlobeHemisphereEast-24.svg?react';
+import SignOutIcon from './../../../../../../../../assets/sideMenu/SignOut 2-24.svg?react';
 import { ThemeContext } from '../../../../../../../../providers/ThemeProvider';
 import { useDispatch, useSelector } from 'react-redux';
 import { IUser } from '../../../../../../../../models';
@@ -12,6 +12,7 @@ import { RootState } from '../../../../../../../../redux/reducers';
 import { useLocalStorage } from '../../../../../../../../hooks/useLocalStorage';
 import { useNavigate } from 'react-router-dom';
 import { userActions } from '../../../../../../../../redux/actions';
+import { ChangeUserIconPopup } from './components/changeUserIconPopup/changeUserIconPopup';
 
 interface IAccountSettingsPopupProps {
 }
@@ -19,15 +20,16 @@ interface IAccountSettingsPopupProps {
 export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => {
     const [theme, set_theme] = React.useContext(ThemeContext);
     const navigate = useNavigate();
+    const [usersSettings] = useLocalStorage("users-settings", '[]');
     // REDUX
     const dispatch = useDispatch();
     const user: IUser = useSelector((state: RootState) => state.authentication.user);
     const logout = () => {
         dispatch(userActions.logout());
     }
-    //
-    const [usersSettings] = useLocalStorage("users-settings", '[]');
+    // STATE
     const [userSettings, setUserSettings] = React.useState<any>(null);
+    const [isChangeUserIconPopupVisible, setIsChangeUserIconPopupVisible] = React.useState<boolean>(false);
 
     const onChangeThemeClick = (e: any) => {
         e.stopPropagation();
@@ -39,7 +41,7 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
         }
     };
 
-    const onLogoutClick = (e: any) => {
+    const onLogoutClick = () => {
         navigate('/logout');
         logout();
     };
@@ -64,14 +66,14 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                     <div className={styles['before-part']}>
                         <div className={styles['user-icon']}>
                             <UserIcon/>
-                            {userSettings !== null ?
+                            {/* {userSettings !== null ?
                                 <img
                                     style={{objectFit: userSettings.object_fit_type, left: `${userSettings.left}px`, top: `${userSettings.top}px`}}
                                     src={userSettings.url} width={userSettings.size} height={userSettings.size}
                                 ></img>
                                 :
                                 <></>
-                            }
+                            } */}
                         </div>
                         <div className={styles['info-container']}>
                             <div className={styles['user-name']}>{user.firstname + ' ' + user.lastname}</div>
@@ -80,7 +82,7 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                     </div>
                     <div className={styles['after-part']}>
                         <MynrButton
-                            onClick={(e: any) => {}}
+                            onClick={() => {setIsChangeUserIconPopupVisible(true)}}
                             buttonStyle='secondary'
                             buttonColor='primary-color'
                             buttonSize='small'
@@ -147,6 +149,11 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                     </div>
                 </button>
             </div>
+            <ChangeUserIconPopup
+                isChangeUserIconPopupVisible={isChangeUserIconPopupVisible}
+                setIsChangeUserIconPopupVisible={setIsChangeUserIconPopupVisible}
+                setUserSettings={setUserSettings}
+            />
         </div>
     );
 };

@@ -1,13 +1,13 @@
 import React from 'react';
 import styles from './sphereSpace.module.scss';
-import LayersIcon from './../../../../../../../../assets/sideMenu/layers.svg';
-import RemoveIcon from './../../../../../../../../assets/sideMenu/remove-16.svg';
-import InformationIcon from './../../../../../../../../assets/sideMenu/information-16.svg';
-import PlusIcon from './../../../../../../../../assets/sideMenu/plus-20.svg';
-import SearchIcon from './../../../../../../../../assets/sideMenu/search-02-24.svg';
-import GridIcon from './../../../../../../../../assets/sideMenu/grid-16.svg';
-import ListIcon from './../../../../../../../../assets/sideMenu/list-16.svg';
-import OutlineIcon from './../../../../../../../../assets/sideMenu/outline-24.svg';
+import LayersIcon from './../../../../../../../../assets/sideMenu/layers.svg?react';
+import RemoveIcon from './../../../../../../../../assets/sideMenu/remove-16.svg?react';
+import InformationIcon from './../../../../../../../../assets/sideMenu/information-16.svg?react';
+import PlusIcon from './../../../../../../../../assets/sideMenu/plus-20.svg?react';
+import SearchIcon from './../../../../../../../../assets/sideMenu/search-02-24.svg?react';
+import GridIcon from './../../../../../../../../assets/sideMenu/grid-16.svg?react';
+import ListIcon from './../../../../../../../../assets/sideMenu/list-16.svg?react';
+import OutlineIcon from './../../../../../../../../assets/sideMenu/outline-24.svg?react';
 import { MynrButton } from '../../../../../../../templates/mynrButton/mynrButton';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../../../../../redux/reducers';
@@ -15,7 +15,7 @@ import { IProject, IWorkspace } from '../../../../../../../../models';
 import { projectActions } from '../../../../../../../../redux/actions/project.action';
 import { fileManagerActions } from '../../../../../../../../redux/actions/fileManager.action';
 import { EPageContentType, EPopupContentType } from '../../../../sideMenu';
-import DefaultIcon from './../../../../../../../../assets/sideMenu/Card picture.svg';
+import DefaultIcon from './../../../../../../../../assets/sideMenu/card_picture.svg?react';
 import { dataGraphActions, workspaceActions } from '../../../../../../../../redux/actions';
 import { useNavigate } from 'react-router-dom';
 
@@ -127,7 +127,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                                 <></>
                             }
                             <MynrButton
-                                onClick={(e: any) => {OnSelectProjectClick(project)}}
+                                onClick={() => {OnSelectProjectClick(project)}}
                                 text={selectedProject !== undefined && selectedProject === project ? 'Selected' : 'Launch'}
                                 buttonSize={cardsType === ECardsType.LIST ? 'XS' : 'small'}
                                 buttonStyle='tertiary'
@@ -207,7 +207,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                 </div>
                 <div className={styles['after-part']}>
                     <button className={styles['close-button']}
-                        onClick={(e: any) => {selectedProject !== undefined ? props.setIsDataPopupOpened(false) : null}}
+                        onClick={() => {selectedProject !== undefined ? props.setIsDataPopupOpened(false) : null}}
                     >
                         <RemoveIcon/>
                     </button>
@@ -237,7 +237,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                         buttonStyle='secondary'
                         text={'Add new'}
                         icon={<PlusIcon/>}
-                        onClick={(e: any) => {}}
+                        onClick={() => {}}
                     />
                 </div>
             </div>
@@ -247,7 +247,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                         <div className={styles['view-selection-container']}>
                             <div className={styles['white-type']}>
                                 <button className={`${styles['grid-button']}`}
-                                    onClick={(e: any) => {setCardsType(ECardsType.GRID)}}
+                                    onClick={() => {setCardsType(ECardsType.GRID)}}
                                 >
                                     <div className={styles['icon-container']}>
                                         <GridIcon/>
@@ -255,7 +255,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                                     <div className={styles['text']}>Grid</div>
                                 </button>
                                 <button className={`${styles['grid-button']}`}
-                                    onClick={(e: any) => {setCardsType(ECardsType.LIST)}}
+                                    onClick={() => {setCardsType(ECardsType.LIST)}}
                                 >
                                     <div className={styles['icon-container']}>
                                         <ListIcon/>
