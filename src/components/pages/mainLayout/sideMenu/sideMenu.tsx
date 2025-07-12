@@ -2,23 +2,22 @@ import React from 'react';
 import styles from './sideMenu.module.scss';
 import { DataPopup } from './components/data-popup/data-popup';
 import { useNavigate } from 'react-router-dom';
-import LogoGrayIcon from './../../../../assets/MYNR-01 1.svg';
-import LogoDarkIcon from './../../../../assets/MYNR-01 2.svg';
-import ArrowIcon from './../../../../assets/sideMenu/Arrow_right-20.svg';
-import SphereIcon from './../../../../assets/sideMenu/Stack-20.svg';
+import LogoGrayIcon from './../../../../assets/MYNR-01 1.svg?react';
+import LogoDarkIcon from './../../../../assets/MYNR-01 2.svg?react';
+import ArrowIcon from './../../../../assets/sideMenu/Arrow_right-20.svg?react';
+import SphereIcon from './../../../../assets/sideMenu/Stack-20.svg?react';
 // import AnalysisIcon from './../../../../assets/sideMenu/GitMerge-20.svg';
-import WorkplaceIcon from './../../../../assets/sideMenu/CirclesFour-20.svg';
-import SteeringCockpitIcon from './../../../../assets/sideMenu/ChartLine-20.svg';
-import DecisionPoolIcon from './../../../../assets/sideMenu/BoxArrowDown-20.svg';
-import DataModelIcon from './../../../../assets/sideMenu/FediverseLogo-20.svg';
-import ConnectIcon from './../../../../assets/sideMenu/Database-20.svg';
-import UserIcon from './../../../../assets/sideMenu/User-20.svg';
+import WorkplaceIcon from './../../../../assets/sideMenu/CirclesFour-20.svg?react';
+import SteeringCockpitIcon from './../../../../assets/sideMenu/ChartLine-20.svg?react';
+import DecisionPoolIcon from './../../../../assets/sideMenu/BoxArrowDown-20.svg?react';
+import DataModelIcon from './../../../../assets/sideMenu/FediverseLogo-20.svg?react';
+import ConnectIcon from './../../../../assets/sideMenu/Database-20.svg?react';
+import UserIcon from './../../../../assets/sideMenu/User-20.svg?react';
 import { IProject, IUser, IWorkspace } from '../../../../models';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
 import { ThemeContext } from '../../../../providers/ThemeProvider';
 import { useLocalStorage } from '../../../../hooks/useLocalStorage';
-import { ReactSVG } from 'react-svg';
 
 interface ISideMenuProps {
 }
@@ -37,7 +36,7 @@ export enum EPageContentType {
     EMPTY_SPACE
 }
 
-export const SideMenu: React.FC<ISideMenuProps> = (props) => {
+export const SideMenu: React.FC<ISideMenuProps> = () => {
     const [theme] = React.useContext(ThemeContext);
     const navigate = useNavigate();
     // REDUX
@@ -54,7 +53,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
     const [userSettings, setUserSettings] = React.useState<any>(null);
 
     // Method to toggle side menu
-    const handleSideMenuContentClick = (e: any) => {
+    const handleSideMenuContentClick = () => {
         setIsSideMenuOpened(!isSideMenuOpened);
     };
 
@@ -133,9 +132,9 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                 <div className={styles['header']}>
                     <div className={styles['logo-image-comtainer']}>
                         {theme === 'gray' ?
-                            <ReactSVG src={LogoGrayIcon}/>
+                            <LogoGrayIcon/>
                             :
-                            <ReactSVG src={LogoDarkIcon}/>
+                            <LogoDarkIcon/>
                         }
                     </div>
                     <div className={styles['icon-container']}>
@@ -154,10 +153,10 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                             onClick={handleButtonClick('sphere')}
                         >
                             <div className={styles['icon-container']}>
-                                <ReactSVG src={SphereIcon}/>
+                                <SphereIcon/>
                             </div>
                             <div className={styles['text']}>{selectedProject === undefined ? 'Spheres' : selectedProject.name}</div>
-                            <div className={styles['arrow-container']}><ReactSVG src={ArrowIcon}/></div>
+                            <div className={styles['arrow-container']}><ArrowIcon/></div>
                         </button>
                     </div>
                     {/* <div className={styles['button-container']}>
@@ -179,7 +178,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                             onClick={handleButtonClick('workplace')}
                         >
                             <div className={styles['icon-container']}>
-                                <ReactSVG src={WorkplaceIcon}/>
+                                <WorkplaceIcon/>
                             </div>
                             <div className={styles['text']}>Workplace</div>
                         </button>
@@ -189,7 +188,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                             onClick={handleButtonClick('steering-cockpit')}
                         >
                             <div className={styles['icon-container']}>
-                                <ReactSVG src={SteeringCockpitIcon}/>
+                                <SteeringCockpitIcon/>
                             </div>
                             <div className={styles['text']}>Steering Cockpit</div>
                         </button>
@@ -199,7 +198,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                             onClick={handleButtonClick('decision-pool')}
                         >
                             <div className={styles['icon-container']}>
-                                <ReactSVG src={DecisionPoolIcon}/>
+                                <DecisionPoolIcon/>
                             </div>
                             <div className={styles['text']}>Decision Pool</div>
                         </button>
@@ -211,7 +210,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                     <div className={styles['button-container']}>
                         <button className={`${styles['navigate-button']}${false ? ` ${styles['selected-popup']}` : ''}`}>
                             <div className={styles['icon-container']}>
-                                <ReactSVG src={DataModelIcon}/>
+                                <DataModelIcon/>
                             </div>
                             <div className={styles['text']}>Data model</div>
                         </button>
@@ -219,7 +218,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                     <div className={styles['button-container']}>
                         <button className={`${styles['navigate-button']}${false ? ` ${styles['selected-popup']}` : ''}`}>
                             <div className={styles['icon-container']}>
-                                <ReactSVG src={ConnectIcon}/>
+                                <ConnectIcon/>
                             </div>
                             <div className={styles['text']}>Connect</div>
                         </button>
@@ -230,7 +229,7 @@ export const SideMenu: React.FC<ISideMenuProps> = (props) => {
                         onClick={handleButtonClick('account-settings')}
                     >
                         <div className={styles['user-icon']}>
-                            <ReactSVG src={UserIcon}/>
+                            <UserIcon/>
                             {userSettings !== null ?
                                 <img
                                     style={{objectFit: userSettings.object_fit_type, left: `${userSettings.left}px`, top: `${userSettings.top}px`}}

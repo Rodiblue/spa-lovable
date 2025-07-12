@@ -1,13 +1,12 @@
 import React from 'react';
 import styles from './changeUserIconPopup.module.scss';
-import RemoveIcon from './../../../../../../../../../../assets/sideMenu/remove-16.svg';
+import RemoveIcon from './../../../../../../../../../../assets/sideMenu/remove-16.svg?react';
 import { MynrButton } from '../../../../../../../../../templates/mynrButton/mynrButton';
 import { useLocalStorage } from '../../../../../../../../../../hooks/useLocalStorage';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../../../../../../../redux/reducers';
-import UserIcon from './../../../../../../../../../../assets/sideMenu/User-20.svg';
-import ImageMask from './../../../../../../../../../../assets/sideMenu/image-mask.svg';
-import { ReactSVG } from 'react-svg';
+import UserIcon from './../../../../../../../../../../assets/sideMenu/User-20.svg?react';
+import ImageMaskIcon from './../../../../../../../../../../assets/sideMenu/image-mask.svg?react';
 
 interface IChangeUserIconPopupProps {
     isChangeUserIconPopupVisible: boolean;
@@ -25,11 +24,11 @@ export const ChangeUserIconPopup: React.FC<IChangeUserIconPopupProps> = (props) 
     // REDUX
     const authentication: any = useSelector((state: RootState) => state.authentication);
     // STATE
-    const [imageMaskSize, setImageMaskSize] = React.useState<number>(100);
+    const [imageMaskSize] = React.useState<number>(100);
     const [imageProps] = React.useState<{size: number, left: number, top: number, url: string, scale: number}>({size: 100, left: 0, top: 0, url: '', scale: 1});
-    const [imageSrc, setImageSrc] = React.useState<string>('');
+    const [imageSrc] = React.useState<string>('');
     const maskRef: any = React.useRef(null);
-    const [imageFitType, setImageFitType] = React.useState<ImageFitType>(ImageFitType.CONTAIN);
+    const [imageFitType] = React.useState<ImageFitType>(ImageFitType.CONTAIN);
 
 
     const onSaveButtonClick = (e: any) => {
@@ -116,7 +115,9 @@ export const ChangeUserIconPopup: React.FC<IChangeUserIconPopupProps> = (props) 
             document.removeEventListener("mousemove", rs_mousemoveHandler);
             document.removeEventListener("mouseup", rs_mouseupHandler);
         }
-        maskRef.current.addEventListener("mousedown", rs_mousedownHandler);
+        if (maskRef.current !== null) {
+            maskRef.current.addEventListener("mousedown", rs_mousedownHandler);
+        }
     };
 
     React.useEffect(() => {
@@ -126,7 +127,7 @@ export const ChangeUserIconPopup: React.FC<IChangeUserIconPopupProps> = (props) 
     return (
         <div className={styles['change-user-icon-popup']}
             style={props.isChangeUserIconPopupVisible ? {} : {visibility: 'hidden'}}
-            onClick={(e: any) => {props.setIsChangeUserIconPopupVisible(false)}}
+            onClick={() => {props.setIsChangeUserIconPopupVisible(false)}}
         >
             <div className={styles['content-container']}
                 onClick={(e: any) => {e.stopPropagation()}}
@@ -135,31 +136,27 @@ export const ChangeUserIconPopup: React.FC<IChangeUserIconPopupProps> = (props) 
                     <div className={styles['header']}>
                         <div className={styles['title']}>Edit profile</div>
                         <button className={styles['close-button']}
-                            onClick={(e: any) => {props.setIsChangeUserIconPopupVisible(false)}}
+                            onClick={() => {props.setIsChangeUserIconPopupVisible(false)}}
                         >
-                            <ReactSVG src={RemoveIcon}/>
+                            <RemoveIcon/>
                         </button>
                     </div>
                     <div className={styles['image-section']}>
                         <div className={styles['text']}>Avatar</div>
                         <div className={styles['image-container']}>
-                            <div className={styles['user-image']}>
-                                <ReactSVG src={UserIcon}/>
-                            </div>
+                            <UserIcon className={styles['user-image']}/>
                             {imageSrc !== '' ?
                                 <img src={imageProps.url} className={styles[imageFitType]} height='300px' width='300px' alt = 'No Image'/> :
                                 null
                             }
-                            <div className={styles['image-mask']}
-                                id='image-mask-3254'
+                            <ImageMaskIcon
                                 ref={maskRef}
-                                style={{width: `${imageMaskSize}px`, height: `${imageMaskSize}px`}}
-                            >
-                                {/* <ImageMask
-                                    width={`${imageMaskSize}px`}
-                                    height={`${imageMaskSize}px`}
-                                /> */}
-                            </div>
+                                id='image-mask-3254'
+                                className={styles['image-mask']}
+                                width={`${imageMaskSize}px`}
+                                height={`${imageMaskSize}px`}
+                                // style={{left: image_props.left, top: image_props.top}}
+                            />
                         </div>
                     </div>
                     <div className={styles['buttons-section']}>

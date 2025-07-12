@@ -1,10 +1,10 @@
 import React from 'react';
 import styles from './accountSettingsPopup.module.scss';
 import { MynrButton } from '../../../../../../../templates/mynrButton/mynrButton';
-import UserIcon from './../../../../../../../../assets/sideMenu/User-20.svg';
-import ArrowIcon from './../../../../../../../../assets/sideMenu/Arrow_right-20.svg';
-import LanguageIcon from './../../../../../../../../assets/sideMenu/GlobeHemisphereEast-24.svg';
-import SignOutIcon from './../../../../../../../../assets/sideMenu/SignOut 2-24.svg';
+import UserIcon from './../../../../../../../../assets/sideMenu/User-20.svg?react';
+import ArrowIcon from './../../../../../../../../assets/sideMenu/Arrow_right-20.svg?react';
+import LanguageIcon from './../../../../../../../../assets/sideMenu/GlobeHemisphereEast-24.svg?react';
+import SignOutIcon from './../../../../../../../../assets/sideMenu/SignOut 2-24.svg?react';
 import { ThemeContext } from '../../../../../../../../providers/ThemeProvider';
 import { useDispatch, useSelector } from 'react-redux';
 import { IUser } from '../../../../../../../../models';
@@ -13,7 +13,6 @@ import { useLocalStorage } from '../../../../../../../../hooks/useLocalStorage';
 import { useNavigate } from 'react-router-dom';
 import { userActions } from '../../../../../../../../redux/actions';
 import { ChangeUserIconPopup } from './components/changeUserIconPopup/changeUserIconPopup';
-import { ReactSVG } from 'react-svg';
 
 interface IAccountSettingsPopupProps {
 }
@@ -42,7 +41,7 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
         }
     };
 
-    const onLogoutClick = (e: any) => {
+    const onLogoutClick = () => {
         navigate('/logout');
         logout();
     };
@@ -66,7 +65,7 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                 <div className={styles['content']}>
                     <div className={styles['before-part']}>
                         <div className={styles['user-icon']}>
-                            <ReactSVG src={UserIcon}/>
+                            <UserIcon/>
                             {userSettings !== null ?
                                 <img
                                     style={{objectFit: userSettings.object_fit_type, left: `${userSettings.left}px`, top: `${userSettings.top}px`}}
@@ -83,7 +82,7 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                     </div>
                     <div className={styles['after-part']}>
                         <MynrButton
-                            onClick={(e: any) => {setIsChangeUserIconPopupVisible(true)}}
+                            onClick={() => {setIsChangeUserIconPopupVisible(true)}}
                             buttonStyle='secondary'
                             buttonColor='primary-color'
                             buttonSize='small'
@@ -106,7 +105,7 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                         <div className={styles['text']}>Change password</div>
                     </div>
                     <div className={styles['after-part']}>
-                        <ReactSVG src={ArrowIcon}/>
+                        <ArrowIcon/>
                     </div>
                 </div>
             </div>
@@ -130,7 +129,7 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                     <div className={styles['info-row']}>
                         <div className={styles['before-part']}>
                             <div className={styles['icon-container']}>
-                                <ReactSVG src={LanguageIcon}/>
+                                <LanguageIcon/>
                             </div>
                             <div className={styles['text']}>Language</div>
                         </div>
@@ -146,7 +145,7 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
                 >
                     <div className={styles['text']}>Log out</div>
                     <div className={styles['icon-container']}>
-                        <ReactSVG src={SignOutIcon}/>
+                        <SignOutIcon/>
                     </div>
                 </button>
             </div>

@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { _t } from "../../../../localization/index.ts";
 import styles from "./welcomePage.module.scss";
-import LogoMynr from "../../../../assets/mynr_logo_light_default.svg";
+import LogoMynr from "../../../../assets/mynr_logo_light_default.svg?react";
 import { MynrButton } from "../../../templates/mynrButton/mynrButton.tsx";
-import { ReactSVG } from "react-svg";
 
 interface WelcomePageProps {
   subtitle?: string;
@@ -44,7 +43,7 @@ const WelcomePage: React.FC<WelcomePageProps> = ({
           <div
             className={styles.logoButton}
           >
-            <ReactSVG src={LogoMynr}/>
+            <LogoMynr/>
           </div>
           <h2 className={styles.subtitle}>{subtitle}</h2>
           {showButton && (

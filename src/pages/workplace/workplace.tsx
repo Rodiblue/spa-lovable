@@ -8,17 +8,16 @@ import PricingOptimizIcon from './../../assets/sideMenu/CurrencyCircleDollar-24.
 import CrossSellingAnalysisIcon from './../../assets/sideMenu/LinkSimpleHorizontal-24.svg';
 import ModularizationApproachIcon from './../../assets/sideMenu/SquaresFour-24.svg';
 import PortfolioSimplificationIcon from './../../assets/sideMenu/BagSimple-24.svg';
-import { ReactSVG } from 'react-svg';
 
 interface IWorkplacePageProps {
 }
 
 const promptList: {icon: JSX.Element; text: string;}[] = [
-    {icon: <ReactSVG src={PhaseOutIcon}/>, text: 'Phase out case'},
-    {icon: <ReactSVG src={PricingOptimizIcon}/>, text: 'Pricing optimization'},
-    {icon: <ReactSVG src={CrossSellingAnalysisIcon}/>, text: 'Cross Selling Analysis'},
-    {icon: <ReactSVG src={ModularizationApproachIcon}/>, text: 'Modularization Approach'},
-    {icon: <ReactSVG src={PortfolioSimplificationIcon}/>, text: 'Portfolio Simplification'},
+    {icon: <PhaseOutIcon/>, text: 'Phase out case'},
+    {icon: <PricingOptimizIcon/>, text: 'Pricing optimization'},
+    {icon: <CrossSellingAnalysisIcon/>, text: 'Cross Selling Analysis'},
+    {icon: <ModularizationApproachIcon/>, text: 'Modularization Approach'},
+    {icon: <PortfolioSimplificationIcon/>, text: 'Portfolio Simplification'},
 ];
 
 export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
@@ -31,7 +30,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
     const [inputText, setInputText] = React.useState<string | null>(null);
     const [selectedPrompt, setSelectedPrompt] = React.useState<string>('');
 
-    const changeSelectedPrompt = (prompt: string) => (e: any) => {
+    const changeSelectedPrompt = (prompt: string) => () => {
         if (prompt === selectedPrompt) {
             setSelectedPrompt('');
             supportingData.textBoxComponent!.textContent = null;
@@ -62,13 +61,13 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
         return promptComponents;
     };
 
-    const onTextBoxFocusChange = (e: any) => {
+    const onTextBoxFocusChange = () => {
         if (inputText === null) {
             setInputText('');
         }
     };
 
-    const keyUpHandler = (e: any) => {
+    const keyUpHandler = () => {
         setInputText(supportingData.textBoxComponent!.textContent);
     };
 
@@ -105,10 +104,10 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                     }
                     <div className={styles['button-container']}>
                         <MynrButton
-                            onClick={(e: any) => {setInputText(null); setSelectedPrompt(''); supportingData.textBoxComponent!.textContent = '';}}
+                            onClick={() => {setInputText(null); setSelectedPrompt(''); supportingData.textBoxComponent!.textContent = '';}}
                             buttonColor={'primary-color'}
                             text={'Solve it'}
-                            icon={<ReactSVG src={DataModelIcon}/>}
+                            icon={<DataModelIcon/>}
                         /> 
                     </div>
                 </div>
