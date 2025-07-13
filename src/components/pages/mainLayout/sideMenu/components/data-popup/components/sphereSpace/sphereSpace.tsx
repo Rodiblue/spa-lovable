@@ -174,7 +174,6 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
     }, [searchText, projects]);
 
     React.useEffect(() => {
-        console.log(selectedProject)
         if (selectedProject !== undefined && selectedProjectOnStart !== selectedProject) {
             let newSelectedSolution: IWorkspace | undefined = undefined;
             selectedProject.workspaces.forEach((solution: IWorkspace) => {
