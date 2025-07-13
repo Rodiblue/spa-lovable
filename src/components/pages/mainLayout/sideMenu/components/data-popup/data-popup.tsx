@@ -66,7 +66,7 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
         else {
             setDataPopupTopValue('-100%');
         }
-    }, [props.isDataPopupOpened]);
+    }, [props.isDataPopupOpened, props.popupContentType]);
 
     return (
         <div className={`${styles['container']}${props.isDataPopupOpened ? ` ${styles['opened']}` : ''}`}>
