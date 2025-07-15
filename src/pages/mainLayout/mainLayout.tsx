@@ -5,6 +5,7 @@ import { Routes, Route } from 'react-router-dom';
 import { Header } from '../../components/pages/mainLayout/header/header';
 import { SideMenu } from '../../components/pages/mainLayout/sideMenu/sideMenu';
 import { WorkplacePage } from '../workplace/workplace';
+import { WorkflowProcessPage } from '../workflowProcess/workflowProcess';
 
 export const MainLayout: React.FC = () => {
 
@@ -26,6 +27,10 @@ export const MainLayout: React.FC = () => {
                         <Route 
                             path={'/main'} 
                             element={<></>} 
+                        />
+                        <Route
+                            path={'/sphere/:sphere_name/analysis/:analysis_name/workflow-process'} 
+                            element={<WorkflowProcessPage/>} 
                         />
                     </Routes>
                 </div>

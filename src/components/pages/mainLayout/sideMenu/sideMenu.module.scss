@@ -269,6 +269,9 @@
                 height: 30px;
                 opacity: 1;
             }
+            .title::first-letter {
+                text-transform: uppercase;
+            }
             .button-container {
                 padding-right: 10px;
                 .navigate-button {
