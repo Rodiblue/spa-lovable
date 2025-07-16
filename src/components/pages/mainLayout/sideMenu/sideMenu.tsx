@@ -4,6 +4,7 @@ import { DataPopup } from './components/data-popup/data-popup';
 import { useNavigate } from 'react-router-dom';
 import LogoGrayIcon from './../../../../assets/MYNR-01 1.svg?react';
 import LogoDarkIcon from './../../../../assets/MYNR-01 2.svg?react';
+import OperationalWorkflowIcon from './../../../../assets/sideMenu/brainIcon-20.svg?react';
 import ArrowIcon from './../../../../assets/sideMenu/Arrow_right-20.svg?react';
 import SphereIcon from './../../../../assets/sideMenu/Stack-20.svg?react';
 // import AnalysisIcon from './../../../../assets/sideMenu/GitMerge-20.svg';
@@ -33,6 +34,7 @@ export enum EPageContentType {
     WORKPLACE_PAGE,
     STEERING_COCKPIT_PAGE,
     DECISION_POOL_PAGE,
+    WORKFLOW_PROCESS_PAGE,
     EMPTY_SPACE
 }
 
@@ -50,7 +52,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
     const [pageContentType, setPageContentType] = React.useState<EPageContentType>(EPageContentType.EMPTY_SPACE);
     //
     const [usersSettings] = useLocalStorage("users-settings", '[]');
-    const [userSettings, setUserSettings] = React.useState<any>(null);
+    // const [userSettings, setUserSettings] = React.useState<any>(null);
 
     // Method to toggle side menu
     const handleSideMenuContentClick = () => {
@@ -65,7 +67,6 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
 
     // Method for button click (stops propagation and toggles data popup)
     const handleButtonClick = (type: string) => (e: any) => {
-        console.log('111')
         e.stopPropagation();
         if (type === 'sphere') {
             let newIsDataPopupOpened: boolean = true;
@@ -90,6 +91,9 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
         else if (type === 'workplace') {
             setPageContentType(EPageContentType.WORKPLACE_PAGE);
             navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
+        }else if (type === 'workflow-process') {
+            setPageContentType(EPageContentType.WORKFLOW_PROCESS_PAGE);
+            navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workflow-process`);
         } else if (type === 'steering-cockpit') {
             setPageContentType(EPageContentType.STEERING_COCKPIT_PAGE);
             // navigate('/cockpit');
@@ -113,7 +117,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
         if (parse_users_settings.length !== 0) {
             parse_users_settings.forEach((user_one: any) => {
                 if (user_one.id === user.id) {
-                    setUserSettings(user_one);
+                    // setUserSettings(user_one);
                 }
             });
         }
@@ -197,6 +201,19 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                                 <DecisionPoolIcon/>
                             </div>
                             <div className={styles['text']}>Decision Pool</div>
+                        </button>
+                    </div>
+                </div>
+                <div className={styles['section']}>
+                    <div className={styles['title']}>{selectedWorkspace !== undefined ? selectedWorkspace.name : 'Operational Workflow'}</div>
+                    <div className={styles['button-container']}>
+                        <button className={`${styles['navigate-button']}${pageContentType === EPageContentType.WORKFLOW_PROCESS_PAGE ? ` ${styles['selected-page']}` : ''}`}
+                            onClick={handleButtonClick('workflow-process')}
+                        >
+                            <div className={styles['icon-container']}>
+                                <OperationalWorkflowIcon/>
+                            </div>
+                            <div className={styles['text']}>Workflow process</div>
                         </button>
                     </div>
                 </div>
