@@ -52,7 +52,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
     const [pageContentType, setPageContentType] = React.useState<EPageContentType>(EPageContentType.EMPTY_SPACE);
     //
     const [usersSettings] = useLocalStorage("users-settings", '[]');
-    const [userSettings, setUserSettings] = React.useState<any>(null);
+    // const [userSettings, setUserSettings] = React.useState<any>(null);
 
     // Method to toggle side menu
     const handleSideMenuContentClick = () => {
@@ -92,7 +92,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
             setPageContentType(EPageContentType.WORKPLACE_PAGE);
             navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
         }else if (type === 'workflow-process') {
-            setPageContentType(EPageContentType.WORKPLACE_PAGE);
+            setPageContentType(EPageContentType.WORKFLOW_PROCESS_PAGE);
             navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workflow-process`);
         } else if (type === 'steering-cockpit') {
             setPageContentType(EPageContentType.STEERING_COCKPIT_PAGE);
@@ -117,7 +117,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
         if (parse_users_settings.length !== 0) {
             parse_users_settings.forEach((user_one: any) => {
                 if (user_one.id === user.id) {
-                    setUserSettings(user_one);
+                    // setUserSettings(user_one);
                 }
             });
         }
