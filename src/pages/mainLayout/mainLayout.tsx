@@ -6,6 +6,7 @@ import { Header } from '../../components/pages/mainLayout/header/header';
 import { SideMenu } from '../../components/pages/mainLayout/sideMenu/sideMenu';
 import { WorkplacePage } from '../workplace/workplace';
 import { WorkflowProcessPage } from '../workflowProcess/workflowProcess';
+import { StreeringCockpitPage } from '../steeringCockpit/steeringCockpit';
 
 export const MainLayout: React.FC = () => {
 
@@ -31,6 +32,10 @@ export const MainLayout: React.FC = () => {
                         <Route
                             path={'/sphere/:sphere_name/analysis/:analysis_name/workflow-process'} 
                             element={<WorkflowProcessPage/>} 
+                        />
+                        <Route
+                            path={'/sphere/:sphere_name/analysis/:analysis_name/steering-cockpit'} 
+                            element={<StreeringCockpitPage/>} 
                         />
                     </Routes>
                 </div>
