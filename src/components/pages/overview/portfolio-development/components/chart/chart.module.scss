@@ -1,0 +1,35 @@
+.chart {
+    min-width: 675px;
+    width: 675px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 1;
+    flex-grow: 1;
+    position: relative;
+    padding: 10px;
+    z-index: 15;
+    .chartContainer {
+        z-index: 16;
+        width: 100%;
+        :global #statistics-chart-38097894 {
+            height: 252px;
+            .dxc-val-title > text {
+                fill: #343E4A !important;
+                font-size: 14px !important;
+                font-weight: 700 !important;
+                font-family: "Plus Jakarta Sans", sans-serif !important;
+            }
+        }
+    }
+}
+.chart::before {
+    z-index: 14;
+    content: '';
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    border: 0.5px solid #e0e0e0;
+}

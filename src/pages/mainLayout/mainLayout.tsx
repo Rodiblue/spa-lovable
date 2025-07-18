@@ -6,6 +6,7 @@ import { Header } from '../../components/pages/mainLayout/header/header';
 import { SideMenu } from '../../components/pages/mainLayout/sideMenu/sideMenu';
 import { WorkplacePage } from '../workplace/workplace';
 import { WorkflowProcessPage } from '../workflowProcess/workflowProcess';
+import { OverviewPage } from '../overview/overview';
 
 export const MainLayout: React.FC = () => {
 
@@ -34,7 +35,7 @@ export const MainLayout: React.FC = () => {
                         />
                         <Route 
                             path={'/sphere/:sphere_name/analysis/:analysis_name/overview'}
-                            element={<Overview/>}
+                            element={<OverviewPage/>}
                         />
                     </Routes>
                 </div>

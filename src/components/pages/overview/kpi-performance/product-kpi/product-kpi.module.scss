@@ -1,0 +1,99 @@
+.kpiCard {
+    min-width: 280px;
+    box-shadow: 0px 1px 2px 0px #040F2A1A,
+        0px 3px 3px 0px #040F2A17,
+        0px 7px 4px 0px #040F2A0D,
+        0px 13px 5px 0px #040F2A03,
+        0px 21px 6px 0px #040F2A00;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    .oneRow {
+        padding:  6px 10px;
+        .nameRow {
+            padding-bottom: 2px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            .beforePart {
+                display: flex;
+                flex-direction: row;
+                gap: 6px;
+                padding: 10px 0px;
+                .cardIcon {
+                    width: 24px; height: 24px;
+                    margin-right: 6px;
+                }
+                .name {
+                    line-height: 24px;
+                    text-align: left;
+                    font-size: 16px;
+                    font-weight: 500;
+                    font-family: "Plus Jakarta Sans", sans-serif;
+                    font-style: normal;
+                    color: #07080B;
+                    letter-spacing: 0px;
+                    text-transform: capitalize;
+                }
+            }
+            .afterPart {
+                // .trendIcon {
+                //     height: 44px;
+                // }
+            }
+        }
+        .infoRow {
+            .infoText {
+                padding: 10px 0px;
+                line-height: 28px;
+                text-align: left;
+                font-size: 22px;
+                font-weight: 700;
+                font-family: "Plus Jakarta Sans", sans-serif;
+                font-style: normal;
+                color: #07080B;
+                letter-spacing: 0px;
+                text-transform: capitalize;
+                vertical-align: middle;
+            }
+        }
+    }
+    .twoRow {
+        padding: 4px 10px;
+        display: flex;
+        justify-content: space-between;
+        background-color: #F0F0F0;
+        border-radius: 0px 0px 8px 8px;
+        .beforePart {
+            display: flex;
+            flex-direction: row;
+            .perCentText {
+                line-height: 24px;
+                text-align: left;
+                font-size: 14px;
+                font-weight: 500;
+                font-family: "Plus Jakarta Sans", sans-serif;
+                font-style: normal;
+                color: #07080B;
+                letter-spacing: 0px;
+                text-transform: capitalize;
+            }
+            .trendArrowIcon {
+                width: 24px; height: 24px;
+            }
+        }
+        .afterPart {
+            .trendText {
+                line-height: 24px;
+                text-align: left;
+                font-size: 12px;
+                font-weight: 500;
+                font-family: "Plus Jakarta Sans", sans-serif;
+                font-style: normal;
+                color: #343E4A;
+                letter-spacing: 0px;
+
+            }
+        }
+    }
+}

@@ -1,0 +1,75 @@
+.regions {
+    width: 100%;
+    position: relative;
+    .header {
+        padding: 6px 10px;
+        line-height: 24px;
+        text-align: left;
+        font-size: 18px;
+        font-weight: 600;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-style: normal;
+        color: #000000;
+    }
+    .content {
+        width: 100%;
+        position: relative;
+        padding: 14px;
+        background-color: #FFFFFF;
+        border-radius: 8px;
+        .contentContainer {
+            position: relative;
+            z-index: 11;
+            height: 100%; width: 100%;
+            .filteringRow {
+                width: 100%; height: 36px;
+                display: flex; flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 10px;
+
+                .beforePart {
+                    display: flex;
+                    align-items: center;
+                    flex-direction: row;
+                    gap: 10px;
+                }
+
+                select {
+                    padding: 8px 12px;
+                    border-radius: 8px;
+                    border: 1px solid #E5E7EB;
+                    background-color: #F9FAFB;
+                    font-size: 14px;
+                    cursor: pointer;
+                    
+                    &:focus {
+                        outline: none;
+                        border-color: #38e1b1;
+                    }
+                }
+            }
+            .pieChartsContainer {
+                position: relative;
+                width: 100%;
+                min-height: 320px;
+                flex-wrap: wrap;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                gap: 10px;
+            }
+        }
+    }
+    .content::before {
+        z-index: 10;
+        content: '';
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+        border: 0.5px solid #e0e0e0;
+    }
+}

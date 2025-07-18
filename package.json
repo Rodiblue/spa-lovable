@@ -16,6 +16,7 @@
     "@reduxjs/toolkit": "^2.8.2",
     "@yworks/react-yfiles-process-mining": "^1.0.2",
     "axios": "^1.9.0",
+    "d3": "^7.9.0",
     "devextreme": "24.1.13",
     "devextreme-react": "24.1.13",
     "jwt-decode": "^4.0.0",

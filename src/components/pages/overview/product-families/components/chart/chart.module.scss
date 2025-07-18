@@ -1,0 +1,151 @@
+.chart {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    .digitalScale {
+        height: 214px;
+        padding-right: 10px;
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 14px;
+        .scaleValue {
+            line-height: 24px;
+            text-align: right;
+            font-size: 10px;
+            font-weight: 400;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-style: normal;
+            color: #BDBDBD;
+        }
+    }
+    .gridContainer {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        width: calc(100% - 60px); height: 100%;
+        position: relative;
+        .grid {
+            position: relative;
+            height: 190px;
+            margin-top: 12px;
+            .sectionRow {
+                width: 100%; height: 38px;
+                border-top: 0.5px solid #BDBDBD;
+            }
+        }
+        .grid::after {
+            z-index: 50;
+            content: '';
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            width: 1px;
+            height: 100%;
+            border-left: 0.5px solid #BDBDBD;
+        }
+        .grid::before {
+            z-index: 20;
+            content: '';
+            position: absolute;
+            bottom: 0px;
+            left: 0px;
+            width: 100%;
+            height: 1px;
+            border-bottom: 0.5px solid #BDBDBD;
+        }
+
+        .barsContainer {
+            z-index: 31;
+            position: absolute;
+            top: 0px; left: 0px;
+            padding: 12px 14px 0px 14px;
+            height: 100%; width: 100%;
+            overflow-x: auto;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-start;
+
+            &::-webkit-scrollbar {
+                height: 6px;
+            }
+            
+            &::-webkit-scrollbar-track {
+                background-color: #FBFBFB;
+            }
+            
+            &::-webkit-scrollbar-thumb {
+                background-color: #E0E0E0;
+                border-radius: 6px;
+                width: 6px;
+                height: 6px;
+            }
+
+            .barContainer {
+                height: 221px;
+                padding: 0px 14px 0px 14px;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                align-items: center;
+                .bar {
+                    min-height: 10px;
+                    position: relative;
+                    width: 80px;
+                    border-radius: 8px 8px 0px 0px;
+                    background-color: #E0F0EA;
+                    border-bottom: 0.5px solid #BDBDBD;
+                    cursor: pointer;
+                }
+                .bar::after {
+                    z-index: 40;
+                    content: '';
+                    position: absolute;
+                    top: 0px; left: 0px;
+                    width: 100%; height: 100%;
+                    border-radius: 8px 8px 0px 0px;
+                    border: 2px solid #E0F0EA;
+                    border-bottom: none;
+                }
+                .bar:hover {
+                    background-color: #0ED9A9;
+                }
+                .bar:hover::after {
+                    top: -4px; left: -4px;
+                    width: calc(100% + 8px); height: calc(100% + 4px);
+                    border-color: #0ED9A9;
+                }
+                .selected {
+                    background-color: #0ED9A9;
+                }
+                .selected::after {
+                    border: 2px solid #0ED9A9;
+                    border-bottom: none;
+                }
+                .selected:hover {
+                    background-color: #BDBDBD;
+                }
+                .selected:hover::after {
+                    top: -4px; left: -4px;
+                    width: calc(100% + 8px); height: calc(100% + 4px);
+                    border-color: #BDBDBD;
+                    border-bottom-color: transparent;
+                }
+                .barName {
+                    white-space: nowrap;
+                    padding-top: 3px;
+                    line-height: 28px;
+                    text-align: center;
+                    font-size: 10px;
+                    font-weight: 400;
+                    font-family: "Plus Jakarta Sans", sans-serif;
+                    font-style: normal;
+                    color: #BDBDBD;
+                }
+            }
+        }
+    }
+}

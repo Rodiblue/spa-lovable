@@ -1,0 +1,159 @@
+.performanceMetrics {
+    min-width: 675px;
+    width: 675px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 1;
+    flex-grow: 1;
+    .header {
+        padding: 6px 10px;
+        line-height: 24px;
+        text-align: left;
+        font-size: 18px;
+        font-weight: 600;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-style: normal;
+        color: #000000;
+    }
+    .content {
+        position: relative;
+        padding: 14px;
+        height: 303px;
+        .contentContainer {
+            position: relative;
+            z-index: 11;
+            height: 100%;
+            .filteringRow {
+                width: 100%; height: 36px;
+                margin-bottom: 10px;
+                display: flex; flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+
+                .familyName {
+                    padding: 2px 4px;
+                    line-height: 17px;
+                    text-align: center;
+                    font-size: 14px;
+                    font-weight: 700;
+                    font-family: "Plus Jakarta Sans", sans-serif;
+                    font-style: normal;
+                    color: #07080B;
+                    span {
+                        font-weight: 400;
+                    }
+                }
+
+                select {
+                    padding: 8px 12px;
+                    border-radius: 8px;
+                    border: 1px solid #E5E7EB;
+                    background-color: #F9FAFB;
+                    font-size: 14px;
+                    cursor: pointer;
+                    
+                    &:focus {
+                        outline: none;
+                        border-color: #38e1b1;
+                    }
+                }
+            }
+            .metricsTableContainer {
+                position: relative;
+                height: calc(100% - 46px);
+                border-radius: 8px;
+                overflow: hidden;
+                :global #overview-performance-metrics-32991 {
+                    .dx-datagrid-headers.dx-datagrid-nowrap {
+                        border-radius: 8px 8px 0px 0px;
+                    }
+                    .dx-datagrid-rowsview.dx-datagrid-nowrap.dx-scrollable.dx-visibility-change-handler.dx-scrollable-both.dx-scrollable-simulated.dx-scrollable-customizable-scrollbars {
+                        border-radius: 0px 0px 8px 8px;
+                    }
+
+                    .dx-row.dx-header-row {
+                        td {
+                            padding: 5px 10px;
+                            .dx-column-indicators {
+                                margin-top: 4px;
+                            }
+                        }
+                    }
+
+                    tbody {
+                        tr {
+                            &:nth-child(even) {
+                                background-color: #FBFBFB;
+                            }
+                        }
+                    }
+                }
+
+                .cellRender {
+                    line-height: 27.5px;
+                    text-align: left;
+                    font-size: 14px;
+                    font-family: "Plus Jakarta Sans", sans-serif;
+                    font-style: normal;
+                    font-weight: 400;
+                    display: flex;
+                    flex-direction: row;
+                    gap: 4px;
+                    align-items: center;
+                }
+
+                .metricsCellRender {
+                    font-weight: 700;
+                    color: #07080B;
+                }
+                .metricsHeaderCellRender {
+                    line-height: 24px;
+                    font-size: 12px;
+                }
+
+                .currentPeriodCellRender {
+                    color: #326DAB;
+                    font-weight: 600;
+                }
+                .currentPeriodHeaderCellRender {
+                    line-height: 24px;
+                    color: #326DAB;
+                    font-weight: 600;
+                    font-size: 12px;
+                }
+
+                .growthRateCellRender {
+                    color: #343E4A;
+                }
+                .growthRateHeaderCellRender {
+                    line-height: 24px;
+                    color: #343E4A;
+                    font-size: 10px;
+                    font-weight: 500;
+                }
+
+                .lastPeriodCellRender {
+                    color: #343E4A;
+                }
+                .lastPeriodHeaderCellRender {
+                    line-height: 24px;
+                    color: #343E4A;
+                    font-size: 10px;
+                    font-weight: 500;
+                }
+            }
+        }
+    }
+    .content::before {
+        z-index: 10;
+        content: '';
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+        border: 0.5px solid #e0e0e0;
+        background-color: #FFFFFF;
+    }
+}

@@ -1,0 +1,159 @@
+.historicalKeyFigureDevelopment {
+    min-width: 675px;
+    width: 675px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 1;
+    flex-grow: 1;
+    .header {
+        padding: 6px 10px;
+        line-height: 24px;
+        text-align: left;
+        font-size: 18px;
+        font-weight: 600;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-style: normal;
+        color: #000000;
+    }
+    .content {
+        position: relative;
+        padding: 14px;
+        min-height: 394px;
+        background-color: #FFFFFF;
+        border-radius: 8px;
+        .contentContainer {
+            position: relative;
+            z-index: 11;
+            height: 100%; width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            .additionalInfoRow {
+                display: flex;
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                .beforePart {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 6px 10px;
+                    .advanceText {
+                        line-height: 24px;
+                        font-size: 10px;
+                        font-weight: 500;
+                        font-family: "Plus Jakarta Sans", sans-serif;
+                        font-style: normal;
+                        color: #343E4A;
+                    }
+                }
+                .afterPart {
+                    .extendButton {
+                        padding: 0px;
+                        border: none;
+                        background-color: transparent;
+                        transition: transform 0.2s;
+                        svg > path {
+                            transition: stroke 0.15s;
+                        }
+                    }
+                    .extendButton:hover {
+                        cursor: pointer;
+                        transform: scale(1.3);
+                        svg > path {
+                            stroke: #0ED9A9;
+                        }
+                    }
+                }
+            }
+            .filteringRow {
+                width: 100%; height: 36px;
+                display: flex; flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+
+                .familyName {
+                    padding: 2px 4px;
+                    line-height: 17px;
+                    text-align: center;
+                    font-size: 14px;
+                    font-weight: 700;
+                    font-family: "Plus Jakarta Sans", sans-serif;
+                    font-style: normal;
+                    color: #07080B;
+                    span {
+                        font-weight: 400;
+                    }
+                }
+
+                select {
+                    padding: 8px 12px;
+                    border-radius: 8px;
+                    border: 1px solid #E5E7EB;
+                    background-color: #F9FAFB;
+                    font-size: 14px;
+                    cursor: pointer;
+                    
+                    &:focus {
+                        outline: none;
+                        border-color: #38e1b1;
+                    }
+                }
+            }
+            .chartContainer {
+                position: relative;
+                width: 100%;
+                height: 300px;
+                padding: 10px 0px;
+                :global #overview-historical-key-figure-development-39091 {
+                    height: 280px;
+                }
+            }
+            .legend {
+                height: 36px;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                gap: 7px;
+                .legend-element {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    gap: 8px;
+                    padding: 6px 4px;
+                    .circle {
+                        width: 12px;
+                        height: 12px;
+                        border-radius: 50%;
+                        background-color: gray;
+                    }
+                    .text {
+                        line-height: 12px;
+                        font-size: 10px;
+                        font-weight: 700;
+                        font-family: "Plus Jakarta Sans", sans-serif;
+                        font-style: normal;
+                        color: #07080B;
+                    }
+                }
+            }
+        }
+    }
+    .content::before {
+        z-index: 10;
+        content: '';
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+        border: 0.5px solid #e0e0e0;
+    }
+}
+
+:global .dxc-tooltip {
+    z-index: 20;
+}

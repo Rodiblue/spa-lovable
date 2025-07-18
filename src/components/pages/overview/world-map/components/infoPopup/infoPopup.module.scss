@@ -1,0 +1,93 @@
+.info-popup {
+    position: fixed;
+    top: 100px;
+    left: 100px;
+    z-index: 100;
+    .content-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        .content {
+            z-index: 110;
+            position: absolute;
+            top: -80px;
+            height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            .info-container {
+                height: 60px;
+                background-color: #FFFFFF;
+                display: flex;
+                flex-direction: row;
+                gap: 12px;
+                box-shadow: 0px 3px 7px 0px #7A7F851A,
+                    0px 13px 13px 0px #7A7F8517,
+                    0px 30px 18px 0px #7A7F850D,
+                    0px 53px 21px 0px #7A7F8503,
+                0px 82px 23px 0px #7A7F8500;
+                padding: 10px;
+                border-radius: 10px;
+                .flag-container {
+                    width: 40px;
+                    height: 40px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    img {
+                        width: 22px;
+                        overflow: hidden;
+                        border-radius: 4px;
+                    }
+                }
+                .country-info {
+                    height: 40px;
+                    .name {
+                        text-wrap: nowrap;
+                        line-height: 20px;
+                        text-align: left;
+                        font-size: 16px;
+                        font-weight: 400;
+                        font-family: "Plus Jakarta Sans", sans-serif;
+                        font-style: normal;
+                        color: #343E4A;
+                    }
+                    .value-container {
+                        display: flex;
+                        flex-direction: row;
+                        gap: 5px;
+                        align-items: center;
+                        .type-icon-container {
+                            width: 20px;
+                            height: 20px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            svg {
+                                transform: scale(0.8);
+                            }
+                        }
+                        .value {
+                            text-wrap: nowrap;
+                            line-height: 20px;
+                            text-align: left;
+                            font-size: 12px;
+                            font-weight: 400;
+                            font-family: "Plus Jakarta Sans", sans-serif;
+                            font-style: normal;
+                            color: #343E4A;
+                        }
+                    }
+                }
+            }
+            .arrow {
+                height: 0px;
+                width: 0px;
+                border-top: 20px solid #FFFFFF;
+                border-left: 13px solid transparent;
+                border-right: 13px solid transparent;
+            }
+        }
+    }
+}

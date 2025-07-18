@@ -1,0 +1,117 @@
+.pieChart {
+    min-height: 320px; max-height: 320px;
+    // min-width: 384px; width: auto;
+    position: relative;
+    .content {
+        position: relative;
+        z-index: 21;
+        width: 100%; height: 100%;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        .additionalInfoRow {
+            display: flex;
+            width: 100%;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 24px;
+            .beforePart {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 10px;
+                .chartName {
+                    line-height: 24px;
+                    font-size: 14px;
+                    font-weight: 700;
+                    font-family: "Plus Jakarta Sans", sans-serif;
+                    font-style: normal;
+                    color: #343E4A;
+                    padding: 0px 10px;
+                }
+            }
+            .afterPart {
+                .extendButton {
+                    padding: 0px;
+                    border: none;
+                    background-color: transparent;
+                    transition: transform 0.2s;
+                    svg > path {
+                        transition: stroke 0.15s;
+                    }
+                }
+                .extendButton:hover {
+                    cursor: pointer;
+                    transform: scale(1.3);
+                    svg > path {
+                        stroke: #0ED9A9;
+                    }
+                }
+            }
+        }
+        .pieChartContainer {
+            position: relative;
+            height: 266px;
+            // width: 100%;
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            :global #region-pie-chart-8981238731 {
+                height: 266px;
+                width: 296px;
+
+                .dxc-labels > g > g  {
+                    rect {
+                        // fill: transparent;
+                    }
+                    text {
+                        font-family: "Plus Jakarta Sans", sans-serif !important;
+                        fill: #343E4A !important;
+                    }
+                }
+            }
+            .legend {
+                height: 100%; max-height: 100%;
+                display: flex;
+                gap: 6px 10px;
+                flex-wrap: wrap;
+                flex-direction: column;
+                .legendElement {
+                    width: 100px;
+                    display: flex;
+                    flex-direction: row;
+                    gap: 6px;
+                    .circle {
+                        width: 12px; height: 12px;
+                        border-radius: 50%;
+                    }
+                    .text {
+                        width: 82px;
+                        text-wrap: balance;
+                        line-height: 12px;
+                        text-align: left;
+                        font-size: 10px;
+                        font-weight: 500;
+                        font-family: "Plus Jakarta Sans", sans-serif;
+                        font-style: normal;
+                        color: #07080B;
+                    }
+                }
+            }
+        }
+    }
+}
+.pieChart::before {
+    z-index: 20;
+    content: '';
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    background-color: #FBFBFB;
+    border: 0.5px solid #e0e0e0;
+}
