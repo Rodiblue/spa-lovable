@@ -6,7 +6,7 @@ WORKDIR /app
 # Install specific npm version
 RUN npm install -g npm@11.2.0
 
-# Install dependencies
+# Copy project files into the image
 COPY package*.json ./
 
 # Copy local yFiles .tgz dependency explicitly
