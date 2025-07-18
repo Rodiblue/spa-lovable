@@ -1,0 +1,28 @@
+FROM node:22.14.0-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Install specific npm version
+RUN npm install -g npm@11.2.0
+
+# Install dependencies
+COPY package*.json ./
+
+# Copy local yFiles .tgz dependency explicitly
+COPY lib/yfiles-26.0.3.tgz ./lib/
+
+RUN npm install
+
+# Copy source files
+COPY . .
+
+# Expose Vite dev and HMR ports
+EXPOSE 5173 24678
+
+# Start Vite dev server
+CMD ["npm", "run", "dev"]
+
+# Healthcheck
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD curl --fail http://localhost:3000 || exit 1
