@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { bindActionCreators } from '@reduxjs/toolkit/react';
 import { connect } from 'react-redux';
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import './App.scss';
