@@ -10,17 +10,19 @@ interface IStatisticsChartProps {
 }
 
 export const StatisticsChart: React.FC<IStatisticsChartProps> = (props) => {
-    let chart_ref: any = React.useRef(null);
+    const chartRef = React.useRef<any>(null);
 
     React.useEffect(() => {
-        chart_ref._instance._resizeHandler();
+        if (chartRef.current && chartRef.current.instance && typeof chartRef.current.instance._resizeHandler === 'function') {
+            chartRef.current.instance._resizeHandler();
+        }
     }, [props.data]);
 
     return (
         <div className={styles.chart}>
             <div className={styles.chartContainer}>
                 <Chart
-                    ref={(ref) => chart_ref = ref}
+                    ref={chartRef}
                     id={'statistics-chart-38097894'}
                     dataSource={props.data.chartData}
                     // width="100%"

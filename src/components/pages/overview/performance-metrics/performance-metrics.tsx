@@ -3,8 +3,8 @@ import styles from './performance-metrics.module.scss';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { DataGrid } from 'devextreme-react';
 import { Column, Selection } from 'devextreme-react/data-grid';
-import ArrowUpIcon from '../../../../assets/overview/arrow-up-24-icon.svg';
-import ArrowDownIcon from '../../../../assets/overview/arrow-down-24-icon.svg';
+import ArrowUpIcon from '../../../../assets/overview/arrow-up-24-icon.svg?react';
+import ArrowDownIcon from '../../../../assets/overview/arrow-down-24-icon.svg?react';
 import { SelectBox } from '../components/select-box/select-box';
 
 interface IPerformanceMetricsProps {
