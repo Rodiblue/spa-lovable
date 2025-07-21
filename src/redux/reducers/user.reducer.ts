@@ -15,7 +15,7 @@ interface IAuthenticationState {
 }
 
 const initialState: IAuthenticationState = {
-    loggingIn: false,
+    loggingIn: true,
     loggedIn: false,
     loginErrors: undefined,
     registrationSuccess: false,
