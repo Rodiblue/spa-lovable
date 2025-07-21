@@ -1,9 +1,9 @@
 import React from 'react';
 import styles from './infoPopup.module.scss';
 import { IOverviewFunctionElement } from '../../../../../../pages/overview/overview';
-import ChartOneIcon from '../../../../../../assets/overview/chart-1.svg';
-import CustomersIcon from '../../../../../../assets/overview/customers-24-icon.svg';
-import ChartPieIcon from '../../../../../../assets/overview/chart-pie-1.svg';
+import ChartOneIcon from '../../../../../../assets/overview/chart-1.svg?react';
+import CustomersIcon from '../../../../../../assets/overview/customers-24-icon.svg?react';
+import ChartPieIcon from '../../../../../../assets/overview/chart-pie-1.svg?react';
 
 interface IInfoPopupProps {
     countryName: string;

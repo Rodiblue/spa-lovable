@@ -2,11 +2,11 @@ import React from 'react';
 import styles from './world-map.module.scss';
 // import { ReactComponent as LampIcon } from './../../../assets/icons-categories/steering-cockpit/overview/lamp-24-icon.svg';
 // import { ReactComponent as ExtendIcon } from './../../../assets/icons-categories/steering-cockpit/overview/scale-extend-24-icon.svg';
-import { IOverviewFunctionElement } from '../../../pages/steeringCockpit/overview/overview';
+import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 // import MapData from "./GeoChart.world.geo.json";
 import CustomMapData from "./custom-2.geo.json";
 import { SelectBox } from '../components/select-box/select-box';
-import { GeoChart } from './components/geo-chart/GeoChart';
+import GeoChart from './components/geo-chart/GeoChart';
 
 interface IWorldMapProps {
     data: IOverviewFunctionElement[];

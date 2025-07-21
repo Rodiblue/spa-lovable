@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './barInfoPopup.module.scss';
 import { IOverviewFunctionElement } from '../../../../../../../../pages/overview/overview';
-import ArrowIcon from '../../../../../../../../assets/overview/arrow-polygon-icon.svg';
+import ArrowIcon from '../../../../../../../../assets/overview/arrow-polygon-icon.svg?react';
 
 interface IBarInfoPopupProps {
     data: IOverviewFunctionElement[];

@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './select-box.module.scss';
-import ArrowDownIcon from '../../../../../assets/overview/direction-down-arrow-24-icon.svg';
+import ArrowDownIcon from '../../../../../assets/overview/direction-down-arrow-24-icon.svg?react';
 
 interface ISelectBoxProps {
     data: any[];
@@ -14,10 +14,10 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
 
     const getElementsList = (): JSX.Element[] => {
         const elementsList: JSX.Element[] = [];
-        props.data.forEach((element: any) => {
+        props.data.forEach((element: any, idx: number) => {
             if (element !== props.selectedElement) {
                 elementsList.push(
-                    <div className={styles.element}>
+                    <div className={styles.element} key={element ?? idx}>
                         <div className={styles.text}>{element}</div>
                         <div className={styles.freeSpace}></div>
                         <input className={styles.activeGlass}
@@ -44,17 +44,17 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
     }, [props.data]);
 
     return (
-        <button className={isOneElement ? `${styles.selectBox} ${styles.oneElement}` : styles.selectBox}>
+        <div className={isOneElement ? `${styles.selectBox} ${styles.oneElement}` : styles.selectBox} tabIndex={0} role="button">
             <div className={styles.selectedElement}>
                 <div className={styles.text}>{props.selectedElement}</div>
                 <div className={styles.arrowIcon}>
                     <ArrowDownIcon/>
                 </div>
-                <button className={styles.blockingGlass}></button>
+                <div className={styles.blockingGlass} tabIndex={-1} aria-hidden="true"></div>
             </div>
             <div className={styles.elementsContainer}>
                 {getElementsList()}
             </div>
-        </button>
+        </div>
     );
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './historical-key-figure-development.module.scss';
-import { IOverviewFunctionElement } from '../../../pages/steeringCockpit/overview/overview';
+import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 // import { ReactComponent as LampIcon } from './../../../assets/icons-categories/steering-cockpit/overview/lamp-24-icon.svg';
 // import { ReactComponent as ExtendIcon } from './../../../assets/icons-categories/steering-cockpit/overview/scale-extend-24-icon.svg';
 import { Chart } from 'devextreme-react';
@@ -33,7 +33,7 @@ export const HistoricalKeyFigureDevelopment: React.FC<IHistoricalKeyFigureDevelo
         const legendComponents: JSX.Element[] = [];
         legendList.forEach((element: string) => {
             legendComponents.push(
-                <div className={styles['legend-element']}>
+                <div className={styles['legend-element']} key={element}>
                     <div className={styles['circle']}
                         style={{backgroundColor: yearColors.get(element)}}
                     />
@@ -70,7 +70,7 @@ export const HistoricalKeyFigureDevelopment: React.FC<IHistoricalKeyFigureDevelo
         const architectureSources: {value: string, name: string;}[] = [];
         const architectureSourcesMap: Map<string, {value: string, name: string;}> = new Map();
         supportingData.filteringYearData.forEach((elementsArray: IOverviewFunctionElement[], key: string) => {
-            const name: string = key.replaceAll(' ', '');
+            const name: string = key.replace(/ /g, '');
             architectureSources.push({value: name, name: name});
             architectureSourcesMap.set(key, {value: name, name: name});
         });

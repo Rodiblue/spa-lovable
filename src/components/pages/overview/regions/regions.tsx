@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './regions.module.scss';
-import { IOverviewFunctionElement } from '../../../pages/steeringCockpit/overview/overview';
+import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { RegionPieChart } from './components/pie-chart/pie-chart';
 import { SelectBox } from '../components/select-box/select-box';
 
@@ -23,7 +23,7 @@ export const Regions: React.FC<IRegionsProps> = (props) => {
         pieChartData.forEach((element: {name: string; value: number; color: string;}[], key: string) => {
             pieChartComponents.push(
                 <RegionPieChart
-                    key={index}
+                    key={key}
                     data={element}
                     chartName={key}
                 />

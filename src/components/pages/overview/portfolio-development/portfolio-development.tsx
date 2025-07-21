@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './portfolio-development.module.scss';
-import { IOverviewFunctionElement } from '../../../pages/steeringCockpit/overview/overview';
+import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { StatisticsChart } from './components/chart/chart';
 import { ChartButton } from './components/chart-button/chart-button';
 import { SelectBox } from '../components/select-box/select-box';
@@ -62,12 +62,11 @@ export const PortfolioDevelopment: React.FC<IPortfolioDevelopmentProps> = (props
         categoriesData.forEach((element: IChartInfo, key: string) => {
             chartButtonComponents.push(
                 <ChartButton
-                    key={index}
+                    key={key}
                     data={element}
                     changeChartVisibility={changeChartVisibility}
                 />
             )
-            index = index + 1;
         });
         return chartButtonComponents;
     };
@@ -79,11 +78,10 @@ export const PortfolioDevelopment: React.FC<IPortfolioDevelopmentProps> = (props
             if (element.isVisible) {
                 chartComponents.push(
                     <StatisticsChart
-                        key={index}
+                        key={key}
                         data={element}
                     />
                 )
-                index = index + 1;
             }
         });
         return chartComponents;

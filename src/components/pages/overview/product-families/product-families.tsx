@@ -2,7 +2,7 @@ import React from 'react';
 import styles from './product-families.module.scss';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { Chart } from './components/chart/chart';
-import SortArrowIcon from '../../../../assets/overview/arrow-sort-icon.svg';
+import SortArrowIcon from '../../../../assets/overview/arrow-sort-icon.svg?react';
 import { SelectBox } from '../components/select-box/select-box';
 
 interface IProductFamiliesProps {
@@ -19,7 +19,7 @@ export const ProductFamilies: React.FC<IProductFamiliesProps> = (props) => {
     const [selectedCategory, setSelectedCategory] = React.useState<string>('');
     const [categories, setCategories] = React.useState<string[]>([]);
     const [sortingType, setSortingType] = React.useState<string>('Value (High → Low)');
-    const [sortingTypeList] = React.useState<string[]>(['Value (High → Low)', 'Value (Low → High )']); // , 'A → Z', 'Z → A'
+    const sortingTypeList = ['Value (High → Low)', 'Value (Low → High )']; // , 'A → Z', 'Z → A'
 
     const onCategoryChange = (selected_category: string) => {
         setSelectedCategory(selected_category);
@@ -30,9 +30,6 @@ export const ProductFamilies: React.FC<IProductFamiliesProps> = (props) => {
                     newFilteringData.push(element);
                 }
             });
-        }
-        else {
-            newFilteringData = [];
         }
         supportingData.filteringData = newFilteringData;
         onSortTypeChange(sortingType);

@@ -1,11 +1,11 @@
 import React from 'react';
 import styles from './kpi-complexity-card.module.scss';
-import ArrowUpRightIcon from '../../../../../../assets/overview/arrow-up-right.svg';
-import ArrowDownRightIcon from '../../../../../../assets/overview/arrow-down-right.svg';
-import ChartOneIcon from '../../../../../../assets/overview/chart-1.svg';
-import MaterialsIcon from '../../../../../../assets/overview/materal-24-icon.svg';
-import CustomersIcon from '../../../../../../assets/overview/customers-24-icon.svg';
-import SuppliersIcon from '../../../../../../assets/overview/suppliers-24-icon.svg';
+import ArrowUpRightIcon from '../../../../../../assets/overview/arrow-up-right.svg?react';
+import ArrowDownRightIcon from '../../../../../../assets/overview/arrow-down-right.svg?react';
+import ChartOneIcon from '../../../../../../assets/overview/chart-1.svg?react';
+import MaterialsIcon from '../../../../../../assets/overview/materal-24-icon.svg?react';
+import CustomersIcon from '../../../../../../assets/overview/customers-24-icon.svg?react';
+import SuppliersIcon from '../../../../../../assets/overview/suppliers-24-icon.svg?react';
 import { IOverviewFunctionElement } from '../../../../../../pages/overview/overview';
 
 interface IProductKpiProps {

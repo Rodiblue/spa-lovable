@@ -1,8 +1,7 @@
 import React from 'react';
 import styles from './kpi-performance.module.scss';
 import { ProductKpi } from './product-kpi/product-kpi';
-import { IOverviewFunctionElement } from '../../../pages/steeringCockpit/overview/overview';
-// import ProductKpi from './product-kpi/product-kpi';
+import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 
 interface IKpiPerformanceProps {
     data: IOverviewFunctionElement[];
@@ -19,17 +18,15 @@ export const KpiPerformance: React.FC<IKpiPerformanceProps> = (props) => {
 
     const getProductKPICards = (): JSX.Element[] => {
         const productKPICardsComponents: JSX.Element[] = [];
-        var index: number = 0;
         categoriesData.forEach((element: IProductKPIType, name: string) => {
             productKPICardsComponents.push(
                 <ProductKpi
-                    key={index}
+                    key={name}
                     name={name}
                     mainData={element.mainData!}
                     trendData={element.trendData!}
                 />
             )
-            index = index + 1;
         });
         return productKPICardsComponents;
     };

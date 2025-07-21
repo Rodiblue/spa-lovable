@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './kpi-complexity.module.scss';
-import { IOverviewFunctionElement } from '../../../pages/steeringCockpit/overview/overview';
+import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { KpiComplexityCard } from './components/kpi-complexity-card/kpi-complexity-card';
 // import ProductKpi from './product-kpi/product-kpi';
 
@@ -19,17 +19,15 @@ export const KpiComplexity: React.FC<IKpiComplexityProps> = (props) => {
 
     const getProductKPICards = (): JSX.Element[] => {
         const productKPICardsComponents: JSX.Element[] = [];
-        var index: number = 0;
         categoriesData.forEach((element: IProductKPIType, name: string) => {
             productKPICardsComponents.push(
                 <KpiComplexityCard
-                    key={index}
+                    key={name}
                     name={name}
                     mainData={element.mainData!}
                     trendData={element.trendData!}
                 />
             )
-            index = index + 1;
         });
         return productKPICardsComponents;
     };

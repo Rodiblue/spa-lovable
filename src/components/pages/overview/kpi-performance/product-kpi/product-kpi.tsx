@@ -1,12 +1,12 @@
 import React from 'react';
 import styles from './product-kpi.module.scss';
 import { IOverviewFunctionElement } from '../../../../../pages/overview/overview';
-import ArrowUpRightIcon from '../../../../../assets/overview/arrow-up-right.svg';
-import ArrowDownRightIcon from '../../../../../assets/overview/arrow-down-right.svg';
-import ChartOneIcon from '../../../../../assets/overview/chart-1.svg';
-import BoxIcon from '../../../../../assets/overview/package-box.svg';
-import ChartPieIcon from '../../../../../assets/overview/chart-pie-1.svg';
-import EarningsIcon from '../../../../../assets/overview/earnings.svg';
+import ArrowUpRightIcon from '../../../../../assets/overview/arrow-up-right.svg?react';
+import ArrowDownRightIcon from '../../../../../assets/overview/arrow-down-right.svg?react';
+import ChartOneIcon from '../../../../../assets/overview/chart-1.svg?react';
+import BoxIcon from '../../../../../assets/overview/package-box.svg?react';
+import ChartPieIcon from '../../../../../assets/overview/chart-pie-1.svg?react';
+import EarningsIcon from '../../../../../assets/overview/earnings.svg?react';
 
 interface IProductKpiProps {
     name: string;
