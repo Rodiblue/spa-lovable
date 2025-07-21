@@ -13,14 +13,28 @@ interface IKpiCardsProps {
 
 export const KpiCards: React.FC<IKpiCardsProps> = (props) => {
 
+    const getTrendDataValue = (trendValue: number): string => {
+        var valueText: string = '';
+        if (trendValue === 0) {
+            valueText = '0';
+        }
+        else if (trendValue > 0) {
+            valueText = `+${(trendValue * 100).toFixed(1)}`;
+        }
+        else {
+            valueText = `${(trendValue * 100).toFixed(1)}`;
+        }
+        return valueText;
+    };
+
     const getTrendConent = (element: any): JSX.Element => {
         let categoryIcon: JSX.Element = <>
-            <div className={styles['per-cent-value']}>{element.trendValue}%</div>
+            <div className={styles['per-cent-value']}>{getTrendDataValue(element.trendValue)}%</div>
             <div className={styles['icon-container']}></div>
         </>;
         if (element.trendValue > 0) {
             categoryIcon = <>
-            <div className={`${styles['per-cent-value']} ${styles['plus-trend']}`}>{element.trendValue}%</div>
+            <div className={`${styles['per-cent-value']} ${styles['plus-trend']}`}>{getTrendDataValue(element.trendValue)}%</div>
             <div className={styles['icon-container']}>
                 <ArrownUpRightICon/>
             </div>
@@ -28,7 +42,7 @@ export const KpiCards: React.FC<IKpiCardsProps> = (props) => {
         }
         else if (element.trendValue < 0) {
             categoryIcon = <>
-            <div className={`${styles['per-cent-value']} ${styles['minus-trend']}`}>{element.trendValue}%</div>
+            <div className={`${styles['per-cent-value']} ${styles['minus-trend']}`}>{getTrendDataValue(element.trendValue)}%</div>
             <div className={styles['icon-container']}>
                 <ArrowDownRightICon/>
             </div>
