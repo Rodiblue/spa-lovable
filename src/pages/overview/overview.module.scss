@@ -1,157 +1,46 @@
-.overview-page {
-    width: 100%;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    background-color: #FBFBFB;
-    .content {
-        height: calc(100% - 52px);
-        width: 100%;
-        padding: 20px;
-        position: relative;
-        overflow: hidden;
-        overflow-y: auto;
-        overflow-x: auto;
-        display: flex;
-        justify-content: center;
-
-        &::-webkit-scrollbar {
-            width: 10px;
-            height: 10px;
-        }
-
-        &::-webkit-scrollbar-track {
-            background-color: rgba(0, 0, 0, 0.0);
-        }
-
-        &::-webkit-scrollbar-thumb {
-            background-color: #343E4A;
-            border-radius: 10px;
-            width: 10px;
-            height: 10px;
-        }
-    }
+:root {
+  --color-bg: #FBFBFB;
+  --color-primary: #326DAB;
+  --color-primary-light: #326dab29;
+  --color-text: #07080B;
+  --color-card-bg: #fff;
+  --color-border: #ddd;
+  --radius-lg: 16px;
+  --radius-md: 8px;
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-.function-data-loading, .no-function {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    .text {
-        // line-height: 24px;
-        text-align: left;
-        font-size: 46px;
-        font-weight: 500;
-        font-family: "Plus Jakarta Sans", sans-serif;
-        font-style: normal;
-        color: #07080B;
-    }
+.overview-page {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.function-data-loading {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .text {
+    text-align: left;
+    font-size: clamp(2rem, 5vw, 46px);
+    font-weight: 500;
+    color: var(--color-text);
+  }
 }
 
 .function-data {
-    position: relative;
-    max-width: 1440px;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-}
-
-.kpi-container {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.section-title {
-    margin-right: 20px;
-    font-weight: 700;
-    font-size: 18px;
-    line-height: 24px;
-}
-
-.product-families-container {
-    display: flex;
-    gap: 20px;
-    
-    > div {
-        background: white;
-        border-radius: 16px;
-        padding: 20px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-    
-    > div:first-child {
-        flex: 1;
-    }
-    
-    > div:last-child {
-        flex: 1;
-    }
-}
-
-.section-container {
-    display: flex;
-    flex-direction: column;
-    
-    & + & {
-        margin-top: 16px; // Adds gap between sections
-    }
-
-    .regions-container {
-        background: white;
-        border-radius: 16px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-}
-
-.titles-container {
-    display: flex; /* Use flexbox to arrange titles in a row */
-    width: 100%; /* Ensure it takes full width */
-}
-
-.title-left, .title-right {
-    flex: 1; /* Each title container takes half of the width */
-    display: flex; /* Use flexbox for alignment */
-    justify-content: flex-start; /* Align titles to the left */
-}
-
-.content-container {
-    display: flex; /* Use flexbox for the content */
-    width: 100%; /* Ensure it takes full width */
-
-    &.grid {
-        flex-wrap: wrap; // Allows charts to wrap onto next line
-        gap: 16px; // Optional spacing between items
-    }
-}
-
-.half-container {
-    flex: 1; /* Each half container takes equal space */
-    margin: 0 10px; /* Optional: Add some margin between the halves */
-    /* Optional: Add padding or background color for better visibility */
-    padding: 10px;
-    background-color: #f9f9f9; /* Light background color */
-    border-radius: 8px; /* Rounded corners */
-}
-
-.chart-wrapper {
-    flex: 1 1 48%; // 2 per row, with a little gap
-    min-width: 300px; // Prevents squishing too much
-    box-sizing: border-box;
-  
-    height: 300px; // Or whatever height suits the chart
-    overflow: auto; // Enables scrolling inside if chart overflows
-    border: 1px solid #ddd; // Optional, for visual separation
-    padding: 8px;
-}
-
-@media (max-width: 1024px) {
-    .chart-wrapper {
-      flex: 1 1 100%;
-      max-width: 100%;
-    }
+  position: relative;
+  max-width: 1440px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
 }

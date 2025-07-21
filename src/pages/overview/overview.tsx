@@ -153,42 +153,40 @@ export const OverviewPage: React.FC = () => {
 
     return (
         <div className={styles['overview-page']}>
-            <div className={styles['content']}>
-                {isFunctionDataLoading ? (
-                    <div className={styles['function-data-loading']}>
-                        <div className={styles['text']}>LOADING...</div>
-                    </div>
-                ) : overviewFunction === undefined ? (
-                    <NoData />
-                ) : (
-                    <div className={styles['function-data']}>
-                        <KpiPerformance data={data.get(EVisualType.KPI_PERFORMANCE)!} />
-                        <ProductFamilies
-                            data={data.get(EVisualType.PRODUCT_FAMILIES)!}
-                            selectedFamily={selectedFamily}
-                            onFamilyChange={onFamilyChange}
-                        />
-                        <PerformanceMetrics
-                            data={data.get(EVisualType.PERFORMANCE_METRICS)!}
-                            selectedFamily={selectedFamily}
-                        />
-                        <HistoricalKeyFigureDevelopment
-                            data={data.get(EVisualType.HISTORICAL_KEY_FIGURE_DEVELOPMENT)!}
-                            selectedFamily={selectedFamily}
-                        />
-                        <WorldMap
-                            data={data.get(EVisualType.WORLD_MAP)!}
-                            selectedFamily={selectedFamily}
-                        />
-                        <Regions
-                            data={data.get(EVisualType.REGIONS)!}
-                            selectedFamily={selectedFamily}
-                        />
-                        <KpiComplexity data={data.get(EVisualType.KPI_COMPLEXITY)!} />
-                        <PortfolioDevelopment data={data.get(EVisualType.PORTFOLIO_DEVELOPMENT)!} />
-                    </div>
-                )}
-            </div>
+            {isFunctionDataLoading ? (
+                <div className={styles['function-data-loading']}>
+                    <div className={styles['text']}>LOADING...</div>
+                </div>
+            ) : overviewFunction === undefined ? (
+                <NoData />
+            ) : (
+                <div className={styles['function-data']}>
+                    <KpiPerformance data={data.get(EVisualType.KPI_PERFORMANCE)!} />
+                    <ProductFamilies
+                        data={data.get(EVisualType.PRODUCT_FAMILIES)!}
+                        selectedFamily={selectedFamily}
+                        onFamilyChange={onFamilyChange}
+                    />
+                    <PerformanceMetrics
+                        data={data.get(EVisualType.PERFORMANCE_METRICS)!}
+                        selectedFamily={selectedFamily}
+                    />
+                    <HistoricalKeyFigureDevelopment
+                        data={data.get(EVisualType.HISTORICAL_KEY_FIGURE_DEVELOPMENT)!}
+                        selectedFamily={selectedFamily}
+                    />
+                    <WorldMap
+                        data={data.get(EVisualType.WORLD_MAP)!}
+                        selectedFamily={selectedFamily}
+                    />
+                    <Regions
+                        data={data.get(EVisualType.REGIONS)!}
+                        selectedFamily={selectedFamily}
+                    />
+                    <KpiComplexity data={data.get(EVisualType.KPI_COMPLEXITY)!} />
+                    <PortfolioDevelopment data={data.get(EVisualType.PORTFOLIO_DEVELOPMENT)!} />
+                </div>
+            )}
         </div>
     );
 };
