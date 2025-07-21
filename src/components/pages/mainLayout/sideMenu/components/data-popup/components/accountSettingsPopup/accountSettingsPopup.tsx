@@ -41,6 +41,7 @@ export const AccountSettingsPopup: React.FC<IAccountSettingsPopupProps> = () => 
     };
 
     const onLogoutClick = () => {
+        console.log(userSettings);
         navigate('/logout');
         logout();
     };

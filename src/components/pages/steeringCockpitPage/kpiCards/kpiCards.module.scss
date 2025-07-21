@@ -1,0 +1,125 @@
+.kpi-cards {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+
+    .kpi-card {
+        position: relative;
+        .kpi-card-content {
+            position: relative;
+            min-width: 288px;
+            max-width: 288px;
+            padding: 10px;
+            box-sizing: border-box;
+            z-index: 11;
+            .one-row {
+                display: flex;
+                flex-direction: row;
+                gap: 16px;
+                padding-bottom: 14px;
+                position: relative;
+                .before-part {
+                    position: relative;
+                    flex-grow: 1;
+                    .category-name {
+                        line-height: 18px;
+                        color: var(--Gray-800);
+                        text-align: left;
+                        font-size: 13px;
+                        font-weight: 500;
+                    }
+                    .category-value {
+                        line-height: 38px;
+                        color: var(--Secondary-400);
+                        text-align: left;
+                        font-size: 27px;
+                        font-weight: 700;
+                    }
+                }
+                .after-part {
+                    .icon-container {
+                        width: 40px;
+                        height: 40px;
+                        padding: 4px;
+                        box-sizing: border-box;
+                        border-radius: 60px;
+                        background-color: var(--Gray-100);
+                        box-sizing: border-box;
+                    }
+                    .revenue-category {
+                        background-color: var(--Primary-100);
+                    }
+                    .margin-category {
+                        background-color: var(--Secondary-100);
+                    }
+                    .quantity-category {
+                        background-color: var(--Accent-300);
+                    }
+                    .market-share-category {
+                        background-color: var(--Warning-light-yellow);
+                    }
+                }
+            }
+            .one-row::before {
+                z-index: 10;
+                content: '';
+                position: absolute;
+                bottom: 4px;
+                left: 0px;
+                width: 100%;
+                height: 1px;
+                background-color: var(--Gray-100);
+            }
+            .two-row {
+                display: flex;
+                width: 100%;
+                justify-content: space-between;
+                flex-direction: row;
+                .before-part {
+                    display: flex;
+                    flex-direction: row;
+                    .per-cent-value {
+                        line-height: 24px;
+                        font-weight: 500;
+                        font-size: 15px;
+                        color: var(--Gray-700);
+                    }
+                    .plus-trend {
+                        color: var(--Primary-500);
+                    }
+                    .minus-trend {
+                        color: var(--Negative-red);
+                    }
+                    .icon-container {
+                        width: 24px;
+                        height: 24px;
+                    }
+                }
+                .after-part {
+                    .text {
+                        line-height: 24px;
+                        font-weight: 300;
+                        font-size: 13px;
+                        color: var(--Gray-700);
+                    }
+                }
+            }
+        }
+    }
+    .kpi-card:before {
+        z-index: 10;
+        content: '';
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        border: 1px solid var(--Gray-200);
+        box-sizing: border-box;
+        border-radius: 8px;
+        background-color: var(--Gray-50);
+    }
+}
