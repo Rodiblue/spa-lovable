@@ -96,7 +96,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
             navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workflow-process`);
         } else if (type === 'steering-cockpit') {
             setPageContentType(EPageContentType.STEERING_COCKPIT_PAGE);
-            // navigate('/cockpit');
+            navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/steering-cockpit`);
         } else if (type === 'decision-pool') {
             setPageContentType(EPageContentType.DECISION_POOL_PAGE);
             // navigate('/decisionpool');

@@ -1,0 +1,100 @@
+.steering-cockpit-page {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    overflow: auto;
+    box-sizing: border-box;
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    &::-webkit-scrollbar-track {
+        background-color: #fbfbfb6c;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+        background-color: #E0E0E0;
+        border-radius: 6px;
+        width: 6px;
+        height: 6px;
+    }
+
+    .tools-row {
+        display: flex;
+        flex-direction: row;
+        position: relative;
+        width: max-content;
+        margin-bottom: 8px;
+        .content {
+            position: relative;
+            z-index: 11;
+            .tab-button {
+                padding: 10px 16px;
+                border: none;
+                font-size: 15px;
+                color: var(--Secondary-600);
+                font-weight: 500;
+                line-height: 20px;
+                cursor: pointer;
+                position: relative;
+                border-radius: 20px;
+            }
+            .tab-button::before {
+                background-color: transparent;
+                border-color: transparent;
+            }
+            .tab-button:hover {
+                background-color: var(--Gray-200);
+            }
+            .tab-button:hover::before {
+                border-color: var(--Gray-100);
+            }
+        }
+        .selected-component {
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            z-index: 12;
+            .selected-component-content {
+                position: relative;
+                .content-tabs {
+                    position: absolute;
+                    top: 0px;
+                    left: 0px;
+                    background-color: var(--Secondary-600);
+                    display: flex;
+                    flex-direction: row;
+                    width: 80px;
+                    overflow: hidden;
+                    border-radius: 20px;
+                    .tab-text {
+                        padding: 10px 16px;
+                        border: none;
+                        font-size: 15px;
+                        color: var(--Secondary-50);
+                        font-weight: 500;
+                        line-height: 20px;
+                        background-color: transparent;
+                    }
+                }
+            }
+        }
+    }
+    .tools-row::before, .tab-button::before {
+        z-index: 10;
+        content: '';
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        border: 1px solid var(--Gray-100);
+        box-sizing: border-box;
+        border-radius: 20px;
+        background-color: var(--Gray-50);
+    }
+
+    .content-row {
+        width: 100%;
+    }
+}
