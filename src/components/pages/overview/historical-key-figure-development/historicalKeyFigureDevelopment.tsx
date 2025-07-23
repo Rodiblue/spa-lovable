@@ -119,12 +119,12 @@ export const HistoricalKeyFigureDevelopment: React.FC<IHistoricalKeyFigureDevelo
         ));
 
     return (
-        <div className={styles.historicalKeyFigureDevelopment}>
+        <div className={styles['historical-key-figure-development']}>
             <div className={styles.header}>Historical key figure development</div>
             <div className={styles.content}>
-                <div className={styles.contentContainer}>
-                    <div className={styles.filteringRow}>
-                        <div className={styles.familyName}>
+                <div className={styles['content-container']}>
+                    <div className={styles['filtering-row']}>
+                        <div className={styles['family-name']}>
                             {props.selectedFamily === 'Total' ? null : (
                                 <>
                                     <span>Product family:</span> {props.selectedFamily}
@@ -137,7 +137,7 @@ export const HistoricalKeyFigureDevelopment: React.FC<IHistoricalKeyFigureDevelo
                             onSelectionChanged={onSelectedCategoryChanged}
                         />
                     </div>
-                    <div className={styles.chartContainer}>
+                    <div className={styles['chart-container']}>
                         <Chart
                             id={'overview-historical-key-figure-development-39091'}
                             dataSource={chartData.sharingStatisticsInfo}
