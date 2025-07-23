@@ -3,7 +3,7 @@ import styles from './portfolio-development.module.scss';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { StatisticsChart } from './components/chart/chart';
 import { ChartButton } from './components/chart-button/chart-button';
-import { SelectBox } from '../components/select-box/select-box';
+import { SelectBox } from '../select-box/select-box';
 
 interface IPortfolioDevelopmentProps {
     data: IOverviewFunctionElement[];

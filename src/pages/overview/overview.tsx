@@ -12,7 +12,7 @@ import { WorldMap } from '../../components/pages/overview/world-map/world-map';
 import { PortfolioDevelopment } from '../../components/pages/overview/portfolio-development/portfolio-development';
 import { Regions } from '../../components/pages/overview/regions/regions';
 import { dataService } from '../../services';
-import { NoData } from '../../components/pages/overview/components/no-data/no-data';
+import { NoData } from '../../components/pages/overview/no-data/no-data';
 
 export interface IOverviewFunctionElement {
     _uuid: string;

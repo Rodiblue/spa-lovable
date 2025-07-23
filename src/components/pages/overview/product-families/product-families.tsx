@@ -3,7 +3,7 @@ import styles from './product-families.module.scss';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { Chart } from './components/chart/chart';
 import SortArrowIcon from '../../../../assets/overview/arrow-sort-icon.svg?react';
-import { SelectBox } from '../components/select-box/select-box';
+import { SelectBox } from '../select-box/select-box';
 
 interface IProductFamiliesProps {
     data: IOverviewFunctionElement[];

@@ -2,7 +2,7 @@ import React from 'react';
 import styles from './regions.module.scss';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { RegionPieChart } from './components/pie-chart/pie-chart';
-import { SelectBox } from '../components/select-box/select-box';
+import { SelectBox } from '../select-box/select-box';
 
 interface IRegionsProps {
     data: IOverviewFunctionElement[];

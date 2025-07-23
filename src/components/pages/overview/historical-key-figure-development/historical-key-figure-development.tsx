@@ -6,7 +6,7 @@ import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { Chart } from 'devextreme-react';
 import { ArgumentAxis, CommonSeriesSettings, Grid, Label, Series, ValueAxis } from 'devextreme-react/chart';
 import { Tooltip as ChartTooltip } from 'devextreme-react/chart';
-import { SelectBox } from '../components/select-box/select-box';
+import { SelectBox } from '../select-box/select-box';
 
 interface IHistoricalKeyFigureDevelopmentProps {
     data: IOverviewFunctionElement[];

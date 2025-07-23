@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './select-box.module.scss';
-import ArrowDownIcon from '../../../../../assets/overview/direction-down-arrow-24-icon.svg?react';
+import ArrowDownIcon from '../../../../assets/overview/direction-down-arrow-24-icon.svg?react';
 
 interface ISelectBoxProps {
     data: any[];

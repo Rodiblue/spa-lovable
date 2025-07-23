@@ -5,7 +5,7 @@ import styles from './world-map.module.scss';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 // import MapData from "./GeoChart.world.geo.json";
 import CustomMapData from "./custom-2.geo.json";
-import { SelectBox } from '../components/select-box/select-box';
+import { SelectBox } from '../select-box/select-box';
 import GeoChart from './components/geo-chart/GeoChart';
 
 interface IWorldMapProps {
