@@ -1,11 +1,11 @@
 import React from 'react';
-import styles from './performance-metrics.module.scss';
+import styles from './performanceMetrics.module.scss';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { DataGrid } from 'devextreme-react';
 import { Column, Selection } from 'devextreme-react/data-grid';
 import ArrowUpIcon from '../../../../assets/overview/arrow-up-24-icon.svg?react';
 import ArrowDownIcon from '../../../../assets/overview/arrow-down-24-icon.svg?react';
-import { SelectBox } from '../select-box/select-box';
+import { SelectBox } from '../select-box/selectBox';
 
 interface IPerformanceMetricsProps {
     data: IOverviewFunctionElement[];

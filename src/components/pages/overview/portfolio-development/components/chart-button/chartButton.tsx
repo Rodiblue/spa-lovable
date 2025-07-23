@@ -1,7 +1,7 @@
 import React from 'react';
-import styles from './chart-button.module.scss';
+import styles from './chartButton.module.scss';
 import CheckIcon from '../../../../../../assets/overview/check-20-icon.svg?react';
-import { IChartInfo } from '../../portfolio-development';
+import { IChartInfo } from '../../portfolioDevelopment';
 
 interface IChartButton {
     data: IChartInfo;

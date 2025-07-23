@@ -2,7 +2,7 @@ import React, { useRef, useEffect, useState } from "react";
 import { select, geoPath, geoMercator, min, max, scaleLinear, zoom } from "d3";
 import * as d3 from 'd3';
 import useResizeObserver from "./useResizeObserver";
-import './geo-chart.scss';
+import './geoChart.scss';
 import MapLocationIcon from '../../../../../../assets/overview/map-location-icon.svg?react';
 import { InfoPopup } from '../infoPopup/infoPopup';
 

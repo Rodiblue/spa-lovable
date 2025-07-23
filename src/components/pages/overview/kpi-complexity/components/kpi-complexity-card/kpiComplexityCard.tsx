@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './kpi-complexity-card.module.scss';
+import styles from './kpiComplexityCard.module.scss';
 import ArrowUpRightIcon from '../../../../../../assets/overview/arrow-up-right.svg?react';
 import ArrowDownRightIcon from '../../../../../../assets/overview/arrow-down-right.svg?react';
 import ChartOneIcon from '../../../../../../assets/overview/chart-1.svg?react';

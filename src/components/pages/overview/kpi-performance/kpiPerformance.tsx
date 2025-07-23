@@ -1,10 +1,9 @@
 import React from 'react';
-import styles from './kpi-complexity.module.scss';
+import styles from './kpiPerformance.module.scss';
+import { ProductKpi } from './product-kpi/productKpi';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
-import { KpiComplexityCard } from './components/kpi-complexity-card/kpi-complexity-card';
-// import ProductKpi from './product-kpi/product-kpi';
 
-interface IKpiComplexityProps {
+interface IKpiPerformanceProps {
     data: IOverviewFunctionElement[];
 }
 
@@ -13,7 +12,7 @@ interface IProductKPIType {
     trendData: IOverviewFunctionElement | undefined;
 }
 
-export const KpiComplexity: React.FC<IKpiComplexityProps> = (props) => {
+export const KpiPerformance: React.FC<IKpiPerformanceProps> = (props) => {
     // STATE
     const [categoriesData, setCategoriesData] = React.useState<Map<string, IProductKPIType>>(new Map());
 
@@ -21,7 +20,7 @@ export const KpiComplexity: React.FC<IKpiComplexityProps> = (props) => {
         const productKPICardsComponents: JSX.Element[] = [];
         categoriesData.forEach((element: IProductKPIType, name: string) => {
             productKPICardsComponents.push(
-                <KpiComplexityCard
+                <ProductKpi
                     key={name}
                     name={name}
                     mainData={element.mainData!}
@@ -34,10 +33,11 @@ export const KpiComplexity: React.FC<IKpiComplexityProps> = (props) => {
 
     React.useEffect(() => {
         const newCategoriesData: Map<string, IProductKPIType> = new Map([
-            ['Products', {mainData: undefined, trendData: undefined}],
-            ['Customers', {mainData: undefined, trendData: undefined}],
-            ['Materials', {mainData: undefined, trendData: undefined}],
-            ['Suppliers', {mainData: undefined, trendData: undefined}],
+            ['Revenue', {mainData: undefined, trendData: undefined}],
+            ['Sales Quantity', {mainData: undefined, trendData: undefined}],
+            ['Margin', {mainData: undefined, trendData: undefined}],
+            ['Market Share', {mainData: undefined, trendData: undefined}],
+            ['Market Growth', {mainData: undefined, trendData: undefined}]
         ]);
         props.data.forEach((element: IOverviewFunctionElement) => {
             if (newCategoriesData.has(element.category)) {
@@ -63,6 +63,7 @@ export const KpiComplexity: React.FC<IKpiComplexityProps> = (props) => {
 
     return (
         <div className={styles['section-container']}>
+            <h2 className={styles['section-title']}>Product KPIs</h2>
             <div className={styles['kpi-container']}>
                 {getProductKPICards()}
             </div>

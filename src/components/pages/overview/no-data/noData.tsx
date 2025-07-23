@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './no-data.module.scss';
+import styles from './noData.module.scss';
 import NoDataImg from '../../../../assets/icons/image-icons/no-overview-function-data-image.png';
 
 interface INoDataProps {

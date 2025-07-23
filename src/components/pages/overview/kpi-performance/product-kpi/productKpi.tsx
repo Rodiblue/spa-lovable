@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './product-kpi.module.scss';
+import styles from './productKpi.module.scss';
 import { IOverviewFunctionElement } from '../../../../../pages/overview/overview';
 import ArrowUpRightIcon from '../../../../../assets/overview/arrow-up-right.svg?react';
 import ArrowDownRightIcon from '../../../../../assets/overview/arrow-down-right.svg?react';

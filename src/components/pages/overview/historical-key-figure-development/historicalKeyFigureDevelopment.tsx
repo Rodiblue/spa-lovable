@@ -1,12 +1,12 @@
 import React from 'react';
-import styles from './historical-key-figure-development.module.scss';
+import styles from './historicalKeyFigureDevelopment.module.scss';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 // import { ReactComponent as LampIcon } from './../../../assets/icons-categories/steering-cockpit/overview/lamp-24-icon.svg';
 // import { ReactComponent as ExtendIcon } from './../../../assets/icons-categories/steering-cockpit/overview/scale-extend-24-icon.svg';
 import { Chart } from 'devextreme-react';
 import { ArgumentAxis, CommonSeriesSettings, Grid, Label, Series, ValueAxis } from 'devextreme-react/chart';
 import { Tooltip as ChartTooltip } from 'devextreme-react/chart';
-import { SelectBox } from '../select-box/select-box';
+import { SelectBox } from '../select-box/selectBox';
 
 interface IHistoricalKeyFigureDevelopmentProps {
     data: IOverviewFunctionElement[];

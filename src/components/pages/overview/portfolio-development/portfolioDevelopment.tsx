@@ -1,9 +1,9 @@
 import React from 'react';
-import styles from './portfolio-development.module.scss';
+import styles from './portfolioDevelopment.module.scss';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { StatisticsChart } from './components/chart/chart';
-import { ChartButton } from './components/chart-button/chart-button';
-import { SelectBox } from '../select-box/select-box';
+import { ChartButton } from './components/chart-button/chartButton';
+import { SelectBox } from '../select-box/selectBox';
 
 interface IPortfolioDevelopmentProps {
     data: IOverviewFunctionElement[];

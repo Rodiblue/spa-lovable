@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './pie-chart.module.scss';
+import styles from './pieChart.module.scss';
 // import { ReactComponent as ExtendIcon } from './../../../../../assets/icons-categories/steering-cockpit/overview/scale-extend-24-icon.svg';
 import { PieChart } from 'devextreme-react';
 import { Connector, Label, Legend, Series } from 'devextreme-react/chart';

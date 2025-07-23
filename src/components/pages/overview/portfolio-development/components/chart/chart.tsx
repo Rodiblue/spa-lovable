@@ -3,7 +3,7 @@ import styles from './chart.module.scss';
 import { Chart } from 'devextreme-react';
 import { Series, ArgumentAxis, Label, Grid, ValueAxis, Title } from 'devextreme-react/chart';
 import { Tooltip as ChartTooltip } from 'devextreme-react/chart';
-import { IChartInfo } from '../../portfolio-development';
+import { IChartInfo } from '../../portfolioDevelopment';
 
 interface IStatisticsChartProps {
     data: IChartInfo;

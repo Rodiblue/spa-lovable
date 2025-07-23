@@ -3,16 +3,16 @@ import styles from './overview.module.scss';
 import { ICsFunction, IWorkspace } from '../../models';
 import { RootState } from '../../redux/reducers';
 import { useSelector } from 'react-redux';
-import { KpiPerformance } from '../../components/pages/overview/kpi-performance/kpi-performance';
-import { ProductFamilies } from '../../components/pages/overview/product-families/product-families';
-import { PerformanceMetrics } from '../../components/pages/overview/performance-metrics/performance-metrics';
-import { HistoricalKeyFigureDevelopment } from '../../components/pages/overview/historical-key-figure-development/historical-key-figure-development';
-import { KpiComplexity } from '../../components/pages/overview/kpi-complexity/kpi-complexity';
-import { WorldMap } from '../../components/pages/overview/world-map/world-map';
-import { PortfolioDevelopment } from '../../components/pages/overview/portfolio-development/portfolio-development';
+import { KpiPerformance } from '../../components/pages/overview/kpi-performance/kpiPerformance';
+import { ProductFamilies } from '../../components/pages/overview/product-families/productFamilies';
+import { PerformanceMetrics } from '../../components/pages/overview/performance-metrics/performanceMetrics';
+import { HistoricalKeyFigureDevelopment } from '../../components/pages/overview/historical-key-figure-development/historicalKeyFigureDevelopment';
+import { KpiComplexity } from '../../components/pages/overview/kpi-complexity/kpiComplexity';
+import { WorldMap } from '../../components/pages/overview/world-map/worldMap';
+import { PortfolioDevelopment } from '../../components/pages/overview/portfolio-development/portfolioDevelopment';
 import { Regions } from '../../components/pages/overview/regions/regions';
 import { dataService } from '../../services';
-import { NoData } from '../../components/pages/overview/no-data/no-data';
+import { NoData } from '../../components/pages/overview/no-data/noData';
 
 export interface IOverviewFunctionElement {
     _uuid: string;
