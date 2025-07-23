@@ -79,7 +79,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
         return () => {
             document.removeEventListener("keyup", keyUpHandler);
         }
-    }, [])
+    }, []);
 
     return (
         <div className={styles['workplace-page']}>
