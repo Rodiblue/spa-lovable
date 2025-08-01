@@ -2,6 +2,10 @@ import React, { useMemo } from 'react';
 import styles from './kpiComplexity.module.scss';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { KpiComplexityCard } from './components/kpi-complexity-card/kpiComplexityCard';
+import ChartOneIcon from '../../../../assets/overview/chart-1.svg?react';
+import MaterialsIcon from '../../../../assets/overview/materal-24-icon.svg?react';
+import CustomersIcon from '../../../../assets/overview/customers-24-icon.svg?react';
+import SuppliersIcon from '../../../../assets/overview/suppliers-24-icon.svg?react';
 
 interface IKpiComplexityProps {
     data: IOverviewFunctionElement[];
@@ -12,8 +16,28 @@ interface IProductKPIType {
     trendData: IOverviewFunctionElement | undefined;
 }
 
-// Predefined categories for better consistency
-const PREDEFINED_CATEGORIES = ['Products', 'Customers', 'Materials', 'Suppliers'] as const;
+// Centralized configuration for complexity KPI categories and their metadata
+export const COMPLEXITY_CATEGORIES_CONFIG = {
+    'Products': {
+        icon: ChartOneIcon,
+        displayName: 'Products'
+    },
+    'Customers': {
+        icon: CustomersIcon,
+        displayName: 'Customers'
+    },
+    'Materials': {
+        icon: MaterialsIcon,
+        displayName: 'Materials'
+    },
+    'Suppliers': {
+        icon: SuppliersIcon,
+        displayName: 'Suppliers'
+    }
+} as const;
+
+// Extract predefined categories from config
+export const PREDEFINED_COMPLEXITY_CATEGORIES = Object.keys(COMPLEXITY_CATEGORIES_CONFIG) as Array<keyof typeof COMPLEXITY_CATEGORIES_CONFIG>;
 
 export const KpiComplexity: React.FC<IKpiComplexityProps> = ({ data }) => {
     // Memoized categories data processing
@@ -21,7 +45,7 @@ export const KpiComplexity: React.FC<IKpiComplexityProps> = ({ data }) => {
         const newCategoriesData = new Map<string, IProductKPIType>();
         
         // Initialize with predefined categories
-        PREDEFINED_CATEGORIES.forEach(category => {
+        PREDEFINED_COMPLEXITY_CATEGORIES.forEach(category => {
             newCategoriesData.set(category, { mainData: undefined, trendData: undefined });
         });
 

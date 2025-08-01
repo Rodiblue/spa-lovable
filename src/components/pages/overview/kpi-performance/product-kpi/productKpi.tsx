@@ -4,9 +4,7 @@ import { IOverviewFunctionElement } from '../../../../../pages/overview/overview
 import ArrowUpRightIcon from '../../../../../assets/overview/arrow-up-right.svg?react';
 import ArrowDownRightIcon from '../../../../../assets/overview/arrow-down-right.svg?react';
 import ChartOneIcon from '../../../../../assets/overview/chart-1.svg?react';
-import BoxIcon from '../../../../../assets/overview/package-box.svg?react';
-import ChartPieIcon from '../../../../../assets/overview/chart-pie-1.svg?react';
-import EarningsIcon from '../../../../../assets/overview/earnings.svg?react';
+import { KPI_CATEGORIES_CONFIG } from '../kpiPerformance';
 
 interface IProductKpiProps {
     name: string;
@@ -14,23 +12,14 @@ interface IProductKpiProps {
     trendData: IOverviewFunctionElement | undefined;
 }
 
-// Icon mapping for better maintainability
-const ICON_MAP = {
-    'Sales Quantity': BoxIcon,
-    'Margin': ChartPieIcon,
-    'Market Share': EarningsIcon,
-    'Revenue': ChartOneIcon,
-    'Market Growth': ChartOneIcon,
-} as const;
-
 export const ProductKpi: React.FC<IProductKpiProps> = ({ 
     name, 
     mainData, 
     trendData 
 }) => {
-    // Memoized card icon
+    // Memoized card icon from centralized config
     const CardIcon = useMemo(() => {
-        return ICON_MAP[name as keyof typeof ICON_MAP] || ChartOneIcon;
+        return KPI_CATEGORIES_CONFIG[name as keyof typeof KPI_CATEGORIES_CONFIG]?.icon || ChartOneIcon;
     }, [name]);
 
     // Memoized trend icon

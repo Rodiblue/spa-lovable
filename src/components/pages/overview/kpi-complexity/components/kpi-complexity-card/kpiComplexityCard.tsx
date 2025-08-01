@@ -3,10 +3,8 @@ import styles from './kpiComplexityCard.module.scss';
 import ArrowUpRightIcon from '../../../../../../assets/overview/arrow-up-right.svg?react';
 import ArrowDownRightIcon from '../../../../../../assets/overview/arrow-down-right.svg?react';
 import ChartOneIcon from '../../../../../../assets/overview/chart-1.svg?react';
-import MaterialsIcon from '../../../../../../assets/overview/materal-24-icon.svg?react';
-import CustomersIcon from '../../../../../../assets/overview/customers-24-icon.svg?react';
-import SuppliersIcon from '../../../../../../assets/overview/suppliers-24-icon.svg?react';
 import { IOverviewFunctionElement } from '../../../../../../pages/overview/overview';
+import { COMPLEXITY_CATEGORIES_CONFIG } from '../../kpiComplexity';
 
 interface IKpiComplexityCardProps {
     name: string;
@@ -14,22 +12,14 @@ interface IKpiComplexityCardProps {
     trendData: IOverviewFunctionElement | undefined;
 }
 
-// Icon mapping for better maintainability
-const ICON_MAP = {
-    Materials: MaterialsIcon,
-    Customers: CustomersIcon,
-    Suppliers: SuppliersIcon,
-    Products: ChartOneIcon,
-} as const;
-
 export const KpiComplexityCard: React.FC<IKpiComplexityCardProps> = ({ 
     name, 
     mainData, 
     trendData 
 }) => {
-    // Memoized card icon
+    // Memoized card icon from centralized config
     const CardIcon = useMemo(() => {
-        return ICON_MAP[name as keyof typeof ICON_MAP] || ChartOneIcon;
+        return COMPLEXITY_CATEGORIES_CONFIG[name as keyof typeof COMPLEXITY_CATEGORIES_CONFIG]?.icon || ChartOneIcon;
     }, [name]);
 
     // Memoized trend icon
