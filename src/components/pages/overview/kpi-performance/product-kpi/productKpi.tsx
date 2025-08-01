@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import styles from './productKpi.module.scss';
 import { IOverviewFunctionElement } from '../../../../../pages/overview/overview';
 import ArrowUpRightIcon from '../../../../../assets/overview/arrow-up-right.svg?react';
@@ -10,268 +10,98 @@ import EarningsIcon from '../../../../../assets/overview/earnings.svg?react';
 
 interface IProductKpiProps {
     name: string;
-    mainData: IOverviewFunctionElement;
-    trendData: IOverviewFunctionElement;
+    mainData: IOverviewFunctionElement | undefined;
+    trendData: IOverviewFunctionElement | undefined;
 }
 
-export const ProductKpi: React.FC<IProductKpiProps> = (props) => {
+// Icon mapping for better maintainability
+const ICON_MAP = {
+    'Sales Quantity': BoxIcon,
+    'Margin': ChartPieIcon,
+    'Market Share': EarningsIcon,
+    'Revenue': ChartOneIcon,
+    'Market Growth': ChartOneIcon,
+} as const;
 
-    const getCardIcon = (): JSX.Element => {
-        if (props.name === 'Quantity') {
-            return (
-                <BoxIcon/>
-            );
-        }
-        else if (props.name === 'Margin') {
-            return (
-                <ChartPieIcon/>
-            );
-        }
-        else if (props.name === 'Market Share') {
-            return (
-                <EarningsIcon/>
-            );
-        }
-        else {
-            return (
-                <ChartOneIcon/>
-            );
-        }
-    };
+export const ProductKpi: React.FC<IProductKpiProps> = ({ 
+    name, 
+    mainData, 
+    trendData 
+}) => {
+    // Memoized card icon
+    const CardIcon = useMemo(() => {
+        return ICON_MAP[name as keyof typeof ICON_MAP] || ChartOneIcon;
+    }, [name]);
 
-    // const getTrendBigIcon = (): JSX.Element => {
-    //     if (Number(props.trendData.value_y) >= 0) {
-    //         return (
-    //             <BigArrowUpIcon/>
-    //         );
-    //     }
-    //     else {
-    //         return (
-    //             <BigArrowDownIcon/>
-    //         );
-    //     }
-    // };
+    // Memoized trend icon
+    const trendIcon = useMemo(() => {
+        if (!trendData) return null;
+        
+        const trendValue = Number(trendData.value_y);
+        if (trendValue > 0) {
+            return <ArrowUpRightIcon />;
+        } else if (trendValue < 0) {
+            return <ArrowDownRightIcon />;
+        }
+        return null;
+    }, [trendData]);
 
-    const getTrendSmallIcon = (): JSX.Element => {
-        if (Number(props.trendData.value_y) > 0) {
-            return (
-                <ArrowUpRightIcon/>
-            );
+    // Memoized main data value
+    const mainDataValue = useMemo(() => {
+        if (!mainData) return 'N/A';
+        
+        if (name === 'Revenue' || name === 'Sales Quantity' || name === 'Margin') {
+            return `${mainData.value_y.toFixed(0)}`;
+        } else if (mainData.value_y === null) {
+            return '0%';
+        } else if (Number(mainData.value_y) <= 1 && Number(mainData.value_y) >= -1) {
+            return `${(Number(mainData.value_y) * 100).toFixed(1)}%`;
         }
-        else if (Number(props.trendData.value_y) < 0) {
-            return (
-                <ArrowDownRightIcon/>
-            );
-        }
-        else {
-            return (
-                <></>
-            );
-        }
-    };
+        return `${mainData.value_y}`;
+    }, [mainData, name]);
 
-    const getMainDataValue = (): string => {
-        var valueText: string = '';
-        if (props.name === 'Revenue' || props.name === 'Sales Quantity' || props.name === 'Margin') {
-            valueText = `${props.mainData.value_y.toFixed(0)}`;
+    // Memoized trend data value
+    const trendDataValue = useMemo(() => {
+        if (!trendData) return 'N/A';
+        
+        if (trendData.value_y === 0 || trendData.value_y === null) {
+            return '0%';
+        } else if (Number(trendData.value_y) > 0) {
+            return `+${(Number(trendData.value_y) * 100).toFixed(1)}%`;
+        } else {
+            return `${(Number(trendData.value_y) * 100).toFixed(1)}%`;
         }
-        else if (props.mainData.value_y === null) {
-            valueText = `0%`;
-        }
-        else if (Number(props.mainData.value_y) <= 1 && Number(props.mainData.value_y) >= -1) {
-            valueText = `${(Number(props.mainData.value_y) * 100).toFixed(1)}%`;
-        }
-        return valueText;
-    };
+    }, [trendData]);
 
-    const getTrendDataValue = (): string => {
-        var valueText: string = '';
-        if (props.trendData.value_y === 0 || props.trendData.value_y === null) {
-            valueText = '0%';
-        }
-        else if (Number(props.trendData.value_y) > 0) {
-            valueText = `+${(Number(props.trendData.value_y) * 100).toFixed(1)}%`;
-        }
-        else {
-            valueText = `${(Number(props.trendData.value_y) * 100).toFixed(1)}%`;
-        }
-        return valueText;
-    };
+    // Don't render if no data is available
+    if (!mainData && !trendData) {
+        return null;
+    }
 
     return (
-        <div className={styles.kpiCard}>
-            <div className={styles.oneRow}>
-                <div className={styles.nameRow}>
-                    <div className={styles.beforePart}>
-                        <div className={styles.cardIcon}>
-                            {getCardIcon()}
+        <div className={styles['kpi-card']}>
+            <div className={styles['one-row']}>
+                <div className={styles['name-row']}>
+                    <div className={styles['before-part']}>
+                        <div className={styles['card-icon']}>
+                            <CardIcon />
                         </div>
-                        <div className={styles.name}>{props.name}</div>
-                    </div>
-                    <div className={styles.afterPart}>
-                        {/* <div className={styles.trendIcon}>{getTrendBigIcon()}</div> */}
+                        <div className={styles.name}>{name}</div>
                     </div>
                 </div>
-                <div className={styles.infoRow}>
-                    <div className={styles.infoText}>{getMainDataValue()}</div>
+                <div className={styles['info-row']}>
+                    <div className={styles['info-text']}>{mainDataValue}</div>
                 </div>
             </div>
-            <div className={styles.twoRow}>
-                <div className={styles.beforePart}>
-                    <div className={styles.perCentText}>{getTrendDataValue()}</div>
-                    <div className={styles.trendArrowIcon}>{getTrendSmallIcon()}</div>
+            <div className={styles['two-row']}>
+                <div className={styles['before-part']}>
+                    <div className={styles['percent-text']}>{trendDataValue}</div>
+                    <div className={styles['trend-arrow-icon']}>{trendIcon}</div>
                 </div>
-                <div className={styles.afterPart}>
-                    <div className={styles.trendText}>Trend</div>
+                <div className={styles['after-part']}>
+                    <div className={styles['trend-text']}>Trend</div>
                 </div>
             </div>
         </div>
     );
 };
-
-
-
-
-// import React from 'react';
-// import styles from './product-kpi.module.scss';
-// import { IOverviewFunctionElement } from '../../../../pages/steeringCockpit/overview/overview';
-// // import { ReactComponent as BigArrowUpIcon } from './../../../../assets/icons-categories/steering-cockpit/overview/chart-arrow-up.svg';
-// // import { ReactComponent as BigArrowDownIcon } from './../../../../assets/icons-categories/steering-cockpit/overview/chart-arrow-down.svg';
-// import { ReactComponent as ArrowUpRightIcon } from './../../../../assets/icons-categories/steering-cockpit/overview/arrow-up-right.svg';
-// import { ReactComponent as ArrowDownRightIcon } from './../../../../assets/icons-categories/steering-cockpit/overview/arrow-down-right.svg';
-// import { ReactComponent as ChartOneIcon } from './../../../../assets/icons-categories/steering-cockpit/overview/chart-1.svg';
-// import { ReactComponent as BoxIcon } from './../../../../assets/icons-categories/steering-cockpit/overview/package-box.svg';
-// import { ReactComponent as ChartPieIcon } from './../../../../assets/icons-categories/steering-cockpit/overview/chart-pie-1.svg';
-// import { ReactComponent as EarningsIcon } from './../../../../assets/icons-categories/steering-cockpit/overview/earnings.svg';
-
-// interface IProductKpiProps {
-//     name: string;
-//     mainData: IOverviewFunctionElement;
-//     trendData: IOverviewFunctionElement;
-// }
-
-// export const ProductKpi: React.FC<IProductKpiProps> = (props) => {
-
-//     const getCardIcon = (): JSX.Element => {
-//         if (props.name === 'Quantity') {
-//             return (
-//                 <BoxIcon/>
-//             );
-//         }
-//         else if (props.name === 'Margin') {
-//             return (
-//                 <ChartPieIcon/>
-//             );
-//         }
-//         else if (props.name === 'Market Share') {
-//             return (
-//                 <EarningsIcon/>
-//             );
-//         }
-//         else {
-//             return (
-//                 <ChartOneIcon/>
-//             );
-//         }
-//     };
-
-//     // const getTrendBigIcon = (): JSX.Element => {
-//     //     if (Number(props.trendData.value_y) >= 0) {
-//     //         return (
-//     //             <BigArrowUpIcon/>
-//     //         );
-//     //     }
-//     //     else {
-//     //         return (
-//     //             <BigArrowDownIcon/>
-//     //         );
-//     //     }
-//     // };
-
-//     const getTrendSmallIcon = (): JSX.Element => {
-//         if (Number(props.trendData.value_y) > 0) {
-//             return (
-//                 <ArrowUpRightIcon/>
-//             );
-//         }
-//         else if (Number(props.trendData.value_y) < 0) {
-//             return (
-//                 <ArrowDownRightIcon/>
-//             );
-//         }
-//         else {
-//             return (
-//                 <></>
-//             );
-//         }
-//     };
-
-//     const getMainDataValue = (): string => {
-//         var valueText: string = '';
-//         if (Number(props.mainData.value_y) > 1) {
-//             var valueNumber: string = '';
-//             if (Number(props.mainData.value_y) > 1000000) {
-//                 valueNumber = (Number(props.mainData.value_y) / 1000000).toFixed(0);
-//                 valueText = `${valueNumber} M`;
-//             }
-//             else if (Number(props.mainData.value_y) > 1000) {
-//                 valueNumber = (Number(props.mainData.value_y) / 1000).toFixed(0);
-//                 valueText = `${valueNumber} Th`;
-//             }
-//             else {
-//                 valueText = `${props.mainData.value_y}`;
-//             }
-//         }
-//         else if (props.mainData.value_y === null) {
-//             valueText = `0%`;
-//         }
-//         else if (Number(props.mainData.value_y) <= 1 && Number(props.mainData.value_y) >= -1) {
-//             valueText = `${(Number(props.mainData.value_y) * 100).toFixed(1)}%`;
-//         }
-//         return valueText;
-//     };
-
-//     const getTrendDataValue = (): string => {
-//         var valueText: string = '';
-//         if (Number(props.trendData.value_y) === 0 || props.trendData.value_y === null) {
-//             valueText = '0%';
-//         }
-//         else if (Number(props.trendData.value_y) > 0) {
-//             valueText = `+${(Number(props.trendData.value_y) * 100).toFixed(1)}%`;
-//         }
-//         else {
-//             valueText = `${(Number(props.trendData.value_y) * 100).toFixed(1)}%`;
-//         }
-//         return valueText;
-//     };
-
-//     return (
-//         <div className={styles.kpiCard}>
-//             <div className={styles.oneRow}>
-//                 <div className={styles.nameRow}>
-//                     <div className={styles.beforePart}>
-//                         <div className={styles.cardIcon}>
-//                             {getCardIcon()}
-//                         </div>
-//                         <div className={styles.name}>{props.name}</div>
-//                     </div>
-//                     <div className={styles.afterPart}>
-//                         {/* <div className={styles.trendIcon}>{getTrendBigIcon()}</div> */}
-//                     </div>
-//                 </div>
-//                 <div className={styles.infoRow}>
-//                     <div className={styles.infoText}>{getMainDataValue()}</div>
-//                 </div>
-//             </div>
-//             <div className={styles.twoRow}>
-//                 <div className={styles.beforePart}>
-//                     <div className={styles.perCentText}>{getTrendDataValue()}</div>
-//                     <div className={styles.trendArrowIcon}>{getTrendSmallIcon()}</div>
-//                 </div>
-//                 <div className={styles.afterPart}>
-//                     <div className={styles.trendText}>Trend</div>
-//                 </div>
-//             </div>
-//         </div>
-//     );
-// };

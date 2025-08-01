@@ -1,18 +1,20 @@
 .section-container {
     width: 100%;
     position: relative;
+
     .section-title {
         padding: 10px;
         line-height: 23px;
         text-align: left;
-        font-size: 18px !important;
+        font-size: 18px;
         font-weight: 600;
         font-family: "Plus Jakarta Sans", sans-serif;
         font-style: normal;
         color: #000000;
-        margin: 0px !important;
-        letter-spacing: 0%;
+        margin: 0;
+        letter-spacing: 0;
     }
+
     .kpi-container {
         width: 100%;
         display: flex;

@@ -1,4 +1,4 @@
-.kpiCard {
+.kpi-card {
     min-width: 280px;
     box-shadow: 0px 1px 2px 0px #040F2A1A,
         0px 3px 3px 0px #040F2A17,
@@ -7,23 +7,29 @@
         0px 21px 6px 0px #040F2A00;
     border-radius: 8px;
     background-color: #FFFFFF;
-    .oneRow {
-        padding:  6px 10px;
-        .nameRow {
+
+    .one-row {
+        padding: 6px 10px;
+
+        .name-row {
             padding-bottom: 2px;
             display: flex;
             flex-direction: row;
             align-items: center;
             justify-content: space-between;
-            .beforePart {
+
+            .before-part {
                 display: flex;
                 flex-direction: row;
                 gap: 6px;
                 padding: 10px 0px;
-                .cardIcon {
-                    width: 24px; height: 24px;
+
+                .card-icon {
+                    width: 24px;
+                    height: 24px;
                     margin-right: 6px;
                 }
+
                 .name {
                     line-height: 24px;
                     text-align: left;
@@ -36,14 +42,10 @@
                     text-transform: capitalize;
                 }
             }
-            .afterPart {
-                // .trendIcon {
-                //     height: 44px;
-                // }
-            }
         }
-        .infoRow {
-            .infoText {
+
+        .info-row {
+            .info-text {
                 padding: 10px 0px;
                 line-height: 28px;
                 text-align: left;
@@ -58,16 +60,19 @@
             }
         }
     }
-    .twoRow {
+
+    .two-row {
         padding: 4px 10px;
         display: flex;
         justify-content: space-between;
         background-color: #F0F0F0;
         border-radius: 0px 0px 8px 8px;
-        .beforePart {
+
+        .before-part {
             display: flex;
             flex-direction: row;
-            .perCentText {
+
+            .percent-text {
                 line-height: 24px;
                 text-align: left;
                 font-size: 14px;
@@ -78,12 +83,15 @@
                 letter-spacing: 0px;
                 text-transform: capitalize;
             }
-            .trendArrowIcon {
-                width: 24px; height: 24px;
+
+            .trend-arrow-icon {
+                width: 24px;
+                height: 24px;
             }
         }
-        .afterPart {
-            .trendText {
+
+        .after-part {
+            .trend-text {
                 line-height: 24px;
                 text-align: left;
                 font-size: 12px;
@@ -92,7 +100,6 @@
                 font-style: normal;
                 color: #343E4A;
                 letter-spacing: 0px;
-
             }
         }
     }

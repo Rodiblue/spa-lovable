@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import styles from './kpiPerformance.module.scss';
 import { ProductKpi } from './product-kpi/productKpi';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
@@ -12,60 +12,62 @@ interface IProductKPIType {
     trendData: IOverviewFunctionElement | undefined;
 }
 
-export const KpiPerformance: React.FC<IKpiPerformanceProps> = (props) => {
-    // STATE
-    const [categoriesData, setCategoriesData] = React.useState<Map<string, IProductKPIType>>(new Map());
+// Predefined categories for better consistency
+const PREDEFINED_CATEGORIES = [
+    'Revenue', 
+    'Sales Quantity', 
+    'Margin', 
+    'Market Share', 
+    'Market Growth'
+] as const;
 
-    const getProductKPICards = (): JSX.Element[] => {
-        const productKPICardsComponents: JSX.Element[] = [];
-        categoriesData.forEach((element: IProductKPIType, name: string) => {
-            productKPICardsComponents.push(
-                <ProductKpi
-                    key={name}
-                    name={name}
-                    mainData={element.mainData!}
-                    trendData={element.trendData!}
-                />
-            )
+export const KpiPerformance: React.FC<IKpiPerformanceProps> = ({ data }) => {
+    // Memoized categories data processing
+    const categoriesData = useMemo(() => {
+        const newCategoriesData = new Map<string, IProductKPIType>();
+        
+        // Initialize with predefined categories
+        PREDEFINED_CATEGORIES.forEach(category => {
+            newCategoriesData.set(category, { mainData: undefined, trendData: undefined });
         });
-        return productKPICardsComponents;
-    };
 
-    React.useEffect(() => {
-        const newCategoriesData: Map<string, IProductKPIType> = new Map([
-            ['Revenue', {mainData: undefined, trendData: undefined}],
-            ['Sales Quantity', {mainData: undefined, trendData: undefined}],
-            ['Margin', {mainData: undefined, trendData: undefined}],
-            ['Market Share', {mainData: undefined, trendData: undefined}],
-            ['Market Growth', {mainData: undefined, trendData: undefined}]
-        ]);
-        props.data.forEach((element: IOverviewFunctionElement) => {
-            if (newCategoriesData.has(element.category)) {
-                if (element.value_x === 'main') {
-                    newCategoriesData.get(element.category)!.mainData = element;
-                }
-                else {
-                    newCategoriesData.get(element.category)!.trendData = element;
-                }
+        // Process data and categorize
+        data.forEach((element: IOverviewFunctionElement) => {
+            const category = element.category;
+            const existingData = newCategoriesData.get(category) || { 
+                mainData: undefined, 
+                trendData: undefined 
+            };
+
+            if (element.value_x === 'main') {
+                existingData.mainData = element;
+            } else {
+                existingData.trendData = element;
             }
-            else {
-                newCategoriesData.set(element.category, {mainData: undefined, trendData: undefined});
-                if (element.value_x === 'main') {
-                    newCategoriesData.get(element.category)!.mainData = element;
-                }
-                else {
-                    newCategoriesData.get(element.category)!.trendData = element;
-                }
-            }
+
+            newCategoriesData.set(category, existingData);
         });
-        setCategoriesData(newCategoriesData);
-    }, [props.data]);
+
+        return newCategoriesData;
+    }, [data]);
+
+    // Memoized product KPI cards generation
+    const productKPICards = useMemo(() => {
+        return Array.from(categoriesData.entries()).map(([name, element]) => (
+            <ProductKpi
+                key={name}
+                name={name}
+                mainData={element.mainData}
+                trendData={element.trendData}
+            />
+        ));
+    }, [categoriesData]);
 
     return (
         <div className={styles['section-container']}>
             <h2 className={styles['section-title']}>Product KPIs</h2>
             <div className={styles['kpi-container']}>
-                {getProductKPICards()}
+                {productKPICards}
             </div>
         </div>
     );
