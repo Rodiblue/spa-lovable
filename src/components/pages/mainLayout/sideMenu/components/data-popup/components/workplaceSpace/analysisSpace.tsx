@@ -91,7 +91,7 @@ export const AnalysisSpace: React.FC<IAnalysisSpaceProps> = (props) => {
                             </div>
                             <div className={styles['after-part']}>
                                 <MynrButton
-                                    onClick={(e: any) => {onSelctedWorkplaceClick(solution)}}
+                                    onClick={() => {onSelctedWorkplaceClick(solution)}}
                                     text='Data pipeline'
                                     buttonSize={cardsType === ECardsType.LIST ? 'XS' : 'small'}
                                     buttonStyle='primary'
@@ -99,7 +99,7 @@ export const AnalysisSpace: React.FC<IAnalysisSpaceProps> = (props) => {
                                     // width='100%'
                                 />
                                 <MynrButton
-                                    onClick={(e: any) => {onSelctedWorkplaceClick(solution)}}
+                                    onClick={() => {onSelctedWorkplaceClick(solution)}}
                                     text='Launch'
                                     buttonSize={cardsType === ECardsType.LIST ? 'XS' : 'small'}
                                     buttonStyle='tertiary'
@@ -144,7 +144,7 @@ export const AnalysisSpace: React.FC<IAnalysisSpaceProps> = (props) => {
                 </div>
                 <div className={styles['after-part']}>
                     <button className={styles['close-button']}
-                        onClick={(e: any) => {props.setIsDataPopupOpened(false)}}
+                        onClick={() => {props.setIsDataPopupOpened(false)}}
                     >
                         <RemoveIcon/>
                     </button>
@@ -157,7 +157,7 @@ export const AnalysisSpace: React.FC<IAnalysisSpaceProps> = (props) => {
                         buttonColor='primary-color'
                         buttonStyle='secondary'
                         text={'Data Pipeline'}
-                        onClick={(e: any) => {}}
+                        onClick={() => {}}
                     />
                 </div>
                 <div className={styles['after-part']}>
@@ -167,7 +167,7 @@ export const AnalysisSpace: React.FC<IAnalysisSpaceProps> = (props) => {
                         buttonStyle='secondary'
                         text={'Add new'}
                         icon={<PlusIcon/>}
-                        onClick={(e: any) => {}}
+                        onClick={() => {}}
                     />
                 </div>
             </div>
@@ -177,7 +177,7 @@ export const AnalysisSpace: React.FC<IAnalysisSpaceProps> = (props) => {
                         <div className={styles['view-selection-container']}>
                             <div className={styles['white-type']}>
                                 <button className={`${styles['grid-button']}`}
-                                    onClick={(e: any) => {setCardsType(ECardsType.GRID)}}
+                                    onClick={() => {setCardsType(ECardsType.GRID)}}
                                 >
                                     <div className={styles['icon-container']}>
                                         <GridIcon/>
@@ -185,7 +185,7 @@ export const AnalysisSpace: React.FC<IAnalysisSpaceProps> = (props) => {
                                     <div className={styles['text']}>Grid</div>
                                 </button>
                                 <button className={`${styles['grid-button']}`}
-                                    onClick={(e: any) => {setCardsType(ECardsType.LIST)}}
+                                    onClick={() => {setCardsType(ECardsType.LIST)}}
                                 >
                                     <div className={styles['icon-container']}>
                                         <ListIcon/>

@@ -1,22 +1,22 @@
 import { discoverGraphsConstants } from './constants.action';
 import { EControlType, EMultiLevelFilterMode } from '../reducers/discoverGraphs.reducer';
 import { GraphComponent } from 'yfiles';
-import ModeOnGraph from '../../components/discover-page-components/graphs/modeOnGraph';
-import ModeOffGraph from '../../components/discover-page-components/graphs/modeOffGraph';
-import SchemeGraph from '../../components/discover-page-components/graphs/schemesGraph';
-import RenderingTypesManager from '../../components/discover-page-components-new/graphs/rendering-types-manager/rendering-types-manager';
-import { ELayoutTypes, IGraphEntityInfo } from '../../components/discover-page-components/graphs/parentGraph';
+import ModeOnGraph from '../../components/pages/discoverPage/graphs/modeOnGraph';
+import ModeOffGraph from '../../components/pages/discoverPage/graphs/modeOffGraph';
+import SchemeGraph from '../../components/pages/discoverPage/graphs/schemesGraph';
+// import RenderingTypesManager from '../../components/pages/discoverPage/graphs';
+// import { ELayoutTypes, IGraphEntityInfo } from '../../components/discover-page-components/graphs/parentGraph';
 export const discoverGraphsActions = {
     // Graph
     updateGraphComponent,
-    updateRenderingTypesManager,
+    // updateRenderingTypesManager,
     updateModeOnGraph,
     updateModeOffGraph,
     updateSchemeGraph,
     //
-    updateGraphNodesInfoByEntities,
+    // updateGraphNodesInfoByEntities,
     //
-    updateLayoutType,
+    // updateLayoutType,
     // Elements visibility
     updateIsControlPanelVisible,
     updateControlType,
@@ -60,11 +60,11 @@ function updateModeOnGraph (mode_on_graph: ModeOnGraph | undefined) {
     }
 };
 
-function updateRenderingTypesManager (rendering_types_manager: RenderingTypesManager | undefined) {
-    return async(dispatch: Function) => {
-        dispatch({type: discoverGraphsConstants.UPDATE_RENDERING_TYPES_MANAGER, rendering_types_manager});
-    }
-}
+// function updateRenderingTypesManager (rendering_types_manager: RenderingTypesManager | undefined) {
+//     return async(dispatch: Function) => {
+//         dispatch({type: discoverGraphsConstants.UPDATE_RENDERING_TYPES_MANAGER, rendering_types_manager});
+//     }
+// }
 
 function updateModeOffGraph (mode_off_graph: ModeOffGraph | undefined) {
     return async(dispatch: Function) => {
@@ -80,19 +80,19 @@ function updateSchemeGraph (scheme_graph: SchemeGraph | undefined) {
 
 //
 
-function updateGraphNodesInfoByEntities (graph_nodes_info_by_entities: Map<string, IGraphEntityInfo>) {
-    return async(dispatch: Function) => {
-        dispatch({type: discoverGraphsConstants.UPDATE_GRAPH_NODES_INFO_BY_ENTITIES, graph_nodes_info_by_entities});
-    }
-};
+// function updateGraphNodesInfoByEntities (graph_nodes_info_by_entities: Map<string, IGraphEntityInfo>) {
+//     return async(dispatch: Function) => {
+//         dispatch({type: discoverGraphsConstants.UPDATE_GRAPH_NODES_INFO_BY_ENTITIES, graph_nodes_info_by_entities});
+//     }
+// };
 
 //
 
-function updateLayoutType (layoutType: ELayoutTypes) {
-    return async(dispatch: Function) => {
-        dispatch({type: discoverGraphsConstants.UPDATE_LAYOUT_TYPE, layoutType});
-    }
-};
+// function updateLayoutType (layoutType: ELayoutTypes) {
+//     return async(dispatch: Function) => {
+//         dispatch({type: discoverGraphsConstants.UPDATE_LAYOUT_TYPE, layoutType});
+//     }
+// };
 
 // Elements visibility
 

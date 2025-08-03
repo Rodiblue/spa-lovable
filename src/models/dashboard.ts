@@ -14,7 +14,7 @@ export class Dashboard implements IDashboard, IJSonSerializable<Dashboard> {
     workspaceId: string;
     functionId: string;
 
-    constructor(id?: string, name?: string, description?: string, workspaceId?: string, functionId?: string) {
+    constructor(id?: string, name?: string, workspaceId?: string, functionId?: string) {
         this.id = id ?? uuidv4();
         this.name = name ?? '';
         this.workspaceId = workspaceId ?? '';

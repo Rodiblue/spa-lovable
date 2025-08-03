@@ -128,7 +128,7 @@ function setDataGraphInstance(graphInstance: IDataGraphInstance): Function {
  * @param {boolean} showMessage Whether to show alert/message
  * @returns {Function} Async action function
  */
-function graphFunctionRunSuccessful(workspaceId: string, showMessage: boolean = false): Function {
+function graphFunctionRunSuccessful(): Function {
     return (dispatch: Function) => {
         let result =  uuidv4();
         dispatch(graphFunctionRunSuccessfulResult(result.toString()));
