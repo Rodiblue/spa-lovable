@@ -1,18 +1,18 @@
 import { discoverGraphsConstants } from './constants.action';
 import { EControlType, EMultiLevelFilterMode } from '../reducers/discoverGraphs.reducer';
 import { GraphComponent } from 'yfiles';
-import ModeOnGraph from '../../components/pages/discoverPage/graphs/modeOnGraph';
-import ModeOffGraph from '../../components/pages/discoverPage/graphs/modeOffGraph';
-import SchemeGraph from '../../components/pages/discoverPage/graphs/schemesGraph';
+// import ModeOnGraph from '../../components/pages/discoverPage/graphs/modeOnGraph';
+// import ModeOffGraph from '../../components/pages/discoverPage/graphs/modeOffGraph';
+// import SchemeGraph from '../../components/pages/discoverPage/graphs/schemesGraph';
 // import RenderingTypesManager from '../../components/pages/discoverPage/graphs';
 // import { ELayoutTypes, IGraphEntityInfo } from '../../components/discover-page-components/graphs/parentGraph';
 export const discoverGraphsActions = {
     // Graph
     updateGraphComponent,
     // updateRenderingTypesManager,
-    updateModeOnGraph,
-    updateModeOffGraph,
-    updateSchemeGraph,
+    // updateModeOnGraph,
+    // updateModeOffGraph,
+    // updateSchemeGraph,
     //
     // updateGraphNodesInfoByEntities,
     //
@@ -54,11 +54,11 @@ function updateGraphComponent (graphComponent: GraphComponent) {
     }
 };
 
-function updateModeOnGraph (mode_on_graph: ModeOnGraph | undefined) {
-    return async(dispatch: Function) => {
-        dispatch({type: discoverGraphsConstants.UPDATE_MODE_ON_GRAPH, mode_on_graph});
-    }
-};
+// function updateModeOnGraph (mode_on_graph: ModeOnGraph | undefined) {
+//     return async(dispatch: Function) => {
+//         dispatch({type: discoverGraphsConstants.UPDATE_MODE_ON_GRAPH, mode_on_graph});
+//     }
+// };
 
 // function updateRenderingTypesManager (rendering_types_manager: RenderingTypesManager | undefined) {
 //     return async(dispatch: Function) => {
@@ -66,17 +66,17 @@ function updateModeOnGraph (mode_on_graph: ModeOnGraph | undefined) {
 //     }
 // }
 
-function updateModeOffGraph (mode_off_graph: ModeOffGraph | undefined) {
-    return async(dispatch: Function) => {
-        dispatch({type: discoverGraphsConstants.UPDATE_MODE_OFF_GRAPH, mode_off_graph});
-    }
-};
+// function updateModeOffGraph (mode_off_graph: ModeOffGraph | undefined) {
+//     return async(dispatch: Function) => {
+//         dispatch({type: discoverGraphsConstants.UPDATE_MODE_OFF_GRAPH, mode_off_graph});
+//     }
+// };
 
-function updateSchemeGraph (scheme_graph: SchemeGraph | undefined) {
-    return async(dispatch: Function) => {
-        dispatch({type: discoverGraphsConstants.UPDATE_SCHEME_GRAPH, scheme_graph});
-    }
-};
+// function updateSchemeGraph (scheme_graph: SchemeGraph | undefined) {
+//     return async(dispatch: Function) => {
+//         dispatch({type: discoverGraphsConstants.UPDATE_SCHEME_GRAPH, scheme_graph});
+//     }
+// };
 
 //
 

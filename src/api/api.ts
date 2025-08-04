@@ -95,7 +95,7 @@ let API: any = {
     },
 
     // TOKEN UPDATE
-    handleTokenUpdate: (token: string) => { },
+    handleTokenUpdate: () => { },
 
     registerTokenUpdateHandler: (handler: Function) => {
         API.handleTokenUpdate = handler;
