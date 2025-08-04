@@ -1,5 +1,5 @@
 /* eslint-disable no-underscore-dangle */
-import axios, { AxiosRequestConfig } from 'axios';
+import axios, { InternalAxiosRequestConfig } from 'axios';
 import { AuthModule } from '../auth';
 import { extendApi } from './extensions/';
 
@@ -16,7 +16,7 @@ const source = CancelToken.source();
 // This gets added after successful login and fetches token
 // on each request (but mostly responding from MSAL cache), thus keeping
 // token up-to-date via refresh token
-const requestInterceptor = async (config: AxiosRequestConfig) => {
+const requestInterceptor = async (config: InternalAxiosRequestConfig<any>): Promise<InternalAxiosRequestConfig<any>> => {
 
     await API.getAccessToken();
 
