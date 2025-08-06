@@ -7,7 +7,6 @@ import LogoDarkIcon from './../../../../assets/MYNR-01 2.svg?react';
 import OperationalWorkflowIcon from './../../../../assets/sideMenu/brainIcon-20.svg?react';
 import ArrowIcon from './../../../../assets/sideMenu/Arrow_right-20.svg?react';
 import SphereIcon from './../../../../assets/sideMenu/Stack-20.svg?react';
-// import AnalysisIcon from './../../../../assets/sideMenu/GitMerge-20.svg';
 import WorkplaceIcon from './../../../../assets/sideMenu/CirclesFour-20.svg?react';
 import SteeringCockpitIcon from './../../../../assets/sideMenu/ChartLine-20.svg?react';
 import DecisionPoolIcon from './../../../../assets/sideMenu/BoxArrowDown-20.svg?react';
@@ -18,10 +17,8 @@ import { IProject, IUser, IWorkspace } from '../../../../models';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
 import { ThemeContext } from '../../../../providers/ThemeProvider';
-import { useLocalStorage } from '../../../../hooks/useLocalStorage';
 
-interface ISideMenuProps {
-}
+interface ISideMenuProps {}
 
 export enum EPopupContentType {
     SPHERE_SPACE,
@@ -37,6 +34,25 @@ export enum EPageContentType {
     EMPTY_SPACE
 }
 
+enum EButtonType {
+    WORKPLACE_PAGE = 'workplace',
+    STEERING_COCKPIT_PAGE = 'steering-cockpit',
+    DECISION_POOL_PAGE = 'decision-pool',
+    WORKFLOW_PROCESS_PAGE = 'workflow-process',
+    EMPTY_SPACE = 'empty-space',
+    SPHERE_SPACE = 'sphere',
+    ACCOUNT_SETTINGS = 'account-settings',
+    NONE = 'none'
+}
+
+type NavButtonProps = {
+    selected?: boolean;
+    onClick: React.MouseEventHandler<HTMLButtonElement>;
+    icon: React.ReactNode;
+    text: string;
+    arrow?: boolean;
+};
+
 export const SideMenu: React.FC<ISideMenuProps> = () => {
     const [theme] = React.useContext(ThemeContext);
     const navigate = useNavigate();
@@ -49,9 +65,6 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
     const [isDataPopupOpened, setIsDataPopupOpened] = React.useState<boolean>(true);
     const [popupContentType, setPopupContentType] = React.useState<EPopupContentType>(EPopupContentType.SPHERE_SPACE);
     const [pageContentType, setPageContentType] = React.useState<EPageContentType>(EPageContentType.EMPTY_SPACE);
-    //
-    const [usersSettings] = useLocalStorage("users-settings", '[]');
-    // const [userSettings, setUserSettings] = React.useState<any>(null);
 
     // Method to toggle side menu
     const handleSideMenuContentClick = () => {
@@ -65,52 +78,78 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
     };
 
     // Method for button click (stops propagation and toggles data popup)
-    const handleButtonClick = (type: string) => (e: any) => {
+    const handleButtonClick = (type: EButtonType) => (e: any) => {
         e.stopPropagation();
-        if (type === 'sphere') {
-            let newIsDataPopupOpened: boolean = true;
-            if (isDataPopupOpened && popupContentType === EPopupContentType.SPHERE_SPACE) {
-                if (selectedProject !== undefined) {
+        switch (type) {
+            case EButtonType.SPHERE_SPACE: {
+                let newIsDataPopupOpened = true;
+                if (isDataPopupOpened && popupContentType === EPopupContentType.SPHERE_SPACE && selectedProject) {
                     newIsDataPopupOpened = false;
                 }
+                setIsDataPopupOpened(newIsDataPopupOpened);
+                setPopupContentType(EPopupContentType.SPHERE_SPACE);
+                break;
             }
-            setIsDataPopupOpened(newIsDataPopupOpened);
-            setPopupContentType(EPopupContentType.SPHERE_SPACE);
-        } 
-        else if (type === 'workplace') {
-            setPageContentType(EPageContentType.WORKPLACE_PAGE);
-            navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
-        }else if (type === 'workflow-process') {
-            setPageContentType(EPageContentType.WORKFLOW_PROCESS_PAGE);
-            navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workflow-process`);
-        } else if (type === 'steering-cockpit') {
-            setPageContentType(EPageContentType.STEERING_COCKPIT_PAGE);
-            navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/steering-cockpit`);
-        } else if (type === 'decision-pool') {
-            setPageContentType(EPageContentType.DECISION_POOL_PAGE);
-            // navigate('/decisionpool');
-        } else if (type === 'account-settings') {
-            let newIsDataPopupOpened: boolean = true;
-            if (isDataPopupOpened && popupContentType === EPopupContentType.ACCOUNT_SETTINGS) {
-                if (selectedProject !== undefined) {
+            case EButtonType.WORKPLACE_PAGE:
+                setPageContentType(EPageContentType.WORKPLACE_PAGE);
+                navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
+                break;
+            case EButtonType.WORKFLOW_PROCESS_PAGE:
+                setPageContentType(EPageContentType.WORKFLOW_PROCESS_PAGE);
+                navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workflow-process`);
+                break;
+            case EButtonType.STEERING_COCKPIT_PAGE:
+                setPageContentType(EPageContentType.STEERING_COCKPIT_PAGE);
+                navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/steering-cockpit`);
+                break;
+            case EButtonType.DECISION_POOL_PAGE:
+                setPageContentType(EPageContentType.DECISION_POOL_PAGE);
+                // navigate('/decisionpool');
+                break;
+            case EButtonType.ACCOUNT_SETTINGS: {
+                let newIsDataPopupOpened = true;
+                if (isDataPopupOpened && popupContentType === EPopupContentType.ACCOUNT_SETTINGS && selectedProject) {
                     newIsDataPopupOpened = false;
                 }
+                setIsDataPopupOpened(newIsDataPopupOpened);
+                setPopupContentType(EPopupContentType.ACCOUNT_SETTINGS);
+                break;
             }
-            setIsDataPopupOpened(newIsDataPopupOpened);
-            setPopupContentType(EPopupContentType.ACCOUNT_SETTINGS);
+            default:
+                break;
         }
     };
-    
-    React.useEffect(() => {
-        const parse_users_settings: any = JSON.parse(usersSettings);
-        if (parse_users_settings.length !== 0) {
-            parse_users_settings.forEach((user_one: any) => {
-                if (user_one.id === user.id) {
-                    // setUserSettings(user_one);
-                }
-            });
-        }
-    }, []);
+
+    const NavButton: React.FC<NavButtonProps> = ({ selected, onClick, icon, text, arrow }) => (
+        <div className={styles['button-container']}>
+            <button
+                className={`${styles['navigate-button']}${selected ? ` ${styles['selected']}` : ''}`}
+                onClick={onClick}
+                type="button"
+            >
+                <div className={styles['icon-container']}>{icon}</div>
+                <div className={styles['text']}>{text}</div>
+                {arrow && <div className={styles['arrow-container']}><ArrowIcon /></div>}
+            </button>
+        </div>
+    );
+
+    const HeaderComponent: JSX.Element = React.useMemo(() => (
+        <div className={styles['header']}>
+            <div className={styles['logo-image-comtainer']}>
+                {theme === 'gray' ? <LogoGrayIcon /> : <LogoDarkIcon />}
+            </div>
+            <div className={styles['icon-container']}>
+                {/* <MynrButton
+                    onClick={handleButtonClick('sphere')}
+                    text='<'
+                    buttonSize='small'
+                    buttonColor='positive'
+                    buttonStyle='tertiary'
+                /> */}
+            </div>
+        </div>
+    ), [theme]);
 
     return (
         <div className={`${styles['side-menu']}${isSideMenuOpened ? ` ${styles['opened']}` : ''}`}
@@ -118,128 +157,68 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
             <div className={styles['content']}
                 onClick={handleSideMenuContentClick}
             >
-                <div className={styles['header']}>
-                    <div className={styles['logo-image-comtainer']}>
-                        {theme === 'gray' ?
-                            <LogoGrayIcon/>
-                            :
-                            <LogoDarkIcon/>
-                        }
-                    </div>
-                    <div className={styles['icon-container']}>
-                        {/* <MynrButton
-                            onClick={handleButtonClick('sphere')}
-                            text='<'
-                            buttonSize='small'
-                            buttonColor='positive'
-                            buttonStyle='tertiary'
-                        /> */}
-                    </div>
-                </div>
+                {HeaderComponent}
                 <div className={styles['section']}>
-                    <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${popupContentType === EPopupContentType.SPHERE_SPACE && isDataPopupOpened ? ` ${styles['selected-popup']}` : ''}`}
-                            onClick={handleButtonClick('sphere')}
-                        >
-                            <div className={styles['icon-container']}>
-                                <SphereIcon/>
-                            </div>
-                            <div className={styles['text']}>{selectedProject === undefined ? 'Spheres' : selectedProject.name}</div>
-                            <div className={styles['arrow-container']}><ArrowIcon/></div>
-                        </button>
-                    </div>
-                    {/* <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${popupContentType === EPopupContentType.ANALYSIS_SPACE ? ` ${styles['selected-popup']}` : ''}`}
-                            onClick={handleButtonClick('analysis')}
-                        >
-                            <div className={styles['icon-container']}>
-                                <AnalysisIcon/>
-                            </div>
-                            <div className={styles['text']}>Analysis 1</div>
-                            <div className={styles['arrow-container']}><ArrowIcon/></div>
-                        </button>
-                    </div> */}
+                    <NavButton
+                        selected={popupContentType === EPopupContentType.SPHERE_SPACE && isDataPopupOpened}
+                        onClick={handleButtonClick(EButtonType.SPHERE_SPACE)}
+                        icon={<SphereIcon />}
+                        text={selectedProject ? selectedProject.name : 'Spheres'}
+                        arrow
+                    />
                 </div>
                 <div className={styles['section']}>
                     <div className={styles['title']}>Navigation</div>
-                    <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${pageContentType === EPageContentType.WORKPLACE_PAGE ? ` ${styles['selected-page']}` : ''}`}
-                            onClick={handleButtonClick('workplace')}
-                        >
-                            <div className={styles['icon-container']}>
-                                <WorkplaceIcon/>
-                            </div>
-                            <div className={styles['text']}>Workplace</div>
-                        </button>
-                    </div>
-                    <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${pageContentType === EPageContentType.STEERING_COCKPIT_PAGE ? ` ${styles['selected-page']}` : ''}`}
-                            onClick={handleButtonClick('steering-cockpit')}
-                        >
-                            <div className={styles['icon-container']}>
-                                <SteeringCockpitIcon/>
-                            </div>
-                            <div className={styles['text']}>Steering Cockpit</div>
-                        </button>
-                    </div>
-                    <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${pageContentType === EPageContentType.DECISION_POOL_PAGE ? ` ${styles['selected-page']}` : ''}`}
-                            onClick={handleButtonClick('decision-pool')}
-                        >
-                            <div className={styles['icon-container']}>
-                                <DecisionPoolIcon/>
-                            </div>
-                            <div className={styles['text']}>Decision Pool</div>
-                        </button>
-                    </div>
+                    <NavButton
+                        selected={pageContentType === EPageContentType.WORKPLACE_PAGE}
+                        onClick={handleButtonClick(EButtonType.WORKPLACE_PAGE)}
+                        icon={<WorkplaceIcon />}
+                        text="Workplace"
+                    />
+                    <NavButton
+                        selected={pageContentType === EPageContentType.STEERING_COCKPIT_PAGE}
+                        onClick={handleButtonClick(EButtonType.STEERING_COCKPIT_PAGE)}
+                        icon={<SteeringCockpitIcon />}
+                        text="Steering Cockpit"
+                    />
+                    <NavButton
+                        selected={pageContentType === EPageContentType.DECISION_POOL_PAGE}
+                        onClick={handleButtonClick(EButtonType.DECISION_POOL_PAGE)}
+                        icon={<DecisionPoolIcon />}
+                        text="Decision Pool"
+                    />
                 </div>
                 <div className={styles['section']}>
                     <div className={styles['title']}>{selectedWorkspace !== undefined ? selectedWorkspace.name : 'Operational Workflow'}</div>
-                    <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${pageContentType === EPageContentType.WORKFLOW_PROCESS_PAGE ? ` ${styles['selected-page']}` : ''}`}
-                            onClick={handleButtonClick('workflow-process')}
-                        >
-                            <div className={styles['icon-container']}>
-                                <OperationalWorkflowIcon/>
-                            </div>
-                            <div className={styles['text']}>Workflow process</div>
-                        </button>
-                    </div>
+                    <NavButton
+                        selected={pageContentType === EPageContentType.WORKFLOW_PROCESS_PAGE}
+                        onClick={handleButtonClick(EButtonType.WORKFLOW_PROCESS_PAGE)}
+                        icon={<OperationalWorkflowIcon />}
+                        text="Workflow process"
+                    />
                 </div>
                 <div className={styles['empty-space']}></div>
                 <div className={styles['section']}>
                     <div className={styles['title']}>Core</div>
-                    <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${false ? ` ${styles['selected-popup']}` : ''}`}>
-                            <div className={styles['icon-container']}>
-                                <DataModelIcon/>
-                            </div>
-                            <div className={styles['text']}>Data model</div>
-                        </button>
-                    </div>
-                    <div className={styles['button-container']}>
-                        <button className={`${styles['navigate-button']}${false ? ` ${styles['selected-popup']}` : ''}`}>
-                            <div className={styles['icon-container']}>
-                                <ConnectIcon/>
-                            </div>
-                            <div className={styles['text']}>Connect</div>
-                        </button>
-                    </div>
+                    <NavButton
+                        selected={false}
+                        onClick={() => {}}
+                        icon={<DataModelIcon />}
+                        text="Data model"
+                    />
+                    <NavButton
+                        selected={false}
+                        onClick={() => {}}
+                        icon={<ConnectIcon />}
+                        text="Connect"
+                    />
                 </div>
                 <div className={`${styles['account-settings-section']}${popupContentType === EPopupContentType.ACCOUNT_SETTINGS ? ` ${styles['selected-popup']}` : ''}`}>
                     <div className={styles['user-container']}
-                        onClick={handleButtonClick('account-settings')}
+                        onClick={handleButtonClick(EButtonType.ACCOUNT_SETTINGS)}
                     >
                         <div className={styles['user-icon']}>
                             <UserIcon/>
-                            {/* {userSettings !== null ?
-                                <img
-                                    style={{objectFit: userSettings.object_fit_type, left: `${userSettings.left}px`, top: `${userSettings.top}px`}}
-                                    src={userSettings.url} width={userSettings.size} height={userSettings.size}
-                                ></img>
-                                :
-                                <></>
-                            } */}
                         </div>
                         <div className={styles['user-name']}>{user.firstname + ' ' + user.lastname}</div>
                     </div>

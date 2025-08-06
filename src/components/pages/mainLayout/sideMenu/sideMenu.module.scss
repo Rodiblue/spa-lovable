@@ -110,7 +110,7 @@
                 .navigate-button:hover {
                     background-color: var(--Gray-100);
                 }
-                .selected-page, .selected-page:hover {
+                .selected, .selected:hover {
                     background-color: var(--Primary-100);
                     .icon-container {
                         svg > path {
@@ -126,7 +126,7 @@
                         }
                     }
                 }
-                .selected-page::before {
+                .selected::before {
                     content: '';
                     position: absolute;
                     top: 7px;
@@ -137,7 +137,7 @@
                     background-color: var(--Primary-600);
                     box-sizing: border-box;
                 }
-                .selected-popup, .selected-popup:hover {
+                .selected, .selected:hover {
                     background-color: var(--Secondary-100);
                     .icon-container {
                         svg > path {
@@ -156,7 +156,7 @@
                         }
                     }
                 }
-                .selected-popup::before {
+                .selected::before {
                     content: '';
                     position: absolute;
                     top: 7px;
@@ -227,7 +227,7 @@
         .account-settings-section:hover {
             background-color: var(--Gray-100);
         }
-        .selected-popup, .selected-popup:hover {
+        .selected, .selected:hover {
             background-color: var(--Secondary-100);
             .user-container {
                 .user-icon {
