@@ -134,22 +134,9 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
         </div>
     );
 
-    const HeaderComponent: JSX.Element = React.useMemo(() => (
-        <div className={styles['header']}>
-            <div className={styles['logo-image-comtainer']}>
-                {theme === 'gray' ? <LogoGrayIcon /> : <LogoDarkIcon />}
-            </div>
-            <div className={styles['icon-container']}>
-                {/* <MynrButton
-                    onClick={handleButtonClick('sphere')}
-                    text='<'
-                    buttonSize='small'
-                    buttonColor='positive'
-                    buttonStyle='tertiary'
-                /> */}
-            </div>
-        </div>
-    ), [theme]);
+    const HeaderImgComponent: JSX.Element = React.useMemo(() => {
+        return theme === 'gray' ? <LogoGrayIcon /> : <LogoDarkIcon />;
+    }, [theme]);
 
     return (
         <div className={`${styles['side-menu']}${isSideMenuOpened ? ` ${styles['opened']}` : ''}`}
@@ -157,7 +144,20 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
             <div className={styles['content']}
                 onClick={handleSideMenuContentClick}
             >
-                {HeaderComponent}
+                <div className={styles['header']}>
+                    <div className={styles['logo-image-comtainer']}>
+                        {HeaderImgComponent}
+                    </div>
+                    <div className={styles['icon-container']}>
+                        {/* <MynrButton
+                            onClick={handleButtonClick('sphere')}
+                            text='<'
+                            buttonSize='small'
+                            buttonColor='positive'
+                            buttonStyle='tertiary'
+                        /> */}
+                    </div>
+                </div>
                 <div className={styles['section']}>
                     <NavButton
                         selected={popupContentType === EPopupContentType.SPHERE_SPACE && isDataPopupOpened}
