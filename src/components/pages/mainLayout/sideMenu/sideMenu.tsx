@@ -25,7 +25,6 @@ interface ISideMenuProps {
 
 export enum EPopupContentType {
     SPHERE_SPACE,
-    ANALYSIS_SPACE,
     ACCOUNT_SETTINGS,
     NONE
 }
@@ -78,16 +77,6 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
             setIsDataPopupOpened(newIsDataPopupOpened);
             setPopupContentType(EPopupContentType.SPHERE_SPACE);
         } 
-        // else if (type === 'analysis') {
-        //     let newIsDataPopupOpened: boolean = true;
-        //     let newPopupContentType: EPopupContentType = EPopupContentType.ANALYSIS_SPACE;
-        //     if (isDataPopupOpened && popupContentType === EPopupContentType.ANALYSIS_SPACE) {
-        //         newIsDataPopupOpened = false;
-        //         newPopupContentType = EPopupContentType.NONE;
-        //     }
-        //     setIsDataPopupOpened(newIsDataPopupOpened);
-        //     setPopupContentType(newPopupContentType);
-        // } 
         else if (type === 'workplace') {
             setPageContentType(EPageContentType.WORKPLACE_PAGE);
             navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
