@@ -1,6 +1,7 @@
 import { API, ApiResult, handleResponse } from '../api/';
 import ICsFunctionCall from './../models/csFunctionCall';
 import ICsFunctionParameter, { CsFunctionParameter } from '../models/csFunctionParameter';
+import { getErrorMessage } from './serviceMethods';
 
 export const csFunctionService = {
     getCsFunctionList,
@@ -29,8 +30,8 @@ async function getCsFunctionList(workspaceId: string): Promise<ApiResult> {
         console.log(response);
         const result = handleResponse(response);
         return result;
-    } catch (error) {
-        return new ApiResult(false, null, error.message);
+    } catch (error: unknown) {
+        return new ApiResult(false, null, getErrorMessage(error));
     }
 }
 

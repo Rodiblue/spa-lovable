@@ -1,5 +1,5 @@
 import { API, ApiResult, handleResponse } from '../api/';
-import { IDecisionPoolObject } from '../redux/reducers/decisionPool.reducer';
+import { getErrorMessage } from './serviceMethods';
 
 export const decisionPoolService = {
     getDecisionPoolData,
@@ -18,7 +18,7 @@ export const decisionPoolService = {
         const result = handleResponse(response);
         return result;
     } catch (error) {
-        return new ApiResult(false, null, error.message);
+        return new ApiResult(false, null, getErrorMessage(error));
     }
 }
 
@@ -28,13 +28,13 @@ export const decisionPoolService = {
  * @param {any} decisionPoolDataObject GUID of User
  * @returns {Promise<ApiResult>} Result of request as ApiResult
  */
- async function addDecisionPoolDataObject (decisionPoolDataObject: IDecisionPoolObject): Promise<ApiResult> {
+ async function addDecisionPoolDataObject (): Promise<ApiResult> {
     try {
         const response = await API.createDecisionPoolDataObject();
         const result = handleResponse(response);
         return result;
-    } catch (error) {
-        return new ApiResult(false, null, error.message);
+    } catch (error: unknown) {
+        return new ApiResult(false, null, getErrorMessage(error));
     }
 }
 
@@ -44,12 +44,12 @@ export const decisionPoolService = {
  * @param {any} decisionPoolDataObject GUID of User
  * @returns {Promise<ApiResult>} Result of request as ApiResult
  */
- async function deleteDecisionPoolDataObject (decisionPoolDataObject: IDecisionPoolObject): Promise<ApiResult> {
+ async function deleteDecisionPoolDataObject (): Promise<ApiResult> {
     try {
         const response = await API.deleteDecisionPoolDataObject();
         const result = handleResponse(response);
         return result;
     } catch (error) {
-        return new ApiResult(false, null, error.message);
+        return new ApiResult(false, null, getErrorMessage(error));
     }
 }

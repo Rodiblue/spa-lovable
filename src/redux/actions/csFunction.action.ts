@@ -581,7 +581,7 @@ function clearFunctionData(): Function {
 
 
 function updateAiFuncParamAndCallFunc(param_id: string, value: any, 
-    userId: string, functionId: string, functionCategory: number, functionDict: ICsFunction, showMessage: boolean, refreshDependent: boolean,
+    userId: string, functionId: string, functionCategory: number, showMessage: boolean, refreshDependent: boolean,
     workspaceId: string, parameters: ICsFunctionParameter[],
     functionScript: string
 ): Function {
