@@ -9,8 +9,14 @@ interface IWorkflowProcessProps {
 export const WorkflowProcessPage: React.FC<IWorkflowProcessProps> = () => {
     return (
         <div className={styles['workflow-process-page']}>
-            <ChartSection/>
-            <ResultSection/>
+            {true ?
+                <>
+                    <ChartSection/>
+                    <ResultSection/>
+                </>
+                :
+                <div>Error</div>
+            }
         </div>
     );
 };
