@@ -40,7 +40,7 @@ function messageReceived(message: ISocketMessage) {
                 dispatch(socketEventFunctionError(message));
                 break;
             case 'EVENT_DATASOURCE_UPDATE':
-                dispatch(socketEventDatasourceUpdate(message));
+                dispatch(socketEventDatasourceUpdate());
                 break;
             case 'EVENT_DATASOURCE_UPDATE_ERROR':
                 dispatch(socketEventDatasourceUpdateError(message));
@@ -77,7 +77,7 @@ function socketEventFunctionSuccess(message: ISocketMessage) {
         dispatch(alertActions.success(_t(message.i18nKey)));
         console.log('message.i18nKey', message.i18nKey);
         // dispatch additional function actions....
-        dispatch(dataGraphActions.graphFunctionRunSuccessful(message.workspaceId, false));
+        dispatch(dataGraphActions.graphFunctionRunSuccessful());
         dispatch(userdatabaseActions.getUserdatabaseForWorkspace(message.workspaceId));
         dispatch({type: websocketConstants.UPDATE_SOKET, });
     };
@@ -131,7 +131,7 @@ function socketEventDBCreated(message: ISocketMessage) {
         const workspace: any = state.appData.selectedWorkspace ?? null;
 
         if (project && workspace && workspace.id === message.workspaceId) {
-            await dispatch(workspaceActions.refreshSelectedWorkspace(message.userId, project, workspace));
+            await dispatch(workspaceActions.refreshSelectedWorkspace(message.userId, workspace));
         }
     };
 }
@@ -150,7 +150,7 @@ function socketEventDBCreateError(message: ISocketMessage) {
         const workspace: any = state.appData.selectedWorkspace ?? null;
 
         if (project && workspace && workspace.id === message.workspaceId) {
-            await dispatch(workspaceActions.refreshSelectedWorkspace(message.userId, project, workspace));
+            await dispatch(workspaceActions.refreshSelectedWorkspace(message.userId, workspace));
         }
     };
 }
@@ -159,7 +159,7 @@ function socketEventDBCreateError(message: ISocketMessage) {
 
 // #region file status update events
 
-function socketEventDatasourceUpdate(message: ISocketMessage) {
+function socketEventDatasourceUpdate() {
     return async (dispatch: Function) => {
         // Always refresh files of selectedProject, regardless of projectId in FileStatusUpdateEvent!
         // Change of selected project always means refresh of its file list.

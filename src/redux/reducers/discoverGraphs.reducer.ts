@@ -1,11 +1,11 @@
 import { GraphComponent, IEdge, INode } from "yfiles";
 import { discoverGraphsConstants } from './../actions/constants.action';
 import { IEntity, IRelation } from "../../models/modeller";
-import ModeOnGraph from '../../components/pages/discoverPage/graphs/modeOnGraph';
-import ModeOffGraph from '../../components/pages/discoverPage/graphs/modeOffGraph';
-import SchemeGraph from '../../components/pages/discoverPage/graphs/schemesGraph';
-import ParentGraph, { ELayoutTypes, IGraphEntityInfo } from "../../components/pages/discoverPage/graphs/parentGraph";
-import RenderingTypesManager from "../../components/pages/discoverPageNew/graphs/rendering-types-manager/rendering-types-manager";
+// import ModeOnGraph from '../../components/pages/discoverPage/graphs/modeOnGraph';
+// import ModeOffGraph from '../../components/pages/discoverPage/graphs/modeOffGraph';
+// import SchemeGraph from '../../components/pages/discoverPage/graphs/schemesGraph';
+// import ParentGraph, { ELayoutTypes, IGraphEntityInfo } from "../../components/pages/discoverPage/graphs/parentGraph";
+// import RenderingTypesManager from "../../components/pages/discoverPageNew/graphs/rendering-types-manager/rendering-types-manager";
 
 export enum EFilterTabType {
     SCHEME = 'scheme',
@@ -25,18 +25,18 @@ export enum EControlType {
 interface IDiscoverGraphsState {
     // Graph
     graphComponent: GraphComponent | undefined; 
-    rendering_types_manager: RenderingTypesManager | undefined;
-    selected_graph: {data: ParentGraph | undefined};
-    mode_on_graph: ModeOnGraph | undefined;
-    mode_off_graph: ModeOffGraph | undefined;
-    scheme_graph: SchemeGraph | undefined;
+    // rendering_types_manager: RenderingTypesManager | undefined;
+    // selected_graph: {data: ParentGraph | undefined};
+    // mode_on_graph: ModeOnGraph | undefined;
+    // mode_off_graph: ModeOffGraph | undefined;
+    // scheme_graph: SchemeGraph | undefined;
     //
-    graph_nodes_info_by_entities: Map<string, IGraphEntityInfo>;
+    // graph_nodes_info_by_entities: Map<string, IGraphEntityInfo>;
     //
     selectedGraphItem: INode | IEdge | undefined;
     selectedModelItem: IEntity | IRelation | undefined;
     //
-    layoutType: ELayoutTypes;
+    // layoutType: ELayoutTypes;
     // Elements visibility
     is_control_panel_visible: boolean;
     control_type: EControlType;
@@ -68,18 +68,18 @@ interface IDiscoverGraphsState {
 const initialState: IDiscoverGraphsState = {
     // Graph
     graphComponent: undefined,
-    rendering_types_manager: undefined,
-    selected_graph: {data: undefined},
-    mode_on_graph: undefined,
-    mode_off_graph: undefined,
-    scheme_graph: undefined,
+    // rendering_types_manager: undefined,
+    // selected_graph: {data: undefined},
+    // mode_on_graph: undefined,
+    // mode_off_graph: undefined,
+    // scheme_graph: undefined,
     // 
-    graph_nodes_info_by_entities: new Map(),
+    // graph_nodes_info_by_entities: new Map(),
     //
     selectedGraphItem: undefined,
     selectedModelItem: undefined,
     //
-    layoutType: ELayoutTypes.HIERARCHICAL,
+    // layoutType: ELayoutTypes.HIERARCHICAL,
     // Elements visibility
     is_control_panel_visible: true,
     control_type: EControlType.SCHEME,
@@ -127,7 +127,7 @@ export function discoverGraphs(state = initialState, action: any) {
                 selectedGraphItem: undefined,
                 selectedModelItem: undefined,
                 //
-                layoutType: ELayoutTypes.HIERARCHICAL,
+                // layoutType: ELayoutTypes.HIERARCHICAL,
                 // Elements visibility
                 is_control_panel_visible: true,
                 control_type: EControlType.SCHEME,
@@ -163,7 +163,7 @@ export function discoverGraphs(state = initialState, action: any) {
                 selectedGraphItem: undefined,
                 selectedModelItem: undefined,
                 //
-                layoutType: ELayoutTypes.HIERARCHICAL,
+                // layoutType: ELayoutTypes.HIERARCHICAL,
                 // Elements visibility
                 is_control_panel_visible: true,
                 control_type: EControlType.SCHEME,

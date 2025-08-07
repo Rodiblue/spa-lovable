@@ -2,7 +2,6 @@ import React from 'react';
 import styles from './data-popup.module.scss';
 import { SphereSpace } from './components/sphereSpace/sphereSpace';
 import { EPageContentType, EPopupContentType } from '../../sideMenu';
-import { AnalysisSpace } from './components/workplaceSpace/analysisSpace';
 import { AccountSettingsPopup } from './components/accountSettingsPopup/accountSettingsPopup';
 import { IProject } from '../../../../../../models';
 import { useSelector } from 'react-redux';
@@ -42,10 +41,6 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
                     setIsDataPopupOpened={props.setIsDataPopupOpened}
                     setPopupContentType={props.setPopupContentType}
                     setPageContentType={props.setPageContentType}
-                />);
-            case EPopupContentType.ANALYSIS_SPACE:
-                return (<AnalysisSpace
-                    setIsDataPopupOpened={props.setIsDataPopupOpened}
                 />);
             case EPopupContentType.ACCOUNT_SETTINGS:
                 return (<AccountSettingsPopup/>);
