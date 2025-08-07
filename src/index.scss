@@ -19,6 +19,10 @@
   font-style: normal;
 }
 
+div {
+  box-sizing: border-box;
+}
+
 button {
   font-family: "Source Sans 3", sans-serif !important;
   font-optical-sizing: auto;
