@@ -1,4 +1,5 @@
 import { API, ApiResult, handleResponse } from '../api/';
+import { getErrorMessage } from './serviceMethods';
 
 export const metaModelService = {
     getPublicMetaModels,
@@ -20,7 +21,7 @@ async function getPublicMetaModels(): Promise<ApiResult> {
         const result = handleResponse(response);
         return result;
     } catch (error) {
-        return new ApiResult(false, null, error.message);
+        return new ApiResult(false, null, getErrorMessage(error));
     }
 }
 
@@ -35,7 +36,7 @@ async function getPrivateMetaModels(): Promise<ApiResult> {
         const result = handleResponse(response);
         return result;
     } catch (error) {
-        return new ApiResult(false, null, error.message);
+        return new ApiResult(false, null, getErrorMessage(error));
     }
 }
 

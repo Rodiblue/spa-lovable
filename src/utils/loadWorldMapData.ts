@@ -7,9 +7,9 @@ export async function loadWorldData(data: string): Promise<any> {
         };
 
         // Simulate the UMD wrapper
-        (function(root: any, factoryFn: (exports: any) => void) {
+        (function(factoryFn: (exports: any) => void) {
             factoryFn(exports);
-        })(window, factory);
+        })(factory);
 
         // Create a new function to extract the world data
         const script = new Function(data + `; return exports;`);

@@ -1,6 +1,6 @@
 let yFilesLicense: any;
 
-if (process.env.REACT_APP_ENVIRONMENT === 'lab' || process.env.REACT_APP_ENVIRONMENT === 'staging') {
+if (import.meta.env.REACT_APP_ENVIRONMENT === 'lab' || import.meta.env.REACT_APP_ENVIRONMENT === 'staging') {
     yFilesLicense = {
 
         company: 'MYNR Product Mining GmbH',

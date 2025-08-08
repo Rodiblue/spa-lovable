@@ -34,7 +34,7 @@ const locales = [
  * @returns {string} Formatted message
  */
 function getMessage(key: string, value?: string | string[]): string {
-    return formatMessage(key, value ?? '');
+    return formatMessage(key, value === undefined ? '': Array.isArray(value) ? value.join(' ') : value);
 }
 
 export { locales, locale, getMessage as _t, formatDate as _d, formatNumber as _n };

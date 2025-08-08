@@ -14,10 +14,9 @@ export const solutionActions = {
 
 /**
  * @param {boolean} showMessage Whether to show alert/message
- * @param {boolean} refreshDependent Whether to refresh dependent objects (like selectedProject)
  * @returns {Function} Async action func
  */
-function getSolutions(showMessage: boolean = true, refreshDependent: boolean = false): Function {
+function getSolutions(showMessage: boolean = true): Function {
     return async (dispatch: Function) => {
         dispatch(getSolutionsRequested());
 
@@ -74,7 +73,7 @@ function createWorkspaceFromSolution(userId: string, solutionId: string, project
         });
         name = `${name} ${wsFromTemplateCount + 1}`;
 
-        dispatch(createWorkspaceFromSolutionRequested(solutionId, projectId, name, description));
+        dispatch(createWorkspaceFromSolutionRequested(name, description));
         const response = await solutionService.createWorkspaceFromSolution(solutionId, projectId, name, description);
 
         if (!response.success) {
@@ -90,7 +89,7 @@ function createWorkspaceFromSolution(userId: string, solutionId: string, project
         }
     };
 
-    function createWorkspaceFromSolutionRequested(solutionId: string, projectId: string, name: string, description: string) {
+    function createWorkspaceFromSolutionRequested(name: string, description: string) {
         return { type: solutionConstants.CREATE_WORKSPACEFROMSOLUTION_REQUEST, userId, name, description };
     }
     function createWorkspaceFromSolutionFailed(errors: string | string[] | undefined) {

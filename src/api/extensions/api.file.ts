@@ -4,7 +4,7 @@ import axios from 'axios';
 const extendApi = (api: any) => {
 
 
-    api.uploadFile = async (projectId: string, file: File, fileName: string) => {
+    api.uploadFile = async (projectId: string, file: File) => {
         const data = new FormData();
         data.append('postedFile', file, file.name);
 

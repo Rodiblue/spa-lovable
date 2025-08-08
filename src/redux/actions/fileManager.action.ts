@@ -86,10 +86,10 @@ function uploadFileAsync(projectId: string, file: File, fileName: string) {
 }
 
 
-function getFileData(fileId: string, rowCount: number = 0, rowsToSkip: number = 0) {
+function getFileData(fileId: string) {
     return async (dispatch: Function) => {
         dispatch(getFileDataRequested(fileId));
-        const response = await fileManagerService.getFileDataAsync(fileId, rowCount, rowsToSkip);
+        const response = await fileManagerService.getFileDataAsync(fileId);
 
         if (!response.success) {
             dispatch(getFileDataFailed(response.errors));

@@ -28,7 +28,7 @@ export class Model implements IModel, IJSonSerializable<Model> {
     publicModelId: string;
     csModel: CSModel | undefined;
 
-    public static DEFAULT_NAME: string = 'model_' + getIsoDateString().replaceAll('-', '');
+    public static DEFAULT_NAME: string = 'model_' + getIsoDateString().split('-').join("");
 
     constructor() {
         this.id = uuidv4();

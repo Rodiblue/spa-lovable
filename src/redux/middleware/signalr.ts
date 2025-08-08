@@ -12,6 +12,7 @@ const createSocketMiddleware = () => {
 
     const middleware: Middleware<{}, RootState> = storeApi => next => async action => {
         // const state = storeApi.getState() // correctly typed as RootState
+        const actionResult: any = action;
 
         const signalR = wsConnection.getInstance();
 
@@ -25,12 +26,12 @@ const createSocketMiddleware = () => {
             updateLastFunctionCallMessage: csFunctionActions.updateLastFunctionCallMessage,
         }, storeApi.dispatch);
 
-        switch (action.type) {
+        switch (actionResult.type) {
 
             // USER_LOGIN_SUCCESS -> connect to websocket
             case 'USER_LOGIN_SUCCESS': {
 
-                console.log('signal-R signal start', action.socketConnected);
+                console.log('signal-R signal start', actionResult.socketConnected);
 
                 await signalR.start(actions.socketConnected);
 
