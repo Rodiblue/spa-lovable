@@ -66,13 +66,14 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
     return (
         <div className={`${styles['container']}${props.isDataPopupOpened ? ` ${styles['opened']}` : ''}`}>
             <div className={styles['data-popup-wrap']} onClick={handleWrapClick}/>
-            <div className={styles['data-popup']} onClick={handlePopupClick}
+            {/* <div className={styles['data-popup']} onClick={handlePopupClick}
                 style={{top: dataPopupTopValue}}
             >
                 <div className={styles['content']}>
-                    {getContentComponent()}
+                    
                 </div>
-            </div>
+            </div> */}
+            {getContentComponent()}
         </div>
     );
 };

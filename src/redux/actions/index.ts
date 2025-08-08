@@ -1,4 +1,5 @@
 export * from './user.action';
+export * from './workflowProcessPage.action';
 export * from './alert.action';
 export * from './constants.action';
 export * from './project.action';
