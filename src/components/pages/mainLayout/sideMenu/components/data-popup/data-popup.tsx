@@ -18,8 +18,6 @@ interface IDataPopupProps {
 export const DataPopup: React.FC<IDataPopupProps> = (props) => {
     // REDUX
     const selectedProject: IProject | undefined = useSelector((state: RootState) => state.appData.selectedProject);
-    // STATE
-    const [dataPopupTopValue, setDataPopupTopValue] = React.useState<string>('65px');
 
     // Method to handle click on data-popup-wrap (closes popup)
     const handleWrapClick = (e: any) => {
@@ -27,11 +25,6 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
         if (selectedProject !== undefined) {
             props.setIsDataPopupOpened(false);
         }
-    };
-
-    // Method to handle click on data-popup (does nothing, just stops propagation)
-    const handlePopupClick = (e: any) => {
-        e.stopPropagation();
     };
 
     const getContentComponent = (): JSX.Element => {
@@ -49,30 +42,9 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
         }
     };
 
-    React.useEffect(() => {
-        if (props.isDataPopupOpened) {
-            if (props.popupContentType === EPopupContentType.SPHERE_SPACE) {
-                setDataPopupTopValue('65px');
-            }
-            else if (props.popupContentType === EPopupContentType.ACCOUNT_SETTINGS) {
-                setDataPopupTopValue('calc(100% - 511px)');
-            }
-        }
-        else {
-            setDataPopupTopValue('-100%');
-        }
-    }, [props.isDataPopupOpened, props.popupContentType]);
-
     return (
         <div className={`${styles['container']}${props.isDataPopupOpened ? ` ${styles['opened']}` : ''}`}>
             <div className={styles['data-popup-wrap']} onClick={handleWrapClick}/>
-            {/* <div className={styles['data-popup']} onClick={handlePopupClick}
-                style={{top: dataPopupTopValue}}
-            >
-                <div className={styles['content']}>
-                    
-                </div>
-            </div> */}
             {getContentComponent()}
         </div>
     );

@@ -246,10 +246,10 @@
     content: '';
     position: absolute;
     top: 0px;
-    right: 0.1px;
-    transition: right 0.5s;
+    right: 0px;
     width: 0.5px;
     height: 100%;
+    z-index: 990;
     background-color: var(--Gray-200);
 }
 .opened {

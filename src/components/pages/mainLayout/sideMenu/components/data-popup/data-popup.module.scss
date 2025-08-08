@@ -5,7 +5,7 @@
     height: 100vh;
     top: 0px;
     left: 100%;
-    transition: width 0s 0.7s;
+    overflow: hidden;
     .data-popup-wrap {
         width: 100%;
         height: 100vh;
@@ -14,7 +14,6 @@
         left: 0px;
         background-color: #7373731A;
         opacity: 0;
-        transition: opacity 0.7s;
     }
     .data-popup {
         position: absolute;
@@ -44,7 +43,6 @@
 }
 .container.opened {
     width: calc(100vw - 100%);
-    transition: width 0s 0s;
     .data-popup-wrap {
         opacity: 1;
     }
