@@ -42,7 +42,7 @@ function selectWorkspace(project: IProject, workspace: IWorkspace): any {
 
 
 
-function refreshSelectedWorkspace(userId: string, selectedProject: IProject, selectedWorkspace: IWorkspace): Function {
+function refreshSelectedWorkspace(userId: string, selectedWorkspace: IWorkspace): Function {
     return async (dispatch: Function) => {
         //
         dispatch(getWorkspaceRequested(selectedWorkspace.id));

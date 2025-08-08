@@ -1,4 +1,5 @@
 import { API, ApiResult, handleResponse } from '../api/';
+import { getErrorMessage } from './serviceMethods';
 
 export const dashboardService = {
     getDashboardList,
@@ -18,7 +19,7 @@ async function getDashboardList(workspaceId: string): Promise<ApiResult> {
         const result = handleResponse(response);
         return result;
     } catch (error) {
-        return new ApiResult(false, null, error.message);
+        return new ApiResult(false, null, getErrorMessage(error));
     }
 }
 

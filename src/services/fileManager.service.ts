@@ -29,7 +29,7 @@ async function uploadFileAsync(projectId: string, file: File, fileName: string):
  * @param {number} rowsToSkip number of rows to skip
  * @returns {Promise<ApiResult>} Result of request as ApiResult
  */
-async function getFileDataAsync(fileId: string, rowCount: number = 5, rowsToSkip: number = 0) {
+async function getFileDataAsync(fileId: string) {
     const response = await API.getFileData(fileId);
     const result = handleResponse(response);
     return result;

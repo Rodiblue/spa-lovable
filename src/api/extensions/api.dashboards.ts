@@ -2,15 +2,16 @@ import axios from 'axios';
 
 const extendApi = (api: any) => {
 
-    api.getDashboardList = async (workspaceId: string, functionId: string) => {
+    api.getDashboardList = async (workspaceId: string) => {
         const config = {
-            headers: { 'X-Mynr-Workspace': workspaceId, 'X-Mynr-Function': functionId='00000000-0000-0000-0000-000000000000' }
+            // headers: { 'X-Mynr-Workspace': workspaceId, 'X-Mynr-Function': functionId='00000000-0000-0000-0000-000000000000' }
+            headers: { 'X-Mynr-Workspace': workspaceId, 'X-Mynr-Function': '00000000-0000-0000-0000-000000000000' }
         };
         const response = await axios.get('dashboards/dashboards', config);
         return response;
     };
 
-    api.createDashboard = async (workspaceId: string, functionId: string, dashboardName: string) => {
+    api.createDashboard = async (workspaceId: string, functionId: string) => {
         const config = {
             headers: { 'X-Mynr-Workspace': workspaceId, 'X-Mynr-Function': functionId }
         };

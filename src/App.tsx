@@ -65,7 +65,6 @@ function App({
         handleLoginClick();
       }
     }
-    console.log()
   }, [location])
 
   useEffect(() => {

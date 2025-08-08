@@ -78,9 +78,11 @@ export const KpiCards: React.FC<IKpiCardsProps> = (props) => {
 
     const getKpiCardComponents = (): JSX.Element[] => {
         const kpiCardComponents: JSX.Element[] = [];
-        props.data.forEach((element: any) => {
+        props.data.forEach((element: any, index: number) => {
             kpiCardComponents.push(
-                <div className={styles['kpi-card']}>
+                <div className={styles['kpi-card']}
+                    key={index}
+                >
                     <div className={styles['kpi-card-content']}>
                         <div className={styles['one-row']}>
                             <div className={styles['before-part']}>
