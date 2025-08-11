@@ -6,6 +6,7 @@ import { AccountSettingsPopup } from './components/accountSettingsPopup/accountS
 import { IProject } from '../../../../../../models';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../../../redux/reducers';
+import { NoSelectedSphereComment } from './components/noSelectedSphereComment/noSelectedSphereComment';
 
 interface IDataPopupProps {
     isDataPopupOpened: boolean;
@@ -13,6 +14,7 @@ interface IDataPopupProps {
     popupContentType: EPopupContentType;
     setPopupContentType: (popupContentType: EPopupContentType) => void;
     setPageContentType: (pageContentType: EPageContentType) => void;
+    selectSphereSpacePopup: () => void;
 }
 
 export const DataPopup: React.FC<IDataPopupProps> = (props) => {
@@ -44,7 +46,15 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
 
     return (
         <div className={`${styles['container']}${props.isDataPopupOpened ? ` ${styles['opened']}` : ''}`}>
-            <div className={styles['data-popup-wrap']} onClick={handleWrapClick}/>
+            <div className={styles['data-popup-wrap']} onClick={handleWrapClick}
+                style={selectedProject && {cursor: 'pointer'}}
+            />
+            {selectedProject === undefined && (
+                    <NoSelectedSphereComment
+                        selectSphereSpacePopup={props.selectSphereSpacePopup}
+                    />
+                )
+            }
             {getContentComponent()}
         </div>
     );

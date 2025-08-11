@@ -29,7 +29,7 @@ export enum EPopupContentType {
 export enum EPageContentType {
     WORKPLACE_PAGE,
     STEERING_COCKPIT_PAGE,
-    DECISION_POOL_PAGE,
+    DECISION_WORKPLACE_PAGE,
     WORKFLOW_PROCESS_PAGE,
     EMPTY_SPACE
 }
@@ -37,7 +37,7 @@ export enum EPageContentType {
 enum EButtonType {
     WORKPLACE_PAGE = 'workplace',
     STEERING_COCKPIT_PAGE = 'steering-cockpit',
-    DECISION_POOL_PAGE = 'decision-pool',
+    DECISION_WORKPLACE_PAGE = 'decision-workplace',
     WORKFLOW_PROCESS_PAGE = 'workflow-process',
     EMPTY_SPACE = 'empty-space',
     SPHERE_SPACE = 'sphere',
@@ -77,6 +77,10 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
         return stringWithoutSpace;
     };
 
+    const selectSphereSpacePopup = () => {
+        setPopupContentType(EPopupContentType.SPHERE_SPACE);
+    };
+
     // Method for button click (stops propagation and toggles data popup)
     const handleButtonClick = (type: EButtonType) => (e: any) => {
         e.stopPropagation();
@@ -102,8 +106,8 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                 setPageContentType(EPageContentType.STEERING_COCKPIT_PAGE);
                 navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/steering-cockpit`);
                 break;
-            case EButtonType.DECISION_POOL_PAGE:
-                setPageContentType(EPageContentType.DECISION_POOL_PAGE);
+            case EButtonType.DECISION_WORKPLACE_PAGE:
+                setPageContentType(EPageContentType.DECISION_WORKPLACE_PAGE);
                 // navigate('/decisionpool');
                 break;
             case EButtonType.ACCOUNT_SETTINGS: {
@@ -167,36 +171,43 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                         arrow
                     />
                 </div>
-                <div className={styles['section']}>
-                    <div className={styles['title']}>Navigation</div>
-                    <NavButton
-                        selected={pageContentType === EPageContentType.WORKPLACE_PAGE}
-                        onClick={handleButtonClick(EButtonType.WORKPLACE_PAGE)}
-                        icon={<WorkplaceIcon />}
-                        text="Workplace"
-                    />
-                    <NavButton
-                        selected={pageContentType === EPageContentType.STEERING_COCKPIT_PAGE}
-                        onClick={handleButtonClick(EButtonType.STEERING_COCKPIT_PAGE)}
-                        icon={<SteeringCockpitIcon />}
-                        text="Steering Cockpit"
-                    />
-                    <NavButton
-                        selected={pageContentType === EPageContentType.DECISION_POOL_PAGE}
-                        onClick={handleButtonClick(EButtonType.DECISION_POOL_PAGE)}
-                        icon={<DecisionPoolIcon />}
-                        text="Decision Pool"
-                    />
-                </div>
-                <div className={styles['section']}>
-                    <div className={styles['title']}>{selectedWorkspace !== undefined ? selectedWorkspace.name : 'Operational Workflow'}</div>
-                    <NavButton
-                        selected={pageContentType === EPageContentType.WORKFLOW_PROCESS_PAGE}
-                        onClick={handleButtonClick(EButtonType.WORKFLOW_PROCESS_PAGE)}
-                        icon={<OperationalWorkflowIcon />}
-                        text="Workflow process"
-                    />
-                </div>
+                {
+                    selectedProject && (
+                        <div className={styles['section']}>
+                            <div className={styles['title']}>Navigation</div>
+                            <NavButton
+                                selected={pageContentType === EPageContentType.WORKPLACE_PAGE}
+                                onClick={handleButtonClick(EButtonType.WORKPLACE_PAGE)}
+                                icon={<WorkplaceIcon />}
+                                text="Workplace"
+                            />
+                            <NavButton
+                                selected={pageContentType === EPageContentType.STEERING_COCKPIT_PAGE}
+                                onClick={handleButtonClick(EButtonType.STEERING_COCKPIT_PAGE)}
+                                icon={<SteeringCockpitIcon />}
+                                text="Steering Cockpit"
+                            />
+                            <NavButton
+                                selected={pageContentType === EPageContentType.DECISION_WORKPLACE_PAGE}
+                                onClick={handleButtonClick(EButtonType.DECISION_WORKPLACE_PAGE)}
+                                icon={<DecisionPoolIcon />}
+                                text="Decision Workplace"
+                            />
+                        </div>
+                    )
+                }
+                {selectedWorkspace && (
+                        <div className={styles['section']}>
+                            <div className={styles['title']}>{selectedWorkspace !== undefined ? selectedWorkspace.name : 'Operational Workflow'}</div>
+                            <NavButton
+                                selected={pageContentType === EPageContentType.WORKFLOW_PROCESS_PAGE}
+                                onClick={handleButtonClick(EButtonType.WORKFLOW_PROCESS_PAGE)}
+                                icon={<OperationalWorkflowIcon />}
+                                text="Workflow process"
+                            />
+                        </div>
+                    )
+                }
                 <div className={styles['empty-space']}></div>
                 <div className={styles['section']}>
                     <div className={styles['title']}>Core</div>
@@ -230,6 +241,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                 popupContentType={popupContentType}
                 setPopupContentType={setPopupContentType}
                 setPageContentType={setPageContentType}
+                selectSphereSpacePopup={selectSphereSpacePopup}
             />
         </div>
     );

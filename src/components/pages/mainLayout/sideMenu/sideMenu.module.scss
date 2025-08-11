@@ -84,11 +84,11 @@
                     .arrow-container {
                         width: 20px;
                         height: 20px;
-                        transition: rotate 0.5s, opacity 0.5s;
+                        transition: opacity 0.5s;
                         opacity: 0;
                         overflow: hidden;
                         svg {
-                            transition:  transform 0.5s;
+                            transition: rotate 0.5s;
                         }
                     }
                     .text {
