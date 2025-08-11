@@ -192,11 +192,15 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                     </div>
                 </div>
                 <div className={styles['after-part']}>
-                    <button className={styles['close-button']}
-                        onClick={() => {selectedProject !== undefined ? props.setIsDataPopupOpened(false) : null}}
-                    >
-                        <RemoveIcon/>
-                    </button>
+                    {selectedProject === undefined ?
+                        <></>
+                        :
+                        <button className={styles['close-button']}
+                            onClick={() => {selectedProject !== undefined ? props.setIsDataPopupOpened(false) : null}}
+                        >
+                            <RemoveIcon/>
+                        </button>
+                    }
                 </div>
             </div>
             <div className={styles['tools-row-one']}>

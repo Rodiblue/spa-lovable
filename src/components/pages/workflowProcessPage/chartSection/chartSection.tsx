@@ -15,9 +15,7 @@ export const ChartSection: React.FC<IChartSectionProps> = () => {
     //     console.log(selectedWorkspace!.id);
     //     console.log(testTable);
     // };
-
     
-
     return (
         <div className={styles['chart-section']}>
             <Chart/>
