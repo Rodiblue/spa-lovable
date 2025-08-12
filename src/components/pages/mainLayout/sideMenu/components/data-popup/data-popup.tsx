@@ -1,19 +1,20 @@
 import React from 'react';
 import styles from './data-popup.module.scss';
 import { SphereSpace } from './components/sphereSpace/sphereSpace';
-import { EPageContentType, EPopupContentType } from '../../sideMenu';
+import { EPopupContentType } from '../../sideMenu';
 import { AccountSettingsPopup } from './components/accountSettingsPopup/accountSettingsPopup';
 import { IProject } from '../../../../../../models';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../../../redux/reducers';
 import { NoSelectedSphereComment } from './components/noSelectedSphereComment/noSelectedSphereComment';
+import { EPageContentType } from '../../../../../../redux/reducers/mainLayout.reducer';
 
 interface IDataPopupProps {
     isDataPopupOpened: boolean;
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
     popupContentType: EPopupContentType;
     setPopupContentType: (popupContentType: EPopupContentType) => void;
-    setPageContentType: (pageContentType: EPageContentType) => void;
+    updatePageContentType: (pageContentType: EPageContentType) => void;
     selectSphereSpacePopup: () => void;
 }
 
@@ -35,7 +36,7 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
                 return (<SphereSpace
                     setIsDataPopupOpened={props.setIsDataPopupOpened}
                     setPopupContentType={props.setPopupContentType}
-                    setPageContentType={props.setPageContentType}
+                    updatePageContentType={props.updatePageContentType}
                 />);
             case EPopupContentType.ACCOUNT_SETTINGS:
                 return (<AccountSettingsPopup/>);

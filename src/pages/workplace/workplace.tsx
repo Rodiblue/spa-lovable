@@ -9,6 +9,12 @@ import CrossSellingAnalysisIcon from './../../assets/sideMenu/LinkSimpleHorizont
 import ModularizationApproachIcon from './../../assets/sideMenu/SquaresFour-24.svg?react';
 import PortfolioSimplificationIcon from './../../assets/sideMenu/BagSimple-24.svg?react';
 import { OperationalWorkflowsSection } from '../../components/pages/workplacePage/operationalWorkflowwSection/operationalWorkflowsSection';
+import { mainLayoutActions, workflowProcessPageActions } from '../../redux/actions/index';
+import { useDispatch, useSelector } from 'react-redux';
+import { EPageContentType } from '../../redux/reducers/mainLayout.reducer';
+import { useNavigate } from 'react-router-dom';
+import { IProject, IWorkspace } from '../../models';
+import { RootState } from '../../redux/reducers';
 
 interface IWorkplacePageProps {
 }
@@ -22,6 +28,17 @@ const promptList: {icon: JSX.Element; text: string;}[] = [
 ];
 
 export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
+    const navigate = useNavigate();
+    // REDUX
+    const dispatch = useDispatch();
+    const selectedProject: IProject | undefined = useSelector((state: RootState) => state.appData.selectedProject);
+    const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
+    const updateRequestTexts = (text: string) => {
+        dispatch(workflowProcessPageActions.updateRequestText(text));
+    };
+    const updatePageContentType = (pageContentType: EPageContentType) => {
+        dispatch(mainLayoutActions.updatePageContentType(pageContentType));
+    };
     // STATE
     const [supportingData] = React.useState<{
         textBoxComponent: HTMLElement | null
@@ -62,6 +79,12 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
         return promptComponents;
     };
 
+    const getStringWithoutSpace = (value: string): string => {
+        let stringWithoutSpace: string = '';
+        value.split(' ').forEach((element: string, index: number) => {index > 0 ? stringWithoutSpace = stringWithoutSpace + '_' + element : stringWithoutSpace = stringWithoutSpace + element})
+        return stringWithoutSpace;
+    };
+
     const onTextBoxFocusChange = () => {
         if (inputText === null) {
             setInputText('');
@@ -71,6 +94,10 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
     const keyUpHandler = () => {
         setInputText(supportingData.textBoxComponent!.textContent);
     };
+
+    const operationalWorkflowsSectionComponent = React.useMemo(() => {
+        return (<OperationalWorkflowsSection/>);
+    }, []);
 
     React.useEffect(() => {
         supportingData.textBoxComponent = document.getElementById('prompt-iptup-box-8293873')!;
@@ -105,7 +132,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                     }
                     <div className={styles['button-container']}>
                         <MynrButton
-                            onClick={() => {setInputText(null); setSelectedPrompt(''); supportingData.textBoxComponent!.textContent = '';}}
+                            onClick={() => {setInputText(null); setSelectedPrompt(''); updateRequestTexts(supportingData.textBoxComponent!.textContent); supportingData.textBoxComponent!.textContent = ''; updatePageContentType(EPageContentType.WORKFLOW_PROCESS_PAGE); navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workflow-process`);}}
                             buttonColor={'primary-color'}
                             text={'Solve it'}
                             icon={<DataModelIcon/>}
@@ -118,7 +145,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                         {getpromptComponents()}
                     </div>
                 </div>
-                <OperationalWorkflowsSection/>
+                {operationalWorkflowsSectionComponent}
             </div>
         </div>
     );

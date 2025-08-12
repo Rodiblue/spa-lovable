@@ -2,10 +2,12 @@ import { workflowProcessPageCanstants } from "../actions";
 
 interface IWorkflowProcessPageState {
     testValue: {value: string};
+    requestText: string;
 }
 
 const initialState: IWorkflowProcessPageState = {
     testValue: {value: ''},
+    requestText: '',
 }
 
 export function workflowProcessPage (state = initialState, action: any) {

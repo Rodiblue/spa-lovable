@@ -1,3 +1,4 @@
+import { MainLayout } from './../../pages/mainLayout/mainLayout';
 export const userConstants = {
     LOGIN_REQUEST: 'USER_LOGIN_REQUEST',
     LOGIN_SUCCESS: 'USER_LOGIN_SUCCESS',
@@ -403,6 +404,11 @@ export const optimizePageConstants = {
     UPDATE_IS_AI_PATTERNS_SECTION_OPENED: 'UPDATE_IS_AI_PATTERNS_SECTION_OPENED',
 };
 
+export const mainLayoutConstants = {
+    UPDATE_PAGE_CONTENT_TYPE: 'UPDATE_PAGE_CONTENT_TYPE',
+};
+
 export const workflowProcessPageCanstants = {
     UPDATE_TEST_VALUE: 'UPDATE_TEST_VALUE',
+    UPDATE_REQUEST_TEXT: 'UPDATE_REQUEST_TEXT',
 };

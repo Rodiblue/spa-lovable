@@ -253,6 +253,7 @@
     background-color: var(--Gray-200);
 }
 .opened {
+    min-width: 216px;
     width: 216px;
     padding: 10px 0px 10px 10px;
     .content {

@@ -14,9 +14,11 @@ import DataModelIcon from './../../../../assets/sideMenu/FediverseLogo-20.svg?re
 import ConnectIcon from './../../../../assets/sideMenu/Database-20.svg?react';
 import UserIcon from './../../../../assets/sideMenu/User-20.svg?react';
 import { IProject, IUser, IWorkspace } from '../../../../models';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
 import { ThemeContext } from '../../../../providers/ThemeProvider';
+import { EPageContentType } from '../../../../redux/reducers/mainLayout.reducer';
+import { mainLayoutActions } from '../../../../redux/actions';
 
 interface ISideMenuProps {}
 
@@ -24,14 +26,6 @@ export enum EPopupContentType {
     SPHERE_SPACE,
     ACCOUNT_SETTINGS,
     NONE
-}
-
-export enum EPageContentType {
-    WORKPLACE_PAGE,
-    STEERING_COCKPIT_PAGE,
-    DECISION_WORKPLACE_PAGE,
-    WORKFLOW_PROCESS_PAGE,
-    EMPTY_SPACE
 }
 
 enum EButtonType {
@@ -57,14 +51,19 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
     const [theme] = React.useContext(ThemeContext);
     const navigate = useNavigate();
     // REDUX
+    const dispatch = useDispatch();
     const selectedProject: IProject | undefined = useSelector((state: RootState) => state.appData.selectedProject);
     const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
     const user: IUser = useSelector((state: RootState) => state.authentication.user);
+    const pageContentType: EPageContentType = useSelector((state: RootState) => state.mainLayout.pageContentType);
+    const updatePageContentType = (pageContentType: EPageContentType) => {
+        dispatch(mainLayoutActions.updatePageContentType(pageContentType));
+    };
     // STATE
     const [isSideMenuOpened, setIsSideMenuOpened] = React.useState<boolean>(true);
     const [isDataPopupOpened, setIsDataPopupOpened] = React.useState<boolean>(true);
     const [popupContentType, setPopupContentType] = React.useState<EPopupContentType>(EPopupContentType.SPHERE_SPACE);
-    const [pageContentType, setPageContentType] = React.useState<EPageContentType>(EPageContentType.EMPTY_SPACE);
+    // const [pageContentType, setPageContentType] = React.useState<EPageContentType>(EPageContentType.EMPTY_SPACE);
 
     // Method to toggle side menu
     const handleSideMenuContentClick = () => {
@@ -95,19 +94,19 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                 break;
             }
             case EButtonType.WORKPLACE_PAGE:
-                setPageContentType(EPageContentType.WORKPLACE_PAGE);
+                updatePageContentType(EPageContentType.WORKPLACE_PAGE);
                 navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
                 break;
             case EButtonType.WORKFLOW_PROCESS_PAGE:
-                setPageContentType(EPageContentType.WORKFLOW_PROCESS_PAGE);
+                updatePageContentType(EPageContentType.WORKFLOW_PROCESS_PAGE);
                 navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workflow-process`);
                 break;
             case EButtonType.STEERING_COCKPIT_PAGE:
-                setPageContentType(EPageContentType.STEERING_COCKPIT_PAGE);
+                updatePageContentType(EPageContentType.STEERING_COCKPIT_PAGE);
                 navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/steering-cockpit`);
                 break;
             case EButtonType.DECISION_WORKPLACE_PAGE:
-                setPageContentType(EPageContentType.DECISION_WORKPLACE_PAGE);
+                updatePageContentType(EPageContentType.DECISION_WORKPLACE_PAGE);
                 // navigate('/decisionpool');
                 break;
             case EButtonType.ACCOUNT_SETTINGS: {
@@ -141,6 +140,10 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
     const HeaderImgComponent: JSX.Element = React.useMemo(() => {
         return theme === 'gray' ? <LogoGrayIcon /> : <LogoDarkIcon />;
     }, [theme]);
+
+    const userIcomComponent: JSX.Element = React.useMemo(() => {
+        return <UserIcon />;
+    }, []);
 
     return (
         <div className={`${styles['side-menu']}${isSideMenuOpened ? ` ${styles['opened']}` : ''}`}
@@ -229,7 +232,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                         onClick={handleButtonClick(EButtonType.ACCOUNT_SETTINGS)}
                     >
                         <div className={styles['user-icon']}>
-                            <UserIcon/>
+                            {userIcomComponent}
                         </div>
                         <div className={styles['user-name']}>{user.firstname + ' ' + user.lastname}</div>
                     </div>
@@ -240,7 +243,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                 setIsDataPopupOpened={setIsDataPopupOpened}
                 popupContentType={popupContentType}
                 setPopupContentType={setPopupContentType}
-                setPageContentType={setPageContentType}
+                updatePageContentType={updatePageContentType}
                 selectSphereSpacePopup={selectSphereSpacePopup}
             />
         </div>

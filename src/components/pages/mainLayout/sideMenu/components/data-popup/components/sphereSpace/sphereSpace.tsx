@@ -14,15 +14,16 @@ import { RootState } from '../../../../../../../../redux/reducers';
 import { IProject, IWorkspace } from '../../../../../../../../models';
 import { projectActions } from '../../../../../../../../redux/actions/project.action';
 import { fileManagerActions } from '../../../../../../../../redux/actions/fileManager.action';
-import { EPageContentType, EPopupContentType } from '../../../../sideMenu';
+import { EPopupContentType } from '../../../../sideMenu';
 import DefaultIcon from './../../../../../../../../assets/sideMenu/card_picture.svg?react';
 import { dataGraphActions, workspaceActions } from '../../../../../../../../redux/actions';
 import { useNavigate } from 'react-router-dom';
+import { EPageContentType } from '../../../../../../../../redux/reducers/mainLayout.reducer';
 
 interface ISphereSpaceProps {
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
     setPopupContentType: (popupContentType: EPopupContentType) => void;
-    setPageContentType: (pageContentType: EPageContentType) => void;
+    updatePageContentType: (pageContentType: EPageContentType) => void;
 }
 
 const enum ECardsType {
@@ -172,7 +173,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
             if (newSelectedSolution !== undefined) {
                 selectWorkspace(selectedProject!, newSelectedSolution)
                 getDataGraphInstances((newSelectedSolution as IWorkspace).id);
-                props.setPageContentType(EPageContentType.WORKPLACE_PAGE);
+                props.updatePageContentType(EPageContentType.WORKPLACE_PAGE);
                 props.setIsDataPopupOpened(false);
                 navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
             }
