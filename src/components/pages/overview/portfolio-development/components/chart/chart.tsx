@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useCallback } from 'react';
 import styles from './chart.module.scss';
 import Chart, { Series, ArgumentAxis, Label, Grid, ValueAxis, Title, Tooltip as ChartTooltip } from 'devextreme-react/chart';
 import { IChartInfo } from '../../portfolioDevelopment';
@@ -10,66 +10,108 @@ interface IStatisticsChartProps {
 export const StatisticsChart: React.FC<IStatisticsChartProps> = (props) => {
     const chartRef = React.useRef<any>(null);
 
-    React.useEffect(() => {
-        if (chartRef.current && chartRef.current.instance && typeof chartRef.current.instance._resizeHandler === 'function') {
-            chartRef.current.instance._resizeHandler();
+    // Memoize chart data to prevent unnecessary re-renders
+    const chartDataSource = useMemo(() => {
+        return props.data.chartData?.length > 0 ? props.data.chartData : [];
+    }, [props.data.chartData]);
+
+    // Memoize tooltip formatter for better performance
+    const customizeTooltip = useCallback((arg: any) => {
+        if (!arg || !arg.argumentText || !arg.valueText) {
+            return { text: 'No data available' };
         }
-    }, [props.data]);
+        return { 
+            text: `${props.data.chartName}: ${arg.argumentText} → ${arg.valueText}`,
+            html: `<div class="custom-tooltip">
+                <div class="tooltip-title">${props.data.chartName}</div>
+                <div class="tooltip-content">
+                    <span class="tooltip-label">Value:</span> ${arg.valueText}
+                </div>
+            </div>`
+        };
+    }, [props.data.chartName]);
+
+    // Handle chart resize and re-render when data changes
+    React.useEffect(() => {
+        if (chartRef.current?.instance) {
+            // Use requestAnimationFrame for smoother rendering
+            requestAnimationFrame(() => {
+                chartRef.current.instance.render();
+            });
+        }
+    }, [chartDataSource]);
+
+    // Don't render if no data or chart is not visible
+    if (!props.data.isVisible || !chartDataSource.length) {
+        return null;
+    }
 
     return (
-        <div className={styles.chart}>
+        <div 
+            className={styles.chart}
+            role="region"
+            aria-label={`${props.data.chartName} chart`}
+        >
             <div className={styles.chartContainer}>
                 <Chart
                     ref={chartRef}
                     id={`statistics-chart-${props.data.index}`}
-                    dataSource={props.data.chartData}
-                    // width="100%"
-                    // height="100%"
+                    dataSource={chartDataSource}
                     redrawOnResize={true}
+                    adaptiveLayout={{
+                        width: 200,
+                        height: 200,
+                        keepLabels: true
+                    }}
+                    onLegendClick={(e: any) => e.preventDefault()}
                 >
                     <Series
                         valueField="value"
                         argumentField="name"
-                        // type="line"
-                        type={'spline'}
+                        type="spline"
                         color={props.data.color}
-                        point={{ visible: true }}
+                        point={{ 
+                            visible: true,
+                            size: 6,
+                            symbol: 'circle'
+                        }}
                         showInLegend={false}
+                        selectionMode="none"
                     />
-                    {/* <Animation
-                        easing="linear"
-                        duration={1500}
-                    /> */}
                     <ArgumentAxis
                         visible={true}
-                        tick={{ visible: false}}
-                        color={'#e0e0e0'}
-                        // maxValueMargin={2}
-                        // valueMarginsEnabled={true}
-                        type={'discrete'}
+                        tick={{ visible: false }}
+                        color="#e0e0e0"
+                        type="discrete"
+                        label={{
+                            wordWrap: "none",
+                            overlappingBehavior: "none",
+                            font: { size: 12 }
+                        }}
                     >
-                        <Label  wordWrap="none" overlappingBehavior={'none'}/>
                         <Grid visible={false} />
-                        {/* <Label 
-                            visible={true}
-                            // customizeText={(arg: any) => arg.value}
-                            // overlappingBehavior={'stagger'}
-                        /> */}
                     </ArgumentAxis>
                     <ValueAxis
-                        // minorTickCount={100}
                         visible={true}
                         tick={{ visible: false }}
-                        // minorTick={{visible: true}}
-                        color={'#e0e0e0'}
+                        color="#e0e0e0"
+                        label={{
+                            font: { size: 11 },
+                            format: "fixedPoint",
+                            precision: 0
+                        }}
                     >
-                        <Title text={props.data.chartName}/>
-                        <Label/>
-                        <Grid visible={true}/>
+                        <Title 
+                            text={props.data.chartName}
+                            font={{ size: 14, weight: 600 }}
+                        />
+                        <Grid visible={true} color="#f5f5f5" />
                     </ValueAxis>
                     <ChartTooltip
                         enabled={true}
-                        customizeTooltip={(arg: any) => ({ text: `${arg.argumentText}: ${arg.valueText}` })}
+                        customizeTooltip={customizeTooltip}
+                        location="edge"
+                        zIndex={1000}
                     />
                 </Chart>
             </div>
