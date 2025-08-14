@@ -181,7 +181,7 @@
                             height: 100%;
                             border-radius: 4px;
                             box-sizing: border-box;
-                            border: 0.5px solid var(--Gray-300);
+                            border: 0.5px solid var(--Gray-200);
                         }
                         .black-type-container {
                             position: absolute;
@@ -283,7 +283,7 @@
                     width: 100%;
                     height: 100%;
                     border-radius: 8px;
-                    border: 0.5px solid var(--Gray-300);
+                    border: 0.5px solid var(--Gray-200);
                 }
                 .search-box:hover::before {
                     border-color: #0ED9A9;
@@ -428,7 +428,7 @@
                     .split-row {
                         width: 100%;
                         height: 4px;
-                        border-bottom: 0.5px solid var(--Gray-300);
+                        border-bottom: 0.5px solid var(--Gray-200);
                     }
                 }
                 .buttons-container {
@@ -456,7 +456,7 @@
             height: 100%;
             border-radius: 8px;
             background-color: var(--Gray-50);
-            border: 0.5px solid var(--Gray-300);
+            border: 0.5px solid var(--Gray-200);
             box-sizing: border-box;
         }
     }

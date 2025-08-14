@@ -7,6 +7,7 @@ import { SideMenu } from '../../components/pages/mainLayout/sideMenu/sideMenu';
 import { WorkplacePage } from '../workplace/workplace';
 import { WorkflowProcessPage } from '../workflowProcess/workflowProcess';
 import { StreeringCockpitPage } from '../steeringCockpit/steeringCockpit';
+import WorkflowProcessPageManager from '../../components/pages/workflowProcessPage/workflowProcessPageManager/workflowProcessPageManager';
 
 export const MainLayout: React.FC = () => {
 
@@ -40,6 +41,7 @@ export const MainLayout: React.FC = () => {
                     </Routes>
                 </div>
             </div>
+            <WorkflowProcessPageManager/>
         </div>
     );
 };

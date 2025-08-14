@@ -10,7 +10,6 @@ import { NoSelectedSphereComment } from './components/noSelectedSphereComment/no
 import { EPageContentType } from '../../../../../../redux/reducers/mainLayout.reducer';
 
 interface IDataPopupProps {
-    isDataPopupOpened: boolean;
     setIsDataPopupOpened: (isDataPopupOpened: boolean) => void;
     popupContentType: EPopupContentType;
     setPopupContentType: (popupContentType: EPopupContentType) => void;
@@ -46,7 +45,7 @@ export const DataPopup: React.FC<IDataPopupProps> = (props) => {
     };
 
     return (
-        <div className={`${styles['container']}${props.isDataPopupOpened ? ` ${styles['opened']}` : ''}`}>
+        <div className={`${styles['container']} ${styles['opened']}`}>
             <div className={styles['data-popup-wrap']} onClick={handleWrapClick}
                 style={selectedProject && {cursor: 'pointer'}}
             />

@@ -1,4 +1,3 @@
-import { MainLayout } from './../../pages/mainLayout/mainLayout';
 export const userConstants = {
     LOGIN_REQUEST: 'USER_LOGIN_REQUEST',
     LOGIN_SUCCESS: 'USER_LOGIN_SUCCESS',
@@ -409,6 +408,8 @@ export const mainLayoutConstants = {
 };
 
 export const workflowProcessPageCanstants = {
-    UPDATE_TEST_VALUE: 'UPDATE_TEST_VALUE',
     UPDATE_REQUEST_TEXT: 'UPDATE_REQUEST_TEXT',
+    UPDATE_CHART_SECTION_DATA: 'UPDATE_CHART_SECTION_DATA',
+    UPDATE_RESULT_SECTION_DATA: 'UPDATE_RESULT_SECTION_DATA',
+    UPDATE_IS_LOADING: 'UPDATE_IS_LOADING',
 };

@@ -9,7 +9,7 @@ import ArrowIcon from './../../../../assets/sideMenu/Arrow_right-20.svg?react';
 import SphereIcon from './../../../../assets/sideMenu/Stack-20.svg?react';
 import WorkplaceIcon from './../../../../assets/sideMenu/CirclesFour-20.svg?react';
 import SteeringCockpitIcon from './../../../../assets/sideMenu/ChartLine-20.svg?react';
-import DecisionPoolIcon from './../../../../assets/sideMenu/BoxArrowDown-20.svg?react';
+import DecisionWorkplaceIcon from './../../../../assets/icons/aim-icon-20.svg?react';
 import DataModelIcon from './../../../../assets/sideMenu/FediverseLogo-20.svg?react';
 import ConnectIcon from './../../../../assets/sideMenu/Database-20.svg?react';
 import UserIcon from './../../../../assets/sideMenu/User-20.svg?react';
@@ -193,7 +193,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                             <NavButton
                                 selected={pageContentType === EPageContentType.DECISION_WORKPLACE_PAGE}
                                 onClick={handleButtonClick(EButtonType.DECISION_WORKPLACE_PAGE)}
-                                icon={<DecisionPoolIcon />}
+                                icon={<DecisionWorkplaceIcon />}
                                 text="Decision Workplace"
                             />
                         </div>
@@ -238,14 +238,15 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                     </div>
                 </div>
             </div>
-            <DataPopup
-                isDataPopupOpened={isDataPopupOpened}
-                setIsDataPopupOpened={setIsDataPopupOpened}
-                popupContentType={popupContentType}
-                setPopupContentType={setPopupContentType}
-                updatePageContentType={updatePageContentType}
-                selectSphereSpacePopup={selectSphereSpacePopup}
-            />
+            {isDataPopupOpened && (
+                <DataPopup
+                    setIsDataPopupOpened={setIsDataPopupOpened}
+                    popupContentType={popupContentType}
+                    setPopupContentType={setPopupContentType}
+                    updatePageContentType={updatePageContentType}
+                    selectSphereSpacePopup={selectSphereSpacePopup}
+                />
+            )}
         </div>
     );
 };
