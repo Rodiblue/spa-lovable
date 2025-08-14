@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useMemo, useEffect } from 'react';
 import styles from './portfolioDevelopment.module.scss';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { StatisticsChart } from './components/chart/chart';
@@ -7,101 +7,117 @@ import { SelectBox } from '../select-box/selectBox';
 
 interface IPortfolioDevelopmentProps {
     data: IOverviewFunctionElement[];
-    // selectedFamily: string;
 }
 
 export interface IChartInfo {
-    chartData: {value: number; name: number;}[];
+    chartData: { value: number; name: number; }[];
     isVisible: boolean;
     chartName: string;
     index: number;
     color: string;
 }
 
+const COLORS_LIST: readonly string[] = ['#7C3AED', '#0ED9A9', '#326DAB', '#EFE14D'] as const;
+
 export const PortfolioDevelopment: React.FC<IPortfolioDevelopmentProps> = (props) => {
-    const colorsList: string[] = ['#7C3AED', '#0ED9A9', '#326DAB', '#EFE14D'];
     // STATE
     const [categoriesData, setCategoriesData] = React.useState<Map<string, IChartInfo>>(new Map());
     const [selectedSubclass, setSelectedSubclass] = React.useState<string>('');
     const [subclassList, setSubclassList] = React.useState<string[]>([]);
 
-    const changeSelectedSubclass = (selected_subclass: string) => {
-        setSelectedSubclass(selected_subclass);
-        const filteringDataBySubclass: IOverviewFunctionElement[] = [];
+    // Memoize subclass list to prevent unnecessary recalculations
+    const memoizedSubclassList = useMemo(() => {
+        const subclasses = new Set<string>();
         props.data.forEach((element: IOverviewFunctionElement) => {
-            if (selected_subclass === element.subclass) {
-                filteringDataBySubclass.push(element);
-            }
+            subclasses.add(element.subclass);
         });
-        const newCategoriesData: Map<string, IChartInfo> = new Map();
-        var createdElementsAmount: number = 0;
+        return Array.from(subclasses);
+    }, [props.data]);
+
+    // Memoize default selected subclass
+    const defaultSelectedSubclass = useMemo(() => {
+        return props.data.length > 0 ? props.data[0].subclass : '';
+    }, [props.data]);
+
+    const changeSelectedSubclass = useCallback((selectedSubclass: string) => {
+        setSelectedSubclass(selectedSubclass);
+        
+        const filteringDataBySubclass = props.data.filter(
+            (element: IOverviewFunctionElement) => selectedSubclass === element.subclass
+        );
+        
+        const newCategoriesData = new Map<string, IChartInfo>();
+        let createdElementsAmount = 0;
+        
         filteringDataBySubclass.forEach((element: IOverviewFunctionElement) => {
             if (!newCategoriesData.has(element.category)) {
-                newCategoriesData.set(element.category, {chartData: [], isVisible: true, chartName: element.category, index: createdElementsAmount, color: colorsList[createdElementsAmount]});
-                createdElementsAmount = createdElementsAmount + 1;
+                newCategoriesData.set(element.category, {
+                    chartData: [],
+                    isVisible: true,
+                    chartName: element.category,
+                    index: createdElementsAmount,
+                    color: COLORS_LIST[createdElementsAmount % COLORS_LIST.length]
+                });
+                createdElementsAmount++;
             }
-            newCategoriesData.get(element.category)!.chartData.push({value: Number(element.value_y), name: Number(element.value_x)});
+            
+            const categoryData = newCategoriesData.get(element.category)!;
+            categoryData.chartData.push({
+                value: Number(element.value_y),
+                name: Number(element.value_x)
+            });
         });
+        
         setCategoriesData(newCategoriesData);
-    };
+    }, [props.data]);
 
-    const changeChartVisibility = (chart_name: string) => {
-        const newCategoriesData: Map<string, IChartInfo> = new Map();
-        categoriesData.forEach((element: IChartInfo, key: string) => {
-            if (key === chart_name) {
-                element.isVisible = !element.isVisible;
+    const changeChartVisibility = useCallback((chartName: string) => {
+        setCategoriesData(prevCategoriesData => {
+            const newCategoriesData = new Map(prevCategoriesData);
+            const chartInfo = newCategoriesData.get(chartName);
+            if (chartInfo) {
+                newCategoriesData.set(chartName, {
+                    ...chartInfo,
+                    isVisible: !chartInfo.isVisible
+                });
             }
-            newCategoriesData.set(key, element);
+            return newCategoriesData;
         });
-        setCategoriesData(newCategoriesData);
-    };
+    }, []);
 
-    const getChartButtons = (): JSX.Element[] => {
-        const chartButtonComponents: JSX.Element[] = [];
-        var index: number = 0;
-        categoriesData.forEach((element: IChartInfo, key: string) => {
-            chartButtonComponents.push(
-                <ChartButton
+    const getChartButtons = useCallback((): JSX.Element[] => {
+        return Array.from(categoriesData.entries()).map(([key, element]) => (
+            <ChartButton
+                key={key}
+                data={element}
+                changeChartVisibility={changeChartVisibility}
+            />
+        ));
+    }, [categoriesData, changeChartVisibility]);
+
+    const getCharts = useCallback((): JSX.Element[] => {
+        return Array.from(categoriesData.entries())
+            .filter(([_, element]) => element.isVisible)
+            .map(([key, element]) => (
+                <StatisticsChart
                     key={key}
                     data={element}
-                    changeChartVisibility={changeChartVisibility}
                 />
-            )
-        });
-        return chartButtonComponents;
-    };
+            ));
+    }, [categoriesData]);
 
-    const getCharts = (): JSX.Element[] => {
-        const chartComponents: JSX.Element[] = [];
-        var index: number = 0;
-        categoriesData.forEach((element: IChartInfo, key: string) => {
-            if (element.isVisible) {
-                chartComponents.push(
-                    <StatisticsChart
-                        key={key}
-                        data={element}
-                    />
-                )
-            }
-        });
-        return chartComponents;
-    };
+    // Initialize component data
+    useEffect(() => {
+        const newSelectedSubclass = selectedSubclass !== '' && memoizedSubclassList.includes(selectedSubclass)
+            ? selectedSubclass
+            : defaultSelectedSubclass;
 
-    React.useEffect(() => {
-        var newSelectedSubclass: string = '';
-        const newSubclassList: Set<string> = new Set();
-        props.data.forEach((element: IOverviewFunctionElement) => {
-            newSubclassList.add(element.subclass);
-            newSelectedSubclass = element.subclass;
-        });
-        if (selectedSubclass !== '') {
-            if (newSubclassList.has(selectedSubclass)) {
-                newSelectedSubclass = selectedSubclass;
-            }
+        setSubclassList(memoizedSubclassList);
+        
+        if (newSelectedSubclass) {
+            changeSelectedSubclass(newSelectedSubclass);
         }
-        setSubclassList(Array.from(newSubclassList));
-        changeSelectedSubclass(newSelectedSubclass);
-    }, [props.data]);
+    }, [props.data, selectedSubclass, memoizedSubclassList, defaultSelectedSubclass, changeSelectedSubclass]);
     
     return (
         <div className={styles.portfolioDevelopment}>
