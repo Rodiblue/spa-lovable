@@ -55,7 +55,7 @@ export const StatisticsChart: React.FC<IStatisticsChartProps> = (props) => {
             <div className={styles.chartContainer}>
                 <Chart
                     ref={chartRef}
-                    id={`statistics-chart-${props.data.index}`}
+                    className="statistics-chart"
                     dataSource={chartDataSource}
                     redrawOnResize={true}
                     adaptiveLayout={{
