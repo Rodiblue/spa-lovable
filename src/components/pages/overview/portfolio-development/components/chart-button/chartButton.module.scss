@@ -1,50 +1,86 @@
+// Variables
+$height: 28px;
+$padding: 2px 8px 2px 4px;
+$border-radius: 8px;
+$checkbox-size: 20px;
+$circle-container-size: 24px;
+$circle-size: 10px;
+$font-size: 10px;
+$line-height: 24px;
+
+// Colors
+$bg: #ffffff;
+$border-color: #e0e0e0;
+$checkbox-border: #B9B7B8;
+$circle-color: #B9B7B8;
+$text-color: #07080B;
+$hover-bg: #F0FFFA;
+$checkbox-hover-bg: #FBFBFB;
+$checkbox-hover-border: #343E4A;
+$checkbox-active-bg: #F6FFFC;
+
+// Main button container
 .chartButton {
-    height: 28px;
+    // Layout
+    height: $height;
     display: flex;
-    flex-direction: row;
     align-items: center;
-    padding: 2px 8px 2px 4px;
-    background-color: #ffffff;
+    padding: $padding;
     position: relative;
+    
+    // Visual
+    background-color: $bg;
     border: none;
     cursor: pointer;
+    
+    // Checkbox container
     .checkBoxContainer {
         z-index: 21;
-        width: 20px; height: 20px;
-        border: 0.5px solid #B9B7B8;
+        width: $checkbox-size;
+        height: $checkbox-size;
+        border: 0.5px solid $checkbox-border;
         border-radius: 4px;
         display: flex;
         align-items: center;
         justify-content: center;
     }
+    
+    // Circle container
     .circleContainer {
         z-index: 21;
-        width: 24px; height: 24px;
+        width: $circle-container-size;
+        height: $circle-container-size;
         display: flex;
         align-items: center;
         justify-content: center;
+        
+        // Circle element
         .circle {
-            width: 10px; height: 10px;
+            width: $circle-size;
+            height: $circle-size;
             border-radius: 50%;
-            background-color: #B9B7B8;
+            background-color: $circle-color;
         }
     }
+    
+    // Text element
     .text {
         z-index: 21;
-        line-height: 24px;
-        font-size: 10px;
+        line-height: $line-height;
+        font-size: $font-size;
         font-weight: 400;
-        font-family: "Plus Jakarta Sans", sans-serif;
         font-style: normal;
-        color: #07080B;
+        color: $text-color;
     }
 }
+
 .chartButton:hover {
     .checkBoxContainer {
-        background-color: #FBFBFB !important;
-        border: 1.2px solid #343E4A !important;
+        background-color: $checkbox-hover-bg !important;
+        border: 1.2px solid $checkbox-hover-border !important;
     }
 }
+
 .chartButton::before {
     z-index: 20;
     content: '';
@@ -53,11 +89,12 @@
     left: 0px;
     width: 100%;
     height: 100%;
-    border-radius: 8px;
-    background-color: #FBFBFB;
-    border: 0.5px solid #e0e0e0;
+    border-radius: $border-radius;
+    background-color: $checkbox-hover-bg;
+    border: 0.5px solid $border-color;
 }
+
 .chartButton:hover::before {
     cursor: pointer;
-    background-color: #F0FFFA;
+    background-color: $hover-bg;
 }
