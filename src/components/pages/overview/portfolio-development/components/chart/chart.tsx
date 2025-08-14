@@ -1,8 +1,6 @@
 import React from 'react';
 import styles from './chart.module.scss';
-import { Chart } from 'devextreme-react';
-import { Series, ArgumentAxis, Label, Grid, ValueAxis, Title } from 'devextreme-react/chart';
-import { Tooltip as ChartTooltip } from 'devextreme-react/chart';
+import Chart, { Series, ArgumentAxis, Label, Grid, ValueAxis, Title, Tooltip as ChartTooltip } from 'devextreme-react/chart';
 import { IChartInfo } from '../../portfolioDevelopment';
 
 interface IStatisticsChartProps {
@@ -23,7 +21,7 @@ export const StatisticsChart: React.FC<IStatisticsChartProps> = (props) => {
             <div className={styles.chartContainer}>
                 <Chart
                     ref={chartRef}
-                    id={'statistics-chart-38097894'}
+                    id={`statistics-chart-${props.data.index}`}
                     dataSource={props.data.chartData}
                     // width="100%"
                     // height="100%"
@@ -71,7 +69,7 @@ export const StatisticsChart: React.FC<IStatisticsChartProps> = (props) => {
                     </ValueAxis>
                     <ChartTooltip
                         enabled={true}
-                        // customizeTooltip={customizeTooltip}
+                        customizeTooltip={(arg: any) => ({ text: `${arg.argumentText}: ${arg.valueText}` })}
                     />
                 </Chart>
             </div>
