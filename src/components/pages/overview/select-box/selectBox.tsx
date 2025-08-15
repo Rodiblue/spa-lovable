@@ -14,10 +14,10 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
 
     const getElementsList = (): JSX.Element[] => {
         const elementsList: JSX.Element[] = [];
-        props.data.forEach((element: any, idx: number) => {
+        props.data.forEach((element: any) => {
             if (element !== props.selectedElement) {
                 elementsList.push(
-                    <div className={styles.element} key={element ?? idx}>
+                    <div className={styles.element}>
                         <div className={styles.text}>{element}</div>
                         <div className={styles.freeSpace}></div>
                         <input className={styles.activeGlass}
@@ -44,17 +44,17 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
     }, [props.data]);
 
     return (
-        <div className={isOneElement ? `${styles.selectBox} ${styles.oneElement}` : styles.selectBox} tabIndex={0} role="button">
+        <button className={isOneElement ? `${styles.selectBox} ${styles.oneElement}` : styles.selectBox}>
             <div className={styles.selectedElement}>
                 <div className={styles.text}>{props.selectedElement}</div>
                 <div className={styles.arrowIcon}>
                     <ArrowDownIcon/>
                 </div>
-                <div className={styles.blockingGlass} tabIndex={-1} aria-hidden="true"></div>
+                <button className={styles.blockingGlass}></button>
             </div>
             <div className={styles.elementsContainer}>
                 {getElementsList()}
             </div>
-        </div>
+        </button>
     );
 };
