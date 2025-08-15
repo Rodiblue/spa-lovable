@@ -19,7 +19,7 @@ export const ProductFamilies: React.FC<IProductFamiliesProps> = (props) => {
     const [selectedCategory, setSelectedCategory] = React.useState<string>('');
     const [categories, setCategories] = React.useState<string[]>([]);
     const [sortingType, setSortingType] = React.useState<string>('Value (High → Low)');
-    const sortingTypeList = ['Value (High → Low)', 'Value (Low → High )']; // , 'A → Z', 'Z → A'
+    const [sortingTypeList] = React.useState<string[]>(['Value (High → Low)', 'Value (Low → High )']); // , 'A → Z', 'Z → A'
 
     const onCategoryChange = (selected_category: string) => {
         setSelectedCategory(selected_category);
@@ -30,6 +30,9 @@ export const ProductFamilies: React.FC<IProductFamiliesProps> = (props) => {
                     newFilteringData.push(element);
                 }
             });
+        }
+        else {
+            newFilteringData = [];
         }
         supportingData.filteringData = newFilteringData;
         onSortTypeChange(sortingType);
