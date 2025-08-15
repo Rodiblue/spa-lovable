@@ -14,10 +14,10 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
 
     const getElementsList = (): JSX.Element[] => {
         const elementsList: JSX.Element[] = [];
-        props.data.forEach((element: any) => {
+        props.data.forEach((element: any, index: number) => {
             if (element !== props.selectedElement) {
                 elementsList.push(
-                    <div className={styles.element}>
+                    <div className={styles.element} key={`${element}-${index}`}>
                         <div className={styles.text}>{element}</div>
                         <div className={styles.freeSpace}></div>
                         <input className={styles.activeGlass}
