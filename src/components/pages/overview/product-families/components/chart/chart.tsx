@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './chart.module.scss';
-import { IOverviewFunctionElement } from '../../../../../pages/steeringCockpit/overview/overview';
+import { IOverviewFunctionElement } from '../../../../../../pages/overview/overview';
 import { BarInfoPopup } from './components/barInfoPopup/barInfoPopup';
 
 interface IChartProps {
@@ -20,7 +20,7 @@ export const Chart: React.FC<IChartProps> = (props) => {
             const barHeight: number = (Number(element.value_y) / supportingData.maxValue!) * 190;
             barsData.push(
                 <div className={styles.barContainer}
-                    key={index}
+                    key={element._uuid || element.id || `bar-${index}`}
                 >
                     <div className={props.selectedFamily === element.family ? `${styles.bar} ${styles.selected}` : styles.bar}
                         style={{height: `${barHeight}px`}}

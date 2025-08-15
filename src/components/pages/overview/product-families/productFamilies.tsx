@@ -34,14 +34,20 @@ export const ProductFamilies: React.FC<IProductFamiliesProps> = (props) => {
         else {
             newFilteringData = [];
         }
-        supportingData.filteringData = newFilteringData;
-        onSortTypeChange(sortingType);
-    };
-
-    const onSortTypeChange = (selected_element: any) => {
-        setSortingType(selected_element);
-        const newChartData: IOverviewFunctionElement[] = [...supportingData.filteringData];
-        if (selected_element === 'Value (High → Low)') {
+        
+        // Remove duplicates based on _uuid or id
+        const uniqueData = newFilteringData.filter((element, index, self) => 
+            index === self.findIndex(e => 
+                (e._uuid && e._uuid === element._uuid) || 
+                (e.id && e.id === element.id) ||
+                (e.family === element.family && e.category === element.category)
+            )
+        );
+        
+        supportingData.filteringData = uniqueData;
+        // Don't call onSortTypeChange here to avoid chain reaction
+        const newChartData: IOverviewFunctionElement[] = [...uniqueData];
+        if (sortingType === 'Value (High → Low)') {
             for (var i: number = 0; i < newChartData.length; ++i) {
                 for (var y: number = i; y < newChartData.length; ++y) {
                     if (newChartData[i].value_y < newChartData[y].value_y) {
@@ -52,7 +58,7 @@ export const ProductFamilies: React.FC<IProductFamiliesProps> = (props) => {
                 }
             }
         }
-        else if (selected_element === 'Value (Low → High )') {
+        else if (sortingType === 'Value (Low → High )') {
             for (var i: number = 0; i < newChartData.length; ++i) {
                 for (var y: number = i; y < newChartData.length; ++y) {
                     if (newChartData[i].value_y > newChartData[y].value_y) {
@@ -63,13 +69,51 @@ export const ProductFamilies: React.FC<IProductFamiliesProps> = (props) => {
                 }
             }
         }
+        setChartData(newChartData);
+    };
+
+    const onSortTypeChange = (selected_element: any) => {
+        setSortingType(selected_element);
+        const newChartData: IOverviewFunctionElement[] = [...supportingData.filteringData];
+        
+        // Remove duplicates before sorting
+        const uniqueData = newChartData.filter((element, index, self) => 
+            index === self.findIndex(e => 
+                (e._uuid && e._uuid === element._uuid) || 
+                (e.id && e.id === element.id) ||
+                (e.family === element.family && e.category === element.category)
+            )
+        );
+        
+        if (selected_element === 'Value (High → Low)') {
+            for (var i: number = 0; i < uniqueData.length; ++i) {
+                for (var y: number = i; y < uniqueData.length; ++y) {
+                    if (uniqueData[i].value_y < uniqueData[y].value_y) {
+                        const newValue: IOverviewFunctionElement = uniqueData[y];
+                        uniqueData[y] = uniqueData[i];
+                        uniqueData[i] = newValue;
+                    }
+                }
+            }
+        }
+        else if (selected_element === 'Value (Low → High )') {
+            for (var i: number = 0; i < uniqueData.length; ++i) {
+                for (var y: number = i; y < uniqueData.length; ++y) {
+                    if (uniqueData[i].value_y > uniqueData[y].value_y) {
+                        const newValue: IOverviewFunctionElement = uniqueData[y];
+                        uniqueData[y] = uniqueData[i];
+                        uniqueData[i] = newValue;
+                    }
+                }
+            }
+        }
         else if (selected_element === 'A → Z') {
 
         }
         else {
 
         }
-        setChartData(newChartData);
+        setChartData(uniqueData);
     };
 
     React.useEffect(() => {
@@ -81,7 +125,56 @@ export const ProductFamilies: React.FC<IProductFamiliesProps> = (props) => {
             newSelectedCategory = element.category;
         });
         setCategories(Array.from(newCategories));
-        onCategoryChange(newSelectedCategory);
+        
+        // Only call onCategoryChange if we don't have a selected category or if the current category doesn't exist in new data
+        if (!selectedCategory || !Array.from(newCategories).includes(selectedCategory)) {
+            onCategoryChange(newSelectedCategory);
+                 } else {
+             // Just update the chart data with current category and sort
+             var newFilteringData: IOverviewFunctionElement[] = [];
+             if (selectedCategory !== '') {
+                 props.data.forEach((element: IOverviewFunctionElement) => {
+                     if (element.category === selectedCategory) {
+                         newFilteringData.push(element);
+                     }
+                 });
+             }
+             
+             // Remove duplicates
+             const uniqueData = newFilteringData.filter((element, index, self) => 
+                 index === self.findIndex(e => 
+                     (e._uuid && e._uuid === element._uuid) || 
+                     (e.id && e.id === element.id) ||
+                     (e.family === element.family && e.category === element.category)
+                 )
+             );
+             
+             supportingData.filteringData = uniqueData;
+             const newChartData: IOverviewFunctionElement[] = [...uniqueData];
+             if (sortingType === 'Value (High → Low)') {
+                 for (var i: number = 0; i < newChartData.length; ++i) {
+                     for (var y: number = i; y < newChartData.length; ++y) {
+                         if (newChartData[i].value_y < newChartData[y].value_y) {
+                             const newValue: IOverviewFunctionElement = newChartData[y];
+                             newChartData[y] = newChartData[i];
+                             newChartData[i] = newValue;
+                         }
+                     }
+                 }
+             }
+             else if (sortingType === 'Value (Low → High )') {
+                 for (var i: number = 0; i < newChartData.length; ++i) {
+                     for (var y: number = i; y < newChartData.length; ++y) {
+                         if (newChartData[i].value_y > newChartData[y].value_y) {
+                             const newValue: IOverviewFunctionElement = newChartData[y];
+                             newChartData[y] = newChartData[i];
+                             newChartData[i] = newValue;
+                         }
+                     }
+                 }
+             }
+             setChartData(newChartData);
+         }
     }, [props.data]);
 
     return (
