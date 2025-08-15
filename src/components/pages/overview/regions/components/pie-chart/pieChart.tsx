@@ -11,7 +11,7 @@ interface IPieChartProps {
 
 export const RegionPieChart: React.FC<IPieChartProps> = (props) => {
     // STATE
-    const [palette, setPalette] = React.useState<string[]>(['#0ED9A9', '#E4DAF8', '#78CBB2', '#E8F4FA', '#EFE14D']);
+    const [palette, setPalette] = React.useState<string[]>(['#0ED9A9', '#E4DAF8', '#78CBB2', '#E8F4FA', '#EFE14D', '#3A9FF1', '#326DAB', '#FFA640', '#999999']);
 
     const getLegendElements = (): JSX.Element[] => {
         const legendElements: JSX.Element[] = [];
