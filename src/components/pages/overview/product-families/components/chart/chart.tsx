@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useCallback, useRef } from 'react';
 import styles from './chart.module.scss';
 import { IOverviewFunctionElement } from '../../../../../../pages/overview/overview';
 import { BarInfoPopup } from './components/barInfoPopup/barInfoPopup';
@@ -9,117 +9,140 @@ interface IChartProps {
     onFamilyChange: (selected_family: string) => void;
 }
 
+interface SupportingData {
+    maxValue: number;
+}
+
 export const Chart: React.FC<IChartProps> = (props) => {
-    // STATE
-    const [supportingData, setSupportingData] = React.useState<{maxValue: number | null;}>({maxValue: null});
-    const [hoverFamily, setHoverFamily] = React.useState<string>('Total');
+    // Refs
+    const chartRef = useRef<HTMLDivElement>(null);
 
-    const getBarsData = (): JSX.Element[] => {
-        const barsData: JSX.Element[] = [];
-        props.data.forEach((element: IOverviewFunctionElement, index: number) => {
-            const barHeight: number = (Number(element.value_y) / supportingData.maxValue!) * 190;
-            barsData.push(
-                <div className={styles.barContainer}
-                    key={element._uuid || element.id || `bar-${index}`}
-                >
-                    <div className={props.selectedFamily === element.family ? `${styles.bar} ${styles.selected}` : styles.bar}
-                        style={{height: `${barHeight}px`}}
-                        onClick={(e: any) => {props.onFamilyChange(element.family)}}
-                        id={`fimilyBar_${element.family}`}
-                    ></div>
-                    <div className={styles.barName}>{element.family}</div>
-                </div>
-            )
+    // State
+    const [hoverFamily, setHoverFamily] = React.useState<string>('');
+    const [isPopupVisible, setIsPopupVisible] = React.useState<boolean>(false);
+    const [popupPosition, setPopupPosition] = React.useState<{ top: number; left: number }>({ top: 0, left: 0 });
+
+    // Event handlers - defined before useMemo hooks that use them
+    const handleBarHover = useCallback((event: React.MouseEvent, family: string) => {
+        setHoverFamily(family);
+        setIsPopupVisible(true);
+        
+        const rect = event.currentTarget.getBoundingClientRect();
+        
+        setPopupPosition({
+            top: rect.top,
+            left: rect.left + 40
         });
-        return (barsData);
-    };
-
-    const getDigitalScaleData = (): JSX.Element[] => {
-        const remainder: number = supportingData.maxValue! % 5;
-        const integerPart: number = Math.floor(supportingData.maxValue! / 5);
-        var step: number = 0;
-        if (remainder === 0) {
-            step = integerPart;
-        }
-        else {
-            step = integerPart + 1;
-        }
-        var scaleNumber: number = 0;
-        const digitalScaleData: JSX.Element[] = [];
-        digitalScaleData.push(
-            <div key={0} className={styles.scaleValue}>{scaleNumber}</div>
-        )
-        for (var i: number = 0; i < 5; ++i) {
-            scaleNumber = scaleNumber + step;
-            digitalScaleData.push(
-                <div key={i + 1} className={styles.scaleValue}>{scaleNumber}</div>
-            )
-        };
-        return (digitalScaleData);
-    };
-
-    const mouseMoveHandler = (e: any) => {
-        const barInfoPopup = document.getElementById('bar-info-popup-282987');
-        if (e.srcElement.id.startsWith('fimilyBar_')) {
-            const newHoverFamily: string = e.srcElement.id.split('_')[1];
-            setHoverFamily(newHoverFamily);
-            const clientRect: any = e.target.getBoundingClientRect();
-            const top: number = clientRect.y;
-            const left: number = clientRect.x + 40;
-            barInfoPopup!.style.top = `${top}px`;
-            barInfoPopup!.style.left = `${left}px`;
-            barInfoPopup!.style.visibility = 'visible';
-        }
-        else {
-            barInfoPopup!.style.visibility = 'hidden';
-            barInfoPopup!.style.top = `${0}px`;
-            barInfoPopup!.style.left = `${0}px`;
-        }
-    };
-
-    React.useEffect(() => {
-        const newSupportingData: {maxValue: number | null;} = {maxValue: null};
-        props.data.forEach((element: IOverviewFunctionElement) => {
-            if (newSupportingData.maxValue === null) {
-                newSupportingData.maxValue = Number(element.value_y);
-            }
-            else {
-                if (newSupportingData.maxValue < Number(element.value_y)) {
-                    newSupportingData.maxValue = Number(element.value_y);
-                }
-            }
-        });
-        setSupportingData(newSupportingData);
-    }, [props.data]);
-
-    React.useEffect(() => {
-        document.addEventListener("mousemove", mouseMoveHandler);
-        return () => {
-            document.removeEventListener("mousemove", mouseMoveHandler);
-        };
     }, []);
 
-    return (
-        <div className={styles.chart}>
-            <div className={styles.digitalScale}>
-                {getDigitalScaleData()}
+    const handleBarLeave = useCallback(() => {
+        setHoverFamily('');
+        setIsPopupVisible(false);
+    }, []);
+
+    // Memoized calculations
+    const supportingData = useMemo((): SupportingData => {
+        if (!props.data || props.data.length === 0) {
+            return { maxValue: 0 };
+        }
+
+        const values = props.data.map(element => Number(element.value_y));
+        return {
+            maxValue: Math.max(...values)
+        };
+    }, [props.data]);
+
+    // Memoized scale data
+    const scaleData = useMemo(() => {
+        if (supportingData.maxValue === 0) return [];
+
+        const scaleSteps = 5;
+        const step = Math.ceil(supportingData.maxValue / scaleSteps);
+        const scaleValues: number[] = [];
+
+        for (let i = 0; i <= scaleSteps; i++) {
+            scaleValues.push(i * step);
+        }
+
+        return scaleValues;
+    }, [supportingData.maxValue]);
+
+    // Memoized bars data
+    const barsData = useMemo(() => {
+        if (!props.data || props.data.length === 0 || supportingData.maxValue === 0) {
+            return [];
+        }
+
+        return props.data.map((element, index) => {
+            const barHeight = (Number(element.value_y) / supportingData.maxValue) * 190;
+            const isSelected = props.selectedFamily === element.family;
+            
+            return (
+                <div 
+                    className={styles.barContainer}
+                    key={element._uuid || element.id || `bar-${index}`}
+                    data-family={element.family}
+                    data-value={element.value_y}
+                >
+                    <div 
+                        className={`${styles.bar} ${isSelected ? styles.selected : ''}`}
+                        style={{ height: `${barHeight}px` }}
+                        onClick={() => props.onFamilyChange(element.family)}
+                        onMouseEnter={(e) => handleBarHover(e, element.family)}
+                        onMouseLeave={handleBarLeave}
+                    />
+                    <div className={styles.barName} title={element.family}>
+                        {element.family}
+                    </div>
+                </div>
+            );
+        });
+    }, [props.data, props.selectedFamily, hoverFamily, supportingData.maxValue, props.onFamilyChange, handleBarHover, handleBarLeave]);
+
+    // Early return for empty data
+    if (!props.data || props.data.length === 0) {
+        return (
+            <div className={styles.chart} ref={chartRef}>
+                <div className={styles.emptyState}>
+                    <p>No data available</p>
+                </div>
             </div>
+        );
+    }
+
+    return (
+        <div className={styles.chart} ref={chartRef}>
+            <div className={styles.digitalScale}>
+                {scaleData.map((value, index) => (
+                    <div key={index} className={styles.scaleValue}>
+                        {value.toLocaleString()}
+                    </div>
+                ))}
+            </div>
+            
             <div className={styles.gridContainer}>
                 <div className={styles.grid}>
-                    <div className={styles.sectionRow}></div>
-                    <div className={styles.sectionRow}></div>
-                    <div className={styles.sectionRow}></div>
-                    <div className={styles.sectionRow}></div>
-                    <div className={styles.sectionRow}></div>
+                    {Array.from({ length: 5 }, (_, index) => (
+                        <div key={index} className={styles.sectionRow} />
+                    ))}
                 </div>
+                
                 <div className={styles.barsContainer}>
-                    {getBarsData()}
+                    {barsData}
                 </div>
             </div>
-            <BarInfoPopup
-                data={props.data}
-                hoverFamily={hoverFamily}
-            />
+            
+            {isPopupVisible && hoverFamily && (
+                <BarInfoPopup
+                    data={props.data}
+                    hoverFamily={hoverFamily}
+                    position={popupPosition}
+                    onClose={() => {
+                        setIsPopupVisible(false);
+                        setHoverFamily('');
+                    }}
+                />
+            )}
         </div>
     );
 };
