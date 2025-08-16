@@ -137,10 +137,6 @@ export const Chart: React.FC<IChartProps> = (props) => {
                     data={props.data}
                     hoverFamily={hoverFamily}
                     position={popupPosition}
-                    onClose={() => {
-                        setIsPopupVisible(false);
-                        setHoverFamily('');
-                    }}
                 />
             )}
         </div>
