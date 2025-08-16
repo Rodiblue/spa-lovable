@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useCallback } from 'react';
 import styles from './productFamilies.module.scss';
 import { IOverviewFunctionElement } from '../../../../pages/overview/overview';
 import { Chart } from './components/chart/chart';
@@ -8,174 +8,86 @@ import { SelectBox } from '../select-box/selectBox';
 interface IProductFamiliesProps {
     data: IOverviewFunctionElement[];
     selectedFamily: string;
-    onFamilyChange: (selected_family: string) => void;
+    onFamilyChange: (selectedFamily: string) => void;
 }
 
+type SortType = 'Value (High → Low)' | 'Value (Low → High)' | 'A → Z' | 'Z → A';
+
+const SORT_OPTIONS: SortType[] = ['Value (High → Low)', 'Value (Low → High)']; // 'A → Z', 'Z → A' for future use
 
 export const ProductFamilies: React.FC<IProductFamiliesProps> = (props) => {
-    // STATE
-    const [chartData, setChartData] = React.useState<IOverviewFunctionElement[]>([]);
-    const [supportingData] = React.useState<{filteringData: IOverviewFunctionElement[];}>({filteringData: []});
+    // State
     const [selectedCategory, setSelectedCategory] = React.useState<string>('');
-    const [categories, setCategories] = React.useState<string[]>([]);
-    const [sortingType, setSortingType] = React.useState<string>('Value (High → Low)');
-    const [sortingTypeList] = React.useState<string[]>(['Value (High → Low)', 'Value (Low → High )']); // , 'A → Z', 'Z → A'
+    const [sortingType, setSortingType] = React.useState<SortType>('Value (High → Low)');
 
-    const onCategoryChange = (selected_category: string) => {
-        setSelectedCategory(selected_category);
-        var newFilteringData: IOverviewFunctionElement[] = [];
-        if (selected_category !== '') {
-            props.data.forEach((element: IOverviewFunctionElement) => {
-                if (element.category === selected_category) {
-                    newFilteringData.push(element);
-                }
-            });
-        }
-        else {
-            newFilteringData = [];
-        }
-        
-        // Remove duplicates based on _uuid or id
-        const uniqueData = newFilteringData.filter((element, index, self) => 
-            index === self.findIndex(e => 
-                (e._uuid && e._uuid === element._uuid) || 
-                (e.id && e.id === element.id) ||
-                (e.family === element.family && e.category === element.category)
-            )
-        );
-        
-        supportingData.filteringData = uniqueData;
-        // Don't call onSortTypeChange here to avoid chain reaction
-        const newChartData: IOverviewFunctionElement[] = [...uniqueData];
-        if (sortingType === 'Value (High → Low)') {
-            for (var i: number = 0; i < newChartData.length; ++i) {
-                for (var y: number = i; y < newChartData.length; ++y) {
-                    if (newChartData[i].value_y < newChartData[y].value_y) {
-                        const newValue: IOverviewFunctionElement = newChartData[y];
-                        newChartData[y] = newChartData[i];
-                        newChartData[i] = newValue;
-                    }
-                }
-            }
-        }
-        else if (sortingType === 'Value (Low → High )') {
-            for (var i: number = 0; i < newChartData.length; ++i) {
-                for (var y: number = i; y < newChartData.length; ++y) {
-                    if (newChartData[i].value_y > newChartData[y].value_y) {
-                        const newValue: IOverviewFunctionElement = newChartData[y];
-                        newChartData[y] = newChartData[i];
-                        newChartData[i] = newValue;
-                    }
-                }
-            }
-        }
-        setChartData(newChartData);
-    };
-
-    const onSortTypeChange = (selected_element: any) => {
-        setSortingType(selected_element);
-        const newChartData: IOverviewFunctionElement[] = [...supportingData.filteringData];
-        
-        // Remove duplicates before sorting
-        const uniqueData = newChartData.filter((element, index, self) => 
-            index === self.findIndex(e => 
-                (e._uuid && e._uuid === element._uuid) || 
-                (e.id && e.id === element.id) ||
-                (e.family === element.family && e.category === element.category)
-            )
-        );
-        
-        if (selected_element === 'Value (High → Low)') {
-            for (var i: number = 0; i < uniqueData.length; ++i) {
-                for (var y: number = i; y < uniqueData.length; ++y) {
-                    if (uniqueData[i].value_y < uniqueData[y].value_y) {
-                        const newValue: IOverviewFunctionElement = uniqueData[y];
-                        uniqueData[y] = uniqueData[i];
-                        uniqueData[i] = newValue;
-                    }
-                }
-            }
-        }
-        else if (selected_element === 'Value (Low → High )') {
-            for (var i: number = 0; i < uniqueData.length; ++i) {
-                for (var y: number = i; y < uniqueData.length; ++y) {
-                    if (uniqueData[i].value_y > uniqueData[y].value_y) {
-                        const newValue: IOverviewFunctionElement = uniqueData[y];
-                        uniqueData[y] = uniqueData[i];
-                        uniqueData[i] = newValue;
-                    }
-                }
-            }
-        }
-        else if (selected_element === 'A → Z') {
-
-        }
-        else {
-
-        }
-        setChartData(uniqueData);
-    };
-
-    React.useEffect(() => {
-        const newCategories: Set<string> = new Set();
-        var newSelectedCategory: string = '';
-        // getting categories 
-        props.data.forEach((element: IOverviewFunctionElement) => {
-            newCategories.add(element.category);
-            newSelectedCategory = element.category;
-        });
-        setCategories(Array.from(newCategories));
-        
-        // Only call onCategoryChange if we don't have a selected category or if the current category doesn't exist in new data
-        if (!selectedCategory || !Array.from(newCategories).includes(selectedCategory)) {
-            onCategoryChange(newSelectedCategory);
-                 } else {
-             // Just update the chart data with current category and sort
-             var newFilteringData: IOverviewFunctionElement[] = [];
-             if (selectedCategory !== '') {
-                 props.data.forEach((element: IOverviewFunctionElement) => {
-                     if (element.category === selectedCategory) {
-                         newFilteringData.push(element);
-                     }
-                 });
-             }
-             
-             // Remove duplicates
-             const uniqueData = newFilteringData.filter((element, index, self) => 
-                 index === self.findIndex(e => 
-                     (e._uuid && e._uuid === element._uuid) || 
-                     (e.id && e.id === element.id) ||
-                     (e.family === element.family && e.category === element.category)
-                 )
-             );
-             
-             supportingData.filteringData = uniqueData;
-             const newChartData: IOverviewFunctionElement[] = [...uniqueData];
-             if (sortingType === 'Value (High → Low)') {
-                 for (var i: number = 0; i < newChartData.length; ++i) {
-                     for (var y: number = i; y < newChartData.length; ++y) {
-                         if (newChartData[i].value_y < newChartData[y].value_y) {
-                             const newValue: IOverviewFunctionElement = newChartData[y];
-                             newChartData[y] = newChartData[i];
-                             newChartData[i] = newValue;
-                         }
-                     }
-                 }
-             }
-             else if (sortingType === 'Value (Low → High )') {
-                 for (var i: number = 0; i < newChartData.length; ++i) {
-                     for (var y: number = i; y < newChartData.length; ++y) {
-                         if (newChartData[i].value_y > newChartData[y].value_y) {
-                             const newValue: IOverviewFunctionElement = newChartData[y];
-                             newChartData[y] = newChartData[i];
-                             newChartData[i] = newValue;
-                         }
-                     }
-                 }
-             }
-             setChartData(newChartData);
-         }
+    // Extract unique categories from data
+    const categories = useMemo(() => {
+        const uniqueCategories = new Set(props.data.map(element => element.category));
+        return Array.from(uniqueCategories);
     }, [props.data]);
+
+    // Remove duplicates from data based on unique identifiers
+    const removeDuplicates = useCallback((elements: IOverviewFunctionElement[]): IOverviewFunctionElement[] => {
+        return elements.filter((element, index, self) => 
+            index === self.findIndex(e => 
+                (e._uuid && e._uuid === element._uuid) || 
+                (e.id && e.id === element.id) ||
+                (e.family === element.family && e.category === element.category)
+            )
+        );
+    }, []);
+
+    // Sort data based on selected sorting type
+    const sortData = useCallback((elements: IOverviewFunctionElement[], sortType: SortType): IOverviewFunctionElement[] => {
+        const sortedData = [...elements];
+        
+        switch (sortType) {
+            case 'Value (High → Low)':
+                return sortedData.sort((a, b) => b.value_y - a.value_y);
+            case 'Value (Low → High)':
+                return sortedData.sort((a, b) => a.value_y - b.value_y);
+            case 'A → Z':
+                return sortedData.sort((a, b) => a.family.localeCompare(b.family));
+            case 'Z → A':
+                return sortedData.sort((a, b) => b.family.localeCompare(a.family));
+            default:
+                return sortedData;
+        }
+    }, []);
+
+    // Filter and process chart data
+    const chartData = useMemo(() => {
+        // Filter by selected category
+        const filteredData = selectedCategory 
+            ? props.data.filter(element => element.category === selectedCategory)
+            : [];
+
+        // Remove duplicates
+        const uniqueData = removeDuplicates(filteredData);
+
+        // Sort data
+        return sortData(uniqueData, sortingType);
+    }, [props.data, selectedCategory, sortingType, removeDuplicates, sortData]);
+
+    // Handle category change
+    const handleCategoryChange = useCallback((category: string) => {
+        setSelectedCategory(category);
+    }, []);
+
+    // Handle sort type change
+    const handleSortTypeChange = useCallback((sortType: SortType) => {
+        setSortingType(sortType);
+    }, []);
+
+    // Set initial category when data changes
+    React.useEffect(() => {
+        if (categories.length > 0 && !selectedCategory) {
+            setSelectedCategory(categories[0]);
+        } else if (selectedCategory && !categories.includes(selectedCategory)) {
+            // If current category doesn't exist in new data, select first available
+            setSelectedCategory(categories[0] || '');
+        }
+    }, [categories, selectedCategory]);
 
     return (
         <div className={styles.productFamilies}>
@@ -184,18 +96,18 @@ export const ProductFamilies: React.FC<IProductFamiliesProps> = (props) => {
                 <div className={styles.contentContainer}>
                     <div className={styles.filteringRow}>
                         <div className={styles.sortDropdown}>
-                            <SortArrowIcon/>
+                            <SortArrowIcon />
                             <span>Sort by:</span>
                             <SelectBox
-                                data={sortingTypeList}
+                                data={SORT_OPTIONS}
                                 selectedElement={sortingType}
-                                onSelectionChanged={onSortTypeChange}
+                                onSelectionChanged={handleSortTypeChange}
                             />
                         </div>
                         <SelectBox
                             data={categories}
                             selectedElement={selectedCategory}
-                            onSelectionChanged={onCategoryChange}
+                            onSelectionChanged={handleCategoryChange}
                         />
                     </div>
                     <div className={styles.chartRow}>
