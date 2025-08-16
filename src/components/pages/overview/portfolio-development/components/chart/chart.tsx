@@ -36,7 +36,13 @@ export const StatisticsChart: React.FC<IStatisticsChartProps> = (props) => {
         if (chartRef.current?.instance) {
             // Use requestAnimationFrame for smoother rendering
             requestAnimationFrame(() => {
-                chartRef.current.instance.render();
+                // Check if render method exists before calling it
+                if (typeof chartRef.current.instance.render === 'function') {
+                    chartRef.current.instance.render();
+                } else if (typeof chartRef.current.instance.repaint === 'function') {
+                    // Fallback to repaint method if render doesn't exist
+                    chartRef.current.instance.repaint();
+                }
             });
         }
     }, [chartDataSource]);
