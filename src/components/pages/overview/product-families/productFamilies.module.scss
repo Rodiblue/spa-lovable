@@ -1,63 +1,95 @@
+// Variables
+$primary-color: #000000;
+$secondary-color: #6E6E6E;
+$border-color: #78CBB2;
+$background-color: #FFFFFF;
+$border-radius: 8px;
+$border-width: 2px;
+
 .productFamilies {
-    min-width: 675px;
-    width: 675px;
+    // Layout properties
     display: flex;
     flex-direction: column;
-    flex-shrink: 1;
-    flex-grow: 1;
+    flex: 1 1 auto; // shorthand for flex-grow: 1, flex-shrink: 1
+    
+    // Sizing
+    min-width: 675px;
+    width: 675px;
+
     .header {
+        // Spacing
         padding: 6px 10px;
-        line-height: 24px;
-        text-align: left;
+        
+        // Typography
         font-size: 18px;
         font-weight: 600;
-        font-family: "Plus Jakarta Sans", sans-serif;
         font-style: normal;
-        color: #000000;
+        line-height: 24px;
+        text-align: left;
+        color: $primary-color;
     }
+
     .content {
+        // Layout
         position: relative;
         padding: 14px;
+
+        // Pseudo-element for border styling
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            
+            // Sizing
+            width: 100%;
+            height: 100%;
+            
+            // Visual properties
+            border: $border-width solid $border-color;
+            border-radius: $border-radius;
+            background-color: $background-color;
+        }
+
         .contentContainer {
             position: relative;
             z-index: 11;
+
             .filteringRow {
-                width: 100%; height: 36px;
-                display: flex; flex-direction: row;
+                // Layout
+                display: flex;
+                flex-direction: row;
                 justify-content: space-between;
                 align-items: center;
+                
+                // Sizing
+                width: 100%;
+                height: 36px;
 
                 .sortDropdown {
                     display: flex;
                     align-items: center;
+
                     span {
+                        // Spacing
                         padding: 8px 10px;
-                        line-height: 15px;
-                        text-align: center;
+                        
+                        // Typography
                         font-size: 12px;
                         font-weight: 400;
-                        font-family: "Plus Jakarta Sans", sans-serif;
                         font-style: normal;
-                        color: #6E6E6E;
+                        line-height: 15px;
+                        text-align: center;
+                        color: $secondary-color;
                     }
                 }
             }
+
             .chartRow {
-                height: 239px;
                 position: relative;
+                height: 239px;
             }
         }
-    }
-    .content::before {
-        z-index: 10;
-        content: '';
-        position: absolute;
-        top: 0px;
-        left: 0px;
-        width: 100%;
-        height: 100%;
-        border-radius: 8px;
-        border: 2px solid #78CBB2;
-        background-color: #FFFFFF;
     }
 }
