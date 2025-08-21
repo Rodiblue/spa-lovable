@@ -33,22 +33,7 @@
                 }
             }
             .afterPart {
-                .extendButton {
-                    padding: 0px;
-                    border: none;
-                    background-color: transparent;
-                    transition: transform 0.2s;
-                    svg > path {
-                        transition: stroke 0.15s;
-                    }
-                }
-                .extendButton:hover {
-                    cursor: pointer;
-                    transform: scale(1.3);
-                    svg > path {
-                        stroke: #0ED9A9;
-                    }
-                }
+                // Future extend button styles can be added here
             }
         }
         .pieChartContainer {
@@ -83,6 +68,7 @@
                     display: flex;
                     flex-direction: row;
                     gap: 6px;
+
                     .circle {
                         width: 12px; height: 12px;
                         border-radius: 50%;
@@ -99,6 +85,19 @@
                         color: #07080B;
                     }
                 }
+            }
+        }
+        
+        .emptyState {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+            
+            .emptyStateText {
+                font-size: 14px;
+                color: #666666;
+                font-family: "Plus Jakarta Sans", sans-serif;
             }
         }
     }
