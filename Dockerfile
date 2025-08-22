@@ -24,7 +24,7 @@ COPY . .
 EXPOSE 5173 24678
 
 # Start Vite dev server
-# CMD ["npm", "run", "dev"] old version
+# CMD ["npm", "run", "dev"] # old version
 CMD [ "serve", "-s", "dist" ]
 
 # Healthcheck
