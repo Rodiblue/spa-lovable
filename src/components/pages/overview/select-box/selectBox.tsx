@@ -2,80 +2,155 @@ import React from 'react';
 import styles from './selectBox.module.scss';
 import ArrowDownIcon from '../../../../assets/overview/direction-down-arrow-24-icon.svg?react';
 
+// Constants
+const ELEMENT_HEIGHT = 36;
+const MAX_ELEMENTS_VISIBLE = 5; // Maximum number of elements visible in dropdown
+const MAX_DROPDOWN_HEIGHT = ELEMENT_HEIGHT * MAX_ELEMENTS_VISIBLE;
+
 interface ISelectBoxProps {
+    /** Array of data items to display in the dropdown */
     data: any[];
+    /** Currently selected element */
     selectedElement: any;
-    onSelectionChanged: (selected_element: any) => void;
+    /** Callback function called when selection changes */
+    onSelectionChanged: (selectedElement: any) => void;
 }
 
-export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
-    // STATE
+/**
+ * Custom hook to manage dropdown state and calculations
+ */
+const useDropdownState = (data: any[], selectedElement: any) => {
     const [isOneElement, setIsOneElement] = React.useState<boolean>(false);
     const [isOpen, setIsOpen] = React.useState<boolean>(false);
 
-    const getElementsList = (): JSX.Element[] => {
-        const elementsList: JSX.Element[] = [];
-        props.data.forEach((element: any, index: number) => {
-            if (element !== props.selectedElement) {
-                elementsList.push(
-                    <div className={styles.element} key={`${element}-${index}`}>
-                        <div className={styles.text}>{element}</div>
-                        <div className={styles.freeSpace}></div>
-                        <input className={styles.activeGlass}
-                            onMouseDown={(e: any) => {changeSelectedElement(element)}}
-                        ></input>
-                    </div>
-                );
-            }
-        });
-        return elementsList;
-    };
+    // Update one element state when data changes
+    React.useEffect(() => {
+        setIsOneElement(data.length <= 1);
+    }, [data]);
 
-    const changeSelectedElement = (selected_element: any) => {
-        props.onSelectionChanged(selected_element);
-        setIsOpen(false); // Close dropdown after selection
-    };
+    // Calculate available elements (excluding selected)
+    const availableElements = React.useMemo(() => {
+        return data.filter(element => element !== selectedElement);
+    }, [data, selectedElement]);
 
-    // Calculate the exact height needed for the dropdown
-    const getDropdownHeight = (): number => {
-        const elementCount = props.data.filter(element => element !== props.selectedElement).length;
-        const elementHeight = 36; // Each element is 36px
-        const totalHeight = elementCount * elementHeight;
-        const maxHeight = 180; // Max height from CSS
-        return Math.min(totalHeight, maxHeight);
-    };
+    // Calculate dropdown height
+    const dropdownHeight = React.useMemo(() => {
+        const elementCount = availableElements.length;
+        const totalHeight = elementCount * ELEMENT_HEIGHT;
+        return Math.min(totalHeight, MAX_DROPDOWN_HEIGHT);
+    }, [availableElements]);
 
     // Check if scrolling is needed
-    const needsScrollbar = (): boolean => {
-        const elementCount = props.data.filter(element => element !== props.selectedElement).length;
-        const elementHeight = 36; // Each element is 36px
-        const totalHeight = elementCount * elementHeight;
-        const maxHeight = 180; // Max height from CSS
-        return totalHeight > maxHeight;
-    };
+    const needsScrollbar = React.useMemo(() => {
+        const elementCount = availableElements.length;
+        const totalHeight = elementCount * ELEMENT_HEIGHT;
+        return totalHeight > MAX_DROPDOWN_HEIGHT;
+    }, [availableElements]);
 
-    const handleFocus = () => {
+    return {
+        isOneElement,
+        isOpen,
+        setIsOpen,
+        availableElements,
+        dropdownHeight,
+        needsScrollbar
+    };
+};
+
+/**
+ * SelectBox component for displaying a dropdown selection interface
+ * 
+ * @param props - Component props
+ * @returns JSX element
+ */
+export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
+    const {
+        isOneElement,
+        isOpen,
+        setIsOpen,
+        availableElements,
+        dropdownHeight,
+        needsScrollbar
+    } = useDropdownState(props.data, props.selectedElement);
+
+    /**
+     * Handles element selection
+     */
+    const handleElementSelection = React.useCallback((selectedElement: any) => {
+        props.onSelectionChanged(selectedElement);
+        setIsOpen(false);
+    }, [props, setIsOpen]);
+
+    /**
+     * Handles focus event on the select box
+     */
+    const handleFocus = React.useCallback(() => {
         if (!isOneElement) {
             setIsOpen(true);
         }
-    };
+    }, [isOneElement, setIsOpen]);
 
-    const handleBlur = () => {
+    /**
+     * Handles blur event on the select box
+     */
+    const handleBlur = React.useCallback(() => {
         setIsOpen(false);
-    };
+    }, [setIsOpen]);
 
-    React.useEffect(() => {
-        if (props.data.length > 1) {
-            setIsOneElement(false);
+    /**
+     * Renders the list of available elements
+     */
+    const renderElementsList = React.useCallback((): JSX.Element[] => {
+        return availableElements.map((element: any, index: number) => (
+            <div className={styles.element} key={`${element}-${index}`}>
+                <div className={styles.text}>{element}</div>
+                <div className={styles.freeSpace}></div>
+                <input 
+                    className={styles.activeGlass}
+                    onMouseDown={() => handleElementSelection(element)}
+                />
+            </div>
+        ));
+    }, [availableElements, handleElementSelection]);
+
+    /**
+     * Gets the CSS classes for the select box
+     */
+    const getSelectBoxClasses = React.useCallback(() => {
+        return isOneElement 
+            ? `${styles.selectBox} ${styles.oneElement}` 
+            : styles.selectBox;
+    }, [isOneElement]);
+
+    /**
+     * Gets the CSS classes for the elements container
+     */
+    const getElementsContainerClasses = React.useCallback(() => {
+        const baseClasses = [styles.elementsContainer];
+        
+        if (isOpen) {
+            baseClasses.push(styles.open);
         }
-        else {
-            setIsOneElement(true);
+        
+        if (isOpen && needsScrollbar) {
+            baseClasses.push(styles.scrollable);
         }
-    }, [props.data]);
+        
+        return baseClasses.join(' ');
+    }, [isOpen, needsScrollbar]);
+
+    /**
+     * Gets the inline styles for the elements container
+     */
+    const getElementsContainerStyles = React.useCallback((): React.CSSProperties => {
+        return isOpen 
+            ? { '--dropdown-height': `${dropdownHeight}px` } as React.CSSProperties 
+            : {};
+    }, [isOpen, dropdownHeight]);
 
     return (
         <button 
-            className={isOneElement ? `${styles.selectBox} ${styles.oneElement}` : styles.selectBox}
+            className={getSelectBoxClasses()}
             onFocus={handleFocus}
             onBlur={handleBlur}
         >
@@ -84,13 +159,13 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
                 <div className={styles.arrowIcon}>
                     <ArrowDownIcon/>
                 </div>
-                <button className={styles.blockingGlass}></button>
+                <button className={styles.blockingGlass} />
             </div>
             <div 
-                className={`${styles.elementsContainer} ${isOpen ? styles.open : ''} ${isOpen && needsScrollbar() ? styles.scrollable : ''}`}
-                style={isOpen ? { '--dropdown-height': `${getDropdownHeight()}px` } as React.CSSProperties : {}}
+                className={getElementsContainerClasses()}
+                style={getElementsContainerStyles()}
             >
-                {getElementsList()}
+                {renderElementsList()}
             </div>
         </button>
     );
