@@ -11,6 +11,7 @@ interface ISelectBoxProps {
 export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
     // STATE
     const [isOneElement, setIsOneElement] = React.useState<boolean>(false);
+    const [isOpen, setIsOpen] = React.useState<boolean>(false);
 
     const getElementsList = (): JSX.Element[] => {
         const elementsList: JSX.Element[] = [];
@@ -32,6 +33,35 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
 
     const changeSelectedElement = (selected_element: any) => {
         props.onSelectionChanged(selected_element);
+        setIsOpen(false); // Close dropdown after selection
+    };
+
+    // Calculate the exact height needed for the dropdown
+    const getDropdownHeight = (): number => {
+        const elementCount = props.data.filter(element => element !== props.selectedElement).length;
+        const elementHeight = 36; // Each element is 36px
+        const totalHeight = elementCount * elementHeight;
+        const maxHeight = 180; // Max height from CSS
+        return Math.min(totalHeight, maxHeight);
+    };
+
+    // Check if scrolling is needed
+    const needsScrollbar = (): boolean => {
+        const elementCount = props.data.filter(element => element !== props.selectedElement).length;
+        const elementHeight = 36; // Each element is 36px
+        const totalHeight = elementCount * elementHeight;
+        const maxHeight = 180; // Max height from CSS
+        return totalHeight > maxHeight;
+    };
+
+    const handleFocus = () => {
+        if (!isOneElement) {
+            setIsOpen(true);
+        }
+    };
+
+    const handleBlur = () => {
+        setIsOpen(false);
     };
 
     React.useEffect(() => {
@@ -44,7 +74,11 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
     }, [props.data]);
 
     return (
-        <button className={isOneElement ? `${styles.selectBox} ${styles.oneElement}` : styles.selectBox}>
+        <button 
+            className={isOneElement ? `${styles.selectBox} ${styles.oneElement}` : styles.selectBox}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
+        >
             <div className={styles.selectedElement}>
                 <div className={styles.text}>{props.selectedElement}</div>
                 <div className={styles.arrowIcon}>
@@ -52,7 +86,10 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
                 </div>
                 <button className={styles.blockingGlass}></button>
             </div>
-            <div className={styles.elementsContainer}>
+            <div 
+                className={`${styles.elementsContainer} ${isOpen ? styles.open : ''} ${isOpen && needsScrollbar() ? styles.scrollable : ''}`}
+                style={isOpen ? { '--dropdown-height': `${getDropdownHeight()}px` } as React.CSSProperties : {}}
+            >
                 {getElementsList()}
             </div>
         </button>
