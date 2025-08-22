@@ -21,12 +21,12 @@ RUN npm i -g serve
 COPY . .
 
 # Expose Vite dev and HMR ports
-EXPOSE 3000
+EXPOSE 5173 24678
 
 # Start Vite dev server
 # CMD ["npm", "run", "dev"] old version
 CMD [ "serve", "-s", "dist" ]
 
 # Healthcheck
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD curl --fail http://localhost:3001 || exit 1
+#HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+#  CMD curl --fail http://localhost:3001 || exit 1
