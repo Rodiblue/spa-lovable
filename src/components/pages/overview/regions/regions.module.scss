@@ -35,6 +35,7 @@
         padding: var(--regions-spacing-lg);
         background-color: var(--regions-background-color);
         border-radius: var(--regions-border-radius);
+        box-sizing: border-box;
 
         // Pseudo-element for border
         &::before {

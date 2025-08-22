@@ -51,6 +51,7 @@ $z-index-content: 11;
         background-color: $content-background;
         border-radius: $content-border-radius;
         margin-bottom: $content-margin-bottom;
+        box-sizing: border-box;
         
         // Content container with proper layering
         .contentContainer {
