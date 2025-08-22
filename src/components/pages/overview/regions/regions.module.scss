@@ -1,105 +1,145 @@
 .regions {
+    // CSS Custom Properties for consistent theming (local to component)
+    --regions-border-radius: 8px;
+    --regions-border-color: #e0e0e0;
+    --regions-border-width: 0.5px;
+    --regions-background-color: #FFFFFF;
+    --regions-text-color: #000000;
+    --regions-text-secondary: #07080B;
+    --regions-border-input: #E5E7EB;
+    --regions-background-input: #F9FAFB;
+    --regions-focus-color: #38e1b1;
+    --regions-spacing-xs: 6px;
+    --regions-spacing-sm: 8px;
+    --regions-spacing-md: 10px;
+    --regions-spacing-lg: 14px;
+
     width: 100%;
     position: relative;
-    .header {
-        padding: 6px 10px;
+
+    // Header Section
+    &_header {
+        padding: var(--regions-spacing-xs) var(--regions-spacing-md);
         line-height: 24px;
         text-align: left;
         font-size: 18px;
         font-weight: 600;
-        font-family: "Plus Jakarta Sans", sans-serif;
         font-style: normal;
-        color: #000000;
+        color: var(--regions-text-color);
     }
-    .content {
+
+    // Main Content Container
+    &_content {
         width: 100%;
         position: relative;
-        padding: 14px;
-        background-color: #FFFFFF;
-        border-radius: 8px;
-        .contentContainer {
+        padding: var(--regions-spacing-lg);
+        background-color: var(--regions-background-color);
+        border-radius: var(--regions-border-radius);
+
+        // Pseudo-element for border
+        &::before {
+            z-index: 10;
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: var(--regions-border-radius);
+            border: var(--regions-border-width) solid var(--regions-border-color);
+        }
+
+        // Content Container
+        &-container {
             position: relative;
             z-index: 11;
-            height: 100%; width: 100%;
-            .filteringRow {
-                width: 100%; height: 36px;
-                display: flex; flex-direction: row;
+            height: 100%;
+            width: 100%;
+
+            // Filtering Row
+            &_filtering-row {
+                width: 100%;
+                height: 36px;
+                display: flex;
+                flex-direction: row;
                 justify-content: space-between;
                 align-items: center;
-                margin-bottom: 10px;
+                margin-bottom: var(--regions-spacing-md);
 
-                .beforePart {
+                &-before {
                     display: flex;
                     align-items: center;
                     flex-direction: row;
-                    gap: 10px;
+                    gap: var(--regions-spacing-md);
                 }
 
+                // Select dropdown styling
                 select {
-                    padding: 8px 12px;
-                    border-radius: 8px;
-                    border: 1px solid #E5E7EB;
-                    background-color: #F9FAFB;
+                    padding: var(--regions-spacing-sm) 12px;
+                    border-radius: var(--regions-border-radius);
+                    border: 1px solid var(--regions-border-input);
+                    background-color: var(--regions-background-input);
                     font-size: 14px;
                     cursor: pointer;
+                    transition: border-color 0.2s ease;
                     
                     &:focus {
                         outline: none;
-                        border-color: #38e1b1;
+                        border-color: var(--regions-focus-color);
+                    }
+
+                    &:hover {
+                        border-color: var(--regions-focus-color);
                     }
                 }
             }
-            .pieChartsContainer {
+
+            // Pie Charts Container
+            &_pie-charts {
                 position: relative;
                 width: 100%;
                 min-height: 320px;
-                flex-wrap: wrap;
                 display: flex;
                 flex-direction: row;
                 justify-content: center;
-                gap: 10px;
-                margin-bottom: 10px;
+                gap: var(--regions-spacing-md);
+                margin-bottom: var(--regions-spacing-md);
+                flex-wrap: wrap;
             }
-            .legend {
+
+            // Legend Section
+            &_legend {
                 width: 100%;
                 display: flex;
                 flex-direction: row;
-                gap: 10px;
+                gap: var(--regions-spacing-md);
                 justify-content: center;
-                padding: 10px;
+                padding: var(--regions-spacing-md);
                 position: relative;
                 flex-wrap: wrap;
-                .legendElement {
+
+                &-element {
                     width: max-content;
                     display: flex;
                     flex-direction: row;
-                    gap: 6px;
-                    .circle {
-                        width: 12px; height: 12px;
+                    gap: var(--regions-spacing-xs);
+
+                    &_circle {
+                        width: 12px;
+                        height: 12px;
                         border-radius: 50%;
                     }
-                    .text {
+
+                    &_text {
                         line-height: 12px;
                         text-align: left;
                         font-size: 10px;
                         font-weight: 500;
-                        font-family: "Plus Jakarta Sans", sans-serif;
                         font-style: normal;
-                        color: #07080B;
+                        color: var(--regions-text-secondary);
                     }
                 }
             }
         }
-    }
-    .content::before {
-        z-index: 10;
-        content: '';
-        position: absolute;
-        top: 0px;
-        left: 0px;
-        width: 100%;
-        height: 100%;
-        border-radius: 8px;
-        border: 0.5px solid #e0e0e0;
     }
 }

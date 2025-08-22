@@ -252,11 +252,11 @@ export const Regions: React.FC<IRegionsProps> = ({ data, selectedFamily }) => {
 
     return (
         <div className={styles.regions}>
-            <div className={styles.header}>Regions</div>
-            <div className={styles.content}>
-                <div className={styles.contentContainer}>
-                    <div className={styles.filteringRow}>
-                        <div className={styles.beforePart}>
+            <div className={styles.regions_header}>Regions</div>
+            <div className={styles.regions_content}>
+                <div className={styles['regions_content-container']}>
+                    <div className={styles['regions_content-container_filtering-row']}>
+                        <div className={styles['regions_content-container_filtering-row-before']}>
                             <SelectBox
                                 data={categoriesList}
                                 selectedElement={selectedCategory}
@@ -265,7 +265,7 @@ export const Regions: React.FC<IRegionsProps> = ({ data, selectedFamily }) => {
                         </div>
                         <div></div>
                     </div>
-                    <div className={styles.pieChartsContainer}>
+                    <div className={styles['regions_content-container_pie-charts']}>
                         {getPieChartsComponents()}
                     </div>
                 </div>
