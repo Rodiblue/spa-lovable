@@ -170,6 +170,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                     newSelectedSolution = solution;
                 }
             })
+            console.log(newSelectedSolution);
             if (newSelectedSolution !== undefined) {
                 selectWorkspace(selectedProject!, newSelectedSolution)
                 getDataGraphInstances((newSelectedSolution as IWorkspace).id);

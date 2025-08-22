@@ -2,6 +2,8 @@ import React from 'react';
 import styles from './workflowProcess.module.scss';
 import { ChartSection } from '../../components/pages/workflowProcessPage/chartSection/chartSection';
 import { ResultSection } from '../../components/pages/workflowProcessPage/resultSection/resultSection';
+import { RootState } from '../../redux/reducers';
+import { useSelector } from 'react-redux';
 
 interface IWorkflowProcessProps {
 }
@@ -13,6 +15,8 @@ enum EContentType {
 }
 
 export const WorkflowProcessPage: React.FC<IWorkflowProcessProps> = () => {
+    // REDUX
+    const isChartCreated = useSelector((state: RootState) => state.workflowProcessPage.isChartCreted);
     // STATE
     const [contentType, setContentType] = React.useState<EContentType>(EContentType.LOADING);
 
@@ -29,7 +33,12 @@ export const WorkflowProcessPage: React.FC<IWorkflowProcessProps> = () => {
     };
 
     const loadingComponent = (): JSX.Element => {
-        return <></>;
+        return <>
+            <div className={styles['loading']}>
+                <div className={styles['loading-spinner']}></div>
+                <span>Loading...</span>
+            </div>
+        </>;
     };
 
     const contentComponent = (): JSX.Element => {
@@ -42,8 +51,13 @@ export const WorkflowProcessPage: React.FC<IWorkflowProcessProps> = () => {
     };
 
     React.useEffect(() => {
-        setContentType(EContentType.DATA);
-    }, []);
+        if (isChartCreated) {
+            setContentType(EContentType.DATA);
+        }
+        else {
+            setContentType(EContentType.LOADING);
+        }
+    }, [isChartCreated]);
 
     return (
         <div className={styles['workflow-process-page']}>

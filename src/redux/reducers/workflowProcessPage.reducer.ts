@@ -5,36 +5,30 @@ export interface IElementType {
     workflow_section: string;
     section_level_1: string;
     section_level_2: string;
-    section_level_2_value: string;
+    section_level_2_value: any;
     output_format: number;
     request_response_key: number;
 }
 
 export interface IChartSectionElement {
     requestText: string,
-    description: {unitTitle: string; unitDescription: string; request_response_key: number;}[];
-    isLoading: boolean;
-}
-
-export interface IResultSectionElement {
-    unitTitle: string;
-    output_format: number;
-    request_response_key: number;
-    section_level_2_value: any[];
+    requestData: IElementType[];
 }
 
 interface IWorkflowProcessPageState {
     requestText: string;
     chartSectionData: IChartSectionElement[],
-    resultSectionData: IResultSectionElement[],
+    resultSectionData: IElementType[],
     isLoading: boolean;
+    isChartCreted: boolean;
 }
 
 const initialState: IWorkflowProcessPageState = {
     requestText: '',
     chartSectionData: [],
     resultSectionData: [],
-    isLoading: false
+    isLoading: false,
+    isChartCreted: false,
 }
 
 export function workflowProcessPage (state = initialState, action: any) {
@@ -47,6 +41,8 @@ export function workflowProcessPage (state = initialState, action: any) {
             return {...state, resultSectionData: action.resultSectionData};
         case workflowProcessPageCanstants.UPDATE_IS_LOADING:
             return {...state, isLoading: action.isLoading};
+        case workflowProcessPageCanstants.UPDATE_IS_CHART_CREATED:
+            return {...state, isChartCreted: action.isChartCreted};
         default:
             return state;
     }

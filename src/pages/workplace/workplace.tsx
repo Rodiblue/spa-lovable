@@ -39,6 +39,9 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
     const updatePageContentType = (pageContentType: EPageContentType) => {
         dispatch(mainLayoutActions.updatePageContentType(pageContentType));
     };
+    const updateIsChartCreated = (isChartCreted: boolean) => {
+        dispatch(workflowProcessPageActions.updateIsChartCreated(isChartCreted));
+    };
     // STATE
     const [supportingData] = React.useState<{
         textBoxComponent: HTMLElement | null
@@ -132,7 +135,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                     }
                     <div className={styles['button-container']}>
                         <MynrButton
-                            onClick={() => {setInputText(null); setSelectedPrompt(''); updateRequestTexts(supportingData.textBoxComponent!.textContent); supportingData.textBoxComponent!.textContent = ''; updatePageContentType(EPageContentType.WORKFLOW_PROCESS_PAGE); navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workflow-process`);}}
+                            onClick={() => {setInputText(null); setSelectedPrompt(''); updateIsChartCreated(false); updateRequestTexts(supportingData.textBoxComponent!.textContent); supportingData.textBoxComponent!.textContent = ''; updatePageContentType(EPageContentType.WORKFLOW_PROCESS_PAGE); navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workflow-process`);}}
                             buttonColor={'primary-color'}
                             text={'Solve it'}
                             icon={<DataModelIcon/>}

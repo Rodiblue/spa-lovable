@@ -212,21 +212,24 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                     )
                 }
                 <div className={styles['empty-space']}></div>
-                <div className={styles['section']}>
-                    <div className={styles['title']}>Core</div>
-                    <NavButton
-                        selected={false}
-                        onClick={() => {}}
-                        icon={<DataModelIcon />}
-                        text="Data model"
-                    />
-                    <NavButton
-                        selected={false}
-                        onClick={() => {}}
-                        icon={<ConnectIcon />}
-                        text="Connect"
-                    />
-                </div>
+                {selectedWorkspace && (
+                        <div className={styles['section']}>
+                            <div className={styles['title']}>Core</div>
+                            <NavButton
+                                selected={false}
+                                onClick={() => {}}
+                                icon={<DataModelIcon />}
+                                text="Data model"
+                            />
+                            <NavButton
+                                selected={false}
+                                onClick={() => {}}
+                                icon={<ConnectIcon />}
+                                text="Connect"
+                            />
+                        </div>
+                    )
+                }
                 <div className={`${styles['account-settings-section']}${popupContentType === EPopupContentType.ACCOUNT_SETTINGS ? ` ${styles['selected-popup']}` : ''}`}>
                     <div className={styles['user-container']}
                         onClick={handleButtonClick(EButtonType.ACCOUNT_SETTINGS)}
