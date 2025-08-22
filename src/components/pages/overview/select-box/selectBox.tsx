@@ -102,11 +102,11 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
      */
     const renderElementsList = React.useCallback((): JSX.Element[] => {
         return availableElements.map((element: any, index: number) => (
-            <div className={styles.element} key={`${element}-${index}`}>
-                <div className={styles.text}>{element}</div>
-                <div className={styles.freeSpace}></div>
+            <div className={styles['select-box_element']} key={`${element}-${index}`}>
+                <div className={styles['select-box_element-text']}>{element}</div>
+                <div className={styles['select-box_element-free-space']}></div>
                 <input 
-                    className={styles.activeGlass}
+                    className={styles['select-box_element-active-glass']}
                     onMouseDown={() => handleElementSelection(element)}
                 />
             </div>
@@ -118,22 +118,22 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
      */
     const getSelectBoxClasses = React.useCallback(() => {
         return isOneElement 
-            ? `${styles.selectBox} ${styles.oneElement}` 
-            : styles.selectBox;
+            ? `${styles['select-box']} ${styles['select-box--one-element']}` 
+            : styles['select-box'];
     }, [isOneElement]);
 
     /**
      * Gets the CSS classes for the elements container
      */
     const getElementsContainerClasses = React.useCallback(() => {
-        const baseClasses = [styles.elementsContainer];
+        const baseClasses = [styles['select-box_elements-container']];
         
         if (isOpen) {
-            baseClasses.push(styles.open);
+            baseClasses.push(styles['select-box_elements-container--open']);
         }
         
         if (isOpen && needsScrollbar) {
-            baseClasses.push(styles.scrollable);
+            baseClasses.push(styles['select-box_elements-container--scrollable']);
         }
         
         return baseClasses.join(' ');
@@ -154,12 +154,12 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
             onFocus={handleFocus}
             onBlur={handleBlur}
         >
-            <div className={styles.selectedElement}>
-                <div className={styles.text}>{props.selectedElement}</div>
-                <div className={styles.arrowIcon}>
+            <div className={styles['select-box_selected-element']}>
+                <div className={styles['select-box_text']}>{props.selectedElement}</div>
+                <div className={styles['select-box_arrow-icon']}>
                     <ArrowDownIcon/>
                 </div>
-                <button className={styles.blockingGlass} />
+                <button className={styles['select-box_blocking-glass']} />
             </div>
             <div 
                 className={getElementsContainerClasses()}

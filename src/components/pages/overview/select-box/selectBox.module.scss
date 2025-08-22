@@ -1,14 +1,74 @@
-.selectBox {
-    height: 36px;
-    min-width: 220px;
+// Variables
+$select-box-height: 36px;
+$select-box-min-width: 220px;
+$element-height: 36px;
+$border-radius: 8px;
+$transition-duration: 0.1s;
+
+// Colors
+$color-text-primary: #444444;
+$color-text-secondary: #343E4A;
+$color-border-default: #e0e0e0;
+$color-border-hover: #0A6655;
+$color-background-hover: #A7EAD2;
+$color-background-dropdown: #FFFFFF;
+$color-border-divider: #0ED9A914;
+
+// Z-index layers
+$z-index-border: 30;
+$z-index-blocking-glass: 40;
+$z-index-active-glass: 50;
+$z-index-dropdown: 200;
+
+.select-box {
+    height: $select-box-height;
+    min-width: $select-box-min-width;
     position: relative;
     border: none;
-    padding: 0px;
+    padding: 0;
     background-color: transparent;
     cursor: pointer;
     box-sizing: border-box;
-    .selectedElement {
-        height: 36px;
+
+    // Border pseudo-element
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: $border-radius;
+        border: 0.5px solid $color-border-default;
+        z-index: $z-index-border;
+        box-sizing: border-box;
+        transition: border-color $transition-duration ease;
+    }
+
+    // Hover state
+    &:hover::before {
+        border: 1px solid $color-border-hover;
+    }
+
+    // Focus state
+    &:focus {
+        .select-box_selected-element {
+            .select-box_arrow-icon {
+                transform: rotate(180deg);
+            }
+            .select-box_blocking-glass {
+                visibility: visible;
+            }
+        }
+    }
+
+    &:focus::before,
+    &:focus:hover::before {
+        border: none;
+    }
+
+    .select-box_selected-element {
+        height: $select-box-height;
         display: flex;
         flex-direction: row;
         padding: 6px 10px;
@@ -16,64 +76,73 @@
         align-items: center;
         position: relative;
         box-sizing: border-box;
-        .text {
+
+        .select-box_text {
             padding: 2px 16px 2px 4px;
             line-height: 20px;
             font-size: 14px;
             font-weight: 400;
             font-family: "Plus Jakarta Sans", sans-serif;
             font-style: normal;
-            color: #444444;
+            color: $color-text-primary;
         }
-        .arrowIcon {
+
+        .select-box_arrow-icon {
             display: flex;
             align-items: center;
-            transition: transform 0.1s ease;
+            transition: transform $transition-duration ease;
         }
-        .blockingGlass {
+
+        .select-box_blocking-glass {
             cursor: pointer;
             width: 100%;
             height: 100%;
             position: absolute;
-            top: 0px;
-            left: 0px;
+            top: 0;
+            left: 0;
             visibility: hidden;
-            padding: 0px;
+            padding: 0;
             border: none;
             background-color: transparent;
-            z-index: 40;
+            z-index: $z-index-blocking-glass;
         }
     }
-    .elementsContainer {
+
+    .select-box_elements-container {
         position: absolute;
-        top: 36px; left: 0px;
+        top: $select-box-height;
+        left: 0;
         width: 100%;
         overflow: hidden;
-        height: 0px; max-height: 180px;
-        z-index: 200;
-        background-color: #FFFFFF;
-        border-radius: 0px 0px 8px 8px;
-        box-shadow: 0px 1px 2px 0px #2F2E381A,
+        height: 0;
+        max-height: 180px;
+        z-index: $z-index-dropdown;
+        background-color: $color-background-dropdown;
+        border-radius: 0 0 $border-radius $border-radius;
+        box-shadow: 
+            0px 1px 2px 0px #2F2E381A,
             0px 3px 3px 0px #2F2E3817,
             0px 7px 4px 0px #2F2E380D,
             0px 13px 5px 0px #2F2E3803,
-        0px 21px 6px 0px #2F2E3800;
+            0px 21px 6px 0px #2F2E3800;
         display: flex;
         flex-direction: column;
-        transition: height 0.1s ease;
-        
-        &.open {
+        transition: height $transition-duration ease;
+
+        // Open state modifier
+        &.select-box_elements-container--open {
             height: var(--dropdown-height, auto);
         }
-        
-        &.scrollable {
+
+        // Scrollable state modifier
+        &.select-box_elements-container--scrollable {
             overflow-y: auto;
             overflow-x: hidden;
         }
 
-        .element {
+        .select-box_element {
             position: relative;
-            height: 36px;
+            height: $element-height;
             width: 100%;
             background-color: transparent;
             display: flex;
@@ -82,99 +151,86 @@
             padding: 6px 10px;
             box-sizing: border-box;
             flex-shrink: 0;
-            .text {
+            cursor: pointer;
+
+            // Divider line
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border-radius: $border-radius;
+                z-index: $z-index-blocking-glass;
+                border-bottom: 0.75px solid $color-border-divider;
+            }
+
+            &:hover {
+                background-color: $color-background-hover;
+            }
+
+            // Text element (first child of element)
+            .select-box_element-text {
                 padding: 2px 4px;
                 line-height: 20px;
                 font-size: 14px;
                 font-weight: 400;
                 font-family: "Plus Jakarta Sans", sans-serif;
                 font-style: normal;
-                color: #343E4A;
+                color: $color-text-secondary;
             }
-            .freeSpace {
+
+            // Free space element (second child of element)
+            .select-box_element-free-space {
                 width: 24px;
                 height: 24px;
             }
-            .activeGlass {
+
+            // Active glass element (third child of element)
+            .select-box_element-active-glass {
                 cursor: pointer;
                 width: 100%;
                 height: 100%;
                 position: absolute;
-                top: 0px; left: 0px;
+                top: 0;
+                left: 0;
                 background-color: transparent;
                 border: none;
-                z-index: 50;
+                z-index: $z-index-active-glass;
             }
         }
-        .element::before {
-            content: '';
-            position: absolute;
-            top: 0px;
-            left: 0px;
-            width: 100%;
-            height: 100%;
-            border-radius: 8px;
-            z-index: 40;
-            border-bottom: 0.75px solid #0ED9A914;
-        }
-        .element:hover {
-            cursor: pointer;
-            background-color: #A7EAD2;
-        }
     }
-}
-.selectBox::before {
-    content: '';
-    position: absolute;
-    top: 0px;
-    left: 0px;
-    width: 100%;
-    height: 100%;
-    border-radius: 8px;
-    border: 0.5px solid #e0e0e0;
-    z-index: 30;
-    box-sizing: border-box;
-}
-.selectBox:hover::before {
-    border: 1px solid #0A6655;
-}
-.selectBox:focus {
-    .selectedElement {
-        .arrowIcon {
-            transform: rotate(180deg);
-        }
-        .blockingGlass {
-            visibility: visible;
-        }
-    }
-}
-.selectBox:focus::before, .selectBox:focus:hover::before {
-    border: none;
 }
 
-// ONE Element
-.oneElement {
+.select-box--one-element {
     cursor: default;
-    .selectedElement {
-        .arrowIcon {
+
+    .select-box_selected-element {
+        .select-box_arrow-icon {
             visibility: hidden;
         }
     }
-}
-.oneElement:hover::before {
-    border: 0.5px solid #e0e0e0;
-}
-.oneElement:focus {
-    .selectedElement {
-        cursor: default;
-        .blockingGlass {
-            visibility: hidden;
+
+    // Hover state
+    &:hover::before {
+        border: 0.5px solid $color-border-default;
+    }
+
+    &:focus {
+        .select-box_selected-element {
+            cursor: default;
+            .select-box_blocking-glass {
+                visibility: hidden;
+            }
+        }
+        .select-box_elements-container {
+            height: 0;
         }
     }
-    .elementsContainer {
-        height: 0px;
+
+    &:focus::before,
+    &:focus:hover::before {
+        border: 0.5px solid $color-border-default;
     }
-}
-.oneElement:focus::before, .oneElement:focus:hover::before {
-    border: 0.5px solid #e0e0e0;
 }
