@@ -1,5 +1,4 @@
 // SCSS Variables for better maintainability and consistency
-$header-font-family: "Plus Jakarta Sans", sans-serif;
 $header-font-size: 18px;
 $header-font-weight: 600;
 $header-line-height: 24px;
@@ -34,7 +33,6 @@ $z-index-content: 11;
         text-align: left;
         font-size: $header-font-size;
         font-weight: $header-font-weight;
-        font-family: $header-font-family;
         font-style: normal;
         color: $header-color;
         

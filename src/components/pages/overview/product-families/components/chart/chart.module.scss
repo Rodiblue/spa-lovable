@@ -7,7 +7,6 @@ $bar-hover-color: #0ED9A9;
 $bar-selected-color: #0ED9A9;
 $bar-selected-hover-color: #BDBDBD;
 $text-color: #BDBDBD;
-$font-family: "Plus Jakarta Sans", sans-serif;
 
 // Mixins
 @mixin flex-center {
@@ -53,7 +52,6 @@ $font-family: "Plus Jakarta Sans", sans-serif;
         width: 100%;
         color: $text-color;
         font-size: 14px;
-        font-family: $font-family;
     }
 
     // Digital scale section
@@ -69,7 +67,6 @@ $font-family: "Plus Jakarta Sans", sans-serif;
             text-align: right;
             font-size: 10px;
             font-weight: 400;
-            font-family: $font-family;
             font-style: normal;
             color: $text-color;
         }
@@ -214,7 +211,6 @@ $font-family: "Plus Jakarta Sans", sans-serif;
                     text-align: center;
                     font-size: 10px;
                     font-weight: 400;
-                    font-family: $font-family;
                     font-style: normal;
                     color: $text-color;
                     overflow: hidden;
