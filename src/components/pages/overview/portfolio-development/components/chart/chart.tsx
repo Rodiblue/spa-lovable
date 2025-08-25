@@ -1,6 +1,6 @@
 import React, { useMemo, useCallback } from 'react';
 import styles from './chart.module.scss';
-import Chart, { Series, ArgumentAxis, Label, Grid, ValueAxis, Title, Tooltip as ChartTooltip } from 'devextreme-react/chart';
+import Chart, { Series, ArgumentAxis, Grid, ValueAxis, Title, Tooltip as ChartTooltip } from 'devextreme-react/chart';
 import { IChartInfo } from '../../portfolioDevelopment';
 
 interface IStatisticsChartProps {
