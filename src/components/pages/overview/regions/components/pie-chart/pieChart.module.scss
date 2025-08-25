@@ -3,7 +3,7 @@
 // =============================================================================
 
 // Main container with background styling
-.pieChart {
+.pie-chart {
     position: relative;
     min-height: 320px;
     max-height: 320px;
@@ -23,7 +23,7 @@
     }
     
     // Main content container
-    .pieChart_content {
+    .pie-chart-content {
         position: relative;
         z-index: 21;
         width: 100%;
@@ -36,7 +36,7 @@
         // =============================================================================
         // Header Section
         // =============================================================================
-        .pieChart_header {
+        .pie-chart-header {
             display: flex;
             width: 100%;
             height: 24px;
@@ -45,13 +45,13 @@
             align-items: center;
             
             // Left side of header
-            .pieChart_header_before {
+            .pie-chart-header-before {
                 display: flex;
                 flex-direction: row;
                 align-items: center;
                 gap: 10px;
                 
-                .pieChart_header_title {
+                .pie-chart-header-title {
                     padding: 0 10px;
                     line-height: 24px;
                     font-size: 14px;
@@ -62,7 +62,7 @@
             }
             
             // Right side of header (for future extensions)
-            .pieChart_header_after {
+            .pie-chart-header-after {
                 // Future extend button styles can be added here
             }
         }
@@ -70,7 +70,7 @@
         // =============================================================================
         // Chart Container Section
         // =============================================================================
-        .pieChart_container {
+        .pie-chart-container {
             position: relative;
             height: 266px;
             display: flex;
@@ -96,7 +96,7 @@
             // =============================================================================
             // Custom Legend Section
             // =============================================================================
-            .pieChart_legend {
+            .pie-chart-legend {
                 height: 100%;
                 max-height: 100%;
                 display: flex;
@@ -104,21 +104,21 @@
                 flex-wrap: wrap;
                 gap: 6px 10px;
                 
-                .pieChart_legend_item {
+                .pie-chart-legend-item {
                     width: 100px;
                     display: flex;
                     flex-direction: row;
                     gap: 6px;
                     
                     // Legend color indicator
-                    .pieChart_legend_indicator {
+                    .pie-chart-legend-indicator {
                         width: 12px;
                         height: 12px;
                         border-radius: 50%;
                     }
                     
                     // Legend text
-                    .pieChart_legend_text {
+                    .pie-chart-legend-text {
                         width: 82px;
                         text-align: left;
                         text-wrap: balance;
@@ -135,13 +135,13 @@
         // =============================================================================
         // Empty State Section
         // =============================================================================
-        .pieChart_empty {
+        .pie-chart-empty {
             display: flex;
             align-items: center;
             justify-content: center;
             height: 200px;
             
-            .pieChart_empty_text {
+            .pie-chart-empty-text {
                 font-size: 14px;
                 color: #666666;
             }

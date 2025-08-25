@@ -54,11 +54,11 @@ export const StatisticsChart: React.FC<IStatisticsChartProps> = (props) => {
 
     return (
         <div 
-            className={styles.chart}
+            className={styles['chart']}
             role="region"
             aria-label={`${props.data.chartName} chart`}
         >
-            <div className={styles.chartContainer}>
+            <div className={styles['chart-container']}>
                 <Chart
                     ref={chartRef}
                     className="statistics-chart"

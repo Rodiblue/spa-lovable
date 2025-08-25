@@ -28,7 +28,7 @@ $chart-transition-timing: ease-in-out;
     transition: all $chart-transition-duration $chart-transition-timing;
     
     // Chart container wrapper
-    .chartContainer {
+    .chart-container {
         z-index: $chart-z-index-chart;
         width: 100%;
         height: 100%;

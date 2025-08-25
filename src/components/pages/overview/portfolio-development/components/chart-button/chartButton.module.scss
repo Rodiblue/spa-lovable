@@ -20,7 +20,7 @@ $checkbox-hover-border: #343E4A;
 $checkbox-active-bg: #F6FFFC;
 
 // Main button container
-.chartButton {
+.chart-button {
     // Layout
     height: $height;
     display: flex;
@@ -34,7 +34,7 @@ $checkbox-active-bg: #F6FFFC;
     cursor: pointer;
     
     // Checkbox container
-    .checkBoxContainer {
+    .check-box-container {
         z-index: 21;
         width: $checkbox-size;
         height: $checkbox-size;
@@ -46,7 +46,7 @@ $checkbox-active-bg: #F6FFFC;
     }
     
     // Circle container
-    .circleContainer {
+    .circle-container {
         z-index: 21;
         width: $circle-container-size;
         height: $circle-container-size;
@@ -74,14 +74,14 @@ $checkbox-active-bg: #F6FFFC;
     }
 }
 
-.chartButton:hover {
-    .checkBoxContainer {
+.chart-button:hover {
+    .check-box-container {
         background-color: $checkbox-hover-bg !important;
         border: 1.2px solid $checkbox-hover-border !important;
     }
 }
 
-.chartButton::before {
+.chart-button::before {
     z-index: 20;
     content: '';
     position: absolute;
@@ -94,7 +94,7 @@ $checkbox-active-bg: #F6FFFC;
     border: 0.5px solid $border-color;
 }
 
-.chartButton:hover::before {
+.chart-button:hover::before {
     cursor: pointer;
     background-color: $hover-bg;
 }

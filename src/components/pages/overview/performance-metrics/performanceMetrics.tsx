@@ -21,34 +21,34 @@ interface ITableData {
 
 // Cell and header renderers moved outside the component for memoization and clarity
 const metricsCellRender = (e: any) => (
-    <div className={`${styles.cellRender} ${styles.metricsCellRender}`}>{e.displayValue}</div>
+    <div className={`${styles['cell-render']} ${styles['metrics-cell-render']}`}>{e.displayValue}</div>
 );
 const metricsHeaderCellRender = (e: any) => (
-    <div className={`${styles.cellRender} ${styles.metricsHeaderCellRender}`}>{e.column.caption}</div>
+    <div className={`${styles['cell-render']} ${styles['metrics-header-cell-render']}`}>{e.column.caption}</div>
 );
 const currentPeriodCellRender = (e: any) => (
-    <div className={`${styles.cellRender} ${styles.currentPeriodCellRender}`}>{e.displayValue} €</div>
+    <div className={`${styles['cell-render']} ${styles['current-period-cell-render']}`}>{e.displayValue} €</div>
 );
 const currentPeriodHeaderCellRender = (e: any) => (
-    <div className={`${styles.cellRender} ${styles.currentPeriodHeaderCellRender}`}>{e.column.caption}</div>
+    <div className={`${styles['cell-render']} ${styles['current-period-header-cell-render']}`}>{e.column.caption}</div>
 );
 const growthRateCellRender = (e: any) => {
     if (e.displayValue > 0) {
-        return <div className={`${styles.cellRender} ${styles.growthRateCellRender}`}><ArrowUpIcon />{`+${(e.displayValue * 100).toFixed(1)}%`}</div>;
+        return <div className={`${styles['cell-render']} ${styles['growth-rate-cell-render']}`}><ArrowUpIcon />{`+${(e.displayValue * 100).toFixed(1)}%`}</div>;
     } else if (e.displayValue < 0) {
-        return <div className={`${styles.cellRender} ${styles.growthRateCellRender}`}><ArrowDownIcon />{`${(e.displayValue * 100).toFixed(1)}%`}</div>;
+        return <div className={`${styles['cell-render']} ${styles['growth-rate-cell-render']}`}><ArrowDownIcon />{`${(e.displayValue * 100).toFixed(1)}%`}</div>;
     } else {
-        return <div className={`${styles.cellRender} ${styles.growthRateCellRender}`}>0</div>;
+        return <div className={`${styles['cell-render']} ${styles['growth-rate-cell-render']}`}>0</div>;
     }
 };
 const growthRateHeaderCellRender = (e: any) => (
-    <div className={`${styles.cellRender} ${styles.growthRateHeaderCellRender}`}>{e.column.caption}</div>
+    <div className={`${styles['cell-render']} ${styles['growth-rate-header-cell-render']}`}>{e.column.caption}</div>
 );
 const lastPeriodCellRender = (e: any) => (
-    <div className={`${styles.cellRender} ${styles.lastPeriodCellRender}`}>{e.displayValue} €</div>
+    <div className={`${styles['cell-render']} ${styles['last-period-cell-render']}`}>{e.displayValue} €</div>
 );
 const lastPeriodHeaderCellRender = (e: any) => (
-    <div className={`${styles.cellRender} ${styles.lastPeriodHeaderCellRender}`}>{e.column.caption}</div>
+    <div className={`${styles['cell-render']} ${styles['last-period-header-cell-render']}`}>{e.column.caption}</div>
 );
 
 export const PerformanceMetrics: React.FC<IPerformanceMetricsProps> = ({ data, selectedFamily }) => {
@@ -116,12 +116,12 @@ export const PerformanceMetrics: React.FC<IPerformanceMetricsProps> = ({ data, s
     }, []);
 
     return (
-        <div className={styles.performanceMetrics}>
-            <div className={styles.header}>Performance Metrics</div>
-            <div className={styles.content}>
-                <div className={styles.contentContainer}>
-                    <div className={styles.filteringRow}>
-                        <div className={styles.familyName}>
+        <div className={styles['performance-metrics']}>
+            <div className={styles['header']}>Performance Metrics</div>
+            <div className={styles['content']}>
+                <div className={styles['content-container']}>
+                    <div className={styles['filtering-row']}>
+                        <div className={styles['family-name']}>
                             {selectedFamily === 'Total' ? null : <><span>Product family:</span> {selectedFamily}</>}
                         </div>
                         <SelectBox
@@ -130,13 +130,13 @@ export const PerformanceMetrics: React.FC<IPerformanceMetricsProps> = ({ data, s
                             onSelectionChanged={onCategoryChange}
                         />
                     </div>
-                    <div className={styles.metricsTableContainer}>
+                    <div className={styles['metrics-table-container']}>
                         {tableData.length === 0 ? (
                             <div style={{ padding: '2rem', textAlign: 'center', color: '#888' }}>No data available for the selected category.</div>
                         ) : (
                             <DataGrid
                                 id="overview-performance-metrics-32991"
-                                className={styles.metricsTable}
+                                className={styles['metrics-table']}
                                 dataSource={tableData}
                                 keyExpr="metrics"
                                 showBorders={true}

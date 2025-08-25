@@ -36,14 +36,14 @@ const useLegendElements = (data: PieChartDataItem[]) => {
     return useMemo(() => {
         return data.map((element, index) => (
             <div 
-                className={styles.pieChart_legend_item}
+                className={styles['pie-chart-legend-item']}
                 key={`${element.name}-${index}`}
             >
                 <div 
-                    className={styles.pieChart_legend_indicator}
+                    className={styles['pie-chart-legend-indicator']}
                     style={{ backgroundColor: element.color }}
                 />
-                <div className={styles.pieChart_legend_text}>{element.name}</div>
+                <div className={styles['pie-chart-legend-text']}>{element.name}</div>
             </div>
         ));
     }, [data]);
@@ -65,10 +65,10 @@ export const RegionPieChart: React.FC<IPieChartProps> = ({ data, chartName }) =>
     // Validation
     if (!validateData(data)) {
         return (
-            <div className={styles.pieChart}>
-                <div className={styles.pieChart_content}>
-                    <div className={styles.pieChart_empty}>
-                        <div className={styles.pieChart_empty_text}>
+            <div className={styles['pie-chart']}>
+                <div className={styles['pie-chart-content']}>
+                    <div className={styles['pie-chart-empty']}>
+                        <div className={styles['pie-chart-empty-text']}>
                             No data available for {chartName}
                         </div>
                     </div>
@@ -107,20 +107,20 @@ export const RegionPieChart: React.FC<IPieChartProps> = ({ data, chartName }) =>
     }), []);
 
     return (
-        <div className={styles.pieChart}>
-            <div className={styles.pieChart_content}>
+        <div className={styles['pie-chart']}>
+            <div className={styles['pie-chart-content']}>
                 {/* Header Section */}
-                <div className={styles.pieChart_header}>
-                    <div className={styles.pieChart_header_before}>
-                        <div className={styles.pieChart_header_title}>{chartName}</div>
+                <div className={styles['pie-chart-header']}>
+                    <div className={styles['pie-chart-header-before']}>
+                        <div className={styles['pie-chart-header-title']}>{chartName}</div>
                     </div>
-                    <div className={styles.pieChart_header_after}>
+                    <div className={styles['pie-chart-header-after']}>
                         {/* Future extend button can be added here */}
                     </div>
                 </div>
 
                 {/* Chart Container */}
-                <div className={styles.pieChart_container}>
+                <div className={styles['pie-chart-container']}>
                     <PieChart {...chartConfig}>
                         <Series {...seriesConfig}>
                             <Label {...labelConfig}>
@@ -131,7 +131,7 @@ export const RegionPieChart: React.FC<IPieChartProps> = ({ data, chartName }) =>
                     </PieChart>
                     
                     {/* Custom Legend */}
-                    <div className={styles.pieChart_legend}>
+                    <div className={styles['pie-chart-legend']}>
                         {legendElements}
                     </div>
                 </div>

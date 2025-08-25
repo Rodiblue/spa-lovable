@@ -65,30 +65,30 @@ export const WorldMap: React.FC<IWorldMapProps> = (props) => {
     }, [props.data, props.selectedFamily]);
     
     return (
-        <div className={styles.worldMap}>
-            <div className={styles.header}>World map</div>
-            <div className={styles.content}>
-                <div className={styles.contentContainer}>
-                    {/* <div className={styles.additionalInfoRow}>
-                        <div className={styles.beforePart}>
+        <div className={styles['world-map']}>
+            <div className={styles['header']}>World map</div>
+            <div className={styles['content']}>
+                <div className={styles['content-container']}>
+                    {/* <div className={styles['additional-info-row']}>
+                        <div className={styles['before-part']}>
                             <LampIcon/>
-                            // <span className={styles.advanceText}>This chart includes 6 data insights</span>
+                            // <span className={styles['advance-text']}>This chart includes 6 data insights</span>
                         </div>
-                        <div className={styles.afterPart}>
-                            // <button className={styles.extendButton}>
+                        <div className={styles['after-part']}>
+                            // <button className={styles['extend-button']}>
                             //     <ExtendIcon/>
                             // </button>
                         </div>
                     </div> */}
-                    <div className={styles.filteringRow}>
-                        <div className={styles.familyName}>{props.selectedFamily === 'Total' ? <></> : <><span>Product family:</span> {props.selectedFamily}</>}</div>
+                    <div className={styles['filtering-row']}>
+                        <div className={styles['family-name']}>{props.selectedFamily === 'Total' ? <></> : <><span>Product family:</span> {props.selectedFamily}</>}</div>
                         <SelectBox
                             data={categoriesList}
                             selectedElement={selectedCategory}
                             onSelectionChanged={onSelectedCategoyChanged}
                         />
                     </div>
-                    <div className={styles.mapContainer}>
+                    <div className={styles['map-container']}>
                         <GeoChart
                             data={CustomMapData}
                             countriesData={countriesData}

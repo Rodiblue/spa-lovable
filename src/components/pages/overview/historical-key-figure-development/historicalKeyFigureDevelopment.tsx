@@ -120,8 +120,8 @@ export const HistoricalKeyFigureDevelopment: React.FC<IHistoricalKeyFigureDevelo
 
     return (
         <div className={styles['historical-key-figure-development']}>
-            <div className={styles.header}>Historical key figure development</div>
-            <div className={styles.content}>
+            <div className={styles['header']}>Historical key figure development</div>
+            <div className={styles['content']}>
                 <div className={styles['content-container']}>
                     <div className={styles['filtering-row']}>
                         <div className={styles['family-name']}>
@@ -164,7 +164,7 @@ export const HistoricalKeyFigureDevelopment: React.FC<IHistoricalKeyFigureDevelo
                             <ChartTooltip enabled={true} />
                         </Chart>
                     </div>
-                    <div className={styles.legend}>{getLegendComponents()}</div>
+                    <div className={styles['legend']}>{getLegendComponents()}</div>
                 </div>
             </div>
         </div>

@@ -79,19 +79,19 @@ export const Chart: React.FC<IChartProps> = (props) => {
             
             return (
                 <div 
-                    className={styles.barContainer}
+                    className={styles['bar-container']}
                     key={element._uuid || element.id || `bar-${index}`}
                     data-family={element.family}
                     data-value={element.value_y}
                 >
                     <div 
-                        className={`${styles.bar} ${isSelected ? styles.selected : ''}`}
+                        className={`${styles['bar']} ${isSelected ? styles['selected'] : ''}`}
                         style={{ height: `${barHeight}px` }}
                         onClick={() => props.onFamilyChange(element.family)}
                         onMouseEnter={(e) => handleBarHover(e, element.family)}
                         onMouseLeave={handleBarLeave}
                     />
-                    <div className={styles.barName} title={element.family}>
+                    <div className={styles['bar-name']} title={element.family}>
                         {element.family}
                     </div>
                 </div>
@@ -102,8 +102,8 @@ export const Chart: React.FC<IChartProps> = (props) => {
     // Early return for empty data
     if (!props.data || props.data.length === 0) {
         return (
-            <div className={styles.chart} ref={chartRef}>
-                <div className={styles.emptyState}>
+            <div className={styles['chart']} ref={chartRef}>
+                <div className={styles['empty-state']}>
                     <p>No data available</p>
                 </div>
             </div>
@@ -111,23 +111,23 @@ export const Chart: React.FC<IChartProps> = (props) => {
     }
 
     return (
-        <div className={styles.chart} ref={chartRef}>
-            <div className={styles.digitalScale}>
+        <div className={styles['chart']} ref={chartRef}>
+            <div className={styles['digital-scale']}>
                 {scaleData.map((value, index) => (
-                    <div key={index} className={styles.scaleValue}>
+                    <div key={index} className={styles['scale-value']}>
                         {value.toLocaleString()}
                     </div>
                 ))}
             </div>
             
-            <div className={styles.gridContainer}>
-                <div className={styles.grid}>
+            <div className={styles['grid-container']}>
+                <div className={styles['grid']}>
                     {Array.from({ length: 5 }, (_, index) => (
-                        <div key={index} className={styles.sectionRow} />
+                        <div key={index} className={styles['section-row']} />
                     ))}
                 </div>
                 
-                <div className={styles.barsContainer}>
+                <div className={styles['bars-container']}>
                     {barsData}
                 </div>
             </div>

@@ -18,7 +18,7 @@
     position: relative;
 
     // Header Section
-    &_header {
+    &-header {
         padding: var(--regions-spacing-xs) var(--regions-spacing-md);
         line-height: 24px;
         text-align: left;
@@ -29,7 +29,7 @@
     }
 
     // Main Content Container
-    &_content {
+    &-content {
         width: 100%;
         position: relative;
         padding: var(--regions-spacing-lg);
@@ -58,7 +58,7 @@
             width: 100%;
 
             // Filtering Row
-            &_filtering-row {
+            &-filtering-row {
                 width: 100%;
                 height: 36px;
                 display: flex;
@@ -96,7 +96,7 @@
             }
 
             // Pie Charts Container
-            &_pie-charts {
+            &-pie-charts {
                 position: relative;
                 width: 100%;
                 min-height: 320px;
@@ -109,7 +109,7 @@
             }
 
             // Legend Section
-            &_legend {
+            &-legend {
                 width: 100%;
                 display: flex;
                 flex-direction: row;
@@ -125,13 +125,13 @@
                     flex-direction: row;
                     gap: var(--regions-spacing-xs);
 
-                    &_circle {
+                    &-circle {
                         width: 12px;
                         height: 12px;
                         border-radius: 50%;
                     }
 
-                    &_text {
+                    &-text {
                         line-height: 12px;
                         text-align: left;
                         font-size: 10px;

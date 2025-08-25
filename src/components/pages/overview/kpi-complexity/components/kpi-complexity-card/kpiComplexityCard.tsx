@@ -68,7 +68,7 @@ export const KpiComplexityCard: React.FC<IKpiComplexityCardProps> = ({
                         <div className={styles['card-icon']}>
                             <CardIcon />
                         </div>
-                        <div className={styles.name}>{name}</div>
+                        <div className={styles['name']}>{name}</div>
                     </div>
                 </div>
                 <div className={styles['info-row']}>

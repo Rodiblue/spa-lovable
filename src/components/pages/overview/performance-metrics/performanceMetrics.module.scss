@@ -1,4 +1,4 @@
-.performanceMetrics {
+.performance-metrics {
     min-width: 675px;
     width: 675px;
     display: flex;
@@ -19,18 +19,18 @@
         padding: 14px;
         height: 303px;
         box-sizing: border-box;
-        .contentContainer {
+        .content-container {
             position: relative;
             z-index: 11;
             height: 100%;
-            .filteringRow {
+            .filtering-row {
                 width: 100%; height: 36px;
                 margin-bottom: 10px;
                 display: flex; flex-direction: row;
                 justify-content: space-between;
                 align-items: center;
 
-                .familyName {
+                .family-name {
                     padding: 2px 4px;
                     line-height: 17px;
                     text-align: center;
@@ -57,7 +57,7 @@
                     }
                 }
             }
-            .metricsTableContainer {
+            .metrics-table-container {
                 position: relative;
                 height: calc(100% - 46px);
                 border-radius: 8px;
@@ -88,7 +88,7 @@
                     }
                 }
 
-                .cellRender {
+                .cell-render {
                     line-height: 27.5px;
                     text-align: left;
                     font-size: 14px;
@@ -100,40 +100,40 @@
                     align-items: center;
                 }
 
-                .metricsCellRender {
+                .metrics-cell-render {
                     font-weight: 700;
                     color: #07080B;
                 }
-                .metricsHeaderCellRender {
+                .metrics-header-cell-render {
                     line-height: 24px;
                     font-size: 12px;
                 }
 
-                .currentPeriodCellRender {
+                .current-period-cell-render {
                     color: #326DAB;
                     font-weight: 600;
                 }
-                .currentPeriodHeaderCellRender {
+                .current-period-header-cell-render {
                     line-height: 24px;
                     color: #326DAB;
                     font-weight: 600;
                     font-size: 12px;
                 }
 
-                .growthRateCellRender {
+                .growth-rate-cell-render {
                     color: #343E4A;
                 }
-                .growthRateHeaderCellRender {
+                .growth-rate-header-cell-render {
                     line-height: 24px;
                     color: #343E4A;
                     font-size: 10px;
                     font-weight: 500;
                 }
 
-                .lastPeriodCellRender {
+                .last-period-cell-render {
                     color: #343E4A;
                 }
-                .lastPeriodHeaderCellRender {
+                .last-period-header-cell-render {
                     line-height: 24px;
                     color: #343E4A;
                     font-size: 10px;

@@ -22,7 +22,7 @@ $z-index-base: 10;
 $z-index-content: 11;
 
 // Main component container
-.portfolioDevelopment {
+.portfolio-development {
     width: 100%;
     position: relative;
     
@@ -52,14 +52,14 @@ $z-index-content: 11;
         box-sizing: border-box;
         
         // Content container with proper layering
-        .contentContainer {
+        .content-container {
             position: relative;
             z-index: $z-index-content;
             height: 100%;
             width: 100%;
             
             // Filtering row with chart buttons
-            .filteringRow {
+            .filtering-row {
                 width: 100%;
                 height: $filtering-row-height;
                 display: flex;
@@ -68,7 +68,7 @@ $z-index-content: 11;
                 align-items: center;
                 
                 // Chart buttons container
-                .chartButtonsContainer {
+                .chart-buttons-container {
                     display: flex;
                     flex-direction: row;
                     gap: $filtering-row-gap;
@@ -76,7 +76,7 @@ $z-index-content: 11;
             }
             
             // Charts container with responsive layout
-            .chartsContainer {
+            .charts-container {
                 width: auto;
                 display: flex;
                 flex-wrap: wrap;

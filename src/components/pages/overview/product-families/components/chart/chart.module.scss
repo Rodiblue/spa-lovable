@@ -46,7 +46,7 @@ $text-color: #BDBDBD;
     flex-direction: row;
 
     // Empty state
-    .emptyState {
+    .empty-state {
         @include flex-center;
         height: 100%;
         width: 100%;
@@ -55,14 +55,14 @@ $text-color: #BDBDBD;
     }
 
     // Digital scale section
-    .digitalScale {
+    .digital-scale {
         height: 214px;
         padding-right: 10px;
         @include flex-column;
         flex-direction: column-reverse;
         gap: 14px;
 
-        .scaleValue {
+        .scale-value {
             line-height: 24px;
             text-align: right;
             font-size: 10px;
@@ -73,7 +73,7 @@ $text-color: #BDBDBD;
     }
 
     // Grid container section
-    .gridContainer {
+    .grid-container {
         @include flex-column;
         flex-grow: 1;
         width: calc(100% - 60px);
@@ -85,7 +85,7 @@ $text-color: #BDBDBD;
             height: 190px;
             margin-top: 12px;
 
-            .sectionRow {
+            .section-row {
                 width: 100%;
                 height: 38px;
                 border-top: 0.5px solid $chart-border-color;
@@ -116,7 +116,7 @@ $text-color: #BDBDBD;
         }
 
         // Bars container
-        .barsContainer {
+        .bars-container {
             z-index: 31;
             position: absolute;
             top: 0px;
@@ -132,7 +132,7 @@ $text-color: #BDBDBD;
             @include custom-scrollbar;
 
             // Individual bar container
-            .barContainer {
+            .bar-container {
                 height: 221px;
                 padding: 0px 14px 0px 14px;
                 position: relative;
@@ -204,7 +204,7 @@ $text-color: #BDBDBD;
                 }
 
                 // Bar name label
-                .barName {
+                .bar-name {
                     white-space: nowrap;
                     padding-top: 3px;
                     line-height: 28px;

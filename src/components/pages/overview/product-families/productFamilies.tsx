@@ -90,12 +90,12 @@ export const ProductFamilies: React.FC<IProductFamiliesProps> = (props) => {
     }, [categories, selectedCategory]);
 
     return (
-        <div className={styles.productFamilies}>
-            <div className={styles.header}>Product Families</div>
-            <div className={styles.content}>
-                <div className={styles.contentContainer}>
-                    <div className={styles.filteringRow}>
-                        <div className={styles.sortDropdown}>
+        <div className={styles['product-families']}>
+            <div className={styles['header']}>Product Families</div>
+            <div className={styles['content']}>
+                <div className={styles['content-container']}>
+                    <div className={styles['filtering-row']}>
+                        <div className={styles['sort-dropdown']}>
                             <SortArrowIcon />
                             <span>Sort by:</span>
                             <SelectBox
@@ -110,7 +110,7 @@ export const ProductFamilies: React.FC<IProductFamiliesProps> = (props) => {
                             onSelectionChanged={handleCategoryChange}
                         />
                     </div>
-                    <div className={styles.chartRow}>
+                    <div className={styles['chart-row']}>
                         <Chart
                             data={chartData}
                             selectedFamily={props.selectedFamily}

@@ -6,7 +6,7 @@ $background-color: #FFFFFF;
 $border-radius: 8px;
 $border-width: 2px;
 
-.productFamilies {
+.product-families {
     // Layout properties
     display: flex;
     flex-direction: column;
@@ -52,11 +52,11 @@ $border-width: 2px;
             background-color: $background-color;
         }
 
-        .contentContainer {
+        .content-container {
             position: relative;
             z-index: 11;
 
-            .filteringRow {
+            .filtering-row {
                 // Layout
                 display: flex;
                 flex-direction: row;
@@ -67,7 +67,7 @@ $border-width: 2px;
                 width: 100%;
                 height: 36px;
 
-                .sortDropdown {
+                .sort-dropdown {
                     display: flex;
                     align-items: center;
 
@@ -86,7 +86,7 @@ $border-width: 2px;
                 }
             }
 
-            .chartRow {
+            .chart-row {
                 position: relative;
                 height: 239px;
             }

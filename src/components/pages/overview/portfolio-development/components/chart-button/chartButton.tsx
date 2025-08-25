@@ -29,7 +29,7 @@ export const ChartButton: React.FC<IChartButtonProps> = memo((props) => {
 
     return (
         <button 
-            className={styles.chartButton}
+            className={styles['chart-button']}
             onClick={handleClick}
             onKeyDown={handleKeyDown}
             aria-pressed={props.data.isVisible}
@@ -38,19 +38,19 @@ export const ChartButton: React.FC<IChartButtonProps> = memo((props) => {
             type="button"
         >
             <div 
-                className={styles.checkBoxContainer}
+                className={styles['check-box-container']}
                 style={checkboxStyle}
                 aria-hidden="true"
             >
                 {props.data.isVisible && <CheckIcon aria-hidden="true" />}
             </div>
-            <div className={styles.circleContainer} aria-hidden="true">
+            <div className={styles['circle-container']} aria-hidden="true">
                 <div 
-                    className={styles.circle}
+                    className={styles['circle']}
                     style={circleStyle}
                 />
             </div>
-            <span className={styles.text}>{props.data.chartName}</span>
+            <span className={styles['text']}>{props.data.chartName}</span>
         </button>
     );
 });

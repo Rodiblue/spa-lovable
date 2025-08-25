@@ -120,21 +120,21 @@ export const PortfolioDevelopment: React.FC<IPortfolioDevelopmentProps> = (props
     }, [props.data, selectedSubclass, memoizedSubclassList, defaultSelectedSubclass, changeSelectedSubclass]);
     
     return (
-        <div className={styles.portfolioDevelopment}>
-            <div className={styles.header}>Statistics</div>
-            <div className={styles.content}>
-                <div className={styles.contentContainer}>
-                    <div className={styles.filteringRow}>
+        <div className={styles['portfolio-development']}>
+            <div className={styles['header']}>Statistics</div>
+            <div className={styles['content']}>
+                <div className={styles['content-container']}>
+                    <div className={styles['filtering-row']}>
                         <SelectBox
                             data={subclassList}
                             selectedElement={selectedSubclass}
                             onSelectionChanged={changeSelectedSubclass}
                         />
-                        <div className={styles.chartButtonsContainer}>
+                        <div className={styles['chart-buttons-container']}>
                             {getChartButtons()}
                         </div>
                     </div>
-                    <div className={styles.chartsContainer}>
+                    <div className={styles['charts-container']}>
                         {getCharts()}
                     </div>
                 </div>
