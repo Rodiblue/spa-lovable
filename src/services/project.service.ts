@@ -1,4 +1,5 @@
 import { API, ApiResult, handleResponse } from '../api/';
+import { getErrorMessage } from './serviceMethods';
 
 export const projectService = {
     getProjectList,
@@ -18,8 +19,8 @@ async function getProjectList(userId: string): Promise<ApiResult> {
         const response = await API.getProjectList(userId);
         const result = handleResponse(response);
         return result;
-    } catch (error) {
-        return new ApiResult(false, null, error.message);
+    } catch (error: unknown) {
+        return new ApiResult(false, null, getErrorMessage(error));
     }
 }
 

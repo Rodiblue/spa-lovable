@@ -10,4 +10,13 @@ export default defineConfig({
     svgr(),
     pluginChecker({ typescript: true })
   ],
+    server: {
+      host: true,         // <-- this exposes it to the host machine
+      port: 5173,
+      strictPort: true,
+    watch: {
+      usePolling: true  // <-- for Docker volume change detection
+    }
+  }
 })
+

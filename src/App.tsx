@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { connect } from 'react-redux';
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { connect, useSelector } from 'react-redux';
+import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import './App.scss';
 import { MainLayout } from './pages/mainLayout/mainLayout';
 import { localeActions } from './redux/actions/locale.action';
@@ -40,6 +40,13 @@ function App({
   ...props
 }: IAppProps) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { loggingIn } = useSelector((state: RootState) => state.authentication);
+
+  const handleLoginClick = async () => {
+    await logIn();
+  };
+
   useEffect(() => {
     // Set initial locale
     setLocale(navigator.language);
@@ -50,15 +57,20 @@ function App({
 
     // Attempt local login
     logInLocal();
-
   }, []);
 
   useEffect(() => {
-
-  }, [])
+    if (location.pathname === '/login') {
+      if (!loggingIn) {
+        handleLoginClick();
+      }
+    }
+  }, [location])
 
   useEffect(() => {
-    navigate('/main');
+    if (loggedIn) {
+      navigate('/main');
+    }
   }, [loggedIn])
 
   return (
@@ -68,7 +80,7 @@ function App({
       ) : (
         <Route path="/*" element={<LoginPage {...props} logIn={logIn} register={register} />} />
       )}
-      <Route path="*" element={<Navigate to={loggedIn ? "/" : "/login"} replace />} />
+      {/* <Route path="*" element={<Navigate to={loggedIn ? "/" : "/login"} replace />} /> */}
     </Routes>
   );
 }

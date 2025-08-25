@@ -5,7 +5,7 @@ const extendApi = (api: any) => {
 
     // AUTHENTICATION
 
-    api.login = async (username: string, password: string) => {
+    api.login = async () => {
         // Login with MSAL
         await api.auth.login('loginRedirect');
     };

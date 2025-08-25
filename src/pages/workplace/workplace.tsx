@@ -8,6 +8,7 @@ import PricingOptimizIcon from './../../assets/sideMenu/CurrencyCircleDollar-24.
 import CrossSellingAnalysisIcon from './../../assets/sideMenu/LinkSimpleHorizontal-24.svg?react';
 import ModularizationApproachIcon from './../../assets/sideMenu/SquaresFour-24.svg?react';
 import PortfolioSimplificationIcon from './../../assets/sideMenu/BagSimple-24.svg?react';
+import { OperationalWorkflowsSection } from '../../components/pages/workplacePage/operationalWorkflowwSection/operationalWorkflowsSection';
 
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -80,7 +81,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
         return () => {
             document.removeEventListener("keyup", keyUpHandler);
         }
-    }, [])
+    }, []);
 
     const navigate = useNavigate();
     const { sphere_name, analysis_name } = useParams();
@@ -127,6 +128,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                         {getpromptComponents()}
                     </div>
                 </div>
+                <OperationalWorkflowsSection/>
             </div>
         </div>
     );

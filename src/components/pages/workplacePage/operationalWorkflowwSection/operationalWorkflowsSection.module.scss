@@ -1,0 +1,25 @@
+.operational-workflows-section {
+    width: 100%;
+    .header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        .before-part {
+            padding: 0px 10px;
+            .title {
+                font-size: 19px;
+                font-weight: 700;
+                line-height: 27px;
+                color: var(--Secondary-600);
+                text-align: left;
+            }
+            .description {
+                font-size: 13px;
+                font-weight: 500;
+                line-height: 18px;
+                color: var(--Gray-500);
+                text-align: left;
+            }
+        }
+    }
+}

@@ -24,7 +24,7 @@ export const modelActions = {
 function createModel(userId: string, workspaceId: string, name: string, jsonData: string, publicModelId: string): Function {
     return async (dispatch: Function) => {
         //
-        dispatch(createModelRequested(workspaceId, name, jsonData, publicModelId));
+        dispatch(createModelRequested(workspaceId, name, publicModelId));
 
         const response = await modelService.createModel(workspaceId, name, jsonData, publicModelId);
 
@@ -40,7 +40,7 @@ function createModel(userId: string, workspaceId: string, name: string, jsonData
         }
     };
 
-    function createModelRequested(workspaceId: string, name: string, description: string, publicModelId: string) {
+    function createModelRequested(workspaceId: string, name: string, publicModelId: string) {
         return { type: modelConstants.CREATE_MODEL_REQUEST, workspaceId, name, jsonData, publicModelId };
     }
     function createModelFailed(errors: string | string[] | undefined) {
