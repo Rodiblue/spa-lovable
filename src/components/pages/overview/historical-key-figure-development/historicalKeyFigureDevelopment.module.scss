@@ -1,14 +1,12 @@
-:root {
-  --hkfd-bg: #ffffff;
-  --hkfd-header-color: #000000;
-  --hkfd-content-border: #e0e0e0;
-  --hkfd-family-color: #07080b;
-  --hkfd-legend-text: #07080b;
-  --hkfd-legend-circle: gray;
-  --hkfd-font-main: 'Plus Jakarta Sans', sans-serif;
-  --hkfd-accent: #38e1b1;
-  --hkfd-border-radius: 8px;
-}
+// Local SCSS variables
+$hkfd-bg: #ffffff;
+$hkfd-header-color: #000000;
+$hkfd-content-border: #e0e0e0;
+$hkfd-family-color: #07080b;
+$hkfd-legend-text: #07080b;
+$hkfd-legend-circle: gray;
+$hkfd-accent: #38e1b1;
+$hkfd-border-radius: 8px;
 
 .historical-key-figure-development {
   min-width: 675px;
@@ -25,15 +23,15 @@
     font-size: 18px;
     font-weight: 600;
     font-style: normal;
-    color: var(--hkfd-header-color);
+    color: $hkfd-header-color;
   }
 
   .content {
     position: relative;
     padding: 14px;
     min-height: 394px;
-    background-color: var(--hkfd-bg);
-    border-radius: var(--hkfd-border-radius);
+    background-color: $hkfd-bg;
+    border-radius: $hkfd-border-radius;
 
     .content-container {
       position: relative;
@@ -59,7 +57,7 @@
           font-size: 14px;
           font-weight: 700;
           font-style: normal;
-          color: var(--hkfd-family-color);
+          color: $hkfd-family-color;
           span {
             font-weight: 400;
           }
@@ -92,14 +90,14 @@
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            background-color: var(--hkfd-legend-circle);
+            background-color: $hkfd-legend-circle;
           }
           .text {
             line-height: 12px;
             font-size: 10px;
             font-weight: 700;
             font-style: normal;
-            color: var(--hkfd-legend-text);
+            color: $hkfd-legend-text;
           }
         }
       }
@@ -113,8 +111,8 @@
     left: 0;
     width: 100%;
     height: 100%;
-    border-radius: var(--hkfd-border-radius);
-    border: 0.5px solid var(--hkfd-content-border);
+    border-radius: $hkfd-border-radius;
+    border: 0.5px solid $hkfd-content-border;
   }
 }
 
