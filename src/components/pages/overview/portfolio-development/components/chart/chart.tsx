@@ -78,11 +78,17 @@ export const StatisticsChart: React.FC<IStatisticsChartProps> = (props) => {
                         color={props.data.color}
                         point={{ 
                             visible: true,
-                            size: 6,
-                            symbol: 'circle'
+                            size: 12,
+                            symbol: 'circle',
+                            border: {
+                                visible: true,
+                                width: 1,
+                                color: props.data.color
+                            }
                         }}
                         showInLegend={false}
                         selectionMode="none"
+                        width={2}
                     />
                     <ArgumentAxis
                         visible={true}
@@ -111,7 +117,7 @@ export const StatisticsChart: React.FC<IStatisticsChartProps> = (props) => {
                             text={props.data.chartName}
                             font={{ size: 14, weight: 600 }}
                         />
-                        <Grid visible={true} color="#f5f5f5" />
+                        <Grid visible={true} color="#e0e0e0" />
                     </ValueAxis>
                     <ChartTooltip
                         enabled={true}
