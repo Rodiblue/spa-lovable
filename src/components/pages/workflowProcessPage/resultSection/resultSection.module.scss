@@ -10,6 +10,7 @@
         width: 100%;
         display: flex;
         flex-direction: row;
+        padding-bottom: 14px;
         .before-part {
             position: relative;
             flex-grow: 1;
@@ -32,6 +33,9 @@
         height: 200px;
         position: relative;
         flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
         .loading {
             height: 100%;
             display: flex;
@@ -48,7 +52,7 @@
         }
         .data-item {
             display: flex;
-            gap: 4px;
+            gap: 10px;
             width: 100%;
             flex-direction: column;
             .title-container {
@@ -86,7 +90,11 @@
                 box-sizing: border-box;
             }
             .unit-data {
-                
+                .table-border {
+                    .table-area {
+
+                    }
+                }
             }
         }
     }

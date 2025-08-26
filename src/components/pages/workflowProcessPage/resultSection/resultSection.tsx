@@ -7,6 +7,7 @@ import { RootState } from '../../../../redux/reducers';
 import FrameImg from './../../../../assets/img/frame-img.png';
 import FileIcon from './../../../../assets/icons/file-icon-24.svg?react';
 import StatusIcon from './../../../../assets/icons/Status-Icon-24.svg?react';
+import { DataGrid } from 'devextreme-react';
 
 interface IResultSectionProps {
 }
@@ -29,7 +30,15 @@ export const ResultSection: React.FC<IResultSectionProps> = () => {
                         </div>
                     </div>
                     <div className={styles['unit-data']}>
-                        
+                        <div className={styles['table-border']}>
+                            <div className={styles['table-area']}>
+                                <DataGrid
+                                    className={styles['table-grid']}
+                                    dataSource={[{test: 'q', result: '1'}, {test: 'w', result: '2'}, {test: 'e', result: '3'}]}
+                                    showBorders={true}
+                                />
+                            </div>
+                        </div>
                     </div>
                 </div>
             );
