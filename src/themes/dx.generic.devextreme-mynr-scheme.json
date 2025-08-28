@@ -1,0 +1,650 @@
+{
+    "items": [
+        {
+            "key": "$base-accent-2",
+            "value": "rgba(11, 47, 41, 1)"
+        },
+        {
+            "key": "$base-accent-3",
+            "value": "rgba(76, 217, 181, 1)"
+        },
+        {
+            "key": "$base-accent-4",
+            "value": "rgba(120, 203, 178, 1)"
+        },
+        {
+            "key": "$base-accent-5",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$dark-1",
+            "value": "rgba(26, 26, 26, 1)"
+        },
+        {
+            "key": "$dark-2",
+            "value": "rgba(46, 46, 46, 1)"
+        },
+        {
+            "key": "$dark-3",
+            "value": "rgba(7, 8, 11, 1)"
+        },
+        {
+            "key": "$dark-4",
+            "value": "rgba(32, 35, 52, 1)"
+        },
+        {
+            "key": "$dark-5",
+            "value": "rgba(52, 62, 74, 1)"
+        },
+        {
+            "key": "$gray-1",
+            "value": "rgba(75, 75, 75, 1)"
+        },
+        {
+            "key": "$gray-2",
+            "value": "rgba(110, 110, 110, 1)"
+        },
+        {
+            "key": "$gray-3",
+            "value": "rgba(153, 153, 153, 1)"
+        },
+        {
+            "key": "$gray-4",
+            "value": "rgba(189, 189, 189, 1)"
+        },
+        {
+            "key": "$gray-5",
+            "value": "rgba(224, 224, 224, 1)"
+        },
+        {
+            "key": "$gray-6",
+            "value": "rgba(240, 240, 240, 1)"
+        },
+        {
+            "key": "$gray-7",
+            "value": "rgba(251, 251, 251, 1)"
+        },
+        {
+            "key": "$gray-8",
+            "value": "rgba(255, 255, 255, 1)"
+        },
+        {
+            "key": "$blue-1",
+            "value": "rgba(50, 109, 171, 1)"
+        },
+        {
+            "key": "$blue-2",
+            "value": "rgba(58, 159, 241, 1)"
+        },
+        {
+            "key": "$blue-3",
+            "value": "rgba(233, 244, 250, 1)"
+        },
+        {
+            "key": "$purple-1",
+            "value": "rgba(94, 60, 175, 1)"
+        },
+        {
+            "key": "$purple-2",
+            "value": "rgba(124, 58, 237, 1)"
+        },
+        {
+            "key": "$purple-3",
+            "value": "rgba(228, 218, 248, 1)"
+        },
+        {
+            "key": "$red-1",
+            "value": "rgba(169, 58, 58, 1)"
+        },
+        {
+            "key": "$red-2",
+            "value": "rgba(216, 51, 73, 1)"
+        },
+        {
+            "key": "$red-3",
+            "value": "rgba(238, 194, 202, 1)"
+        },
+        {
+            "key": "$yellow-1",
+            "value": "rgba(175, 166, 50, 1)"
+        },
+        {
+            "key": "$yellow-2",
+            "value": "rgba(212, 199, 66, 1)"
+        },
+        {
+            "key": "$yellow-3",
+            "value": "rgba(247, 244, 201, 1)"
+        },
+        {
+            "key": "$base-focus-color",
+            "value": "rgba(7, 8, 11, 1)"
+        },
+        {
+            "key": "$base-focus-bg",
+            "value": "rgba(248, 248, 248, 1)"
+        },
+        {
+            "key": "$base-border-radius",
+            "value": "8px"
+        },
+        {
+            "key": "$base-bg",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$datagrid-row-selected-color",
+            "value": "rgba(7, 8, 11, 1)"
+        },
+        {
+            "key": "$base-accent",
+            "value": "rgba(120, 203, 178, 1)"
+        },
+        {
+            "key": "$base-text-color",
+            "value": "rgba(38, 38, 38, 1)"
+        },
+        {
+            "key": "$base-border-color",
+            "value": "rgba(242, 242, 242, 1)"
+        },
+        {
+            "key": "$base-success",
+            "value": "rgba(8, 171, 132, 1)"
+        },
+        {
+            "key": "$base-warning",
+            "value": "rgba(255, 203, 0, 1)"
+        },
+        {
+            "key": "$base-danger",
+            "value": "rgba(182, 53, 70, 1)"
+        },
+        {
+            "key": "$base-hover-color",
+            "value": "rgba(7, 8, 11, 1)"
+        },
+        {
+            "key": "$base-hover-bg",
+            "value": "rgba(248, 248, 248, 1)"
+        },
+        {
+            "key": "$badge-bg",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$badge-color",
+            "value": "rgba(115, 115, 115, 1)"
+        },
+        {
+            "key": "$base-font-family",
+            "value": "Sourse Sans 3"
+        },
+        {
+            "key": "$base-label-color",
+            "value": "rgba(115, 115, 115, 1)"
+        },
+        {
+            "key": "$base-link-color",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$base-icon-color",
+            "value": "rgba(89, 89, 89, 1)"
+        },
+        {
+            "key": "$datagrid-columnchooser-font-weight",
+            "value": "light"
+        },
+        {
+            "key": "$datagrid-menu-icon-color",
+            "value": "rgba(38, 38, 38, 1)"
+        },
+        {
+            "key": "$datagrid-columnchooser-item-color",
+            "value": "rgba(115, 115, 115, 1)"
+        },
+        {
+            "key": "$datagrid-nodata-color",
+            "value": "rgba(115, 115, 115, 1)"
+        },
+        {
+            "key": "$datagrid-cell-modified-border-color",
+            "value": "rgba(120, 203, 178, 1)"
+        },
+        {
+            "key": "$datagrid-link-color",
+            "value": "rgba(38, 38, 38, 1)"
+        },
+        {
+            "key": "$datagrid-row-invalid-faded-border-color",
+            "value": "rgba(238, 194, 202, 1)"
+        },
+        {
+            "key": "$datagrid-row-focused-color",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$datagrid-row-focused-bg",
+            "value": "rgba(120, 203, 178, 1)"
+        },
+        {
+            "key": "$datagrid-focused-border-color",
+            "value": "rgba(242, 242, 242, 1)"
+        },
+        {
+            "key": "$datagrid-drag-header-border-color",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$datagrid-selection-bg",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$datagrid-row-alternation-bg",
+            "value": "rgba(248, 248, 248, 1)"
+        },
+        {
+            "key": "$datagrid-hover-bg",
+            "value": "rgba(242, 242, 242, 1)"
+        },
+        {
+            "key": "$datagrid-group-row-color",
+            "value": "rgba(166, 166, 166, 1)"
+        },
+        {
+            "key": "$datagrid-search-color",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$datagrid-search-bg",
+            "value": "rgba(120, 203, 178, 1)"
+        },
+        {
+            "key": "$datagrid-row-error-color",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$datagrid-row-error-bg",
+            "value": "rgba(238, 194, 202, 1)"
+        },
+        {
+            "key": "$cardview-generic-common-border-radius",
+            "value": "8px"
+        },
+        {
+            "key": "$cardview-generic-common-link-color",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$cardview-generic-common-cards-row-gap",
+            "value": "10px"
+        },
+        {
+            "key": "$cardview-generic-common-cards-column-gap",
+            "value": "10px"
+        },
+        {
+            "key": "$cardview-generic-card-bg-color",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$cardview-generic-card-border-color",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$cardview-generic-card__cover-bg-color",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$cardview-generic-card__cover--noimage-bg-color",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$cardview-generic-card__cover--noimage__icon-color",
+            "value": "rgba(140, 140, 140, 1)"
+        },
+        {
+            "key": "$cardview-generic-card--selected-bg-color",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$cardview-generic-card--selected-border-color",
+            "value": "rgba(120, 203, 178, 1)"
+        },
+        {
+            "key": "$cardview-generic-card--selected-divider-color",
+            "value": "rgba(242, 242, 242, 1)"
+        },
+        {
+            "key": "$cardview-generic-card--selected__cover-bg-color",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$cardview-generic-header-panel__item-bg-color",
+            "value": "rgba(248, 248, 248, 1)"
+        },
+        {
+            "key": "$cardview-generic-header-panel__item--hovered-bg-color",
+            "value": "rgba(242, 242, 242, 1)"
+        },
+        {
+            "key": "$cardview-generic-header-panel__item--hovered-border-color",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$cardview-generic-header-panel__item--hovered-text-weight",
+            "value": "600"
+        },
+        {
+            "key": "$cardview-generic-header-panel__item--disabled__header-filter-icon--selected-color",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$cardview-generic-card__content__field-value--highlighted-border-radius",
+            "value": "4px"
+        },
+        {
+            "key": "$pivotgrid-area-color",
+            "value": "rgba(89, 89, 89, 1)"
+        },
+        {
+            "key": "$pivotgrid-totalcolor",
+            "value": "rgba(248, 248, 248, 1)"
+        },
+        {
+            "key": "$pivotgrid-grandtotalcolor",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$scheduler-accent-border-color",
+            "value": "rgba(120, 203, 178, 1)"
+        },
+        {
+            "key": "$scheduler-appointment-text-color",
+            "value": "rgba(38, 38, 38, 1)"
+        },
+        {
+            "key": "$scheduler-appointment-base-color",
+            "value": "rgba(191, 217, 242, 1)"
+        },
+        {
+            "key": "$scheduler-appointment-start-color",
+            "value": "rgba(120, 203, 178, 1)"
+        },
+        {
+            "key": "$scheduler-first-month-border-color",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$scheduler-workspace-focused-cell-color",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$scheduler-current-time-cell-color",
+            "value": "rgba(8, 171, 132, 1)"
+        },
+        {
+            "key": "$scheduler-time-indicator-color",
+            "value": "rgba(8, 171, 132, 1)"
+        },
+        {
+            "key": "$button-default-color",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$button-default-outlined-color",
+            "value": "rgba(38, 38, 38, 1)"
+        },
+        {
+            "key": "$button-default-bg",
+            "value": "rgba(7, 8, 11, 1)"
+        },
+        {
+            "key": "$button-normal-contained-bg-selected",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$button-normal-outlined-bg-selected",
+            "value": "rgba(242, 242, 242, 1)"
+        },
+        {
+            "key": "$button-normal-text-bg-selected",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$button-default-text-color",
+            "value": "rgba(7, 8, 11, 1)"
+        },
+        {
+            "key": "$button-default-contained-bg-selected",
+            "value": "rgba(120, 203, 178, 1)"
+        },
+        {
+            "key": "$button-default-outlined-bg-selected",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$button-default-text-bg-selected",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$dropdowneditor-button-active-bg",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$dropdowneditor-button-hover-bg",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$dropdowneditor-icon-border-radius",
+            "value": "8px"
+        },
+        {
+            "key": "$form-group-border-color",
+            "value": "rgba(200, 232, 220, 1)"
+        },
+        {
+            "key": "$filterbuilder-plus-icon-color",
+            "value": "rgba(6, 122, 94, 1)"
+        },
+        {
+            "key": "$filterbuilder-remove-icon-color",
+            "value": "rgba(182, 53, 70, 1)"
+        },
+        {
+            "key": "$filterbuilder-group-operation-color",
+            "value": "rgba(238, 194, 202, 1)"
+        },
+        {
+            "key": "$filterbuilder-item-field-color",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$filterbuilder-item-value-color",
+            "value": "rgba(242, 242, 242, 1)"
+        },
+        {
+            "key": "$gallery-indicator-focused-bg",
+            "value": "rgba(8, 171, 132, 1)"
+        },
+        {
+            "key": "$gallery-indicator-item-selected-bg",
+            "value": "rgba(14, 217, 169, 1)"
+        },
+        {
+            "key": "$gallery-navbutton-hover-color",
+            "value": "rgba(200, 232, 220, 0.27)"
+        },
+        {
+            "key": "$popup-title-bg",
+            "value": "rgba(242, 242, 242, 1)"
+        },
+        {
+            "key": "$loadindicator-bg",
+            "value": "rgba(89, 89, 89, 1)"
+        },
+        {
+            "key": "$tooltip-bg",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$toast-color",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$list-group-header-bg",
+            "value": "rgba(242, 242, 242, 1)"
+        },
+        {
+            "key": "$list-item-selected-bg",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$list-item-focused-selected-bg",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$list-focused-bg",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$list-group-color",
+            "value": "rgba(6, 122, 94, 1)"
+        },
+        {
+            "key": "$chat-bubble-background-color-primary",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$chat-information-author-name-color",
+            "value": "rgba(166, 166, 166, 1)"
+        },
+        {
+            "key": "$chat-information-timestamp-color",
+            "value": "rgba(166, 166, 166, 1)"
+        },
+        {
+            "key": "$chat-messagelist-day-header-color",
+            "value": "rgba(166, 166, 166, 1)"
+        },
+        {
+            "key": "$chat-messagelist-empty-icon-background-color",
+            "value": "rgba(242, 242, 242, 1)"
+        },
+        {
+            "key": "$chat-typingindicator-color",
+            "value": "rgba(140, 140, 140, 1)"
+        },
+        {
+            "key": "$chat-typingindicator-bubble-bg-color",
+            "value": "rgba(248, 248, 248, 1)"
+        },
+        {
+            "key": "$chat-typingindicator-circle-bg-color-center",
+            "value": "rgba(140, 140, 140, 1)"
+        },
+        {
+            "key": "$chat-typingindicator-circle-bg-color",
+            "value": "rgba(140, 140, 140, 1)"
+        },
+        {
+            "key": "$splitter-resize-handle-color-focused",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$splitter-resize-handle-bg",
+            "value": "rgba(248, 248, 248, 1)"
+        },
+        {
+            "key": "$splitter-resize-handle-bg-hover",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$splitter-resize-handle-bg-focused",
+            "value": "rgba(120, 203, 178, 1)"
+        },
+        {
+            "key": "$accordion-item-title-opened-bg",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$accordion-title-color",
+            "value": "rgba(6, 122, 94, 1)"
+        },
+        {
+            "key": "$menu-item-selected-bg",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$menu-popup-bg",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$stepper-step-danger-bg",
+            "value": "rgba(216, 51, 73, 1)"
+        },
+        {
+            "key": "$stepper-step-danger-hover-bg",
+            "value": "rgba(182, 53, 70, 1)"
+        },
+        {
+            "key": "$stepper-step-base-bg",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$stepper-step-base-hover-bg",
+            "value": "rgba(191, 191, 191, 1)"
+        },
+        {
+            "key": "$stepper-step-invalid-bg",
+            "value": "rgba(238, 194, 202, 1)"
+        },
+        {
+            "key": "$stepper-step-invalid-text-color",
+            "value": "rgba(38, 38, 38, 1)"
+        },
+        {
+            "key": "$stepper-step-invalid-hover-text-color",
+            "value": "rgba(254, 254, 254, 1)"
+        },
+        {
+            "key": "$stepper-step-disabled-bg",
+            "value": "rgba(242, 242, 242, 1)"
+        },
+        {
+            "key": "$tabs-tab-selected-bg",
+            "value": "rgba(224, 240, 234, 1)"
+        },
+        {
+            "key": "$treeview-hover-bg",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$drawer-shader-background-color",
+            "value": "rgba(234, 242, 251, 1)"
+        },
+        {
+            "key": "$progressbar-bg",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$progressbar-range-bg",
+            "value": "rgba(120, 203, 178, 1)"
+        },
+        {
+            "key": "$scrollable-scrollbar-active-bg",
+            "value": "rgba(217, 217, 217, 1)"
+        },
+        {
+            "key": "$scrollable-scroll-bg",
+            "value": "rgba(120, 203, 178, 1)"
+        }
+    ],
+    "baseTheme": "generic.greenmist",
+    "outputColorScheme": "devextreme-mynr-scheme",
+    "makeSwatch": false,
+    "version": "25.1.3",
+    "widgets": [],
+    "removeExternalResources": false
+}
