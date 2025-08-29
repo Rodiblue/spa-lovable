@@ -74,6 +74,9 @@
                     flex-direction: row;
                     gap: 6px;
                     padding: 6px 4px 6px 10px;
+                    background-color: transparent;
+                    transition: all 0s;
+                    border: none;
                     .icon-container, .arrow-container {
                         width: 20px;
                         height: 20px;
@@ -109,6 +112,7 @@
                 }
                 .navigate-button:hover {
                     background-color: var(--Gray-100);
+                    border: none;
                 }
                 .selected, .selected:hover {
                     background-color: var(--Primary-100);

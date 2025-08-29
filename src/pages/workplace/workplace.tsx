@@ -29,6 +29,7 @@ const promptList: {icon: JSX.Element; text: string;}[] = [
 
 export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
     const navigate = useNavigate();
+    const textBoxComponent = React.useRef<HTMLDivElement>(null);
     // REDUX
     const dispatch = useDispatch();
     const selectedProject: IProject | undefined = useSelector((state: RootState) => state.appData.selectedProject);
@@ -43,23 +44,18 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
         dispatch(workflowProcessPageActions.updateIsChartCreated(isChartCreted));
     };
     // STATE
-    const [supportingData] = React.useState<{
-        textBoxComponent: HTMLElement | null
-    }>({
-        textBoxComponent: null
-    });
     const [inputText, setInputText] = React.useState<string | null>(null);
     const [selectedPrompt, setSelectedPrompt] = React.useState<string>('');
 
-    const changeSelectedPrompt = (prompt: string) => () => {
+    const changeSelectedPrompt = (prompt: string) => {
         if (prompt === selectedPrompt) {
             setSelectedPrompt('');
-            supportingData.textBoxComponent!.textContent = null;
+            textBoxComponent.current!.textContent = null;
             setInputText(null);
         }
         else {
             setSelectedPrompt(prompt);
-            supportingData.textBoxComponent!.textContent = prompt;
+            textBoxComponent.current!.textContent = prompt;
             setInputText(prompt);
         }
     };
@@ -70,7 +66,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
             promptComponents.push(
                 <div className={selectedPrompt === element.text ? `${styles['prompt']} ${styles['selected']}` : styles['prompt']}
                     key={index}
-                    onClick={changeSelectedPrompt(element.text)}
+                    onClick={() => changeSelectedPrompt(element.text)}
                 >
                     <div className={styles['icon-container']}>
                         {element.icon}
@@ -94,17 +90,28 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
         }
     };
 
+    const onCreateChatButtonClick = () => {
+        setInputText(null);
+        setSelectedPrompt('');
+        updateIsChartCreated(false);
+        if (typeof textBoxComponent.current!.textContent === 'string') {
+            updateRequestTexts(textBoxComponent.current!.textContent);
+        }
+        textBoxComponent.current!.textContent = '';
+        updatePageContentType(EPageContentType.WORKFLOW_PROCESS_PAGE);
+        navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workflow-process`);
+    };
+
     const keyUpHandler = () => {
-        setInputText(supportingData.textBoxComponent!.textContent);
+        setInputText(textBoxComponent.current!.textContent);
     };
 
     const operationalWorkflowsSectionComponent = React.useMemo(() => {
         return (<OperationalWorkflowsSection/>);
     }, []);
+    
 
     React.useEffect(() => {
-        supportingData.textBoxComponent = document.getElementById('prompt-iptup-box-8293873')!;
-        //
         document.addEventListener("keyup", keyUpHandler);
         return () => {
             document.removeEventListener("keyup", keyUpHandler);
@@ -125,6 +132,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                     <span role={"textbox"}
                         onFocus={onTextBoxFocusChange}
                         id={`prompt-iptup-box-8293873`}
+                        ref={textBoxComponent}
                         contentEditable
                         className={styles['text-area']}
                     ></span>
@@ -135,7 +143,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                     }
                     <div className={styles['button-container']}>
                         <MynrButton
-                            onClick={() => {setInputText(null); setSelectedPrompt(''); updateIsChartCreated(false); updateRequestTexts(supportingData.textBoxComponent!.textContent); supportingData.textBoxComponent!.textContent = ''; updatePageContentType(EPageContentType.WORKFLOW_PROCESS_PAGE); navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workflow-process`);}}
+                            onClick={onCreateChatButtonClick}
                             buttonColor={'primary-color'}
                             text={'Solve it'}
                             icon={<DataModelIcon/>}
