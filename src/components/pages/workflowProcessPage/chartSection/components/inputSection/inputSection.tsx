@@ -2,10 +2,17 @@ import React from 'react';
 import styles from './inputSection.module.scss';
 import { MynrButton } from '../../../../../templates/mynrButton/mynrButton';
 import DataModelIcon from './../../../../../../assets/sideMenu/FediverseLogo-20.svg?react';
+import { useDispatch } from 'react-redux';
+import { workflowProcessPageActions } from '../../../../../../redux/actions';
 
 interface IInputSectionProps {}
 
 export const InputSection: React.FC<IInputSectionProps> = () => {
+    // REDUX
+    const dispatch = useDispatch();
+    const updateRequestTexts = (text: string) => {
+        dispatch(workflowProcessPageActions.updateRequestText(text));
+    };
     // STATE
     const [supportingData] = React.useState<{
         textBoxComponent: HTMLElement | null
@@ -49,7 +56,7 @@ export const InputSection: React.FC<IInputSectionProps> = () => {
                 }
                 <div className={styles['button-container']}>
                     <MynrButton
-                        onClick={() => {setInputText(null); supportingData.textBoxComponent!.textContent = '';}}
+                        onClick={() => {setInputText(null); supportingData.textBoxComponent!.textContent = ''; inputText !== null ? updateRequestTexts(inputText) : updateRequestTexts('');}}
                         buttonColor={'primary-color'}
                         text={'Send'}
                         icon={<DataModelIcon/>}

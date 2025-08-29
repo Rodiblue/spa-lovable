@@ -17,15 +17,17 @@ export const Header: React.FC<IHeaderProps> = () => {
     }, [params]);
     
     return (
-        <div className={styles['header']}>
-            <div className={styles['before-part']}>
-                <div className={styles['title']}>{titleName}</div>
+        <>
+            <div className={styles['header']}>
+                <div className={styles['before-part']}>
+                    <div className={styles['title']}>{titleName}</div>
+                </div>
+                <div className={styles['after-part']}>
+                    <button className={styles['alert-button']}>
+                        <AlertIcon/>
+                    </button>
+                </div>
             </div>
-            <div className={styles['after-part']}>
-                <button className={styles['alert-button']}>
-                    <AlertIcon/>
-                </button>
-            </div>
-        </div>
+        </>
     );
 } ;
