@@ -19,6 +19,7 @@ export const ResultSection: React.FC<IResultSectionProps> = () => {
 
     const ContentComponents = (): JSX.Element[] => {
         const contentComponents: JSX.Element[] = [];
+        console.log(resultSectionData)
         resultSectionData.forEach((value: IElementType, index: number) => {
             contentComponents.push(
                 <div key={index} className={styles['data-item']}>
@@ -34,8 +35,9 @@ export const ResultSection: React.FC<IResultSectionProps> = () => {
                             <div className={styles['table-area']}>
                                 <DataGrid
                                     className={styles['table-grid']}
-                                    dataSource={[{test: 'q', result: '1'}, {test: 'w', result: '2'}, {test: 'e', result: '3'}]}
+                                    dataSource={value.section_level_2_value.top_cross_sell_opportunities}
                                     showBorders={true}
+                                    scrolling={{ mode: 'virtual' }}
                                 />
                             </div>
                         </div>
@@ -45,6 +47,10 @@ export const ResultSection: React.FC<IResultSectionProps> = () => {
         });
         return contentComponents;
     };
+
+    React.useEffect(() => {
+        console.log('Result section data:', resultSectionData);
+    }, [resultSectionData]);
 
     const LoaderComponent = (): JSX.Element => {
         return (

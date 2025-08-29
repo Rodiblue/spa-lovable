@@ -18,9 +18,9 @@ export const Chart: React.FC<IChartProps> = () => {
         const chartContent: JSX.Element[] = [];
         chartSectionData.forEach((value: IChartSectionElement, index: number) => {
             let RequestDataComponents: JSX.Element[] = [];
-            value.requestData.forEach((data, dataIndex) => {
+            value.requestData.forEach((data) => {
                 RequestDataComponents.push(
-                    <div key={dataIndex} className={styles['data-item']}>
+                    <div key={RequestDataComponents.length} className={styles['data-item']}>
                         <div className={styles['title-container']}>
                             <div className={styles['title']}>
                                 <div className={styles['icon-container']}><FileIcon/></div>
@@ -37,7 +37,7 @@ export const Chart: React.FC<IChartProps> = () => {
             if (chartSectionData.length - 1 === index && isLoading) {
                 RequestDataComponents = [];
                 RequestDataComponents.push(
-                    <div className={styles['awaiting-container']}>
+                    <div className={styles['awaiting-container']} key={RequestDataComponents.length}>
                         <div className={styles['loading-spinner']}></div>
                         <div className={styles['text']}>Please wait. Analysis in progress</div>
                     </div>

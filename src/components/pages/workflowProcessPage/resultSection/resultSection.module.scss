@@ -91,9 +91,31 @@
             }
             .unit-data {
                 .table-border {
+                    padding: 6px;
+                    position: relative;
                     .table-area {
-
+                        position: relative;
+                        z-index: 11;
+                        border-radius: 6px;
+                        overflow: hidden;
+                        .table-grid {
+                            max-height: 300px;
+                        }
                     }
+
+                }
+                .table-border::before {
+                    z-index: 10;
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: var(--Gray-100);
+                    border-radius: 8px;
+                    border: 0.5px solid var(--Gray-200);
+                    box-sizing: border-box;
                 }
             }
         }
