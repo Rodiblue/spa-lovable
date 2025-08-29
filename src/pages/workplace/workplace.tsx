@@ -9,6 +9,12 @@ import CrossSellingAnalysisIcon from './../../assets/sideMenu/LinkSimpleHorizont
 import ModularizationApproachIcon from './../../assets/sideMenu/SquaresFour-24.svg?react';
 import PortfolioSimplificationIcon from './../../assets/sideMenu/BagSimple-24.svg?react';
 import { OperationalWorkflowsSection } from '../../components/pages/workplacePage/operationalWorkflowwSection/operationalWorkflowsSection';
+import { mainLayoutActions, workflowProcessPageActions } from '../../redux/actions/index';
+import { useDispatch, useSelector } from 'react-redux';
+import { EPageContentType } from '../../redux/reducers/mainLayout.reducer';
+import { useNavigate } from 'react-router-dom';
+import { IProject, IWorkspace } from '../../models';
+import { RootState } from '../../redux/reducers';
 
 interface IWorkplacePageProps {
 }
@@ -22,24 +28,34 @@ const promptList: {icon: JSX.Element; text: string;}[] = [
 ];
 
 export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
+    const navigate = useNavigate();
+    const textBoxComponent = React.useRef<HTMLDivElement>(null);
+    // REDUX
+    const dispatch = useDispatch();
+    const selectedProject: IProject | undefined = useSelector((state: RootState) => state.appData.selectedProject);
+    const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
+    const updateRequestTexts = (text: string) => {
+        dispatch(workflowProcessPageActions.updateRequestText(text));
+    };
+    const updatePageContentType = (pageContentType: EPageContentType) => {
+        dispatch(mainLayoutActions.updatePageContentType(pageContentType));
+    };
+    const updateIsChartCreated = (isChartCreted: boolean) => {
+        dispatch(workflowProcessPageActions.updateIsChartCreated(isChartCreted));
+    };
     // STATE
-    const [supportingData] = React.useState<{
-        textBoxComponent: HTMLElement | null
-    }>({
-        textBoxComponent: null
-    });
     const [inputText, setInputText] = React.useState<string | null>(null);
     const [selectedPrompt, setSelectedPrompt] = React.useState<string>('');
 
-    const changeSelectedPrompt = (prompt: string) => () => {
+    const changeSelectedPrompt = (prompt: string) => {
         if (prompt === selectedPrompt) {
             setSelectedPrompt('');
-            supportingData.textBoxComponent!.textContent = null;
+            textBoxComponent.current!.textContent = null;
             setInputText(null);
         }
         else {
             setSelectedPrompt(prompt);
-            supportingData.textBoxComponent!.textContent = prompt;
+            textBoxComponent.current!.textContent = prompt;
             setInputText(prompt);
         }
     };
@@ -50,7 +66,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
             promptComponents.push(
                 <div className={selectedPrompt === element.text ? `${styles['prompt']} ${styles['selected']}` : styles['prompt']}
                     key={index}
-                    onClick={changeSelectedPrompt(element.text)}
+                    onClick={() => changeSelectedPrompt(element.text)}
                 >
                     <div className={styles['icon-container']}>
                         {element.icon}
@@ -62,19 +78,40 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
         return promptComponents;
     };
 
+    const getStringWithoutSpace = (value: string): string => {
+        let stringWithoutSpace: string = '';
+        value.split(' ').forEach((element: string, index: number) => {index > 0 ? stringWithoutSpace = stringWithoutSpace + '_' + element : stringWithoutSpace = stringWithoutSpace + element})
+        return stringWithoutSpace;
+    };
+
     const onTextBoxFocusChange = () => {
         if (inputText === null) {
             setInputText('');
         }
     };
 
-    const keyUpHandler = () => {
-        setInputText(supportingData.textBoxComponent!.textContent);
+    const onCreateChatButtonClick = () => {
+        setInputText(null);
+        setSelectedPrompt('');
+        updateIsChartCreated(false);
+        if (typeof textBoxComponent.current!.textContent === 'string') {
+            updateRequestTexts(textBoxComponent.current!.textContent);
+        }
+        textBoxComponent.current!.textContent = '';
+        updatePageContentType(EPageContentType.WORKFLOW_PROCESS_PAGE);
+        navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workflow-process`);
     };
 
+    const keyUpHandler = () => {
+        setInputText(textBoxComponent.current!.textContent);
+    };
+
+    const operationalWorkflowsSectionComponent = React.useMemo(() => {
+        return (<OperationalWorkflowsSection/>);
+    }, []);
+    
+
     React.useEffect(() => {
-        supportingData.textBoxComponent = document.getElementById('prompt-iptup-box-8293873')!;
-        //
         document.addEventListener("keyup", keyUpHandler);
         return () => {
             document.removeEventListener("keyup", keyUpHandler);
@@ -95,6 +132,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                     <span role={"textbox"}
                         onFocus={onTextBoxFocusChange}
                         id={`prompt-iptup-box-8293873`}
+                        ref={textBoxComponent}
                         contentEditable
                         className={styles['text-area']}
                     ></span>
@@ -105,7 +143,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                     }
                     <div className={styles['button-container']}>
                         <MynrButton
-                            onClick={() => {setInputText(null); setSelectedPrompt(''); supportingData.textBoxComponent!.textContent = '';}}
+                            onClick={onCreateChatButtonClick}
                             buttonColor={'primary-color'}
                             text={'Solve it'}
                             icon={<DataModelIcon/>}
@@ -118,7 +156,7 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                         {getpromptComponents()}
                     </div>
                 </div>
-                <OperationalWorkflowsSection/>
+                {operationalWorkflowsSectionComponent}
             </div>
         </div>
     );

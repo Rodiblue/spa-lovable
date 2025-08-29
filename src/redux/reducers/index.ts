@@ -16,6 +16,8 @@ import { decisionPool } from './decisionPool.reducer';
 import { discoverGraphs } from './discoverGraphs.reducer';
 import { optimizePage } from './optimizePage.reducer';
 import { aiAssistentPage } from './aiAssistentPage.reducer';
+import { workflowProcessPage } from './workflowProcessPage.reducer';
+import { mainLayout } from './mainLayout.reducer';
 
 const rootReducer = combineReducers({
     alert,
@@ -35,6 +37,8 @@ const rootReducer = combineReducers({
     discoverGraphs,
     optimizePage,
     aiAssistentPage,
+    workflowProcessPage,
+    mainLayout,
 });
 
 export default rootReducer;
