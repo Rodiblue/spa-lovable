@@ -1,7 +1,8 @@
 .side-menu {
+    min-width: 52px;
     width: 52px;
     height: 100%;
-    transition: width 0.7s, padding 0.5s;
+    transition: width 0.7s, padding 0.5s, min-width 0.7s;
     cursor: pointer;
     position: relative;
     box-sizing: border-box;
