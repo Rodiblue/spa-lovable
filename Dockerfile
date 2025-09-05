@@ -18,10 +18,20 @@ RUN npm install
 COPY . .
 
 # Expose Vite dev and HMR ports
+# EXPOSE 5173 24678
+
+# Build the Project
+RUN npm run build    # outputs to /app/dist
+
+# ---- runtime stage ----
+FROM nginx:alpine
+# Nginx config for an SPA
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Static files
+COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 5173 24678
 
-# Start Vite dev server
-CMD ["npm", "run", "dev"]
+CMD ["nginx", "-g", "daemon off;"]
 
 # Healthcheck
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
