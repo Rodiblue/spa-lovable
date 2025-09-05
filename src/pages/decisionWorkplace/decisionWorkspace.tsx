@@ -1,6 +1,7 @@
 import React from 'react';
 import styles from './decisionWorkspace.module.scss';
 import { GlobalDecisionPool } from '../../components/pages/decisionWorkspace/globalDecisionPool/globalDecisionPool';
+import { ImpactPage } from '../../components/pages/decisionWorkspace/impact-simulation/impact';
 
 interface IDecisionWorkspaceProps {};
 
@@ -25,7 +26,7 @@ export const DecisionWorkspace: React.FC<IDecisionWorkspaceProps> = () => {
             case EDecisionWorkspaceContentType.GLOBAL_DECISION_POOL:
                 return <GlobalDecisionPool />;
             case EDecisionWorkspaceContentType.IMPACT_SIMULATION:
-                return <div>Impact Simulation Content</div>;
+                return <ImpactPage />;
             default:
                 return null;
         }

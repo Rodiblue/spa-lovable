@@ -57,6 +57,7 @@ export class AuthModule {
     private apiAccessRedirectRequest: RedirectRequest;
     private apiAccessRequest: PopupRequest;
     private silentApiAccessRequest: SilentRequest; // https://azuread.github.io/microsoft-authentication-library-for-js/ref/msal-browser/modules/_src_request_silentrequest_.html
+    private isLoginInProgress: boolean = false;
 
 
     constructor() {
@@ -202,15 +203,32 @@ export class AuthModule {
      * @param {string} signInType Either 'loginPopup' or 'loginRedirect'
      */
     async login(signInType: string): Promise<void> {
-        if (signInType === 'loginPopup') {
-            try {
+        // Prevent multiple simultaneous login attempts
+        if (this.isLoginInProgress) {
+            console.log('Login already in progress, ignoring duplicate request');
+            return;
+        }
+
+        try {
+            this.isLoginInProgress = true;
+            
+            if (signInType === 'loginPopup') {
                 let resp: AuthenticationResult = await this.myMSALObj.loginPopup(this.loginRequest);
                 this.handleResponse(resp);
-            } catch (error) {
-                console.error(error);
+            } else if (signInType === 'loginRedirect') {
+                await this.myMSALObj.loginRedirect(this.loginRedirectRequest);
             }
-        } else if (signInType === 'loginRedirect') {
-            await this.myMSALObj.loginRedirect(this.loginRedirectRequest);
+        } catch (error) {
+            console.error('Login error:', error);
+            // If interaction is already in progress, we can ignore this error
+            // as the user is already being redirected to login
+            if (error instanceof Error && error.message.includes('interaction_in_progress')) {
+                console.log('Login interaction already in progress, ignoring duplicate request');
+                return;
+            }
+            throw error;
+        } finally {
+            this.isLoginInProgress = false;
         }
     }
 

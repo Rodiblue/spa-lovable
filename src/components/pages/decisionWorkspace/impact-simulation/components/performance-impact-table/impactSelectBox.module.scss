@@ -1,0 +1,100 @@
+.selectContainer {
+    position: relative;
+    flex: 1 1;
+
+    .selectTrigger {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: #FFFFFF;
+      border: 1px solid #E2E2E2;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 16px;
+      color: #101010;
+      transition: all 0.2s ease;
+  
+      &:hover {
+        border-color: #0ED9A9;
+      }
+  
+      &.active {
+        border-color: #0ED9A9;
+        border-radius: 8px 8px 0 0;
+      }
+
+      .arrow {
+        font-size: 12px;
+        color: #343E4A;
+        transition: transform 0.3s ease;
+        height: 24px;
+    
+        &.open {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border: 1px solid #E2E2E2;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      z-index: 50;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  
+      &::-webkit-scrollbar {
+          width: 12px;
+          border-radius: 4px;
+      }
+  
+      &::-webkit-scrollbar-track {
+          margin-bottom: 8px;
+          background: transparent;
+      }
+  
+      &::-webkit-scrollbar-thumb {
+          background-color: #9b9b9b;
+          border-radius: 4px;
+          border: 2px solid #FFFFFF;
+  
+          &:hover {
+              background-color: #636363;
+          }
+      }
+  
+      mask-image: radial-gradient(circle at center, white 100%, black 100%);
+      -webkit-mask-image: -webkit-radial-gradient(white, black);
+
+      .option {
+        padding: 10px 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 14px;
+        color: #101010;
+        border-bottom: 1px solid #0ED9A914;
+    
+        &:last-child {
+          border-bottom: none;
+        }
+    
+        &:hover {
+            background-color: #F0FFFA;
+            border: solid #0ED9A9;
+            border-width: 1px 0;
+        }
+    
+        &.selected {
+          background-color: #F1F2F6;
+        }
+    }
+  }
+}

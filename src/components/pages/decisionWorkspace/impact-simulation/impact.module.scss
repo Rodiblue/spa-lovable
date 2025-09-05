@@ -1,0 +1,184 @@
+.impact-page-123 {
+  width: 100%;
+  height: 100vh;
+  background-color: #FBFBFB;
+  display: flex;
+  flex-direction: column;
+  // overflow-y: auto; // Make content scrollable
+
+  .page-header {
+    position: sticky;
+    top: 0;
+    z-index: 30; // Ensure it stays above the content
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px;
+    margin-bottom: 16px;
+    background-color: #FBFBFB;
+
+    .page-header-top {
+      padding: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 0.3px solid #343E4A;
+      margin-bottom: 14px;
+
+      .title-btn-container {
+        display: flex;
+
+        .header-title {
+          padding: 6px;
+          line-height: 24px;
+          text-align: left;
+          font-size: 24px;
+          font-weight: 500;
+          font-family: "Plus Jakarta Sans", sans-serif;
+          font-style: normal;
+          color: #000000;
+          margin-right: 30px;
+        }
+
+        .run-btn {
+          padding: 6px 20px;
+        }
+      }
+
+      .decision-pool-btn {
+        padding: 6px 20px;
+      }
+
+      .right-part {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+          .ai-assistent-button {
+            padding: 8px 20px;
+            background-color: #0ED9A9;
+            display: flex;
+            flex-direction: row;
+            gap: 4px;
+            align-items: center;
+            position: relative;
+            border-radius: 8px;
+            border: none;
+            .image-container {
+                height: 16px; width: 16px;
+            }
+            .button-text {
+                line-height: 20px;
+                color: #FFFFFF;
+                font-size: 14px;
+                font-weight: 600;
+                font-family: "Plus Jakarta Sans", sans-serif;
+                font-style: normal;
+            }
+          }
+          .ai-assistent-button:hover {
+              cursor: pointer;
+              background-color: #FFFFFF;
+              .button-text {
+                  color: #0ED9A9;
+              }
+              .image-container {
+                  svg > g > g > path {
+                      stroke: #0ED9A9;
+                  }
+              }
+          }
+          .ai-assistent-button::before {
+              content: '';
+              position: absolute;
+              top: 0px;
+              left: 0px;
+              width: 100%;
+              height: 100%;
+              border-radius: 8px;
+              border: 0.5px solid #74FCCC;
+          }
+          .open-decision-pool-button {
+            // border: 2px solid #343E4A;
+            border: none;
+            background-color: #343E4A;
+            border-radius: 8px;
+            padding: 6px 20px;
+            padding-left: 20px;
+            // min-width: 142px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            position: relative;
+            .button-image-box {
+                width: 24px;
+                height: 24px;
+                margin-right: 8px;
+            }
+            .button-text {
+                line-height: 24px;
+                text-align: left;
+                font-size: 16px;
+                font-weight: 500;
+                font-family: "Plus Jakarta Sans", sans-serif;
+                font-style: normal;
+                color: #F0FFFA;
+                text-align: center;
+            }
+          }
+          .open-decision-pool-button::before {
+            content: '';
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            border: 2px solid #343E4A;
+          }
+          .open-decision-pool-button:hover {
+              // border: 2px solid #343E4A;
+              background-color: #F0FFFA;
+              cursor: pointer;
+              .button-image-box {
+                  svg > path {
+                      stroke: #343E4A;
+                  }
+              }
+              .button-text {
+                  color: #343E4A;
+                  font-weight: 17px;
+                  // font-weight: 600;
+              }
+          }
+      }
+    }
+
+    .impact-page-side-bar-menu-123 {
+      display: flex;
+  
+      .impact-page-tab {
+        cursor: pointer;
+        padding: 4px;
+        height: 40px;
+  
+        &-icon {
+          stroke: #07080B;
+          transition: all 0.15s ease;
+          stroke-width: 1.5px;
+        }
+  
+        &:hover .impact-page-tab-icon {
+          stroke-width: 2.5px;
+        }
+      
+        &.active .impact-page-tab-icon {
+          stroke: #0ED9A9;
+        }
+      }
+    }
+  }
+
+  .impact-page-content {
+    width: 100%;
+  }
+}
