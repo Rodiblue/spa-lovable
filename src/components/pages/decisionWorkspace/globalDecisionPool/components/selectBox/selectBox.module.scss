@@ -1,0 +1,17 @@
+.select-box {
+    position: relative;
+    .selected-element {
+        height: 30px;
+        width: 150px;
+        background-color: red;
+    }
+    .content {
+        overflow: hidden;
+        position: absolute;
+        top: 30px;
+        left: 0px;
+        width: 100%;
+        background-color: blue;
+        height: 100px;
+    }
+}

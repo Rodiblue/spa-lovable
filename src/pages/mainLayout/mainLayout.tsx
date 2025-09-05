@@ -8,6 +8,7 @@ import { WorkplacePage } from '../workplace/workplace';
 import { WorkflowProcessPage } from '../workflowProcess/workflowProcess';
 import { StreeringCockpitPage } from '../steeringCockpit/steeringCockpit';
 import WorkflowProcessPageManager from '../../components/pages/workflowProcessPage/workflowProcessPageManager/workflowProcessPageManager';
+import { DecisionWorkspace } from '../decisionWorkplace/decisionWorkspace';
 
 export const MainLayout: React.FC = () => {
 
@@ -37,6 +38,10 @@ export const MainLayout: React.FC = () => {
                         <Route
                             path={'/sphere/:sphere_name/analysis/:analysis_name/steering-cockpit'} 
                             element={<StreeringCockpitPage/>} 
+                        />
+                        <Route
+                            path={'/sphere/:sphere_name/analysis/:analysis_name/decision-workspace'} 
+                            element={<DecisionWorkspace/>} 
                         />
                     </Routes>
                 </div>
