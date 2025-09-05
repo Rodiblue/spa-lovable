@@ -9,7 +9,7 @@ import ArrowIcon from './../../../../assets/sideMenu/Arrow_right-20.svg?react';
 import SphereIcon from './../../../../assets/sideMenu/Stack-20.svg?react';
 import WorkplaceIcon from './../../../../assets/sideMenu/CirclesFour-20.svg?react';
 import SteeringCockpitIcon from './../../../../assets/sideMenu/ChartLine-20.svg?react';
-import DecisionWorkplaceIcon from './../../../../assets/icons/aim-icon-20.svg?react';
+import DecisionWorkspaceIcon from './../../../../assets/icons/aim-icon-20.svg?react';
 import DataModelIcon from './../../../../assets/sideMenu/FediverseLogo-20.svg?react';
 import ConnectIcon from './../../../../assets/sideMenu/Database-20.svg?react';
 import UserIcon from './../../../../assets/sideMenu/User-20.svg?react';
@@ -31,7 +31,7 @@ export enum EPopupContentType {
 enum EButtonType {
     WORKPLACE_PAGE = 'workplace',
     STEERING_COCKPIT_PAGE = 'steering-cockpit',
-    DECISION_WORKPLACE_PAGE = 'decision-workplace',
+    DECISION_WORKSPACE_PAGE = 'decision-workspace',
     WORKFLOW_PROCESS_PAGE = 'workflow-process',
     EMPTY_SPACE = 'empty-space',
     SPHERE_SPACE = 'sphere',
@@ -105,9 +105,9 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                 updatePageContentType(EPageContentType.STEERING_COCKPIT_PAGE);
                 navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/steering-cockpit`);
                 break;
-            case EButtonType.DECISION_WORKPLACE_PAGE:
-                updatePageContentType(EPageContentType.DECISION_WORKPLACE_PAGE);
-                // navigate('/decisionpool');
+            case EButtonType.DECISION_WORKSPACE_PAGE:
+                updatePageContentType(EPageContentType.DECISION_WORKSPACE_PAGE);
+                navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/decision-workspace`);
                 break;
             case EButtonType.ACCOUNT_SETTINGS: {
                 let newIsDataPopupOpened = true;
@@ -191,10 +191,10 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                                 text="Steering Cockpit"
                             />
                             <NavButton
-                                selected={pageContentType === EPageContentType.DECISION_WORKPLACE_PAGE}
-                                onClick={handleButtonClick(EButtonType.DECISION_WORKPLACE_PAGE)}
-                                icon={<DecisionWorkplaceIcon />}
-                                text="Decision Workplace"
+                                selected={pageContentType === EPageContentType.DECISION_WORKSPACE_PAGE}
+                                onClick={handleButtonClick(EButtonType.DECISION_WORKSPACE_PAGE)}
+                                icon={<DecisionWorkspaceIcon />}
+                                text="Decision Workspace"
                             />
                         </div>
                     )

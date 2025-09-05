@@ -3,7 +3,7 @@ import { mainLayoutConstants } from "../actions";
 export enum EPageContentType {
     WORKPLACE_PAGE,
     STEERING_COCKPIT_PAGE,
-    DECISION_WORKPLACE_PAGE,
+    DECISION_WORKSPACE_PAGE,
     WORKFLOW_PROCESS_PAGE,
     EMPTY_SPACE
 }

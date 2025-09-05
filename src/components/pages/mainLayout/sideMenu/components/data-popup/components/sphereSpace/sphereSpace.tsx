@@ -170,16 +170,18 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                     newSelectedSolution = solution;
                 }
             })
-            console.log(newSelectedSolution);
             if (newSelectedSolution !== undefined) {
                 selectWorkspace(selectedProject!, newSelectedSolution)
                 getDataGraphInstances((newSelectedSolution as IWorkspace).id);
                 props.updatePageContentType(EPageContentType.WORKPLACE_PAGE);
                 props.setIsDataPopupOpened(false);
-                navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
             }
         }
     }, [selectedProject]);
+
+    React.useEffect(() => {
+        navigate(`/sphere/${selectedProject !== undefined ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace !== undefined ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
+    }, [selectedWorkspace]);
 
     return (
         <div className={styles['sphere-space']}>
