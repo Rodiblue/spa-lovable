@@ -58,15 +58,14 @@ export const ExportButton: React.FC<IExportButtonProps> = (props) => {
     return (
         <>
             <div className={styles['export-button-container']}>
-                <button className={props.topDemonstration ? `${styles['export-select-box']} ${styles['top-position']}` : `${styles['export-select-box']} ${styles['bottom-position']}`}
-                    // onClick={onRefreshButtonClick}
+                <div className={props.topDemonstration ? `${styles['export-select-box']} ${styles['top-position']}` : `${styles['export-select-box']} ${styles['bottom-position']}`}
                     title="Export Data"
                 >
                     <div className={styles['open-close-button']}
                         onClick={onExportButtonClick}
                     >
                         <div className='dx-icon-export'></div>
-                        <button className={styles['close-button']}></button>
+                        <div className={styles['close-button']}></div>
                     </div>
                     <a className={styles['export-exel-button']}
                         href={objUrl}
@@ -84,7 +83,7 @@ export const ExportButton: React.FC<IExportButtonProps> = (props) => {
                             title="Export PDF Data"
                         />
                     </div>
-                </button>
+                </div>
                 <div className={styles['blocking-glass']}
                     style={props.table.length === 0 ? {} : {visibility: 'hidden'}}
                 ></div>

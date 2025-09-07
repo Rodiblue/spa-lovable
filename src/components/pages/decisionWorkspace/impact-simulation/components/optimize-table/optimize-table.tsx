@@ -181,8 +181,13 @@ class OptimizeTable extends React.Component<IOptimizeTableProps, IOptimizeTableS
 
     onTabsSelectionChanged = (e: any) => {
         if (e.name === 'selectedIndex' && e.value !== this.state.selectedTab && this.props.selectedWorkspace !== undefined) {
-            this.getTableData(this.props.selectedWorkspace, this.state.functionsImpactData!.tabs[e.value].text);
-            let table = this.props.userdatabase?.tables.filter(t => t.name === this.state.functionsImpactData!.tabs[e.value].text)[0];
+            // Add comprehensive safety check for tabs array bounds and text property
+            if (this.state.functionsImpactData?.tabs && 
+                e.value < this.state.functionsImpactData.tabs.length && 
+                this.state.functionsImpactData.tabs[e.value]?.text) {
+                const tabText = this.state.functionsImpactData.tabs[e.value].text;
+                this.getTableData(this.props.selectedWorkspace, tabText);
+                let table = this.props.userdatabase?.tables.filter(t => t.name === tabText)[0];
             let newTable = [];
             if (table?.columns.find((column: IColum) => column.name === 'phase_out') !== undefined) {
                 const columPhaseOut: IColum | undefined = table?.columns.find((column: IColum) => column.name === 'phase_out');
@@ -221,8 +226,9 @@ class OptimizeTable extends React.Component<IOptimizeTableProps, IOptimizeTableS
                 });
             }
             this.setState({selectedTab: e.value, table: newTable, pagingVisible: this.state.pagingVisible,
-                selectedTableName: this.state.functionsImpactData!.tabs[e.value].text
+                selectedTableName: tabText
             });
+            }
         }
     };
 
@@ -243,6 +249,8 @@ class OptimizeTable extends React.Component<IOptimizeTableProps, IOptimizeTableS
             // dataType={col.getJsType()}
             sortOrder={col.name === 'phase_out' ? 'desc' : undefined}
             alignment="center"
+            groupIndex={col.name === 'phase_out' ? 0 : undefined}
+            groupCellRender={col.name === 'phase_out' ? this.cellGroupHeaderRender : undefined}
             //visible={col.name === 'phase_out' && !this.state.selectedTableName.endsWith('_products')  ? false : true}
             cellRender={(e: any) => {
                 if (col.name === 'phase_out') {
@@ -391,16 +399,6 @@ class OptimizeTable extends React.Component<IOptimizeTableProps, IOptimizeTableS
                             <Scrolling mode="standard" showScrollbar="always"></Scrolling>
                             <Sorting mode="multiple"/>
                             <FilterRow visible={true} />
-                            <Column
-                                allowFiltering={true}
-                                allowSearch={true}
-                                caption={'phase_out'}
-                                dataField={'phase_out'}
-                                sortOrder={'desc'}
-                                alignment="center"
-                                groupIndex={0}
-                                groupCellRender={this.cellGroupHeaderRender}
-                            ></Column>
                             {
                                 table && table?.map((c, i) => {
                                     if (c.name !== '_uuid'){
