@@ -1,7 +1,8 @@
 .side-menu {
+    min-width: 52px;
     width: 52px;
     height: 100%;
-    transition: width 0.7s, padding 0.5s;
+    transition: width 0.7s, padding 0.5s, min-width 0.7s;
     cursor: pointer;
     position: relative;
     box-sizing: border-box;
@@ -74,6 +75,9 @@
                     flex-direction: row;
                     gap: 6px;
                     padding: 6px 4px 6px 10px;
+                    background-color: transparent;
+                    transition: all 0s;
+                    border: none;
                     .icon-container, .arrow-container {
                         width: 20px;
                         height: 20px;
@@ -84,11 +88,11 @@
                     .arrow-container {
                         width: 20px;
                         height: 20px;
-                        transition: rotate 0.5s, opacity 0.5s;
+                        transition: opacity 0.5s;
                         opacity: 0;
                         overflow: hidden;
                         svg {
-                            transition:  transform 0.5s;
+                            transition: rotate 0.5s;
                         }
                     }
                     .text {
@@ -109,6 +113,7 @@
                 }
                 .navigate-button:hover {
                     background-color: var(--Gray-100);
+                    border: none;
                 }
                 .selected, .selected:hover {
                     background-color: var(--Primary-100);
@@ -246,13 +251,14 @@
     content: '';
     position: absolute;
     top: 0px;
-    right: 0.1px;
-    transition: right 0.5s;
+    right: 0px;
     width: 0.5px;
     height: 100%;
+    z-index: 990;
     background-color: var(--Gray-200);
 }
 .opened {
+    min-width: 216px;
     width: 216px;
     padding: 10px 0px 10px 10px;
     .content {

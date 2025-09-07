@@ -7,6 +7,9 @@ import { SideMenu } from '../../components/pages/mainLayout/sideMenu/sideMenu';
 import { WorkplacePage } from '../workplace/workplace';
 import { WorkflowProcessPage } from '../workflowProcess/workflowProcess';
 import { OverviewPage } from '../overview/overview';
+import WorkflowProcessPageManager from '../../components/pages/workflowProcessPage/workflowProcessPageManager/workflowProcessPageManager';
+import { DecisionWorkspace } from '../decisionWorkplace/decisionWorkspace';
+import { StreeringCockpitPage } from '../steeringCockpit/steeringCockpit';
 
 export const MainLayout: React.FC = () => {
 
@@ -37,9 +40,18 @@ export const MainLayout: React.FC = () => {
                             path={'/sphere/:sphere_name/analysis/:analysis_name/overview'}
                             element={<OverviewPage/>}
                         />
+                        <Route
+                            path={'/sphere/:sphere_name/analysis/:analysis_name/steering-cockpit'} 
+                            element={<StreeringCockpitPage/>} 
+                        />
+                        <Route
+                            path={'/sphere/:sphere_name/analysis/:analysis_name/decision-workspace'} 
+                            element={<DecisionWorkspace/>} 
+                        />
                     </Routes>
                 </div>
             </div>
+            <WorkflowProcessPageManager/>
         </div>
     );
 };
