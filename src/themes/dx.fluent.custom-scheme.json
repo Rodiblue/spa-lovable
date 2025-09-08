@@ -1,0 +1,9 @@
+{
+    "items": [],
+    "baseTheme": "fluent.blue.light",
+    "outputColorScheme": "custom-scheme",
+    "makeSwatch": true,
+    "version": "25.1.4",
+    "widgets": [],
+    "removeExternalResources": true
+}

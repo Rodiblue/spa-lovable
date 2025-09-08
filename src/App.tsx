@@ -13,6 +13,9 @@ import { RootState } from './redux/reducers';
 import { licenseKey } from './devextreme-license';
 import config from 'devextreme/core/config';
 
+
+import './themes/dx.fluent.custom-scheme/dx.fluent.custom-scheme.css';
+
 interface IAppProps {
   loggedIn: boolean;
   user: IUser;
