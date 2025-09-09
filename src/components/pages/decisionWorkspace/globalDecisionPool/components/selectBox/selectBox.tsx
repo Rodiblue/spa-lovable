@@ -1,26 +1,92 @@
 import React from 'react';
 import styles from './selectBox.module.scss';
+import ArrowDownIcon from './../../../../../../assets/sideMenu/arrow-down-24.svg?react';
 
-interface ISelectBoxProps {}
+interface ISelectBoxProps {
+    id: string;
+    selectedElement: string;
+    elements: string[];
+    onSelectedElementChange: (element: string) => void;
+}
 
-export const SelectBox: React.FC<ISelectBoxProps> = () => {
+export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
+    // STATE 
+    const [isOpen, setIsOpen] = React.useState<boolean>(false);
+    const [supportingData] = React.useState<{isOpen: boolean;}>({isOpen: false});
 
+    const contentElements = () => {
+        const contentElements: JSX.Element[] = [];
+        props.elements.forEach((element: string, index: number) => {
+            if (index !== 0 ) {
+                contentElements.push(
+                    <div className={styles['split-line']} key={`split-line-${index * 2 + 1}`}></div>
+                );
+            }
+            contentElements.push(
+                <button className={styles['content-element']}
+                    key={index * 2}
+                    onClick={() => {
+                        props.onSelectedElementChange(element);
+                    }}
+                >
+                    {element}
+                </button>
+            );
+        });
+        return contentElements;
+    };
 
+    const selectedElementText = () => {
+        let selectedElementText = props.selectedElement;
+        if (props.selectedElement === '' && props.elements.length === 0) {
+            selectedElementText = 'No data'
+        }
+        else if (props.selectedElement === '' && props.elements.length !== 0) {
+            selectedElementText = 'Select category...';
+        }
+        return selectedElementText;
+    };
+
+    const handleClick = (e: MouseEvent) => {
+        console.log(e)
+        console.log((e.target as Element).id);
+        if ((e.target as Element).id === props.id) {
+            supportingData.isOpen = !supportingData.isOpen;
+            setIsOpen(supportingData.isOpen);
+        }
+        else {
+            supportingData.isOpen = false;
+            setIsOpen(false);
+        }
+    };
+
+    React.useEffect(() => {
+        document.addEventListener('click', handleClick);
+        return () => {
+            document.removeEventListener('click', handleClick);
+        };
+    }, []);
 
     return (
         <div className={styles['select-box']}>
-            <button className={styles['selected-element']}
-                aria-expanded={false}
-                aria-controls={'aria'}
-                id={'btn-1'}
-            ></button>
-            <div className={styles['content']} id={'aria'} aria-labeledly={'btn-1'}>
-                {/* <ul>
-                    <li><a href='#'>1</a></li>
-                    <li><a href='#'>2</a></li>
-                    <li><a href='#'>3</a></li>
-                </ul> */}
-            </div>
+            <button className={`${styles['selected-element']} ${isOpen ? ` ${styles['open']}` : ''}`}
+                id={props.id}
+                disabled={props.elements.length === 0}
+            >
+                <span>{selectedElementText()}</span>
+                <div className={styles['icon-container']}>
+                    <ArrowDownIcon/>
+                </div>
+            </button>
+            {isOpen ?
+                <div className={styles['content']}>
+                    <div className={styles['content-container']}>
+                        {contentElements()}
+                    </div>
+                </div>
+                :
+                <></>
+            }
         </div>
     );
 }

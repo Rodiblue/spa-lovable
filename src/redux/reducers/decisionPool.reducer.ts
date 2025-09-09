@@ -21,28 +21,44 @@ export interface IElementsChanged {
     
 }
 
+
+
 interface IDecisionPoolState {
     decision_pool_visible: boolean;
     decision_pool_exist: boolean; 
-    decisionPoolData: IDecisionPoolObject[];
     errors: string | string[] | undefined;
     updateOptimizeRow: {_uuid: string, funcName: string};
 
     loading: {load: boolean};
     update_info: {discover_data: boolean, optimize_data: boolean};
     category_name_changed: {last_name: string; new_name: string};
+
+    decisionPoolData: IDecisionPoolObject[];
+    isDecisionPoolExist: boolean;
+    isDataUpdating: boolean;
+    selectedCategory: string;
+    selectedWorkflow: string;
+    isSelectedElementsVisible: boolean;
+    isUnselectedElementsVisible: boolean;
 }
 
 const initialState: IDecisionPoolState = {
     decision_pool_visible: false,
     decision_pool_exist: false,
-    decisionPoolData: [],
     errors: undefined,
     updateOptimizeRow: {_uuid: '', funcName: ''},
 
     update_info: {discover_data: false, optimize_data: false},
     loading: {load: false},
-    category_name_changed: {last_name: '', new_name: ''}
+    category_name_changed: {last_name: '', new_name: ''},
+
+    decisionPoolData: [],
+    isDecisionPoolExist: false,
+    isDataUpdating: false,
+    selectedCategory: '',
+    selectedWorkflow: '',
+    isSelectedElementsVisible: true,
+    isUnselectedElementsVisible: true,
 };
 
 // Werte im State ändern sich und action wird ausgewertet
@@ -50,9 +66,13 @@ const initialState: IDecisionPoolState = {
 export function decisionPool(state = initialState, action: any) {
 
     switch (action.type) {
-        // CHANGE DECISION_POOL DATA
         case decisionPoolConstants.UPDATE_DECISION_POOL_DATA:
             return {...state, decisionPoolData: action.decisionPoolData};
+
+
+
+        // CHANGE DECISION_POOL DATA
+        
         // CHANGE CATEGORY_NAME_CHANGED
         case decisionPoolConstants.CATEGORY_NAME_CHANGED:
             return {...state, category_name_changed: action.category_name_changed};
