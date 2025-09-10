@@ -1,4 +1,4 @@
-FROM node:22.14.0-alpine AS build
+FROM node:22.14.0-alpine
 
 # Set working directory
 WORKDIR /app
@@ -18,21 +18,9 @@ RUN npm install
 COPY . .
 
 # Expose Vite dev and HMR ports
-# EXPOSE 5173 24678
-
-# Build the Project
-RUN npm run build    # outputs to /app/dist
-
-# ---- runtime stage ----
-FROM nginx:alpine
-# Nginx config for an SPA
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-# Static files
-COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 5173 24678
 
-CMD ["nginx", "-g", "daemon off;"]
 
 # Healthcheck
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD curl --fail http://localhost:3000 || exit 1
+  CMD curl --fail http://localhost:5173 || exit 1
