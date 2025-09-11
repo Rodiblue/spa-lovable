@@ -12,7 +12,6 @@ import { OperationalWorkflowsSection } from '../../components/pages/workplacePag
 import { mainLayoutActions, workflowProcessPageActions } from '../../redux/actions/index';
 import { useDispatch, useSelector } from 'react-redux';
 import { EPageContentType } from '../../redux/reducers/mainLayout.reducer';
-import { useNavigate } from 'react-router-dom';
 import { IProject, IWorkspace } from '../../models';
 import { RootState } from '../../redux/reducers';
 
@@ -30,7 +29,6 @@ const promptList: {icon: JSX.Element; text: string;}[] = [
 ];
 
 export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
-    const navigate = useNavigate();
     const textBoxComponent = React.useRef<HTMLDivElement>(null);
     // REDUX
     const dispatch = useDispatch();
