@@ -415,6 +415,7 @@ function updateFunctionDict(userId: string, functionId: string, functionDict: IC
 
         dispatch(updateFunctionDictRequested(userId));
         const response = await csFunctionService.updateFunctionDict(functionId, functionDict);
+        console.log(response);
 
         if (!response.success) {
             dispatch(updateFunctionDictFailed(response.errors));

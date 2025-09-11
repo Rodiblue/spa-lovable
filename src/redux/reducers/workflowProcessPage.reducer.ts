@@ -1,3 +1,4 @@
+import { ICsFunction } from "../../models";
 import { workflowProcessPageCanstants } from "../actions";
 
 export interface IElementType {
@@ -21,6 +22,10 @@ interface IWorkflowProcessPageState {
     resultSectionData: IElementType[],
     isLoading: boolean;
     isChartCreted: boolean;
+
+    runSettingsFunc: ICsFunction | undefined;
+    agenticTeamFunc: ICsFunction | undefined;
+    agenticOperatorFunc: ICsFunction | undefined;
 }
 
 const initialState: IWorkflowProcessPageState = {
@@ -29,6 +34,10 @@ const initialState: IWorkflowProcessPageState = {
     resultSectionData: [],
     isLoading: false,
     isChartCreted: false,
+
+    runSettingsFunc: undefined,
+    agenticTeamFunc: undefined,
+    agenticOperatorFunc: undefined,
 }
 
 export function workflowProcessPage (state = initialState, action: any) {
@@ -43,6 +52,13 @@ export function workflowProcessPage (state = initialState, action: any) {
             return {...state, isLoading: action.isLoading};
         case workflowProcessPageCanstants.UPDATE_IS_CHART_CREATED:
             return {...state, isChartCreted: action.isChartCreted};
+
+        case workflowProcessPageCanstants.UPDATE_RUN_SETTINGS_FUNC:
+            return {...state, runSettingsFunc: action.runSettingsFunc};
+        case workflowProcessPageCanstants.UPDATE_AGENTIC_TEAM_FUNC:
+            return {...state, agenticTeamFunc: action.agenticTeamFunc};
+        case workflowProcessPageCanstants.UPDATE_AGENTIC_OPERATOR_FUNC:
+            return {...state, agenticOperatorFunc: action.agenticOperatorFunc};
         default:
             return state;
     }
