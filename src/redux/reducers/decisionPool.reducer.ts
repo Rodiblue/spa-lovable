@@ -23,7 +23,7 @@ export interface IElementsChanged {
 
 
 
-interface IDecisionPoolState {
+export interface IDecisionPoolState {
     decision_pool_visible: boolean;
     decision_pool_exist: boolean; 
     errors: string | string[] | undefined;
@@ -34,10 +34,13 @@ interface IDecisionPoolState {
     category_name_changed: {last_name: string; new_name: string};
 
     decisionPoolData: IDecisionPoolObject[];
+    filteringDecisionPoolData: IDecisionPoolObject[];
     isDecisionPoolExist: boolean;
     isDataUpdating: boolean;
     selectedCategory: string;
+    categories: string[];
     selectedWorkflow: string;
+    workflows: string[];
     isSelectedElementsVisible: boolean;
     isUnselectedElementsVisible: boolean;
 }
@@ -53,10 +56,13 @@ const initialState: IDecisionPoolState = {
     category_name_changed: {last_name: '', new_name: ''},
 
     decisionPoolData: [],
+    filteringDecisionPoolData: [],
     isDecisionPoolExist: false,
     isDataUpdating: false,
     selectedCategory: '',
+    categories: [],
     selectedWorkflow: '',
+    workflows: [],
     isSelectedElementsVisible: true,
     isUnselectedElementsVisible: true,
 };
@@ -68,7 +74,22 @@ export function decisionPool(state = initialState, action: any) {
     switch (action.type) {
         case decisionPoolConstants.UPDATE_DECISION_POOL_DATA:
             return {...state, decisionPoolData: action.decisionPoolData};
-
+        case decisionPoolConstants.UPDATE_IS_DECISION_POOL_EXIST:
+            return {...state, isDecisionPoolExist: action.isDecisionPoolExist};
+        case decisionPoolConstants.UPDATE_IS_DATA_UPDATING:
+            return {...state, isDataUpdating: action.isDataUpdating};
+        case decisionPoolConstants.UPDATE_SELECTED_CATEGORY:
+            return {...state, selectedCategory: action.selectedCategory};
+        case decisionPoolConstants.UPDATE_CATEGORIES:
+            return {...state, categories: action.categories};
+        case decisionPoolConstants.UPDATE_SELECTED_WORKFLOW:
+            return {...state, selectedWorkflow: action.selectedWorkflow};
+        case decisionPoolConstants.UPDATE_WORKFLOWS:
+            return {...state, workflows: action.workflows};
+        case decisionPoolConstants.UPDATE_IS_SELECTED_ELEMENTS_VISIBLE:
+            return {...state, isSelectedElementsVisible: action.isSelectedElementsVisible};
+        case decisionPoolConstants.UPDATE_IS_UNSELECTED_ELEMENTS_VISIBLE:
+            return {...state, isUnselectedElementsVisible: action.isUnselectedElementsVisible};
 
 
         // CHANGE DECISION_POOL DATA

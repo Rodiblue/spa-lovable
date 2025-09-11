@@ -33,11 +33,11 @@ const rootReducer = combineReducers({
     dataGraph,
     dashboardData: dashboards,
     websocket: websocketReducer,
-    decisionPool: decisionPool,
     discoverGraphs,
     optimizePage,
     aiAssistentPage,
     workflowProcessPage,
+    decisionPool,
     mainLayout,
 });
 
