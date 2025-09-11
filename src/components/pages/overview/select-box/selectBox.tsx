@@ -64,6 +64,7 @@ const useDropdownState = (data: any[], selectedElement: any) => {
  * @returns JSX element
  */
 export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
+    const rootRef = React.useRef<HTMLButtonElement | null>(null);
     const {
         isOneElement,
         isOpen,
@@ -74,6 +75,15 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
     } = useDropdownState(props.data, props.selectedElement);
 
     /**
+     * Toggles the dropdown open/close on click
+     */
+    const handleToggleOpen = React.useCallback(() => {
+        if (!isOneElement) {
+            setIsOpen((prev) => !prev);
+        }
+    }, [isOneElement, setIsOpen]);
+
+    /**
      * Handles element selection
      */
     const handleElementSelection = React.useCallback((selectedElement: any) => {
@@ -81,20 +91,20 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
         setIsOpen(false);
     }, [props, setIsOpen]);
 
-    /**
-     * Handles focus event on the select box
-     */
-    const handleFocus = React.useCallback(() => {
-        if (!isOneElement) {
-            setIsOpen(true);
-        }
-    }, [isOneElement, setIsOpen]);
+    // Removed auto-open on focus to avoid click-open immediately closing due to focus/click order
 
     /**
      * Handles blur event on the select box
      */
     const handleBlur = React.useCallback(() => {
-        setIsOpen(false);
+        // Defer to allow click/mousedown to set activeElement first
+        setTimeout(() => {
+            const container = rootRef.current;
+            const active = document.activeElement as Node | null;
+            if (container && (!active || !container.contains(active))) {
+                setIsOpen(false);
+            }
+        }, 0);
     }, [setIsOpen]);
 
     /**
@@ -105,9 +115,11 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
             <div className={styles['select-box_element']} key={`${element}-${index}`}>
                 <div className={styles['select-box_element-text']}>{element}</div>
                 <div className={styles['select-box_element-free-space']}></div>
-                <input 
+                <div 
                     className={styles['select-box_element-active-glass']}
                     onMouseDown={() => handleElementSelection(element)}
+                    role="button"
+                    tabIndex={-1}
                 />
             </div>
         ));
@@ -117,10 +129,15 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
      * Gets the CSS classes for the select box
      */
     const getSelectBoxClasses = React.useCallback(() => {
-        return isOneElement 
-            ? `${styles['select-box']} ${styles['select-box--one-element']}` 
-            : styles['select-box'];
-    }, [isOneElement]);
+        const classes = [styles['select-box']];
+        if (isOneElement) {
+            classes.push(styles['select-box--one-element']);
+        }
+        if (isOpen) {
+            classes.push(styles['select-box--open']);
+        }
+        return classes.join(' ');
+    }, [isOneElement, isOpen]);
 
     /**
      * Gets the CSS classes for the elements container
@@ -150,8 +167,9 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
 
     return (
         <button 
+            ref={rootRef}
             className={getSelectBoxClasses()}
-            onFocus={handleFocus}
+            onClick={handleToggleOpen}
             onBlur={handleBlur}
         >
             <div className={styles['select-box_selected-element']}>
@@ -159,11 +177,12 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
                 <div className={styles['select-box_arrow-icon']}>
                     <ArrowDownIcon/>
                 </div>
-                <button className={styles['select-box_blocking-glass']} />
+                <div className={styles['select-box_blocking-glass']} />
             </div>
             <div 
                 className={getElementsContainerClasses()}
                 style={getElementsContainerStyles()}
+                onMouseDown={(e) => e.preventDefault()}
             >
                 {renderElementsList()}
             </div>
