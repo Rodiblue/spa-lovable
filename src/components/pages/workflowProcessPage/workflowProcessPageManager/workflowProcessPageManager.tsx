@@ -6,7 +6,7 @@ import { IChartSectionElement, IElementType } from '../../../../redux/reducers/w
 // import { workflowProcessPageTestData } from '../testData';
 import { ICsFunction, ICsFunctionParameter, IWorkspace } from '../../../../models';
 import { Dispatch } from '@reduxjs/toolkit';
-import { csFunctionService } from '../../../../services';
+import { csFunctionService, dataService } from '../../../../services';
 import { FunctionAnswer } from '../../../../redux/reducers/csFunction.reducer';
 
 interface IWorkplacePageProps {};
@@ -47,6 +47,10 @@ const WorkflowProcessPageManager: React.FC<IWorkplacePageProps> = () => {
     const updateAgenticOperatorFunc = (func: ICsFunction | undefined) => {
         dispatch(workflowProcessPageActions.updateAgenticOperatorFunc(func));
     };
+    const threadsList: Map<string, string> = useSelector((state: RootState) => state.workflowProcessPage.threadsList);
+    const updateThreadsList = (threadsList: Map<string, string>) => {
+        dispatch(workflowProcessPageActions.updateThreadsList(threadsList));
+    };
     // const updateFunctionDict = (userId: string, functionId: string, functionDict: ICsFunction, showMessage: boolean, refreshDependent: boolean) => {
     //     dispatch(csFunctionActions.updateFunctionDict(userId, functionId, functionDict, showMessage, refreshDependent));
     // };
@@ -54,6 +58,10 @@ const WorkflowProcessPageManager: React.FC<IWorkplacePageProps> = () => {
         dispatch(csFunctionActions.callFunction(functionId, functionCategory, userId, workspaceId, parameters, showMessage, refreshDependent));
     }
     const lastFunctionCall: {functionId: string; answer: FunctionAnswer;} = useSelector((state: RootState) => state.csFunctions.lastFunctionCall);
+    const updateCsFunctionScript = (userId: string, functionId: string, functionScript: string, showMessage: boolean, refreshDependent: boolean) => {
+        const is_script_updated: any = dispatch(csFunctionActions.updateCsFunctionScript(userId, functionId, functionScript, showMessage, refreshDependent));
+        return is_script_updated;
+    };
     // STATE
 
     const isFormValid = (func: ICsFunction | undefined) => {
@@ -69,11 +77,20 @@ const WorkflowProcessPageManager: React.FC<IWorkplacePageProps> = () => {
 
     const getResponseDescription = async () => {
         updateIsLoading(true);
+        const lastRequestText: string = requestText;
+        updateRequestTexts('');
+        const newChartSectionData: IChartSectionElement[] = [];
+        newChartSectionData.push({
+            requestText: lastRequestText,
+            requestData: []
+        });
+        updateChartSectionData(newChartSectionData);
+        updateResultSectionData([]);
+        // CALL AGENTIC TEAM FUNCTION
         if (isFormValid(agenticTeamFunc) && agenticTeamFunc) {
             agenticTeamFunc.csFunctionParameters.forEach((param: ICsFunctionParameter) => {
                 if (param.parameterName === 'prompt') {
-                    param.defaultValue = requestText;
-                    updateRequestTexts('');
+                    param.defaultValue = lastRequestText;
                 }
             });
             const functionId: string = agenticTeamFunc.id;
@@ -86,50 +103,64 @@ const WorkflowProcessPageManager: React.FC<IWorkplacePageProps> = () => {
             }
         }
         // NEXT STEP AWAITING FOR FUNCTION CALL RESULT
+    };
 
-        // const newChartSectionData: IChartSectionElement[] = [...chartSectionData];
-        // newChartSectionData.push({
-        //     requestText: requestText,
-        //     requestData: []
-        // });
-        // updateChartSectionData(newChartSectionData);
-        // updateResultSectionData([]);
-        // let timeOfChartCreation: number = 0;
-        // if (!isChartCreated) {
-        //     timeOfChartCreation = 5000;
-        // };
-        // setTimeout(() => {
-        //     if (!isChartCreated) {
-        //         updateIsChartCreated(true);
-        //     };
-        //     setTimeout(() => {
-        //         const testData: IElementType[] = workflowProcessPageTestData;
-        //         const newChartSectionDataLevelTwo: IChartSectionElement[] = [...newChartSectionData];
-        //         const newResultSectionData: IElementType[] = [];
-        //         testData.forEach((value: IElementType) => {
-        //             if (value.workflow_section === 'request') {
-        //                 newChartSectionDataLevelTwo[newChartSectionDataLevelTwo.length - 1].requestData.push(value);
-        //             }
-        //             else if (value.workflow_section === 'response') {
-        //                 newResultSectionData.push(value);
-        //             }
-        //         });
-        //         updateChartSectionData(newChartSectionDataLevelTwo);
-        //         updateResultSectionData(newResultSectionData);
-        //         updateIsLoading(false);
-        //     }, 5000);
-        // }, timeOfChartCreation);
+    const levelTwoRequest = async () => {
+        const newChartSectionData: IChartSectionElement[] = [...chartSectionData];
+        const settingsAiMessagesTable: any[] = await dataService.getTableDataForWorkspace(selectedWorkspace!.id, 'settings_ai_messages');
+        console.log(settingsAiMessagesTable);
+        let newRequestThreadId: string = '';
+        let newRequestText: string = '';
+        let newRequestScript: string = '';
+        settingsAiMessagesTable.forEach((row: any) => {
+            if (!threadsList.has(row.thread_id)) {
+                newRequestThreadId = row.thread_id;
+                newChartSectionData[0].requestData.push(row);
+                if (row.message_count === 1) {
+                    newRequestText = row.message_content;
+                }
+                if (row.output_format === 'script') {
+                    newRequestScript = row.message_content;
+                }
+            }
+        });
+        console.log(newChartSectionData);
+        updateChartSectionData(newChartSectionData);
+        updateIsChartCreated(true);
+        //
+        if (newRequestThreadId !== '') {
+            const newThreadsMap: Map<string, string> = new Map([...threadsList]);
+            newThreadsMap.set(newRequestThreadId, newRequestText);
+            updateThreadsList(newThreadsMap);
+        }
+        const scriptUpdateAnswer = await updateCsFunctionScript(userId, agenticOperatorFunc!.id, newRequestScript, false, false);
+        console.log(scriptUpdateAnswer);
+        if (agenticOperatorFunc && scriptUpdateAnswer) {
+            callFunction(agenticOperatorFunc.id, agenticOperatorFunc.csFunctionCategoryId, userId, selectedWorkspace!.id, agenticOperatorFunc.csFunctionParameters, true, false);
+        }
+    };
+
+    const getResultData = async () => {
+        const resultTable: any[] = await dataService.getTableDataForWorkspace(selectedWorkspace!.id, 'ai_func_table_name');
+        console.log(resultTable);
+        updateResultSectionData(resultTable);
         updateIsLoading(false);
     };
 
-    const levelTwoRequest = () => {
-        const newChartSectionData: IChartSectionElement[] = [...chartSectionData];
-        newChartSectionData.push({
-            requestText: requestText,
-            requestData: []
+    const getDataForThreadsList = async () => {
+        const settingsAiMessagesTable: any[] = await dataService.getTableDataForWorkspace(selectedWorkspace!.id, 'settings_ai_messages');
+        console.log(settingsAiMessagesTable);
+        const newThreadsMap: Map<string, string> = new Map();
+        // const newThreadsList: {id: string; requestText: string;}[] = [];
+        settingsAiMessagesTable.forEach((row: any) => {
+            if (row.message_count === 1) {
+                // newThreadsList.push({id: row.thread_id, requestText: row.message_text});
+                // console.log(row.message_content.substring(1).slice(0, -1));
+                newThreadsMap.set(row.thread_id, row.message_content);
+            }
         });
-        updateChartSectionData(newChartSectionData);
-        updateResultSectionData([]);
+        console.log(newThreadsMap);
+        updateThreadsList(newThreadsMap);
     };
 
     React.useEffect(() => {
@@ -138,11 +169,12 @@ const WorkflowProcessPageManager: React.FC<IWorkplacePageProps> = () => {
         }
     }, [requestText]);
 
-    React.useEffect(() => {
-        console.log(runSettingsFunc, agenticTeamFunc, agenticOperatorFunc);
-    }, [runSettingsFunc, agenticTeamFunc, agenticOperatorFunc]);
+    // React.useEffect(() => {
+    //     console.log(runSettingsFunc, agenticTeamFunc, agenticOperatorFunc);
+    // }, [runSettingsFunc, agenticTeamFunc, agenticOperatorFunc]);
 
     React.useEffect(() => {
+        updateIsLoading(true);
         updateAgenticOperatorFunc(undefined);
         updateAgenticTeamFunc(undefined);
         updateRunSettingsFunc(undefined);
@@ -155,14 +187,20 @@ const WorkflowProcessPageManager: React.FC<IWorkplacePageProps> = () => {
             }
             else if (func.csFunctionCategoryId === 11) {
                 updateRunSettingsFunc(func);
+                getDataForThreadsList();
             }
         });
     }, [csWsFunctions]);
 
     React.useEffect(() => {
         // Continue workflow if agentic team function executed
+        console.log('FUNCTION CALL START');
         if (lastFunctionCall.answer === FunctionAnswer.EXECUTED && agenticTeamFunc && lastFunctionCall.functionId === agenticTeamFunc.id) {
             levelTwoRequest();
+        }
+        if (lastFunctionCall.answer === FunctionAnswer.EXECUTED && agenticOperatorFunc && lastFunctionCall.functionId === agenticOperatorFunc.id) {
+            console.log('URA');
+            getResultData();
         }
     }, [lastFunctionCall]);
 
