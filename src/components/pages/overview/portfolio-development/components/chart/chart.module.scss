@@ -1,0 +1,77 @@
+// SCSS Variables for better maintainability
+$chart-border-radius: 8px;
+$chart-border-color: #e0e0e0;
+$chart-border-width: 0.5px;
+$chart-padding: 10px;
+$chart-min-width: 675px;
+$chart-height: 252px;
+$chart-title-color: #343E4A;
+$chart-title-font-size: 14px;
+$chart-title-font-weight: 700;
+$chart-z-index-base: 14;
+$chart-z-index-container: 15;
+$chart-z-index-chart: 16;
+$chart-transition-duration: 0.2s;
+$chart-transition-timing: ease-in-out;
+
+// Main chart container
+.chart {
+    min-width: $chart-min-width;
+    width: $chart-min-width;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 1;
+    flex-grow: 1;
+    position: relative;
+    padding: $chart-padding;
+    z-index: $chart-z-index-container;
+    transition: all $chart-transition-duration $chart-transition-timing;
+    
+    // Chart container wrapper
+    .chart-container {
+        z-index: $chart-z-index-chart;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        
+        // DevExtreme chart specific styling - using CSS class
+        :global .statistics-chart {
+            height: $chart-height;
+            width: 100%;
+            
+            // Chart title styling
+            .dxc-val-title > text {
+                fill: $chart-title-color !important;
+                font-size: $chart-title-font-size !important;
+                font-weight: $chart-title-font-weight !important;
+            }
+        }
+    }
+    
+    // Hover effects for better UX
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    // Focus states for accessibility
+    &:focus-within {
+        outline: 2px solid #007bff;
+        outline-offset: 2px;
+    }
+}
+
+// Border pseudo-element with improved positioning
+.chart::before {
+    z-index: $chart-z-index-base;
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: $chart-border-radius;
+    border: $chart-border-width solid $chart-border-color;
+    pointer-events: none;
+    transition: border-color $chart-transition-duration $chart-transition-timing;
+}
