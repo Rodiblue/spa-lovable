@@ -20,9 +20,7 @@ COPY . .
 # Expose Vite dev and HMR ports
 EXPOSE 5173 24678
 
-# Start Vite dev server
-CMD ["npm", "run", "dev"]
 
 # Healthcheck
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD curl --fail http://localhost:3000 || exit 1
+  CMD curl --fail http://localhost:5173 || exit 1
