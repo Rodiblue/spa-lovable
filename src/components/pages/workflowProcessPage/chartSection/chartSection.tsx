@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './chartSection.module.scss';
-import { InputSection } from './components/inputSection/inputSection';
+// import { InputSection } from './components/inputSection/inputSection';
 import { Chart } from './components/chart/chart';
 
 interface IChartSectionProps {
@@ -19,7 +19,7 @@ export const ChartSection: React.FC<IChartSectionProps> = () => {
     return (
         <div className={styles['chart-section']}>
             <Chart/>
-            <InputSection/>
+            {/* <InputSection/> */}
         </div>
     );
 };

@@ -84,6 +84,9 @@
                     line-height: 20px;
                     padding: 6px 10px;
                     text-align: left;
+                    text-wrap: wrap;
+                    word-wrap: break-word;
+                    max-width: 100%;
                 }
             }
             .awaiting-container {

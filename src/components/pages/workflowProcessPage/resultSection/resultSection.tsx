@@ -1,7 +1,6 @@
 import React from 'react';
 import styles from './resultSection.module.scss';
 import { MynrButton } from '../../../templates/mynrButton/mynrButton';
-import { IElementType } from '../../../../redux/reducers/workflowProcessPage.reducer';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
 import FrameImg from './../../../../assets/img/frame-img.png';
@@ -15,36 +14,60 @@ interface IResultSectionProps {
 export const ResultSection: React.FC<IResultSectionProps> = () => {
     // REDUX
     const isLoading: boolean = useSelector((state: RootState) => state.workflowProcessPage.isLoading);
-    const resultSectionData: IElementType[] = useSelector((state: RootState) => state.workflowProcessPage.resultSectionData);
+    const resultSectionData: any[] = useSelector((state: RootState) => state.workflowProcessPage.resultSectionData);
 
     const ContentComponents = (): JSX.Element[] => {
         const contentComponents: JSX.Element[] = [];
         console.log(resultSectionData)
-        resultSectionData.forEach((value: IElementType, index: number) => {
-            contentComponents.push(
-                <div key={index} className={styles['data-item']}>
-                    <div className={styles['title-container']}>
-                        <div className={styles['title']}>
-                            <div className={styles['icon-container']}><FileIcon/></div>
-                            <div className={styles['text']}>{value.section_level_2}</div>
-                            <div className={styles['icon-container']}><StatusIcon/></div>
-                        </div>
+        // resultSectionData.forEach((value: any, index: number) => {
+        //     contentComponents.push(
+        //         <div key={index} className={styles['data-item']}>
+        //             <div className={styles['title-container']}>
+        //                 <div className={styles['title']}>
+        //                     <div className={styles['icon-container']}><FileIcon/></div>
+        //                     <div className={styles['text']}>{value.}</div>
+        //                     <div className={styles['icon-container']}><StatusIcon/></div>
+        //                 </div>
+        //             </div>
+        //             <div className={styles['unit-data']}>
+        //                 <div className={styles['table-border']}>
+        //                     <div className={styles['table-area']}>
+        //                         <DataGrid
+        //                             className={styles['table-grid']}
+        //                             dataSource={value.section_level_2_value.top_cross_sell_opportunities}
+        //                             showBorders={true}
+        //                             scrolling={{ mode: 'virtual' }}
+        //                         />
+        //                     </div>
+        //                 </div>
+        //             </div>
+        //         </div>
+        //     );
+        // });
+        contentComponents.push(
+            <div className={styles['data-item']}>
+                <div className={styles['title-container']}>
+                    <div className={styles['title']}>
+                        <div className={styles['icon-container']}><FileIcon/></div>
+                        <div className={styles['text']}>{resultSectionData.length !== 0 ? resultSectionData[0].notes : 'No data'}</div>
+                        <div className={styles['icon-container']}><StatusIcon/></div>
                     </div>
-                    <div className={styles['unit-data']}>
-                        <div className={styles['table-border']}>
-                            <div className={styles['table-area']}>
-                                <DataGrid
-                                    className={styles['table-grid']}
-                                    dataSource={value.section_level_2_value.top_cross_sell_opportunities}
-                                    showBorders={true}
-                                    scrolling={{ mode: 'virtual' }}
-                                />
-                            </div>
+                </div>
+                <div className={styles['unit-data']}>
+                    <div className={styles['table-border']}>
+                        <div className={styles['table-area']}>
+                            <DataGrid
+                                className={styles['table-grid']}
+                                dataSource={resultSectionData}
+                                showBorders={true}
+                                scrolling={{ mode: 'standard' }}
+                                columnAutoWidth={true}
+                            />
                         </div>
                     </div>
                 </div>
-            );
-        });
+            </div>
+        );
         return contentComponents;
     };
 
