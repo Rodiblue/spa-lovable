@@ -49,7 +49,7 @@ export const DecisionWorkspace: React.FC<IDecisionWorkspaceProps> = () => {
                     </div>
                 </div>
             </div>
-            <div className={styles['content']}>
+            <div className={styles['content-row']}>
                 {renderContent()}
             </div>
         </div>

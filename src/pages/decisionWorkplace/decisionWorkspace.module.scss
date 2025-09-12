@@ -1,15 +1,35 @@
 .decision-workspace {
     width: 100%;
     height: 100%;
-    display: flex;
-    flex-direction: column;
-    position: relative;
+    padding: 0 20px 20px 20px;
+    overflow: auto;
+    box-sizing: border-box;
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    &::-webkit-scrollbar-track {
+        background-color: #fbfbfb6c;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+        background-color: #E0E0E0;
+        border-radius: 6px;
+        width: 6px;
+        height: 6px;
+    }
     .tools-row {
         display: flex;
         flex-direction: row;
-        padding: 8px 10px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
         width: 100%;
-        position: relative;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 20px 10px 8px 10px;
+        background-color: #ffffff;
+        margin-bottom: 8px;
         .content-row {
             display: flex;
             flex-direction: row;
@@ -73,10 +93,7 @@
         height: 0.5px;
         background-color: var(--Gray-200);
     }
-    .content {
-        flex: 1;
-        position: relative;
+    .content-row {
         width: 100%;
-        height: 100%;
     }
 }
