@@ -5,9 +5,7 @@ import { bindActionCreators } from 'redux';
 import { ICsFunction, ICsFunctionParameter, IProject, IWorkspace, UserDatabase } from '../../../../models';
 import {
     csFunctionActions,
-    userdatabaseActions,
-    decisionPoolActions,
-    aiAssistentPageActions
+    userdatabaseActions
 } from '../../../../redux/actions';
 import { OptimizeTable } from './components/optimize-table/optimize-table';
 import { ChartsData } from './components/charts-data/charts-data';
@@ -17,9 +15,7 @@ import ImpactViewOne from '../../../../assets/impact-page/impact-view-1-icon.svg
 import ImpactViewTwo from '../../../../assets/impact-page/impact-view-2-icon.svg?react';
 import { IChart, IDiagram, IFunctionImpact, ITable } from '../../../../models/impact-page/impactData';
 import { FunctionAnswer } from '../../../../redux/reducers/csFunction.reducer';
-import DecisionPoolIcon from '../../../../assets/impact-page/decision-pool-icon.svg?react';
 import { FunctionLoadingPopup } from './components/function-loading-popup/function-loading-popup';
-import AiAssistantRobotIcon from '../../../../assets/icons/ai-robot-icon-16x16.svg?react';
 
 enum Tabs {
     CHARTS = 0,
@@ -35,13 +31,11 @@ interface IImpactPageProps {
     csWsFunctions: ICsFunction[];
     selectedImpactCsFunction: ICsFunction | undefined;
     selectImpactCsFunction: Function;
-    updateDecisionPoolVisible: Function;
     authentication: any;
     callFunction: Function;
     lastFunctionCall: {functionId: string; answer: FunctionAnswer;};
     updateImpactFunctionLoading: (impact_function_loading: boolean) => void;
     impact_function_loading: boolean;
-    updateIsAiAssistentPopupVisible: (isAiAssistentPopupVisible: boolean) => void;
 }
 
 interface IImpactPageState {
@@ -288,30 +282,6 @@ class ImpactPage extends React.Component<IImpactPageProps, IImpactPageState> {
                                 buttonStyle='primary'
                             />
                         </div>
-                        {/* <ButtonMynr
-                            label='Decision Pool'
-                            onClick={() => this.props.updateDecisionPoolVisible(true)}
-                            className={styles['decision-pool-btn']}
-                            type='secondary'
-                        /> */}
-                        <div className={styles['right-part']}>
-                            <button className={styles['ai-assistent-button']}
-                                onClick={() => {this.props.updateIsAiAssistentPopupVisible(true)}}
-                            >
-                                <div className={styles['image-container']}>
-                                    <AiAssistantRobotIcon/>
-                                </div>
-                                <div className={styles['button-text']}>Ask AI</div>
-                            </button>
-                            <button className={styles['open-decision-pool-button']}
-                                onClick={() => {this.props.updateDecisionPoolVisible(true)}}
-                            >
-                                <div className={styles['button-image-box']}>
-                                    <DecisionPoolIcon/>
-                                </div>
-                                <div className={styles['button-text']}>Decision Pool</div>
-                            </button>
-                        </div>
                     </div>
                     <div className={styles['impact-page-side-bar-menu-123']}>
                         <div
@@ -379,10 +349,8 @@ function mapDispatchToProps(dispatch: any) {
         {
             getUserdatabaseForWorkspace: userdatabaseActions.getUserdatabaseForWorkspace,
             selectImpactCsFunction: csFunctionActions.selectImpactCsFunction,
-            updateDecisionPoolVisible: decisionPoolActions.updateDecisionPoolVisible,
             callFunction: csFunctionActions.callFunction,
             updateImpactFunctionLoading: csFunctionActions.updateImpactFunctionLoading,
-            updateIsAiAssistentPopupVisible: aiAssistentPageActions.updateIsAiAssistentPopupVisible,
         },
         dispatch
     );
