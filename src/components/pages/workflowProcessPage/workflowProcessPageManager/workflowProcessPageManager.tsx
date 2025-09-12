@@ -2,7 +2,7 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { csFunctionActions, workflowProcessPageActions } from '../../../../redux/actions';
 import { RootState } from '../../../../redux/reducers';
-import { IChartSectionElement, IElementType } from '../../../../redux/reducers/workflowProcessPage.reducer';
+import { IChartSectionElement } from '../../../../redux/reducers/workflowProcessPage.reducer';
 // import { workflowProcessPageTestData } from '../testData';
 import { ICsFunction, ICsFunctionParameter, IWorkspace } from '../../../../models';
 import { Dispatch } from '@reduxjs/toolkit';
@@ -25,17 +25,17 @@ const WorkflowProcessPageManager: React.FC<IWorkplacePageProps> = () => {
     const updateChartSectionData = (data: IChartSectionElement[]) => {  
         dispatch(workflowProcessPageActions.updateChartSectionData(data));
     };
-    const updateResultSectionData = (data: IElementType[]) => {
+    const updateResultSectionData = (data: any[]) => {
         dispatch(workflowProcessPageActions.updateResultSectionData(data));
     };
     const updateIsLoading = (isLoading: boolean) => {
         dispatch(workflowProcessPageActions.updateIsLoading(isLoading));
     };
-    const isChartCreated: boolean = useSelector((state: RootState) => state.workflowProcessPage.isChartCreted);
+    // const isChartCreated: boolean = useSelector((state: RootState) => state.workflowProcessPage.isChartCreted);
     const updateIsChartCreated = (isChartCreted: boolean) => {
         dispatch(workflowProcessPageActions.updateIsChartCreated(isChartCreted));
     };
-    const runSettingsFunc: ICsFunction | undefined = useSelector((state: RootState) => state.workflowProcessPage.runSettingsFunc);
+    // const runSettingsFunc: ICsFunction | undefined = useSelector((state: RootState) => state.workflowProcessPage.runSettingsFunc);
     const updateRunSettingsFunc = (func: ICsFunction | undefined) => {
         dispatch(workflowProcessPageActions.updateRunSettingsFunc(func));
     };
