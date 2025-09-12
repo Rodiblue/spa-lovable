@@ -1,6 +1,7 @@
 import React from 'react';
 import styles from './steeringCockpit.module.scss';
 import { ControlSection } from '../../components/pages/steeringCockpitPage/controlSection/controlSection';
+import { OverviewPage } from '../overview/overview';
 
 interface ISteeringCockpitPageProps {
 }
@@ -36,7 +37,7 @@ export const StreeringCockpitPage: React.FC<ISteeringCockpitPageProps> = () => {
                         <ControlSection/> 
                         :
                         contentType === EStreeringCockpitContentType.OVERVIEW ?
-                            <></>
+                            <OverviewPage/>
                             :
                             <></>
                 }

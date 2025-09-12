@@ -1,0 +1,146 @@
+.regions {
+    // CSS Custom Properties for consistent theming (local to component)
+    --regions-border-radius: 8px;
+    --regions-border-color: #e0e0e0;
+    --regions-border-width: 0.5px;
+    --regions-background-color: #FFFFFF;
+    --regions-text-color: #000000;
+    --regions-text-secondary: #07080B;
+    --regions-border-input: #E5E7EB;
+    --regions-background-input: #F9FAFB;
+    --regions-focus-color: #38e1b1;
+    --regions-spacing-xs: 6px;
+    --regions-spacing-sm: 8px;
+    --regions-spacing-md: 10px;
+    --regions-spacing-lg: 14px;
+
+    width: 100%;
+    position: relative;
+
+    // Header Section
+    &-header {
+        padding: var(--regions-spacing-xs) var(--regions-spacing-md);
+        line-height: 24px;
+        text-align: left;
+        font-size: 18px;
+        font-weight: 600;
+        font-style: normal;
+        color: var(--regions-text-color);
+    }
+
+    // Main Content Container
+    &-content {
+        width: 100%;
+        position: relative;
+        padding: var(--regions-spacing-lg);
+        background-color: var(--regions-background-color);
+        border-radius: var(--regions-border-radius);
+        box-sizing: border-box;
+
+        // Pseudo-element for border
+        &::before {
+            z-index: 10;
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: var(--regions-border-radius);
+            border: var(--regions-border-width) solid var(--regions-border-color);
+        }
+
+        // Content Container
+        &-container {
+            position: relative;
+            z-index: 11;
+            height: 100%;
+            width: 100%;
+
+            // Filtering Row
+            &-filtering-row {
+                width: 100%;
+                height: 36px;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: var(--regions-spacing-md);
+
+                &-before {
+                    display: flex;
+                    align-items: center;
+                    flex-direction: row;
+                    gap: var(--regions-spacing-md);
+                }
+
+                // Select dropdown styling
+                select {
+                    padding: var(--regions-spacing-sm) 12px;
+                    border-radius: var(--regions-border-radius);
+                    border: 1px solid var(--regions-border-input);
+                    background-color: var(--regions-background-input);
+                    font-size: 14px;
+                    cursor: pointer;
+                    transition: border-color 0.2s ease;
+                    
+                    &:focus {
+                        outline: none;
+                        border-color: var(--regions-focus-color);
+                    }
+
+                    &:hover {
+                        border-color: var(--regions-focus-color);
+                    }
+                }
+            }
+
+            // Pie Charts Container
+            &-pie-charts {
+                position: relative;
+                width: 100%;
+                min-height: 320px;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                gap: var(--regions-spacing-md);
+                margin-bottom: var(--regions-spacing-md);
+                flex-wrap: wrap;
+            }
+
+            // Legend Section
+            &-legend {
+                width: 100%;
+                display: flex;
+                flex-direction: row;
+                gap: var(--regions-spacing-md);
+                justify-content: center;
+                padding: var(--regions-spacing-md);
+                position: relative;
+                flex-wrap: wrap;
+
+                &-element {
+                    width: max-content;
+                    display: flex;
+                    flex-direction: row;
+                    gap: var(--regions-spacing-xs);
+
+                    &-circle {
+                        width: 12px;
+                        height: 12px;
+                        border-radius: 50%;
+                    }
+
+                    &-text {
+                        line-height: 12px;
+                        text-align: left;
+                        font-size: 10px;
+                        font-weight: 500;
+                        font-style: normal;
+                        color: var(--regions-text-secondary);
+                    }
+                }
+            }
+        }
+    }
+}

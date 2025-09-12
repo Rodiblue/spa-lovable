@@ -12,9 +12,10 @@ import { OperationalWorkflowsSection } from '../../components/pages/workplacePag
 import { mainLayoutActions, workflowProcessPageActions } from '../../redux/actions/index';
 import { useDispatch, useSelector } from 'react-redux';
 import { EPageContentType } from '../../redux/reducers/mainLayout.reducer';
-import { useNavigate } from 'react-router-dom';
 import { IProject, IWorkspace } from '../../models';
 import { RootState } from '../../redux/reducers';
+
+import { useNavigate } from 'react-router-dom';
 
 interface IWorkplacePageProps {
 }
@@ -28,7 +29,6 @@ const promptList: {icon: JSX.Element; text: string;}[] = [
 ];
 
 export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
-    const navigate = useNavigate();
     const textBoxComponent = React.useRef<HTMLDivElement>(null);
     // REDUX
     const dispatch = useDispatch();
@@ -118,10 +118,13 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
         }
     }, []);
 
+    const navigate = useNavigate();
+
     return (
         <div className={styles['workplace-page']}>
             <div className={styles['content']}>
                 <div className={styles['header']}>
+                    
                     <div className={styles['loader']}>
                         <div className={styles['loading-line']}></div>
                     </div>

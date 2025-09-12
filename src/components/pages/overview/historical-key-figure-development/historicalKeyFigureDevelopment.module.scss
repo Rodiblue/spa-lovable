@@ -1,0 +1,121 @@
+// Local SCSS variables
+$hkfd-bg: #ffffff;
+$hkfd-header-color: #000000;
+$hkfd-content-border: #e0e0e0;
+$hkfd-family-color: #07080b;
+$hkfd-legend-text: #07080b;
+$hkfd-legend-circle: gray;
+$hkfd-accent: #38e1b1;
+$hkfd-border-radius: 8px;
+
+.historical-key-figure-development {
+  min-width: 675px;
+  width: 675px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 1;
+  flex-grow: 1;
+
+  .header {
+    padding: 6px 10px;
+    line-height: 24px;
+    text-align: left;
+    font-size: 18px;
+    font-weight: 600;
+    font-style: normal;
+    color: $hkfd-header-color;
+  }
+
+  .content {
+    position: relative;
+    padding: 14px;
+    min-height: 394px;
+    background-color: $hkfd-bg;
+    border-radius: $hkfd-border-radius;
+
+    .content-container {
+      position: relative;
+      z-index: 11;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+
+      .filtering-row {
+        width: 100%;
+        height: 36px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+
+        .family-name {
+          padding: 2px 4px;
+          line-height: 17px;
+          text-align: center;
+          font-size: 14px;
+          font-weight: 700;
+          font-style: normal;
+          color: $hkfd-family-color;
+          span {
+            font-weight: 400;
+          }
+        }
+      }
+
+      .chart-container {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        padding: 10px 0;
+        :global #overview-historical-key-figure-development-39091 {
+          height: 280px;
+        }
+      }
+
+      .legend {
+        height: 36px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+        .legend-element {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: 8px;
+          padding: 6px 4px;
+          .circle {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: $hkfd-legend-circle;
+          }
+          .text {
+            line-height: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            font-style: normal;
+            color: $hkfd-legend-text;
+          }
+        }
+      }
+    }
+  }
+  .content::before {
+    z-index: 10;
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: $hkfd-border-radius;
+    border: 0.5px solid $hkfd-content-border;
+  }
+}
+
+:global .dxc-tooltip {
+  z-index: 20;
+}
