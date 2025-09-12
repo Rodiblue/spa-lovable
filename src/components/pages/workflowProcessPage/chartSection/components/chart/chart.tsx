@@ -40,7 +40,7 @@ export const Chart: React.FC<IChartProps> = () => {
                             </div>
                         </div>
                         <div className={styles['description']}>
-                            {data.message_content}
+                            {data.message_count === 6 ? atob(data.message_content) : data.message_content}
                         </div>
                     </div>
                 );
