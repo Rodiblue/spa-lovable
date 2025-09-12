@@ -19,6 +19,7 @@ import { RootState } from '../../../../redux/reducers';
 import { ThemeContext } from '../../../../providers/ThemeProvider';
 import { EPageContentType } from '../../../../redux/reducers/mainLayout.reducer';
 import { mainLayoutActions } from '../../../../redux/actions';
+import { IChartSectionElement } from '../../../../redux/reducers/workflowProcessPage.reducer';
 
 interface ISideMenuProps {}
 
@@ -59,6 +60,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
     const updatePageContentType = (pageContentType: EPageContentType) => {
         dispatch(mainLayoutActions.updatePageContentType(pageContentType));
     };
+    const chartSectionData: IChartSectionElement[] = useSelector((state: RootState) => state.workflowProcessPage.chartSectionData);
     // STATE
     const [isSideMenuOpened, setIsSideMenuOpened] = React.useState<boolean>(true);
     const [isDataPopupOpened, setIsDataPopupOpened] = React.useState<boolean>(true);
@@ -202,12 +204,14 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                 {selectedWorkspace && (
                         <div className={styles['section']}>
                             <div className={styles['title']}>{selectedWorkspace !== undefined ? selectedWorkspace.name : 'Operational Workflow'}</div>
-                            <NavButton
-                                selected={pageContentType === EPageContentType.WORKFLOW_PROCESS_PAGE}
-                                onClick={handleButtonClick(EButtonType.WORKFLOW_PROCESS_PAGE)}
-                                icon={<OperationalWorkflowIcon />}
-                                text="Workflow process"
-                            />
+                            {chartSectionData.length > 0 &&
+                                <NavButton
+                                    selected={pageContentType === EPageContentType.WORKFLOW_PROCESS_PAGE}
+                                    onClick={handleButtonClick(EButtonType.WORKFLOW_PROCESS_PAGE)}
+                                    icon={<OperationalWorkflowIcon />}
+                                    text="Workflow process"
+                                />
+                            }
                         </div>
                     )
                 }
