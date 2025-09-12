@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import styles from './impactSelectBox.module.scss';
 import { _t } from '../../../../../../localization';
 import ArrowDownIcon from '../../../../../../assets/icons/arrow-down.svg?react';
@@ -34,7 +34,7 @@ export const ImpactSelectBox = <T,>(props: ImpactSelectBoxProps<T>) => {
 
       {isOpen && props.elements.length > 0 && (
         <div className={styles['dropdown']}>
-          {props.elements.map((option, index) => (
+          {props.elements.map((option) => (
             <div
               key={props.getValue(option)}
               className={`${styles['option']} ${selected === option ? styles['selected'] : ''}`}

@@ -11,10 +11,10 @@ interface IExportButtonProps {
 }
 
 export const ExportButton: React.FC<IExportButtonProps> = (props) => {
-    const [objUrl, setObjUrl] = React.useState<string>('');
+    const [objUrl] = React.useState<string>('');
     // REDUX
 
-    const onExportButtonClick = (e: any) => {
+    const onExportButtonClick = () => {
         // Export as CSV using built-in browser APIs
         const dataKeys: string[] = Object.keys(props.table[0]);
         const filteredColumns = dataKeys.filter((column_name: string) => {
@@ -48,11 +48,11 @@ export const ExportButton: React.FC<IExportButtonProps> = (props) => {
         document.body.removeChild(link);
     };
 
-    const onExportPdfButtonClick = (e: any) => {
+    const onExportPdfButtonClick = () => {
         // For now, export as CSV since PDF generation requires additional libraries
         // This can be enhanced later with a proper PDF library
         console.log('PDF export not available - using CSV export instead');
-        onExportButtonClick(e);
+        onExportButtonClick();
     };
 
     return (

@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 interface IFunctionLoadingPopup {
 }
 
-export const FunctionLoadingPopup: React.FC<IFunctionLoadingPopup> = (props) => {
+export const FunctionLoadingPopup: React.FC<IFunctionLoadingPopup> = () => {
     // REDUX
     const impact_function_loading: boolean = useSelector((state: RootState) => state.csFunctions.impact_function_loading);
     // actions

@@ -93,7 +93,7 @@ class ImpactPage extends React.Component<IImpactPageProps, IImpactPageState> {
             const functionTaskss = await csTaskService.getCsTaskList({ workspaceId: this.props.selectedWorkspace?.id });
             console.log(functionTaskss);
             const entries = functionTaskss.data;
-            csWsFunctions.forEach((func: ICsFunction, index: number) => {
+            csWsFunctions.forEach((func: ICsFunction) => {
                 if (func.csFunctionCategoryId === 8) {
                     let status: number = 0;
                     csWsFunctions.forEach((func_2: any) => {
@@ -251,7 +251,7 @@ class ImpactPage extends React.Component<IImpactPageProps, IImpactPageState> {
         this.setState({loading: false});
     };
 
-    handleRun = (e: any) => {
+    handleRun = () => {
         if (this.props.selectedImpactCsFunction !== undefined) {
             this.props.selectImpactCsFunction(this.props.selectedImpactCsFunction);
             const functionId = this.props.selectedImpactCsFunction.id;
@@ -296,7 +296,7 @@ class ImpactPage extends React.Component<IImpactPageProps, IImpactPageState> {
                         /> */}
                         <div className={styles['right-part']}>
                             <button className={styles['ai-assistent-button']}
-                                onClick={(e: any) => {this.props.updateIsAiAssistentPopupVisible(true)}}
+                                onClick={() => {this.props.updateIsAiAssistentPopupVisible(true)}}
                             >
                                 <div className={styles['image-container']}>
                                     <AiAssistantRobotIcon/>
@@ -304,7 +304,7 @@ class ImpactPage extends React.Component<IImpactPageProps, IImpactPageState> {
                                 <div className={styles['button-text']}>Ask AI</div>
                             </button>
                             <button className={styles['open-decision-pool-button']}
-                                onClick={(e: any) => {this.props.updateDecisionPoolVisible(true)}}
+                                onClick={() => {this.props.updateDecisionPoolVisible(true)}}
                             >
                                 <div className={styles['button-image-box']}>
                                     <DecisionPoolIcon/>
@@ -321,7 +321,7 @@ class ImpactPage extends React.Component<IImpactPageProps, IImpactPageState> {
                                 : styles['impact-page-tab']
                             }
                             style={{ marginRight: '10px' }}
-                            onClick={(e: any) => this.setState({ tabSelection: Tabs.CHARTS })}
+                            onClick={() => this.setState({ tabSelection: Tabs.CHARTS })}
                         >
                             <ImpactViewOne className={styles['impact-page-tab-icon']} />
                         </div>
@@ -331,7 +331,7 @@ class ImpactPage extends React.Component<IImpactPageProps, IImpactPageState> {
                                 ? `${styles['impact-page-tab']} ${styles.active}`
                                 : styles['impact-page-tab']
                             }
-                            onClick={(e: any) => this.setState({ tabSelection: Tabs.TABLE })}
+                            onClick={() => this.setState({ tabSelection: Tabs.TABLE })}
                         >
                             <ImpactViewTwo className={styles['impact-page-tab-icon']} />
                         </div>

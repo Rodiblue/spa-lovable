@@ -65,7 +65,7 @@ class OptimizeTable extends React.Component<IOptimizeTableProps, IOptimizeTableS
         }
     };
 
-    componentDidUpdate(prevProps: Readonly<IOptimizeTableProps>, prevState: Readonly<IOptimizeTableState>, snapshot?: any): void {
+    componentDidUpdate(_prevProps: Readonly<IOptimizeTableProps>, prevState: Readonly<IOptimizeTableState>): void {
         if (prevState.dataSource !== this.state.dataSource) {
             this.setState({isLoading: false});
         }
@@ -389,7 +389,7 @@ class OptimizeTable extends React.Component<IOptimizeTableProps, IOptimizeTableS
                             showColumnLines={false}
                             showRowLines={false}
                             focusedRowEnabled={true}
-                            onRowUpdated={(e) => this.clearFilter()}
+                            onRowUpdated={() => this.clearFilter()}
                             autoNavigateToFocusedRow={false}
                             // noDataText={'Loading'}
                             loadPanel={{enabled: true}}

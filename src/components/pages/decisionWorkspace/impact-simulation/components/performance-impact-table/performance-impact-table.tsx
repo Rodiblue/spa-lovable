@@ -59,7 +59,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         {props.id > 1 &&
                             <MynrButton
                                 icon={<MinusIcon/>}
-                                onClick={(e) => props.onRemove(props.id)}
+                                onClick={() => props.onRemove(props.id)}
                                 buttonStyle='tertiary'
                             />
                         }
