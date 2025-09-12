@@ -21,6 +21,8 @@
     .tools-row {
         display: flex;
         flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
         position: sticky;
         top: 0;
         z-index: 100;
@@ -83,6 +85,39 @@
             background-color: var(--Gray-50);
         }
 
+        .impact-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+
+            .impact-view-tabs {
+                display: flex;
+                gap: 10px;
+
+                .impact-view-tab {
+                    cursor: pointer;
+                    padding: 4px;
+                    height: 40px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    &-icon {
+                        stroke: #07080B;
+                        transition: all 0.15s ease;
+                        stroke-width: 1.5px;
+                    }
+
+                    &:hover .impact-view-tab-icon {
+                        stroke-width: 2.5px;
+                    }
+
+                    &.active .impact-view-tab-icon {
+                        stroke: #0ED9A9;
+                    }
+                }
+            }
+        }
     }
     .tools-row::before{
         content: '';

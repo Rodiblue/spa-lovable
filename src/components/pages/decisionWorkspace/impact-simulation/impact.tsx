@@ -10,9 +10,6 @@ import {
 import { OptimizeTable } from './components/optimize-table/optimize-table';
 import { ChartsData } from './components/charts-data/charts-data';
 import { csTaskService, dataService } from '../../../../services';
-import { MynrButton } from '../../../../components/templates/mynrButton/mynrButton';
-import ImpactViewOne from '../../../../assets/impact-page/impact-view-1-icon.svg?react';
-import ImpactViewTwo from '../../../../assets/impact-page/impact-view-2-icon.svg?react';
 import { IChart, IDiagram, IFunctionImpact, ITable } from '../../../../models/impact-page/impactData';
 import { FunctionAnswer } from '../../../../redux/reducers/csFunction.reducer';
 import { FunctionLoadingPopup } from './components/function-loading-popup/function-loading-popup';
@@ -36,13 +33,14 @@ interface IImpactPageProps {
     lastFunctionCall: {functionId: string; answer: FunctionAnswer;};
     updateImpactFunctionLoading: (impact_function_loading: boolean) => void;
     impact_function_loading: boolean;
+    tabSelection: Tabs;
+    onRunClick?: (handler: () => void) => void;
 }
 
 interface IImpactPageState {
     complexityImpactMaxValue: number;
     rerender: boolean;
     chartsData: IChart[];
-    tabSelection: Tabs;
     loading: boolean;
 }
 
@@ -54,13 +52,16 @@ class ImpactPage extends React.Component<IImpactPageProps, IImpactPageState> {
             complexityImpactMaxValue: 0,
             rerender: true,
             chartsData: [],
-            tabSelection: Tabs.CHARTS,
             loading: true,
         };
     };
 
     componentDidMount(): void {
         this.functionLoading();
+        // Expose handleRun method to parent component
+        if (this.props.onRunClick) {
+            this.props.onRunClick(this.handleRun);
+        }
     };
 
     componentDidUpdate(prevProps: Readonly<IImpactPageProps>): void {
@@ -270,46 +271,8 @@ class ImpactPage extends React.Component<IImpactPageProps, IImpactPageState> {
         const complexityImpactTableData: any[] = this.state.chartsData[1] !== undefined ? this.state.chartsData[1].tableData : [];
         return (
             <div className={styles['impact-page-123']}>
-                <div className={styles['page-header']}>
-                    <div className={styles['page-header-top']}>
-                        <div className={styles['title-btn-container']}>
-                            <div className={styles['header-title']}>
-                                Impact
-                            </div>
-                            <MynrButton
-                                text='Run'
-                                onClick={this.handleRun}
-                                buttonStyle='primary'
-                            />
-                        </div>
-                    </div>
-                    <div className={styles['impact-page-side-bar-menu-123']}>
-                        <div
-                            className={
-                                this.state.tabSelection === Tabs.CHARTS
-                                ? `${styles['impact-page-tab']} ${styles.active}`
-                                : styles['impact-page-tab']
-                            }
-                            style={{ marginRight: '10px' }}
-                            onClick={() => this.setState({ tabSelection: Tabs.CHARTS })}
-                        >
-                            <ImpactViewOne className={styles['impact-page-tab-icon']} />
-                        </div>
-                        <div
-                            className={
-                                this.state.tabSelection === Tabs.TABLE
-                                ? `${styles['impact-page-tab']} ${styles.active}`
-                                : styles['impact-page-tab']
-                            }
-                            onClick={() => this.setState({ tabSelection: Tabs.TABLE })}
-                        >
-                            <ImpactViewTwo className={styles['impact-page-tab-icon']} />
-                        </div>
-                    </div>
-                </div>
-
                 <div className={styles['impact-page-content']}>
-                    {this.state.tabSelection === Tabs.CHARTS
+                    {this.props.tabSelection === Tabs.CHARTS
                         ? <ChartsData
                             chartsData={this.state.chartsData}
                             complexityImpactDiagrams={complexityImpactDiagrams}

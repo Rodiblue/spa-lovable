@@ -2,6 +2,14 @@ import React from 'react';
 import styles from './decisionWorkspace.module.scss';
 import { GlobalDecisionPool } from '../../components/pages/decisionWorkspace/globalDecisionPool/globalDecisionPool';
 import { ImpactPage } from '../../components/pages/decisionWorkspace/impact-simulation/impact';
+import { MynrButton } from '../../components/templates/mynrButton/mynrButton';
+import ImpactViewOne from '../../assets/impact-page/impact-view-1-icon.svg?react';
+import ImpactViewTwo from '../../assets/impact-page/impact-view-2-icon.svg?react';
+
+enum Tabs {
+    CHARTS = 0,
+    TABLE = 1
+}
 
 interface IDecisionWorkspaceProps {};
 
@@ -11,12 +19,29 @@ enum EDecisionWorkspaceContentType {
     IMPACT_SIMULATION = 'IMPACT_SIMULATION'
 }
 
+
 export const DecisionWorkspace: React.FC<IDecisionWorkspaceProps> = () => {
     // STATE
     const [contentType, setContentType] = React.useState<EDecisionWorkspaceContentType>(EDecisionWorkspaceContentType.GLOBAL_DECISION_POOL);
+    const [impactViewTab, setImpactViewTab] = React.useState<Tabs>(Tabs.CHARTS);
+    const [impactRunHandler, setImpactRunHandler] = React.useState<(() => void) | null>(null);
+    
+    // Use useRef to store the handler to avoid state update issues
+    const impactRunHandlerRef = React.useRef<(() => void) | null>(null);
 
     const onTabButtonClick = (contentType: EDecisionWorkspaceContentType) => {
         setContentType(contentType);
+    };
+
+    const setImpactRunHandlerCallback = (handler: () => void) => {
+        impactRunHandlerRef.current = handler;
+        setImpactRunHandler(handler);
+    };
+
+    const handleRun = () => {
+        if (impactRunHandlerRef.current) {
+            impactRunHandlerRef.current();
+        }
     };
 
     const renderContent = () => {
@@ -26,7 +51,7 @@ export const DecisionWorkspace: React.FC<IDecisionWorkspaceProps> = () => {
             case EDecisionWorkspaceContentType.GLOBAL_DECISION_POOL:
                 return <GlobalDecisionPool />;
             case EDecisionWorkspaceContentType.IMPACT_SIMULATION:
-                return <ImpactPage />;
+                return <ImpactPage tabSelection={impactViewTab} onRunClick={setImpactRunHandlerCallback} />;
             default:
                 return null;
         }
@@ -48,6 +73,37 @@ export const DecisionWorkspace: React.FC<IDecisionWorkspaceProps> = () => {
                         >Impact simulation</button>
                     </div>
                 </div>
+                {contentType === EDecisionWorkspaceContentType.IMPACT_SIMULATION && (
+                    <div className={styles['impact-controls']}>
+                        <MynrButton
+                            text='Run'
+                            onClick={handleRun}
+                            buttonStyle='primary'
+                        />
+                        <div className={styles['impact-view-tabs']}>
+                            <div
+                                className={
+                                    impactViewTab === Tabs.CHARTS
+                                    ? `${styles['impact-view-tab']} ${styles.active}`
+                                    : styles['impact-view-tab']
+                                }
+                                onClick={() => setImpactViewTab(Tabs.CHARTS)}
+                            >
+                                <ImpactViewOne className={styles['impact-view-tab-icon']} />
+                            </div>
+                            <div
+                                className={
+                                    impactViewTab === Tabs.TABLE
+                                    ? `${styles['impact-view-tab']} ${styles.active}`
+                                    : styles['impact-view-tab']
+                                }
+                                onClick={() => setImpactViewTab(Tabs.TABLE)}
+                            >
+                                <ImpactViewTwo className={styles['impact-view-tab-icon']} />
+                            </div>
+                        </div>
+                    </div>
+                )}
             </div>
             <div className={styles['content-row']}>
                 {renderContent()}

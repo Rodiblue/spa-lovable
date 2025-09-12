@@ -1,77 +1,12 @@
 .impact-page-123 {
   width: 100%;
-  height: 100vh;
+  height: 100%;
   background-color: #FBFBFB;
   display: flex;
   flex-direction: column;
-  // overflow-y: auto; // Make content scrollable
-
-  .page-header {
-    position: sticky;
-    top: 0;
-    z-index: 30; // Ensure it stays above the content
-    display: flex;
-    flex-direction: column;
-    padding: 0 20px;
-    margin-bottom: 16px;
-    background-color: #FBFBFB;
-
-    .page-header-top {
-      padding: 8px 0;
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 0.3px solid #343E4A;
-      margin-bottom: 14px;
-
-      .title-btn-container {
-        display: flex;
-
-        .header-title {
-          padding: 6px;
-          line-height: 24px;
-          text-align: left;
-          font-size: 24px;
-          font-weight: 500;
-          font-family: "Plus Jakarta Sans", sans-serif;
-          font-style: normal;
-          color: #000000;
-          margin-right: 30px;
-        }
-
-        .run-btn {
-          padding: 6px 20px;
-        }
-      }
-
-
-    }
-
-    .impact-page-side-bar-menu-123 {
-      display: flex;
-  
-      .impact-page-tab {
-        cursor: pointer;
-        padding: 4px;
-        height: 40px;
-  
-        &-icon {
-          stroke: #07080B;
-          transition: all 0.15s ease;
-          stroke-width: 1.5px;
-        }
-  
-        &:hover .impact-page-tab-icon {
-          stroke-width: 2.5px;
-        }
-      
-        &.active .impact-page-tab-icon {
-          stroke: #0ED9A9;
-        }
-      }
-    }
-  }
 
   .impact-page-content {
     width: 100%;
+    flex: 1;
   }
 }
