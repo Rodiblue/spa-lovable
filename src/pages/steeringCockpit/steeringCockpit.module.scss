@@ -1,7 +1,7 @@
 .steering-cockpit-page {
     width: 100%;
     height: 100%;
-    padding: 0 20px 20px 20px;
+    padding: 0 10px 10px 10px;
     overflow: auto;
     box-sizing: border-box;
     &::-webkit-scrollbar {
@@ -20,6 +20,7 @@
     }
 
     .tools-row {
+        position: relative;
         display: flex;
         flex-direction: row;
         position: sticky;
@@ -28,13 +29,13 @@
         width: 100%;
         margin-left: 0;
         margin-right: 0;
-        padding: 20px 0 0 0; /* move top padding here */
+        padding: 10px 0 8px 0; /* move top padding here */
         background-color: #ffffff;
-        margin-bottom: 8px;
         .content {
             position: relative;
-            z-index: 11;
             .tab-button {
+                background-color: transparent;
+                z-index: 11;
                 padding: 10px 16px;
                 border: none;
                 font-size: 15px;
@@ -63,6 +64,28 @@
                 border-color: var(--Secondary-600);
             }
         }
+        .content::before {
+            z-index: 10;
+            content: '';
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            width: 100%;
+            height: 100%;
+            border: 0.5px solid var(--Gray-200);
+            box-sizing: border-box;
+            border-radius: 20px;
+            background-color: var(--Gray-50);
+        }
+    }
+    .tools-row::before{
+        content: '';
+        position: absolute;
+        bottom: 0px;
+        left: 0px;
+        width: 100%;
+        height: 0.5px;
+        background-color: var(--Gray-200);
     }
     .tab-button::before {
         z-index: 10;
