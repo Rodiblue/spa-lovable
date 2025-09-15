@@ -5,20 +5,51 @@ import ExportIcon from './../../../../assets/icons/export-20.svg?react';
 import { SelectBox as CustomSelectBox } from './components/selectBox/selectBox';
 import CheckIcon from './../../../../assets/icons/Check-18.svg?react';
 import { DataGrid } from 'devextreme-react';
-import { workflowProcessPageTestData } from '../../workflowProcessPage/testData';
+import { IDecisionPoolObject, IDecisionPoolState } from '../../../../redux/reducers/decisionPool.reducer';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '../../../../redux/reducers';
+import { decisionPoolConstants } from '../../../../redux/actions';
 
 interface IGlobalDecisionPoolProps {};
 
 export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
+    // REDUX
+    const dispatch = useDispatch();
+    const newFilteringDecisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).filteringDecisionPoolData);
+    const selectedCategory: string = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).selectedCategory);
+    const updateSelectedCategory = (selectedCategory: string) => {
+        dispatch({type: decisionPoolConstants.UPDATE_SELECTED_CATEGORY, selectedCategory});
+    };
+    const categories: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).categories);
+    const selectedWorkflow: string = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).selectedWorkflow);
+    const updateSelectedWorkflow = (selectedWorkflow: string) => {
+        dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
+    };
+    const workflows: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).workflows);
     // STATE
-    const [selectedCategory, setSelectedCategory] = React.useState<string>('');
-    const [categories, setCategories] = React.useState<string[]>(['Category 1', 'Category 2', 'Category 3']);
+    // const [selectedCategory, setSelectedCategory] = React.useState<string>('');
+    // const [categories, setCategories] = React.useState<string[]>(['Category 1', 'Category 2', 'Category 3']);
     const [isLoading, setIsLoading] = React.useState<boolean>(false);
 
     const onCategoryChange = (element: string) => {
-        console.log(element)    
-        setSelectedCategory(element);
-    }
+        updateSelectedCategory(element);
+    };
+
+    const onWorkflowChange = (element: string) => {
+        updateSelectedWorkflow(element);
+    };
+
+    // const getFilteringSelectedWorkflow = (element: string): string => {
+    //     let splitedSelectedWorkflow: string[] = element.split('   ');
+    //     if (splitedSelectedWorkflow.length > 1) {
+    //         return splitedSelectedWorkflow[1];
+    //     };
+    //     return element;
+    // };
+
+    // const getFilteringWorkflows = (): string[] => {
+    //     return workflows.map((element: string) => getFilteringSelectedWorkflow(element));
+    // };
 
     const ExportButton = React.useMemo(() => {
         return (
@@ -64,9 +95,10 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                             <div className={styles['text']}>{`Workflows (3)`}</div>
                             <CustomSelectBox
                                 id='workflow-select-box-120809'
-                                selectedElement={selectedCategory}
-                                elements={categories}
-                                onSelectedElementChange={onCategoryChange}
+                                selectedElement={selectedWorkflow}
+                                elements={workflows}
+                                onSelectedElementChange={onWorkflowChange}
+                                isWorkflowType={true}
                             />
                         </div>
                     </div>
@@ -97,7 +129,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                         width={'100%'}
                         height={'100%'}
                         showBorders={true}
-                        dataSource={workflowProcessPageTestData}
+                        dataSource={newFilteringDecisionPoolData}
                     ></DataGrid>
                 </div>
             </div>

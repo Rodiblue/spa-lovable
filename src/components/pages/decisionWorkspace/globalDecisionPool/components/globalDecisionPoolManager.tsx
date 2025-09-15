@@ -62,6 +62,7 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
             updateIsSelectedElementsVisible(true);
             updateIsUnselectedElementsVisible(true);
             updateFilteringDecisionPoolData([]);
+            updateDecisionPoolData([]);
             const newDecisionPoolData: IDecisionPoolObject[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, desicionPoolTableName);
             const newCategories: string[] = Array.from(new Set(newDecisionPoolData.map(item => item.category))).sort();
             const newWorkflows: string[] = Array.from(new Set(newDecisionPoolData.map(item => item.basket_id))).sort();
@@ -91,21 +92,31 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
     React.useEffect(() => {
         updateIsDataUpdating(true);
         const newFilteringDecisionPoolData: IDecisionPoolObject[] = [];
+        console.log(decisionPoolData);
+        // console.log(selectedCategory);
+        // console.log(selectedWorkflow);
+        // console.log(isSelectedElementsVisible);
+        // console.log(isUnselectedElementsVisible);
         decisionPoolData.forEach((item: IDecisionPoolObject) => {
-            if (item.category.includes(selectedCategory) && item.basket_id.includes(selectedWorkflow)
-                && ((isSelectedElementsVisible === true && item.impact === "true")
-                    || (isUnselectedElementsVisible === true && item.impact === "false"))) {
-                        
+            // console.log('// index ', index);
+            // console.log(item.category === selectedCategory ? true : false);
+            // console.log(item.basket_id === selectedWorkflow ? true : false);
+            // console.log(isSelectedElementsVisible && item.impact === 'true' ? true : false);
+            // console.log(isUnselectedElementsVisible && item.impact === 'false' ? true : false);
+            if (item.category === selectedCategory && item.basket_id === selectedWorkflow
+                && ((isSelectedElementsVisible && item.impact === 'true')
+                    || (isUnselectedElementsVisible && item.impact === 'false'))) {   
                 newFilteringDecisionPoolData.push(item);
             }
         });
+        console.log(newFilteringDecisionPoolData);
         updateFilteringDecisionPoolData(newFilteringDecisionPoolData);
         updateIsDataUpdating(false);
-    }, [selectedCategory, selectedWorkflow, decisionPoolData]);
+    }, [selectedCategory, selectedWorkflow, decisionPoolData, isSelectedElementsVisible, isUnselectedElementsVisible]);
 
     React.useEffect(() => {
         getTableDecisionPoolTable(selectedWorkspace ,'decision_pool');
-    }, [selectedWorkspace, isDataUpdating]);
+    }, [selectedWorkspace]);
 
     return (
         <></>

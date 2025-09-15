@@ -7,6 +7,7 @@ interface ISelectBoxProps {
     selectedElement: string;
     elements: string[];
     onSelectedElementChange: (element: string) => void;
+    isWorkflowType?: boolean;
 }
 
 export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
@@ -14,7 +15,18 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
     const [isOpen, setIsOpen] = React.useState<boolean>(false);
     const [supportingData] = React.useState<{isOpen: boolean;}>({isOpen: false});
 
+    const getFilteringSelectedWorkflow = (element: string): string => {
+        if (props.isWorkflowType) {
+            let splitedSelectedWorkflow: string[] = element.split('   ');
+            if (splitedSelectedWorkflow.length > 1) {
+                return splitedSelectedWorkflow[1];
+            };
+        }
+        return element;
+    };
+
     const contentElements = () => {
+        console.log(props.isWorkflowType)
         const contentElements: JSX.Element[] = [];
         props.elements.forEach((element: string, index: number) => {
             if (index !== 0 ) {
@@ -29,7 +41,7 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
                         props.onSelectedElementChange(element);
                     }}
                 >
-                    {element}
+                    {getFilteringSelectedWorkflow(element)}
                 </button>
             );
         });
@@ -37,7 +49,7 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
     };
 
     const selectedElementText = () => {
-        let selectedElementText = props.selectedElement;
+        let selectedElementText = getFilteringSelectedWorkflow(props.selectedElement);
         if (props.selectedElement === '' && props.elements.length === 0) {
             selectedElementText = 'No data'
         }
