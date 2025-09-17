@@ -28,15 +28,18 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
     const contentElements = () => {
         console.log(props.isWorkflowType)
         const contentElements: JSX.Element[] = [];
-        props.elements.forEach((element: string, index: number) => {
-            if (index !== 0 ) {
+        props.elements.forEach((element: string) => {
+            if (element === props.selectedElement) {
+                return;
+            }
+            if (contentElements.length !== 0 ) {
                 contentElements.push(
-                    <div className={styles['split-line']} key={`split-line-${index * 2 + 1}`}></div>
+                    <div className={styles['split-line']} key={`split-line-${contentElements.length * 2 + 1}`}></div>
                 );
             }
             contentElements.push(
                 <button className={styles['content-element']}
-                    key={index * 2}
+                    key={contentElements.length * 2}
                     onClick={() => {
                         props.onSelectedElementChange(element);
                     }}

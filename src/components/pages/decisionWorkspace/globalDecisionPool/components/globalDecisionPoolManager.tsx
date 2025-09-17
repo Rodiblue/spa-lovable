@@ -5,6 +5,7 @@ import { IWorkspace } from '../../../../../models';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../../../../redux/reducers/decisionPool.reducer';
 import { dataService } from '../../../../../services';
 import { decisionPoolConstants } from '../../../../../redux/actions';
+import { data } from 'react-router-dom';
 
 interface IGlobalDecisionPoolManagerProps {};
 
@@ -52,6 +53,14 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
     const updateIsUnselectedElementsVisible = (isUnselectedElementsVisible: boolean) => {
         dispatch({type: decisionPoolConstants.UPDATE_IS_UNSELECTED_ELEMENTS_VISIBLE, isUnselectedElementsVisible});
     };
+    const dataFiltering: {
+        selectedCategory: string;
+        isSelectedElementsVisible: boolean;
+        isUnselectedElementsVisible: boolean;
+    } = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).dataFiltering);
+    const updateDataFiltering = (dataFiltering: {selectedCategory: string; isSelectedElementsVisible: boolean; isUnselectedElementsVisible: boolean;}) => {
+        dispatch({type: decisionPoolConstants.UPDATE_DATA_FILTERING, dataFiltering});
+    }
     // STATE
 
     const getTableDecisionPoolTable = async (selectedWorkspace: IWorkspace | undefined, desicionPoolTableName: string) => {
@@ -64,55 +73,81 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
             updateFilteringDecisionPoolData([]);
             updateDecisionPoolData([]);
             const newDecisionPoolData: IDecisionPoolObject[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, desicionPoolTableName);
-            const newCategories: string[] = Array.from(new Set(newDecisionPoolData.map(item => item.category))).sort();
+            updateDecisionPoolData(newDecisionPoolData);
             const newWorkflows: string[] = Array.from(new Set(newDecisionPoolData.map(item => item.basket_id))).sort();
-            // const basketIdMas: string[] = Array.from(new Set(newDecisionPoolData.map(item => item.basket_id))).sort();
-            // basketIdMas.forEach((basketId: string) => {
-            //     const basketIdElements: string[] = basketId.split('   ');
-            //     if (basketIdElements.length > 1) {
-            //         newWorkflows.push(basketIdElements[1]);
-            //     }
-            // });
-            let newSelectedCategory: string = '';
-            if (newCategories.length > 0) {
-                newSelectedCategory = newCategories[0];
-            };
             let newSelectedWorkflow: string = '';
             if (newWorkflows.length > 0) {
                 newSelectedWorkflow = newWorkflows[0];
             };
-            updateSelectedCategory(newSelectedCategory);
             updateSelectedWorkflow(newSelectedWorkflow);
-            updateDecisionPoolData(newDecisionPoolData);
-            updateCategories(newCategories);
             updateWorkflows(newWorkflows);
         }
     };
 
     React.useEffect(() => {
-        updateIsDataUpdating(true);
-        const newFilteringDecisionPoolData: IDecisionPoolObject[] = [];
-        console.log(decisionPoolData);
-        // console.log(selectedCategory);
-        // console.log(selectedWorkflow);
-        // console.log(isSelectedElementsVisible);
-        // console.log(isUnselectedElementsVisible);
+        const newCategoriesSet: Set<string> = new Set();
         decisionPoolData.forEach((item: IDecisionPoolObject) => {
-            // console.log('// index ', index);
-            // console.log(item.category === selectedCategory ? true : false);
-            // console.log(item.basket_id === selectedWorkflow ? true : false);
-            // console.log(isSelectedElementsVisible && item.impact === 'true' ? true : false);
-            // console.log(isUnselectedElementsVisible && item.impact === 'false' ? true : false);
-            if (item.category === selectedCategory && item.basket_id === selectedWorkflow
-                && ((isSelectedElementsVisible && item.impact === 'true')
-                    || (isUnselectedElementsVisible && item.impact === 'false'))) {   
-                newFilteringDecisionPoolData.push(item);
+            if (item.basket_id === selectedWorkflow) {
+                newCategoriesSet.add(item.category);
             }
         });
-        console.log(newFilteringDecisionPoolData);
+        const newCategories: string[] = Array.from(newCategoriesSet);
+        updateCategories(newCategories);
+        let newSelectedCategory: string = '';
+        if (newCategories.length > 0) {
+            newSelectedCategory = newCategories[0];
+        };
+        updateSelectedCategory(newSelectedCategory);
+        updateDataFiltering({selectedCategory: newSelectedCategory, isSelectedElementsVisible: isSelectedElementsVisible, isUnselectedElementsVisible: isUnselectedElementsVisible});
+    }, [selectedWorkflow]);
+
+    React.useEffect(() => {
+        const newFilteringDecisionPoolData: IDecisionPoolObject[] = [];
+        decisionPoolData.forEach((item: IDecisionPoolObject) => {
+            if (item.category !== dataFiltering.selectedCategory || dataFiltering.selectedCategory === '') {
+                return;
+            };
+            if (item.basket_id !== selectedWorkflow || selectedWorkflow === '') {
+                return;
+            };
+            if (!dataFiltering.isSelectedElementsVisible && item.impact === 'true') {
+                return;
+            };
+            if (!dataFiltering.isUnselectedElementsVisible && item.impact === 'false') {
+                console.log(!dataFiltering.isUnselectedElementsVisible)
+                console.log(item.impact === 'false')
+                console.log('-4-')
+                return;
+            };
+            newFilteringDecisionPoolData.push(item);
+        });
         updateFilteringDecisionPoolData(newFilteringDecisionPoolData);
-        updateIsDataUpdating(false);
-    }, [selectedCategory, selectedWorkflow, decisionPoolData, isSelectedElementsVisible, isUnselectedElementsVisible]);
+    }, [dataFiltering]);
+
+    // React.useEffect(() => {
+    //     updateIsDataUpdating(true);
+    //     const newFilteringDecisionPoolData: IDecisionPoolObject[] = [];
+    //     console.log(decisionPoolData);
+    //     console.log(selectedCategory);
+    //     console.log(selectedWorkflow);
+    //     console.log(isSelectedElementsVisible);
+    //     console.log(isUnselectedElementsVisible);
+    //     decisionPoolData.forEach((item: IDecisionPoolObject) => {
+    //         // console.log('// index ', index);
+    //         // console.log(item.category === selectedCategory ? true : false);
+    //         // console.log(item.basket_id === selectedWorkflow ? true : false);
+    //         // console.log(isSelectedElementsVisible && item.impact === 'true' ? true : false);
+    //         // console.log(isUnselectedElementsVisible && item.impact === 'false' ? true : false);
+    //         if (item.category === selectedCategory && item.basket_id === selectedWorkflow
+    //             && ((isSelectedElementsVisible && item.impact === 'true')
+    //                 || (isUnselectedElementsVisible && item.impact === 'false'))) {   
+    //             newFilteringDecisionPoolData.push(item);
+    //         }
+    //     });
+    //     console.log(newFilteringDecisionPoolData);
+    //     updateFilteringDecisionPoolData(newFilteringDecisionPoolData);
+    //     updateIsDataUpdating(false);
+    // }, [selectedCategory, selectedWorkflow, decisionPoolData, isSelectedElementsVisible, isUnselectedElementsVisible]);
 
     React.useEffect(() => {
         getTableDecisionPoolTable(selectedWorkspace ,'decision_pool');

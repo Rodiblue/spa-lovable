@@ -43,6 +43,11 @@ export interface IDecisionPoolState {
     workflows: string[];
     isSelectedElementsVisible: boolean;
     isUnselectedElementsVisible: boolean;
+    dataFiltering: {
+        selectedCategory: string;
+        isSelectedElementsVisible: boolean;
+        isUnselectedElementsVisible: boolean;
+    };
 }
 
 const initialState: IDecisionPoolState = {
@@ -65,6 +70,11 @@ const initialState: IDecisionPoolState = {
     workflows: [],
     isSelectedElementsVisible: true,
     isUnselectedElementsVisible: true,
+    dataFiltering: {
+        selectedCategory: '',
+        isSelectedElementsVisible: true,
+        isUnselectedElementsVisible: true,
+    },
 };
 
 // Werte im State ändern sich und action wird ausgewertet
@@ -74,6 +84,8 @@ export function decisionPool(state = initialState, action: any) {
     switch (action.type) {
         case decisionPoolConstants.UPDATE_DECISION_POOL_DATA:
             return {...state, decisionPoolData: action.decisionPoolData};
+        case decisionPoolConstants.UPDATE_FILTERING_DECISION_POOL_DATA:
+            return {...state, filteringDecisionPoolData: action.filteringDecisionPoolData};
         case decisionPoolConstants.UPDATE_IS_DECISION_POOL_EXIST:
             return {...state, isDecisionPoolExist: action.isDecisionPoolExist};
         case decisionPoolConstants.UPDATE_IS_DATA_UPDATING:
@@ -90,6 +102,8 @@ export function decisionPool(state = initialState, action: any) {
             return {...state, isSelectedElementsVisible: action.isSelectedElementsVisible};
         case decisionPoolConstants.UPDATE_IS_UNSELECTED_ELEMENTS_VISIBLE:
             return {...state, isUnselectedElementsVisible: action.isUnselectedElementsVisible};
+        case decisionPoolConstants.UPDATE_DATA_FILTERING:
+            return {...state, dataFiltering: action.dataFiltering};
 
 
         // CHANGE DECISION_POOL DATA

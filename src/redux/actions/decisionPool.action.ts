@@ -18,6 +18,7 @@ export const decisionPoolActions = {
     updateWorkflows,
     updateIsSelectedElementsVisible,
     updateIsUnselectedElementsVisible,
+    updateDataFiltering,
 };
 
 function updateDecisionPoolData (decisionPoolData: IDecisionPoolObject[]): Function {
@@ -80,9 +81,11 @@ function updateIsUnselectedElementsVisible (isUnselectedElementsVisible: boolean
     }
 };
 
-
-
-
+function updateDataFiltering (dataFiltering: {selectedCategory: string; isSelectedElementsVisible: boolean; isUnselectedElementsVisible: boolean;}) {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_DATA_FILTERING, dataFiltering});
+    }
+};
 
 
 function setDecisionPoolData (decisionPoolData: IDecisionPoolObject[])  {

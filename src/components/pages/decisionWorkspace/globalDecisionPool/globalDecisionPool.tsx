@@ -15,7 +15,7 @@ interface IGlobalDecisionPoolProps {};
 export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
     // REDUX
     const dispatch = useDispatch();
-    const newFilteringDecisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).filteringDecisionPoolData);
+    const filteringDecisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).filteringDecisionPoolData);
     const selectedCategory: string = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).selectedCategory);
     const updateSelectedCategory = (selectedCategory: string) => {
         dispatch({type: decisionPoolConstants.UPDATE_SELECTED_CATEGORY, selectedCategory});
@@ -27,17 +27,43 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
     };
     const workflows: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).workflows);
     // STATE
-    // const [selectedCategory, setSelectedCategory] = React.useState<string>('');
-    // const [categories, setCategories] = React.useState<string[]>(['Category 1', 'Category 2', 'Category 3']);
     const [isLoading, setIsLoading] = React.useState<boolean>(false);
+    const dataFiltering: {
+        selectedCategory: string;
+        isSelectedElementsVisible: boolean;
+        isUnselectedElementsVisible: boolean;
+    } = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).dataFiltering);
+    const updateDataFiltering = (dataFiltering: {selectedCategory: string; isSelectedElementsVisible: boolean; isUnselectedElementsVisible: boolean;}) => {
+        dispatch({type: decisionPoolConstants.UPDATE_DATA_FILTERING, dataFiltering});
+    }
+    const isSelectedElementsVisible: boolean = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).isSelectedElementsVisible);
+    const updateIsSelectedElementsVisible = (isSelectedElementsVisible: boolean) => {
+        dispatch({type: decisionPoolConstants.UPDATE_IS_SELECTED_ELEMENTS_VISIBLE, isSelectedElementsVisible});
+    };
+    const isUnselectedElementsVisible: boolean = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).isUnselectedElementsVisible);
+    const updateIsUnselectedElementsVisible = (isUnselectedElementsVisible: boolean) => {
+        dispatch({type: decisionPoolConstants.UPDATE_IS_UNSELECTED_ELEMENTS_VISIBLE, isUnselectedElementsVisible});
+    };
+    //
 
     const onCategoryChange = (element: string) => {
         updateSelectedCategory(element);
+        updateDataFiltering({selectedCategory: element, isSelectedElementsVisible: dataFiltering.isSelectedElementsVisible, isUnselectedElementsVisible: dataFiltering.isUnselectedElementsVisible});
     };
 
     const onWorkflowChange = (element: string) => {
         updateSelectedWorkflow(element);
     };
+
+    const onIsSelectedElementsVisibleChange = () => {
+        updateDataFiltering({selectedCategory: dataFiltering.selectedCategory, isSelectedElementsVisible: !isSelectedElementsVisible, isUnselectedElementsVisible: dataFiltering.isUnselectedElementsVisible});
+        updateIsSelectedElementsVisible(!isSelectedElementsVisible);
+    };
+
+    const onIsUnselectedElementsVisibleChange = () => {
+        updateDataFiltering({selectedCategory: dataFiltering.selectedCategory, isSelectedElementsVisible: dataFiltering.isSelectedElementsVisible, isUnselectedElementsVisible: !isUnselectedElementsVisible});
+        updateIsUnselectedElementsVisible(!isUnselectedElementsVisible);
+    }
 
     // const getFilteringSelectedWorkflow = (element: string): string => {
     //     let splitedSelectedWorkflow: string[] = element.split('   ');
@@ -106,13 +132,17 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                         <div className={styles['statistics-row']}>
                             <div className={styles['title']}>Show:</div>
                             <div className={styles['buttons-container']}>
-                                <button className={`${styles['check-box-button']} ${true ? ` ${styles['checked']}` : ''}`}>
+                                <button className={`${styles['check-box-button']} ${isSelectedElementsVisible ? ` ${styles['checked']}` : ''}`}
+                                    onClick={() => {onIsSelectedElementsVisibleChange()}}
+                                >
                                     <div className={styles['icon-container']}>
                                         <CheckIcon/>
                                     </div>
                                     <div className={styles['text']}>Selected<div className={styles['counter']}>{`(100)`}</div></div>
                                 </button>
-                                <button className={`${styles['check-box-button']} ${false ? ` ${styles['checked']}` : ''}`}>
+                                <button className={`${styles['check-box-button']} ${isUnselectedElementsVisible ? ` ${styles['checked']}` : ''}`}
+                                    onClick={() => {onIsUnselectedElementsVisibleChange()}}
+                                >
                                     <div className={styles['icon-container']}>
                                         <CheckIcon/>
                                     </div>
@@ -129,7 +159,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                         width={'100%'}
                         height={'100%'}
                         showBorders={true}
-                        dataSource={newFilteringDecisionPoolData}
+                        dataSource={filteringDecisionPoolData}
                     ></DataGrid>
                 </div>
             </div>
