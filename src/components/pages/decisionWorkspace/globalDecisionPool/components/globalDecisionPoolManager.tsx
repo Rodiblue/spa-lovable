@@ -5,7 +5,6 @@ import { IWorkspace } from '../../../../../models';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../../../../redux/reducers/decisionPool.reducer';
 import { dataService } from '../../../../../services';
 import { decisionPoolConstants } from '../../../../../redux/actions';
-import { data } from 'react-router-dom';
 
 interface IGlobalDecisionPoolManagerProps {};
 
@@ -53,19 +52,20 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
     const updateIsUnselectedElementsVisible = (isUnselectedElementsVisible: boolean) => {
         dispatch({type: decisionPoolConstants.UPDATE_IS_UNSELECTED_ELEMENTS_VISIBLE, isUnselectedElementsVisible});
     };
-    const dataFiltering: {
-        selectedCategory: string;
-        isSelectedElementsVisible: boolean;
-        isUnselectedElementsVisible: boolean;
-    } = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).dataFiltering);
+    const dataFiltering: {selectedCategory: string; isSelectedElementsVisible: boolean; isUnselectedElementsVisible: boolean;} = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).dataFiltering);
     const updateDataFiltering = (dataFiltering: {selectedCategory: string; isSelectedElementsVisible: boolean; isUnselectedElementsVisible: boolean;}) => {
         dispatch({type: decisionPoolConstants.UPDATE_DATA_FILTERING, dataFiltering});
-    }
+    };
+    const updateDataInfo = (dataInfo: {selectedItemsAmount: number; unselectedItemsAmount: number;}) => {
+        dispatch({type: decisionPoolConstants.UPDATE_DATA_INFO, dataInfo});
+    };
     // STATE
 
     const getTableDecisionPoolTable = async (selectedWorkspace: IWorkspace | undefined, desicionPoolTableName: string) => {
             updateIsDecisionPoolExist(false);
-        if (selectedWorkspace !== undefined && isDataUpdating === false) {
+            console.log(selectedWorkspace)
+            console.log(isDataUpdating)
+        if (selectedWorkspace !== undefined && !isDataUpdating) {
             updateIsDecisionPoolExist(true);
             updateIsDataUpdating(true);
             updateIsSelectedElementsVisible(true);
@@ -79,6 +79,7 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
             if (newWorkflows.length > 0) {
                 newSelectedWorkflow = newWorkflows[0];
             };
+            console.log('-2-')
             updateSelectedWorkflow(newSelectedWorkflow);
             updateWorkflows(newWorkflows);
         }
@@ -102,6 +103,8 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
     }, [selectedWorkflow]);
 
     React.useEffect(() => {
+        updateIsDataUpdating(true);
+        const newDataInfo: {selectedItemsAmount: number; unselectedItemsAmount: number;} = {selectedItemsAmount: 0, unselectedItemsAmount: 0};
         const newFilteringDecisionPoolData: IDecisionPoolObject[] = [];
         decisionPoolData.forEach((item: IDecisionPoolObject) => {
             if (item.category !== dataFiltering.selectedCategory || dataFiltering.selectedCategory === '') {
@@ -110,18 +113,23 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
             if (item.basket_id !== selectedWorkflow || selectedWorkflow === '') {
                 return;
             };
+            if (item.impact === 'true') {
+                newDataInfo.selectedItemsAmount = ++newDataInfo.selectedItemsAmount;
+            }
+            else {
+                newDataInfo.unselectedItemsAmount = ++newDataInfo.unselectedItemsAmount;
+            }
             if (!dataFiltering.isSelectedElementsVisible && item.impact === 'true') {
                 return;
             };
             if (!dataFiltering.isUnselectedElementsVisible && item.impact === 'false') {
-                console.log(!dataFiltering.isUnselectedElementsVisible)
-                console.log(item.impact === 'false')
-                console.log('-4-')
                 return;
             };
             newFilteringDecisionPoolData.push(item);
         });
+        updateDataInfo(newDataInfo);
         updateFilteringDecisionPoolData(newFilteringDecisionPoolData);
+        updateIsDataUpdating(false);
     }, [dataFiltering]);
 
     // React.useEffect(() => {
@@ -150,6 +158,7 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
     // }, [selectedCategory, selectedWorkflow, decisionPoolData, isSelectedElementsVisible, isUnselectedElementsVisible]);
 
     React.useEffect(() => {
+        console.log('START')
         getTableDecisionPoolTable(selectedWorkspace ,'decision_pool');
     }, [selectedWorkspace]);
 

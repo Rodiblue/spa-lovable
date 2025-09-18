@@ -9,12 +9,15 @@ import { IDecisionPoolObject, IDecisionPoolState } from '../../../../redux/reduc
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
 import { decisionPoolConstants } from '../../../../redux/actions';
+import { Column } from 'devextreme-react/cjs/data-grid';
+import TrashIcon from './../../../../assets/icons/Trash-14.svg?react';
 
 interface IGlobalDecisionPoolProps {};
 
 export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
     // REDUX
     const dispatch = useDispatch();
+    const decisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => state.decisionPool.decisionPoolData);
     const filteringDecisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).filteringDecisionPoolData);
     const selectedCategory: string = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).selectedCategory);
     const updateSelectedCategory = (selectedCategory: string) => {
@@ -26,8 +29,6 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
         dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
     };
     const workflows: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).workflows);
-    // STATE
-    const [isLoading, setIsLoading] = React.useState<boolean>(false);
     const dataFiltering: {
         selectedCategory: string;
         isSelectedElementsVisible: boolean;
@@ -44,6 +45,9 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
     const updateIsUnselectedElementsVisible = (isUnselectedElementsVisible: boolean) => {
         dispatch({type: decisionPoolConstants.UPDATE_IS_UNSELECTED_ELEMENTS_VISIBLE, isUnselectedElementsVisible});
     };
+    const dataInfo: {selectedItemsAmount: number; unselectedItemsAmount: number;} = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).dataInfo);
+    // STATE
+    const [isLoading, setIsLoading] = React.useState<boolean>(false);
     //
 
     const onCategoryChange = (element: string) => {
@@ -65,17 +69,41 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
         updateIsUnselectedElementsVisible(!isUnselectedElementsVisible);
     }
 
-    // const getFilteringSelectedWorkflow = (element: string): string => {
-    //     let splitedSelectedWorkflow: string[] = element.split('   ');
-    //     if (splitedSelectedWorkflow.length > 1) {
-    //         return splitedSelectedWorkflow[1];
-    //     };
-    //     return element;
-    // };
+    const impactHeaderCellRender = (element: any) => {
+        return (
+            <div className={`${styles['impact-check-box']} ${dataInfo.unselectedItemsAmount === 0 ? styles['checked'] : ''}`}>
+                <div className={styles['icon-container']}>
+                    <CheckIcon/>
+                </div>
+            </div>
+        );
+    };
 
-    // const getFilteringWorkflows = (): string[] => {
-    //     return workflows.map((element: string) => getFilteringSelectedWorkflow(element));
-    // };
+    const impactCellRender = (element: any) => {
+        return (
+            <div className={`${styles['impact-check-box']} ${element.value === 'true' ? styles['checked'] : ''}`}>
+                <div className={styles['icon-container']}>
+                    <CheckIcon/>
+                </div>
+            </div>
+        );
+    };
+
+    const deleteHeaderCellRender = (element: any) => {
+        return (
+            <button className={`${styles['delete-button']} ${styles['header-delete-button']}`}>
+                <TrashIcon/>
+            </button>
+        );
+    };
+
+    const deleteCellRender = (element: any) => {
+        return (
+            <button className={styles['delete-button']}>
+                <TrashIcon/>
+            </button>
+        );
+    };
 
     const ExportButton = React.useMemo(() => {
         return (
@@ -99,7 +127,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                         <div className={styles['title']}>Data filters</div>
                         <div className={styles['total-elements-counter']}>
                             <div className={styles['text']}>Total items:</div>
-                            <div className={styles['count']}>0</div>
+                            <div className={styles['count']}>{decisionPoolData.length}</div>
                         </div>
                     </div>
                     <div className={styles['after-part']}>
@@ -138,7 +166,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                                     <div className={styles['icon-container']}>
                                         <CheckIcon/>
                                     </div>
-                                    <div className={styles['text']}>Selected<div className={styles['counter']}>{`(100)`}</div></div>
+                                    <div className={styles['text']}>Selected<div className={styles['counter']}>{`(${dataInfo.selectedItemsAmount})`}</div></div>
                                 </button>
                                 <button className={`${styles['check-box-button']} ${isUnselectedElementsVisible ? ` ${styles['checked']}` : ''}`}
                                     onClick={() => {onIsUnselectedElementsVisibleChange()}}
@@ -146,7 +174,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                                     <div className={styles['icon-container']}>
                                         <CheckIcon/>
                                     </div>
-                                    <div className={styles['text']}>Unselected <div className={styles['counter']}>{`(140)`}</div></div>
+                                    <div className={styles['text']}>Unselected <div className={styles['counter']}>{`(${dataInfo.unselectedItemsAmount})`}</div></div>
                                 </button>
                             </div>
                         </div>
@@ -156,11 +184,57 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
             <div className={styles['table-border-container']}>
                 <div className={styles['table-container']}>
                     <DataGrid
+                        id={'global-decision-pool-table'}
                         width={'100%'}
                         height={'100%'}
-                        showBorders={true}
+                        showBorders={false}
                         dataSource={filteringDecisionPoolData}
-                    ></DataGrid>
+                    >
+                        <Column
+                            allowSorting={false}
+                            allowFiltering={true}
+                            allowSearch={false}
+                            caption={'Impact'}
+                            dataField={'impact'}
+                            alignment="left"
+                            sortOrder={'asc'}
+                            cellRender={impactCellRender}
+                            headerCellRender={impactHeaderCellRender}
+                            width={'44px'}
+                        />
+                        <Column
+                            allowFiltering={true}
+                            allowSearch={true}
+                            caption={'Object ID'}
+                            dataField={'object_id'}
+                            alignment="left"
+                            sortOrder={'asc'}
+                            // cellRender={objectIdCellRender}
+                            // headerCellRender={impactHeaderCellRender}
+                        />
+                        <Column
+                            allowFiltering={true}
+                            allowSearch={true}
+                            caption={'Entity'}
+                            dataField={'entity'}
+                            alignment="left"
+                            sortOrder={'asc'}
+                            // cellRender={objectIdCellRender}
+                            // headerCellRender={impactHeaderCellRender}
+                        />
+                        <Column
+                            width={'44px'}
+                            allowSorting={false}
+                            allowFiltering={true}
+                            allowSearch={false}
+                            caption={'Delete'}
+                            dataField={''}
+                            alignment="left"
+                            sortOrder={'asc'}
+                            cellRender={deleteCellRender}
+                            headerCellRender={deleteHeaderCellRender}
+                        />
+                    </DataGrid>
                 </div>
             </div>
         </div>
