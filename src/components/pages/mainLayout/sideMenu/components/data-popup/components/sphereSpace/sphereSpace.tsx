@@ -166,7 +166,7 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
         if (selectedProject !== undefined && selectedProjectOnStart !== selectedProject) {
             let newSelectedSolution: IWorkspace | undefined = undefined;
             selectedProject.workspaces.forEach((solution: IWorkspace) => {
-                if (!solution.isSolution) {
+                if (!solution.isSolution && newSelectedSolution === undefined) {
                     newSelectedSolution = solution;
                 }
             })
