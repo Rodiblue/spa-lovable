@@ -1,0 +1,228 @@
+.tracking-cell-product-123 {
+    color: #35FCBD;
+    font-weight: 500;
+  }
+  
+.optimize-table-432 {
+  margin: 15px;
+  background-color: #FBFBFB;
+  height: calc(100vh - 160px);
+  .table-window-container-437523 {
+    height: 100%;
+    padding: 10px;
+    position: relative;
+    .first-header-box-0912090909 {
+      height: 37px;
+      width: 100%;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      .one-box-12984344444 {
+        display: flex;
+        justify-content: space-between;
+        width: 370px;
+        height: 37px;
+        .select-function-box-23470 {
+          height: 37px;
+          background-color: #E8FFF7;
+          width: 200px;
+          padding: 5px;
+          border: 1px solid #e0e0e0;
+          .select-box-51288.dx-show-invalid-badge.dx-selectbox.dx-textbox.dx-texteditor.dx-show-clear-button.dx-dropdowneditor-button-visible.dx-editor-underlined.dx-texteditor-empty.dx-widget.dx-dropdowneditor.dx-dropdowneditor-field-clickable::after {   
+            border-bottom: 0px solid rgba(255, 0, 0, 0.42);
+          }
+          .select-box-51288.dx-show-invalid-badge.dx-selectbox.dx-textbox.dx-texteditor.dx-show-clear-button.dx-dropdowneditor-button-visible.dx-editor-underlined.dx-widget.dx-dropdowneditor.dx-dropdowneditor-field-clickable::after {
+              border-bottom: 0px solid rgba(255, 0, 0, 0.42);
+          }
+        }
+        .get-impact-Button {
+          background-color: #35FCBD;
+          margin-right: 4px;
+          margin-top: 5px;
+        }
+      }
+      .two-box-12984344444 {
+        display: flex;
+        justify-content: space-between;
+        width: 455px;
+        height: 37px;
+        .select-function-box-23470 {
+          height: 37px;
+          background-color: #E8FFF7;
+          width: 200px;
+          padding: 5px;
+          border: 1px solid #e0e0e0;
+          .select-box-51288.dx-show-invalid-badge.dx-selectbox.dx-textbox.dx-texteditor.dx-show-clear-button.dx-dropdowneditor-button-visible.dx-editor-underlined.dx-texteditor-empty.dx-widget.dx-dropdowneditor.dx-dropdowneditor-field-clickable::after {   
+            border-bottom: 0px solid rgba(255, 0, 0, 0.42);
+          }
+          .select-box-51288.dx-show-invalid-badge.dx-selectbox.dx-textbox.dx-texteditor.dx-show-clear-button.dx-dropdowneditor-button-visible.dx-editor-underlined.dx-widget.dx-dropdowneditor.dx-dropdowneditor-field-clickable::after {
+              border-bottom: 0px solid rgba(255, 0, 0, 0.42);
+          }
+        }
+        .calculate-Button-8734 {
+          background-color: #35FCBD;
+          margin-right: 4px;
+          margin-left: 4px;
+          margin-top: 0px;
+          height: 35px;
+        }
+        .run-Button-8734 {
+          background-color: #35FCBD;
+          margin-right: 4px;
+          margin-left: 4px;
+          margin-top: 0px;
+          height: 35px;
+        }
+      }
+    }
+    .table-additional-header-123840 {
+      width: 100%;
+      margin-bottom: 10px;
+      display: flex;
+      .tabs-wrapper-9923054 {
+        // width: auto;
+        width: calc(100% - 300px);
+        .tabs-432398 {
+          max-width: 100%;
+          background-color: transparent;
+          .dx-item.dx-tab {
+            padding: 6px 20px;
+            background-color: #f7f7f7;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+            .dx-tab-text {
+              text-transform: none;
+              font-size: 14px;
+              color: rgb(102, 102, 102);
+            }
+          }
+          .dx-item.dx-tab:hover {
+            background-color: #F0F0F0;
+          }
+          .dx-item.dx-tab.dx-tab-selected:hover {
+            background-color: transparent;
+          }
+          .dx-item.dx-tab.dx-tab-selected::before {
+            bottom: -1px;
+          }
+          .dx-tabs-scrollable.dx-scrollable.dx-visibility-change-handler.dx-scrollable-horizontal.dx-scrollable-simulated.dx-scrollable-scrollbars-hidden.dx-scrollable-customizable-scrollbars {
+            margin-right: 28px;
+            margin-left: 28px;
+          }
+        }
+      }
+      .dx-tabs-nav-button.dx-button.dx-button-normal.dx-button-mode-contained.dx-widget.dx-button-has-icon {
+        background-color: #E8FFF7;
+        height: 42px;
+      }
+      .options-menu-12307538 {
+        width: 300px;
+        height: 41px;
+        position: relative;
+        .options-buttons-348710 {
+          position: absolute;
+          right: 10px;
+          top: 7px
+        }
+      }
+    }
+    .data-grid-018348 {
+      height: calc(100% - 52px);
+      .data-grid-component-12987457 {
+        // height: 600px;
+        height: 100%;
+        .dx-datagrid-rowsview .dx-row-focused.dx-data-row .dx-command-edit:not(.dx-focused) .dx-link,
+        .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
+        .dx-datagrid-rowsview .dx-row-focused.dx-data-row > tr > td:not(.dx-focused) {
+          background-color: #E8FFF7;
+          color: #333333;
+        }
+        .dx-datagrid-action.dx-cell-focus-disabled {
+          position: relative;
+          // .dx-column-indicators {
+          //     height: 30px;
+          //     width: 24px;
+          // }
+          >.dx-column-indicators {
+              >.dx-sort.dx-sort-down.dx-sort-index {
+                  width: 15px;
+                  span {
+                      visibility: hidden;
+                  }
+              }
+              .dx-sort.dx-sort-up.dx-sort-index {
+                  width: 15px;
+                  span {
+                      visibility: hidden;
+                  }
+              }
+          }
+        }
+      }
+    }
+  }
+  .tracking-cell-phase-out-true-123 {
+    display: flex;
+    justify-content: center;
+    :hover {
+      cursor: pointer;
+    }
+    .check-box-form-374289 {
+      height: 20px;
+      width: 40px;
+      background-color: #ea3351;
+      border: 1px solid #FFCED8;
+      border-radius: 10px;
+    }
+  }
+  .tracking-cell-phase-out-false-123 {
+    :hover {
+      cursor: pointer;
+    }
+    display: flex;
+    justify-content: center;
+    .check-box-form-374289 {
+      height: 20px;
+      width: 40px;
+      background-color: #E7E6E6;
+      border: 1px solid #B9B7B7;
+      border-radius: 10px;
+    }
+  }
+  .tracking-cell-impacted-true-123 {
+    display: flex;
+    justify-content: center;
+    :hover {
+      cursor: pointer;
+    }
+    .check-box-form-374289 {
+      height: 20px;
+      // width: 40px;
+      min-width: 40px;
+      padding-left: 10px;
+      padding-right: 10px;
+      box-shadow: 0 1px 3px rgba(88, 43, 43, 0.134);
+      // padding-top: 2px;
+      // padding-bottom: 3px;
+      width: auto;
+      text-align: center;
+      background-color: #35FCBD;
+      border: 1px solid #F0F2F5;
+      border-radius: 10px;
+    }
+  }
+  .tracking-cell-impacted-false-123 {
+    :hover {
+      cursor: pointer;
+    }
+    display: flex;
+    justify-content: center;
+    .check-box-form-374289 {
+      height: 20px;
+      width: 40px;
+      background-color: #E7E6E6;
+      border: 1px solid #B9B7B7;
+      border-radius: 10px;
+    }
+  }
+}

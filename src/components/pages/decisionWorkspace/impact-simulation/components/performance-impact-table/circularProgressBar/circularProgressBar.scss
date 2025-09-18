@@ -1,0 +1,25 @@
+.circular-progress-svg {
+    width: 214px;
+    height: 214px;
+    position: relative;
+
+    svg {
+        display: block;
+        margin: auto;
+    }
+
+    .progress-trail {
+        stroke: #343e4a;
+    }
+
+    .progress-path {
+        transition: stroke-dashoffset 0.5s; // Smooth animation
+        transform-origin: 50% 50%;
+    }
+
+    .progress-text {
+        fill: #000; // Black text color
+        font-size: 22px;
+        font-weight: bold;
+    }
+}
