@@ -11,11 +11,8 @@ interface IHistoricalKeyFigureDevelopmentProps {
     selectedFamily: string;
 }
 
-const yearColors: Record<string, string> = {
-    'Current year': '#3A9FF1',
-    'Last year': '#999999',
-};
-const lineColors: string[] = ['#3A9FF1', '#999999', '#0ED9A9', '#0ED9A9', '#0ED9A9'];
+const yearColors: Map<string, string> = new Map([['Current year', '#3A9FF1'], ['Last year', '#999999']]);
+// const lineColors: string[] = ['#3A9FF1', '#999999', '#0ED9A9', '#0ED9A9', '#0ED9A9'];
 const legendList: string[] = ['Current year', 'Last year'];
 const monthArray: string[] = [
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -25,6 +22,7 @@ const monthArray: string[] = [
 export const HistoricalKeyFigureDevelopment: React.FC<IHistoricalKeyFigureDevelopmentProps> = (props) => {
     // Filter data by selected family
     const filteringFamilyData = React.useMemo(() => {
+        console.log(props.data.filter((element) => props.selectedFamily === element.family));
         return props.data.filter((element) => props.selectedFamily === element.family);
     }, [props.data, props.selectedFamily]);
 
@@ -68,7 +66,7 @@ export const HistoricalKeyFigureDevelopment: React.FC<IHistoricalKeyFigureDevelo
         const architectureSources: { value: string; name: string }[] = [];
         const architectureSourcesMap: Map<string, { value: string; name: string }> = new Map();
         filteringYearData.forEach((_, key) => {
-            const name = key.replace(/ /g, '');
+            const name: string = key// .replaceAll(' ', '');
             const obj = { value: name, name };
             architectureSources.push(obj);
             architectureSourcesMap.set(key, obj);
@@ -113,7 +111,7 @@ export const HistoricalKeyFigureDevelopment: React.FC<IHistoricalKeyFigureDevelo
     const getLegendComponents = () =>
         legendList.map((element) => (
             <div className={styles['legend-element']} key={element}>
-                <div className={styles['circle']} style={{ backgroundColor: yearColors[element] }} />
+                <div className={styles['circle']} style={{ backgroundColor: yearColors.get(element) }} />
                 <div className={styles['text']}>{element}</div>
             </div>
         ));
@@ -143,13 +141,13 @@ export const HistoricalKeyFigureDevelopment: React.FC<IHistoricalKeyFigureDevelo
                             dataSource={chartData.sharingStatisticsInfo}
                         >
                             <CommonSeriesSettings argumentField="month" type={'spline'} />
-                            {chartData.architectureSources.map((item, index) => (
+                            {chartData.architectureSources.map((item) => (
                                 <Series
                                     key={item.value}
                                     valueField={item.value}
                                     name={item.name}
                                     showInLegend={false}
-                                    color={lineColors[index]}
+                                    color={yearColors.get(item.name)}
                                 />
                             ))}
                             <ArgumentAxis visible={false} tick={{ visible: false }}>
