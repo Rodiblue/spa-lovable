@@ -1,0 +1,172 @@
+.export-button-container {
+    width: 36px;
+    height: 36px;
+    position: relative;
+    .export-select-box {
+        left: 0px;
+        position: absolute;
+        width: 36px;
+        display: flex;
+        flex-direction: column-reverse;
+        flex-wrap: wrap;
+        padding: 0px;
+        border: none;
+        border-radius: 8px;
+        overflow: hidden;
+        height: 36px;
+        cursor: pointer;
+        transition: height 0.3s ease-out;
+        .open-close-button {
+            width: 36px;
+            height: 36px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 110;
+            div {
+                font: 20px / 1 DXIcons;
+                color: #343E4A;
+            }
+            .close-button {
+                position: absolute;
+                top: 0px;
+                left: 0px;
+                width: 100%;
+                height: 100%;
+                padding: 0px;
+                border: none;
+                background-color: transparent;
+                z-index: 120;
+                visibility: hidden;
+            }
+        }
+        .open-close-button::after {
+            content: '';
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            width: 100%;
+            height: 100%;
+
+            z-index: 110;
+        }
+        .open-close-button:hover {
+            div {
+                color: #0ED9A9;
+            }
+        }
+        // .open-close-button:hover::after {
+        //     border-top-color: #0ED9A9;
+        // }
+        .export-exel-button {
+            padding: 0px;
+            background-color: transparent;
+            border: none;
+            width: 36px;
+            height: 36px;
+            z-index: 120;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            div {
+                font: 20px / 1 DXIcons;
+                color: #343E4A;
+            }
+        }
+        .export-exel-button:hover, .export-pdf-button:hover {
+            div {
+                font: 20px / 1 DXIcons;
+                color: #0ED9A9;
+            }
+            svg > path {
+                stroke: #0ED9A9;
+            }
+        }
+        .export-pdf-button {
+            position: relative;
+            padding: 0px;
+            background-color: transparent;
+            border: none;
+            width: 36px;
+            height: 36px;
+            z-index: 130;
+            text-decoration: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            div {
+                font: 20px / 1 DXIcons;
+                color: #343E4A;
+            }
+            .blocking-glass {
+                position: absolute;
+                top: 0px;
+                left: 0px;
+                width: 280px;
+                height: 36px;
+                z-index: 150;
+                background-color: transparent;
+                border: none;
+                padding: 0px;
+                cursor: pointer;
+                visibility: hidden;
+            }
+        }
+    }
+    .export-select-box::after {
+        content: '';
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        z-index: 100;
+        border: 0.8px solid #343E4A;
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+        background-color: #FFFFFF;
+    }
+    .export-select-box:focus {
+        height: 108px;
+        .open-close-button {
+            .close-button {
+                visibility: visible;
+                cursor: pointer;
+            }
+        }
+        .export-pdf-button {
+            .blocking-glass {
+                visibility: visible;
+            }
+        }
+    }
+    .export-select-box:hover {
+        .open-close-button::after {
+            border-top-color: #0ED9A9;
+        }
+    }
+    .export-select-box:hover::after {
+        border-color: #0ED9A9;
+    }
+    .bottom-position {
+        top: 0px;
+        flex-direction: column;
+    }
+    .top-position {
+        bottom: 0px;
+    }
+
+    .blocking-glass {
+        position: absolute;
+        left: 0px;
+        bottom: 0px;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background-color: rgba(168, 168, 168, 0.452);
+        z-index: 200;
+    }
+}
