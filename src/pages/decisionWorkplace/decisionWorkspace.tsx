@@ -24,7 +24,6 @@ export const DecisionWorkspace: React.FC<IDecisionWorkspaceProps> = () => {
     // STATE
     const [contentType, setContentType] = React.useState<EDecisionWorkspaceContentType>(EDecisionWorkspaceContentType.GLOBAL_DECISION_POOL);
     const [impactViewTab, setImpactViewTab] = React.useState<Tabs>(Tabs.CHARTS);
-    const [impactRunHandler, setImpactRunHandler] = React.useState<(() => void) | null>(null);
     
     // Use useRef to store the handler to avoid state update issues
     const impactRunHandlerRef = React.useRef<(() => void) | null>(null);
@@ -35,7 +34,6 @@ export const DecisionWorkspace: React.FC<IDecisionWorkspaceProps> = () => {
 
     const setImpactRunHandlerCallback = (handler: () => void) => {
         impactRunHandlerRef.current = handler;
-        setImpactRunHandler(handler);
     };
 
     const handleRun = () => {
