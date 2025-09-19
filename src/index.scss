@@ -170,14 +170,6 @@ button {
   cursor: pointer;
   transition: border-color 0.25s;
 }
-button:hover {
-  border-color: var(--base-accent-2);
-  background-color: var(--base-accent-3);
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto var(--base-accent-3);
-}
 
 .label {
   font-family: "Source Sans 3", sans-serif;

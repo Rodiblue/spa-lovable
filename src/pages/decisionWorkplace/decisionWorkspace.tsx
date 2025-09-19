@@ -2,10 +2,10 @@ import React from 'react';
 import styles from './decisionWorkspace.module.scss';
 import { GlobalDecisionPool } from '../../components/pages/decisionWorkspace/globalDecisionPool/globalDecisionPool';
 import { ImpactPage } from '../../components/pages/decisionWorkspace/impact-simulation/impact';
-import { MynrButton } from '../../components/templates/mynrButton/mynrButton';
 import PlayIcon from '../../assets/icons/play-icon.svg?react';
-import ImpactViewOne from '../../assets/impact-page/impact-view-1-icon.svg?react';
-import ImpactViewTwo from '../../assets/impact-page/impact-view-2-icon.svg?react';
+import ImpactViewCharts from '../../assets/impact-page/impact-view-charts-icon.svg?react';
+import ImpactViewTable from '../../assets/impact-page/impact-view-table-icon.svg?react';
+import { TabButton } from '../../components/pages/decisionWorkspace/impact-simulation/components/tab-button/tabButton';
 
 enum Tabs {
     CHARTS = 0,
@@ -84,26 +84,12 @@ export const DecisionWorkspace: React.FC<IDecisionWorkspaceProps> = () => {
                 {contentType === EDecisionWorkspaceContentType.IMPACT_SIMULATION && (
                     <div className={styles['impact-controls']}>
                         <div className={styles['impact-view-tabs']}>
-                            <div
-                                className={
-                                    impactViewTab === Tabs.CHARTS
-                                    ? `${styles['impact-view-tab']} ${styles.active}`
-                                    : styles['impact-view-tab']
-                                }
-                                onClick={() => setImpactViewTab(Tabs.CHARTS)}
-                            >
-                                <ImpactViewOne className={styles['impact-view-tab-icon']} />
-                            </div>
-                            <div
-                                className={
-                                    impactViewTab === Tabs.TABLE
-                                    ? `${styles['impact-view-tab']} ${styles.active}`
-                                    : styles['impact-view-tab']
-                                }
-                                onClick={() => setImpactViewTab(Tabs.TABLE)}
-                            >
-                                <ImpactViewTwo className={styles['impact-view-tab-icon']} />
-                            </div>
+                            <TabButton onClick={() => setImpactViewTab(Tabs.CHARTS)} selected={impactViewTab === Tabs.CHARTS}>
+                                <ImpactViewCharts/>
+                            </TabButton>
+                            <TabButton onClick={() => setImpactViewTab(Tabs.TABLE)} selected={impactViewTab === Tabs.TABLE}>
+                                <ImpactViewTable/>
+                            </TabButton>
                         </div>
                     </div>
                 )}
