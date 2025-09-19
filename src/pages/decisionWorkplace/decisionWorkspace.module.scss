@@ -38,19 +38,27 @@
             position: relative;
             width: max-content;
             .content {
+                display: flex;
                 position: relative;
                 z-index: 11;
                 .tab-button {
                     padding: 10px 16px;
                     border: none;
-                    font-size: 15px;
-                    color: var(--Secondary-600);
-                    font-weight: 500;
-                    line-height: 20px;
+                    color: var(--Gray-900);
                     cursor: pointer;
                     position: relative;
                     border-radius: 20px;
                     background-color: transparent;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    font-weight: var(--font-weight-medium);
+                    font-size: var(--h7-font-size);
+                }
+
+                .run-button {
+                    font-size: var(--h6-font-size);
                 }
                 .tab-button::before {
                     background-color: transparent;

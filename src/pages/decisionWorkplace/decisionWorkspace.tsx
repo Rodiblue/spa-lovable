@@ -3,6 +3,7 @@ import styles from './decisionWorkspace.module.scss';
 import { GlobalDecisionPool } from '../../components/pages/decisionWorkspace/globalDecisionPool/globalDecisionPool';
 import { ImpactPage } from '../../components/pages/decisionWorkspace/impact-simulation/impact';
 import { MynrButton } from '../../components/templates/mynrButton/mynrButton';
+import PlayIcon from '../../assets/icons/play-icon.svg?react';
 import ImpactViewOne from '../../assets/impact-page/impact-view-1-icon.svg?react';
 import ImpactViewTwo from '../../assets/impact-page/impact-view-2-icon.svg?react';
 
@@ -69,15 +70,19 @@ export const DecisionWorkspace: React.FC<IDecisionWorkspaceProps> = () => {
                         <button className={`${styles['tab-button']}${contentType === EDecisionWorkspaceContentType.IMPACT_SIMULATION ? ` ${styles['selected']}` : ''}`}
                             onClick={() => onTabButtonClick(EDecisionWorkspaceContentType.IMPACT_SIMULATION)}
                         >Impact simulation</button>
+                        {contentType === EDecisionWorkspaceContentType.IMPACT_SIMULATION && (
+                            <button 
+                                className={`${styles['tab-button']} ${styles['run-button']}`}
+                                onClick={handleRun}
+                            >
+                                Run
+                                <PlayIcon className={styles['play-icon']} />
+                            </button>
+                        )}
                     </div>
                 </div>
                 {contentType === EDecisionWorkspaceContentType.IMPACT_SIMULATION && (
                     <div className={styles['impact-controls']}>
-                        <MynrButton
-                            text='Run'
-                            onClick={handleRun}
-                            buttonStyle='primary'
-                        />
                         <div className={styles['impact-view-tabs']}>
                             <div
                                 className={
