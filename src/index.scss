@@ -17,6 +17,28 @@
   font-family: "Source Sans 3", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
+
+  /* Typography CSS Custom Properties */
+  --h1-font-size: 38px;
+  --h2-font-size: 32px;
+  --h3-font-size: 27px;
+  --h4-font-size: 22px;
+  --h5-font-size: 19px;
+  --h6-font-size: 15px;
+  --h7-font-size: 13px;
+  --h8-font-size: 11px;
+  
+  /* Text Classes CSS Custom Properties */
+  --text-1-font-size: 22px;
+  --text-2-font-size: 19px;
+  --text-3-font-size: 15px;
+  --text-4-font-size: 13px;
+  --text-5-font-size: 11px;
+  
+  /* Weight Utilities CSS Custom Properties */
+  --font-light-weight: 300;
+  --font-medium-weight: 500;
+  --font-bold-weight: 700;
 }
 
 div {
@@ -40,48 +62,75 @@ body {
   min-height: 100vh;
 }
 
-h1 {
-  font-family: "Source Sans 3", sans-serif;
-  font-weight: 700;
-  font-size: 30px;
-  color: var(--dark-1);
+h1, .h1 {
+  font-weight: var(--h1-font-weight, 500);
+  font-size: var(--h1-font-size, 38px);
 }
 
-h2 {
-  font-family: "Source Sans 3", sans-serif;
-  font-weight: 700;
-  font-size: 24px;
+h2, .h2 {
+  font-weight: var(--h2-font-weight, 500);
+  font-size: var(--h2-font-size, 32px);
 }
 
-h3 {
-  font-family: "Source Sans 3", sans-serif;
-  font-weight: 600;
-  font-size: 20px;
+h3, .h3 {
+  font-weight: var(--h3-font-weight, 500);
+  font-size: var(--h3-font-size, 27px);
 }
 
-h4 {
-  font-family: "Source Sans 3", sans-serif;
-  font-weight: 600;
-  font-size: 18px;
+h4, .h4 {
+  font-weight: var(--h4-font-weight, 500);
+  font-size: var(--h4-font-size, 22px);
 }
 
-.body-regular {
-  font-family: "Source Sans 3", sans-serif;
-  font-weight: 400;
-  font-size: 16px;
+h5, .h5 {
+  font-weight: var(--h5-font-weight, 500);
+  font-size: var(--h5-font-size, 19px);
 }
 
-.body-medium {
-  font-family: "Source Sans 3", sans-serif;
-  font-weight: 400;
-  font-size: 14px;
+h6, .h6 {
+  font-weight: var(--h6-font-weight, 500);
+  font-size: var(--h6-font-size, 15px);
 }
 
-.body-small {
-  font-family: "Source Sans 3", sans-serif;
-  font-weight: 400;
-  font-size: 12px;
+h7, .h7 {
+  font-weight: var(--h7-font-weight, 500);
+  font-size: var(--h7-font-size, 13px);
 }
+
+h8, .h8 {
+  font-weight: var(--h8-font-weight, 500);
+  font-size: var(--h8-font-size, 11px);
+}
+
+.text-1 {
+  font-weight: var(--text-1-font-weight, 300);
+  font-size: var(--text-1-font-size, 22px);
+}
+
+.text-2 {
+  font-weight: var(--text-2-font-weight, 300);
+  font-size: var(--text-2-font-size, 19px);
+}
+
+.text-3 {
+  font-weight: var(--text-3-font-weight, 300);
+  font-size: var(--text-3-font-size, 15px);
+}
+
+.text-4 {
+  font-weight: var(--text-4-font-weight, 300);
+  font-size: var(--text-4-font-size, 13px);
+}
+
+.text-5 {
+  font-weight: var(--text-5-font-weight, 300);
+  font-size: var(--text-5-font-size, 11px);
+}
+
+/* Weight utilities */
+.font-light { font-weight: var(--font-light-weight, 300); }
+.font-medium { font-weight: var(--font-medium-weight, 500); }
+.font-bold { font-weight: var(--font-bold-weight, 700); }
 
 button {
   font-family: "Source Sans 3", sans-serif;
