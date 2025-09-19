@@ -39,6 +39,32 @@
   --font-light-weight: 300;
   --font-medium-weight: 500;
   --font-bold-weight: 700;
+
+  /* Border Radius CSS Custom Properties */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 16px;
+
+  /* Box Shadow CSS Custom Properties */
+  --shadow-down: 
+    0px 3px 7px 0px #7A7F851A, 
+    0px 82px 23px 0px #00040800;
+  --shadow-up: 
+    0px -3px 8px 0px #7A7F851A, 
+    0px -56px 22px 0px #7A7F8503, 
+    0px -88px 24px 0px #7A7F8500;
+  --shadow-left: 
+    -4px 0px 8px 0px #7A7F851A, 
+    -15px 0px 15px 0px #7A7F8517, 
+    -34px 0px 20px 0px #7A7F850D, 
+    -60px 0px 24px 0px #7A7F8503, 
+    -94px 0px 26px 0px #7A7F8500;
+  --shadow-right: 
+    4px 0px 8px 0px #7A7F851A,
+    15px 0px 15px 0px #7A7F8517,
+    35px 0px 21px 0px #7A7F850D,
+    61px 0px 25px 0px #7A7F8503,
+    96px 0px 27px 0px #7A7F8500;
 }
 
 div {
