@@ -1,0 +1,47 @@
+:root {
+  --color-bg: transparent;
+  --color-primary: #326DAB;
+  --color-primary-light: #326dab29;
+  --color-text: #07080B;
+  --color-card-bg: #fff;
+  --color-border: #ddd;
+  --radius-lg: 16px;
+  --radius-md: 8px;
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.overview-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 20px 0 0 0;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  align-items: center;
+}
+
+.function-data-loading {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .text {
+    text-align: center;
+    font-size: clamp(2rem, 5vw, 46px);
+    font-weight: 500;
+    color: var(--color-text);
+  }
+}
+
+.function-data {
+  position: relative;
+  max-width: 1440px;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}

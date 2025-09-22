@@ -18,18 +18,29 @@ export const Chart: React.FC<IChartProps> = () => {
         const chartContent: JSX.Element[] = [];
         chartSectionData.forEach((value: IChartSectionElement, index: number) => {
             let RequestDataComponents: JSX.Element[] = [];
-            value.requestData.forEach((data) => {
+            const compare = (a: any, b: any) => {
+                if ( a.message_count < b.message_count ) {
+                    return -1;
+                }
+                if ( a.message_count > b.message_count ) {
+                    return 1;
+                }
+                return 0;
+            };
+            const sortingRequestData: any[] = value.requestData.sort(compare);
+            console.log(sortingRequestData[0].message_content)
+            sortingRequestData.forEach((data) => {
                 RequestDataComponents.push(
                     <div key={RequestDataComponents.length} className={styles['data-item']}>
                         <div className={styles['title-container']}>
                             <div className={styles['title']}>
                                 <div className={styles['icon-container']}><FileIcon/></div>
-                                <div className={styles['text']}>{data.section_level_2}</div>
+                                <div className={styles['text']}>{data.message_count}</div>
                                 <div className={styles['icon-container']}><StatusIcon/></div>
                             </div>
                         </div>
                         <div className={styles['description']}>
-                            {data.section_level_2_value}
+                            {data.message_count === 6 ? atob(data.message_content) : data.message_content}
                         </div>
                     </div>
                 );

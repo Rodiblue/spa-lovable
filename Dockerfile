@@ -14,19 +14,13 @@ COPY lib/yfiles-26.0.3.tgz ./lib/
 
 RUN npm install
 
-# added for to serve the build
-RUN npm i -g serve
-
 # Copy source files
 COPY . .
 
 # Expose Vite dev and HMR ports
 EXPOSE 5173 24678
 
-# Start Vite dev server
-# CMD ["npm", "run", "dev"] # old version
-CMD [ "serve", "-s", "dist" ]
 
 # Healthcheck
-#HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-#  CMD curl --fail http://localhost:3001 || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD curl --fail http://localhost:5173 || exit 1

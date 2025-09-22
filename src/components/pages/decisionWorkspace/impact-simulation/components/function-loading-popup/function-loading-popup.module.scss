@@ -1,0 +1,80 @@
+.function-loading-popup-background {
+    z-index: 1501;
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, .32);
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+
+    .function-loading-popup {
+        border-radius: 8px;
+        background-color: #FFFFFF;
+        padding: 28px 80px;
+        position: relative;
+        .content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            .title {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                .header {
+                    line-height: 24px;
+                    text-align: left;
+                    font-size: 22px;
+                    font-weight: 700;
+                    font-family: "Plus Jakarta Sans", sans-serif;
+                    font-style: normal;
+                    color: #000000;
+                }
+                .header-description {
+                    padding: 6px 10px;
+                    line-height: 24px;
+                    text-align: left;
+                    font-size: 16px;
+                    font-weight: 400;
+                    font-family: "Plus Jakarta Sans", sans-serif;
+                    font-style: normal;
+                    color: #343E4A;
+                }
+            }
+            .loader {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                @keyframes loader-rotate {
+                    0%   {transform: rotate(0deg);}
+                    100% {transform: rotate(360deg);}
+                }
+                .loader-icon {
+                    width: 77px;
+                    height: 76px;
+                    margin: 6px;
+                    transition: all ;
+                    animation-name: loader-rotate;
+                    animation-duration: 1.2s;
+                    animation-iteration-count: infinite;
+                    animation-timing-function: linear;
+                }
+
+                .loader-description {
+                    line-height: 24px;
+                    text-align: left;
+                    font-size: 14px;
+                    font-weight: 400;
+                    font-family: "Plus Jakarta Sans", sans-serif;
+                    font-style: normal;
+                    color: #000000;
+                }
+            }
+        }
+    }
+}

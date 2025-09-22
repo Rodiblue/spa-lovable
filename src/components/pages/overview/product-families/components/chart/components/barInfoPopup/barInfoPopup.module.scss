@@ -1,0 +1,75 @@
+.bar-info-popup {
+    position: fixed;
+    top: 100px;
+    left: 100px;
+    z-index: 100;
+    .content-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        .content {
+            z-index: 110;
+            position: absolute;
+            top: -80px;
+            height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            .info-container {
+                height: 62px;
+                background-color: #343E4A;
+                display: flex;
+                flex-direction: row;
+                gap: 4px;
+                box-shadow: 0px 3px 7px 0px #7A7F851A,
+                    0px 13px 13px 0px #7A7F8517,
+                    0px 30px 18px 0px #7A7F850D,
+                    0px 53px 21px 0px #7A7F8503,
+                0px 82px 23px 0px #7A7F8500;
+                padding: 10px;
+                border-radius: 10px;
+                .icon-container {
+                    width: 10px;
+                    height: 10px;
+                    margin: 5px;
+                    border: 2px solid #0ED9A9;
+                    border-radius: 50%;
+                }
+                .family-info {
+                    height: 42px;
+                    .name {
+                        text-wrap: nowrap;
+                        line-height: 20px;
+                        text-align: left;
+                        font-size: 12px;
+                        font-weight: 700;
+                        font-style: normal;
+                        color: #FFFFFF;
+                        display: flex;
+                        flex-direction: row;
+                    }
+                    .data {
+                        padding: 0px 4px;
+                        text-wrap: nowrap;
+                        line-height: 20px;
+                        text-align: left;
+                        font-size: 12px;
+                        font-weight: 400;
+                        font-style: normal;
+                        color: #BDBDBD;
+                    }
+                }
+            }
+            .arrow {
+                margin-top: -4px;
+                // height: 0px;
+                // width: 0px;
+                // border-top: 16px solid #343E4A;
+                // border-left: 8px solid transparent;
+                // border-right: 8px solid transparent;
+                // border-radius: 10px 10px 0px 0px;
+            }
+        }
+    }
+}

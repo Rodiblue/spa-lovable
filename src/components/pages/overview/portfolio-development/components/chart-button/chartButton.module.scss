@@ -1,0 +1,100 @@
+// Variables
+$height: 28px;
+$padding: 2px 8px 2px 4px;
+$border-radius: 8px;
+$checkbox-size: 20px;
+$circle-container-size: 24px;
+$circle-size: 10px;
+$font-size: 10px;
+$line-height: 24px;
+
+// Colors
+$bg: #ffffff;
+$border-color: #e0e0e0;
+$checkbox-border: #B9B7B8;
+$circle-color: #B9B7B8;
+$text-color: #07080B;
+$hover-bg: #F0FFFA;
+$checkbox-hover-bg: #FBFBFB;
+$checkbox-hover-border: #343E4A;
+$checkbox-active-bg: #F6FFFC;
+
+// Main button container
+.chart-button {
+    // Layout
+    height: $height;
+    display: flex;
+    align-items: center;
+    padding: $padding;
+    position: relative;
+    
+    // Visual
+    background-color: $bg;
+    border: none;
+    cursor: pointer;
+    
+    // Checkbox container
+    .check-box-container {
+        z-index: 21;
+        width: $checkbox-size;
+        height: $checkbox-size;
+        border: 0.5px solid $checkbox-border;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    // Circle container
+    .circle-container {
+        z-index: 21;
+        width: $circle-container-size;
+        height: $circle-container-size;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        // Circle element
+        .circle {
+            width: $circle-size;
+            height: $circle-size;
+            border-radius: 50%;
+            background-color: $circle-color;
+        }
+    }
+    
+    // Text element
+    .text {
+        z-index: 21;
+        line-height: $line-height;
+        font-size: $font-size;
+        font-weight: 400;
+        font-style: normal;
+        color: $text-color;
+    }
+}
+
+.chart-button:hover {
+    .check-box-container {
+        background-color: $checkbox-hover-bg !important;
+        border: 1.2px solid $checkbox-hover-border !important;
+    }
+}
+
+.chart-button::before {
+    z-index: 20;
+    content: '';
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    border-radius: $border-radius;
+    background-color: $checkbox-hover-bg;
+    border: 0.5px solid $border-color;
+}
+
+.chart-button:hover::before {
+    cursor: pointer;
+    background-color: $hover-bg;
+}

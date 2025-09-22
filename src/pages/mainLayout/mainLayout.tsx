@@ -6,7 +6,6 @@ import { Header } from '../../components/pages/mainLayout/header/header';
 import { SideMenu } from '../../components/pages/mainLayout/sideMenu/sideMenu';
 import { WorkplacePage } from '../workplace/workplace';
 import { WorkflowProcessPage } from '../workflowProcess/workflowProcess';
-import { StreeringCockpitPage } from '../steeringCockpit/steeringCockpit';
 import WorkflowProcessPageManager from '../../components/pages/workflowProcessPage/workflowProcessPageManager/workflowProcessPageManager';
 import { DecisionWorkspace } from '../decisionWorkplace/decisionWorkspace';
 import { GlobalDecisionPoolManager } from '../../components/pages/decisionWorkspace/globalDecisionPool/components/globalDecisionPoolManager';
@@ -35,7 +34,7 @@ export const MainLayout: React.FC = () => {
                         <Route
                             path={'/sphere/:sphere_name/analysis/:analysis_name/workflow-process'} 
                             element={<WorkflowProcessPage/>} 
-                        />
+                        />                     
                         <Route
                             path={'/sphere/:sphere_name/analysis/:analysis_name/steering-cockpit'} 
                             element={<StreeringCockpitPage/>} 
