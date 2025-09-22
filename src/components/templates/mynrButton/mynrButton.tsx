@@ -26,13 +26,17 @@ export const MynrButton: React.FC<IMynrButtonProps> = (
     }
 ) => {
 
+    const buttonIcon = React.useMemo(() => {
+        return icon;
+    }, [icon]);
+
     return (
         <button className={`${styles['mynr-button']} ${styles[buttonSize]} ${styles[iconPosition]} ${styles[buttonColor]} ${styles[buttonStyle]}`}
             onClick={onClick}
             style={width !== undefined ? {width: width} : {}}
         >
             {iconPosition === 'before' && icon !== undefined ?
-                <div className={styles['icon-container']}>{icon}</div>
+                <div className={styles['icon-container']}>{buttonIcon}</div>
                 :
                 <></>
             }
@@ -42,7 +46,7 @@ export const MynrButton: React.FC<IMynrButtonProps> = (
                 <></>
             }
             {iconPosition === 'after' && icon !== undefined ?
-                <div className={styles['icon-container']}>{icon}</div>
+                <div className={styles['icon-container']}>{buttonIcon}</div>
                 :
                 <></>
             }
