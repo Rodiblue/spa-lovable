@@ -280,7 +280,6 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                             caption={'Impact'}
                             dataField={'impact'}
                             alignment="left"
-                            // sortOrder={'desc'}
                             cellRender={impactCellRender}
                             headerCellRender={impactHeaderCellRender}
                             width={'44px'}
@@ -291,7 +290,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                             caption={'Object ID'}
                             dataField={'object_id'}
                             alignment="left"
-                            sortOrder={'asc'}
+                            sortOrder={undefined}
                             // cellRender={objectIdCellRender}
                             // headerCellRender={impactHeaderCellRender}
                         />
@@ -301,7 +300,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                             caption={'Entity'}
                             dataField={'entity'}
                             alignment="left"
-                            sortOrder={'asc'}
+                            sortOrder={undefined}
                             // cellRender={objectIdCellRender}
                             // headerCellRender={impactHeaderCellRender}
                         />
@@ -313,7 +312,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                             caption={'Delete'}
                             dataField={''}
                             alignment="left"
-                            sortOrder={'asc'}
+                            sortOrder={undefined}
                             cellRender={deleteCellRender}
                             headerCellRender={deleteHeaderCellRender}
                         />
