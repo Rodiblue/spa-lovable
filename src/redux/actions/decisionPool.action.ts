@@ -20,6 +20,8 @@ export const decisionPoolActions = {
     updateIsUnselectedElementsVisible,
     updateDataFiltering,
     updateDataInfo,
+    updateElementsForRemoval,
+    updateElementsForChangingStatus,
 };
 
 function updateDecisionPoolData (decisionPoolData: IDecisionPoolObject[]): Function {
@@ -91,6 +93,18 @@ function updateDataFiltering (dataFiltering: {selectedCategory: string; isSelect
 function updateDataInfo (dataInfo: {selectedItemsAmount: number; unselectedItemsAmount: number;}) {
     return async (dispatch: Function) => {
         dispatch({type: decisionPoolConstants.UPDATE_DATA_INFO, dataInfo});
+    }
+};
+
+function updateElementsForRemoval (elementsForRemoval: IDecisionPoolObject[]) {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_REMOVAL, elementsForRemoval});
+    }
+};
+
+function updateElementsForChangingStatus (elementsForChangingStatus: IDecisionPoolObject[]) {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_CHANGING_STATUS, elementsForChangingStatus});
     }
 };
 

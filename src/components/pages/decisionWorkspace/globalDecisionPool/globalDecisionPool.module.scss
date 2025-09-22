@@ -173,14 +173,14 @@
                 .dx-row.dx-header-row {
                     td {
                         padding: 8px 13px;
-                        border-bottom-width: 0px;
                         .dx-column-indicators {
                             height: 18px;
                         }
                     }
                     td:nth-child(1) {
-                        border-width: 0px;
+                        border-right-width: 0px;
                         cursor: pointer;
+                        padding: 0px;
                     }
                     td:nth-child(2) {
                         border-left-width: 0px;
@@ -189,16 +189,34 @@
                         padding: 0px;
                     }
                 }
+                .dx-row.dx-column-lines.dx-datagrid-filter-row {
+                    td {
+                        border-bottom-width: 0px;
+                    }
+                    td:nth-child(1) {
+                        border-right-width: 0px;
+                    }
+                    td:nth-child(2) {
+                        border-left-width: 0px;
+                    }
+                }
                 .dx-row.dx-data-row {
                     border-width: 0px;
                     td {
                         padding: 13px;
                     }
                     td:nth-child(1) {
+                        padding: 0px;
                         cursor: pointer;
                     }
                     td:nth-child(4) {
                         padding: 0px;
+                    }
+                }
+                .dx-row.dx-data-row.dx-column-lines.dx-selection {
+                    td {
+                        background-color: var(--Secondary-100);
+                        border-color: var(--Secondary-100);
                     }
                 }
             }
@@ -208,11 +226,18 @@
                 height: 34px;
                 height: 44px;
             }
+            .delete-button:hover {
+                background-color: rgba(255, 0, 0, 0.126);
+                svg > path {
+                    fill: red;
+                }
+            }
             .header-delete-button {
                 padding: 10px 15px;
                 height: 34px;
             }
             .impact-check-box {
+                padding: 13px;
                 .icon-container {
                     width: 18px;
                     height: 18px;
@@ -223,16 +248,49 @@
                     }
                 }
                 .icon-container::before {
+                    z-index: 21;
                     content: '';
                     position: absolute;
                     top: 0px;
                     left: 0px;
-                    width: 100%;
-                    height: 100%;
+                    width: 18px;
+                    height: 18px;
                     border: 0.5px solid var(--Gray-200);
                     border-radius: 4px;
                     box-sizing: border-box;
                 }
+                .icon-container::after {
+                    z-index: 20;
+                    content: '';
+                    position: absolute;
+                    top: 0px;
+                    left: 0px;
+                    width: 18px;
+                    height: 18px;
+                    border: 0.5px solid var(--Gray-200);
+                    border-radius: 4px;
+                    box-sizing: border-box;
+                    transition: all 0.2s;
+                }
+            }
+            .impact-check-box:hover {
+                .icon-container::before {
+                    border-color: var(--Primary-300);
+                    background-color: VAR(--Primary-white);
+                }
+                .icon-container::after {
+                    width: 22px;
+                    height: 22px;
+                    top: -2px;
+                    left: -2px;
+                    border-color: var(--Primary-300);
+                    background-color: var(--Secondary-100);
+                }
+            }
+            .header-impact-check-box {
+                height: 34px;
+                width: 44px;
+                padding: 8px 13px;
             }
             .impact-check-box.checked {
                 .icon-container {
@@ -241,10 +299,16 @@
                         visibility: visible;
                     }
                 }
-            }
-            .impact-check-box.checked {
                 .icon-container::before {
                     border-color: var(--Primary-300);
+                }
+            }
+            .impact-check-box.checked:hover {
+                .icon-container::before {
+                    background-color: transparent;
+                }
+                .icon-container::after {
+                    background-color: transparent;
                 }
             }
         }

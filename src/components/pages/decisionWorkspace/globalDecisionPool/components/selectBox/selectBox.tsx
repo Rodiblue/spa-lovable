@@ -26,7 +26,6 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
     };
 
     const contentElements = () => {
-        console.log(props.isWorkflowType)
         const contentElements: JSX.Element[] = [];
         props.elements.forEach((element: string) => {
             if (element === props.selectedElement) {
@@ -63,8 +62,6 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
     };
 
     const handleClick = (e: MouseEvent) => {
-        console.log(e)
-        console.log((e.target as Element).id);
         if ((e.target as Element).id === props.id) {
             supportingData.isOpen = !supportingData.isOpen;
             setIsOpen(supportingData.isOpen);

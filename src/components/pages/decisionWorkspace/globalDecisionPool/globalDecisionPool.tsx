@@ -9,12 +9,14 @@ import { IDecisionPoolObject, IDecisionPoolState } from '../../../../redux/reduc
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
 import { decisionPoolConstants } from '../../../../redux/actions';
-import { Column } from 'devextreme-react/cjs/data-grid';
+import { Column, DataGridRef, FilterRow, Selection } from 'devextreme-react/cjs/data-grid';
 import TrashIcon from './../../../../assets/icons/Trash-14.svg?react';
 
 interface IGlobalDecisionPoolProps {};
 
 export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
+    // const [gridRef] = React.useState<{ref: any}>({ref: null});
+    const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
     // REDUX
     const dispatch = useDispatch();
     const decisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => state.decisionPool.decisionPoolData);
@@ -29,11 +31,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
         dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
     };
     const workflows: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).workflows);
-    const dataFiltering: {
-        selectedCategory: string;
-        isSelectedElementsVisible: boolean;
-        isUnselectedElementsVisible: boolean;
-    } = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).dataFiltering);
+    const dataFiltering: {selectedCategory: string; isSelectedElementsVisible: boolean; isUnselectedElementsVisible: boolean;} = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).dataFiltering);
     const updateDataFiltering = (dataFiltering: {selectedCategory: string; isSelectedElementsVisible: boolean; isUnselectedElementsVisible: boolean;}) => {
         dispatch({type: decisionPoolConstants.UPDATE_DATA_FILTERING, dataFiltering});
     }
@@ -46,9 +44,90 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
         dispatch({type: decisionPoolConstants.UPDATE_IS_UNSELECTED_ELEMENTS_VISIBLE, isUnselectedElementsVisible});
     };
     const dataInfo: {selectedItemsAmount: number; unselectedItemsAmount: number;} = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).dataInfo);
+    // const elementsForRemoval: IDecisionPoolObject[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).elementsForRemoval);
+    const updateElementsForRemoval = (elementsForRemoval: IDecisionPoolObject[]) => {
+        dispatch({type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_REMOVAL, elementsForRemoval});
+    }
+    // const elementsForChangingStatus: IDecisionPoolObject[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).elementsForChangingStatus);
+    const updateElementsForChangingStatus = (elementsForChangingStatus: IDecisionPoolObject[]) => {
+        dispatch({type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_CHANGING_STATUS, elementsForChangingStatus});
+    }
+    // const isDataUpdating: boolean = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).isDataUpdating);
     // STATE
-    const [isLoading, setIsLoading] = React.useState<boolean>(false);
     //
+
+    const onCellClick = (data: any) => {
+        if (data.columnIndex === 3) {
+            if (data.rowType === 'header') {
+                updateElementsForRemoval(filteringDecisionPoolData);
+            }
+            else if (data.rowType === 'data') {
+                let isNeedToUseSelectedElements: boolean = true;
+                dataGridRef.current!.instance().getSelectedRowsData().forEach((selected_element: any) => {
+                    if (data.data._uuid === selected_element._uuid) {
+                        isNeedToUseSelectedElements = false;
+                    }
+                });
+                var decisionPoolElements: IDecisionPoolObject[] = [];
+                if (!isNeedToUseSelectedElements) {
+                    dataGridRef.current!.instance().getSelectedRowsData().forEach((selected_element: any) => {
+                        decisionPoolElements.push(selected_element);
+                    });
+                }
+                else {
+                    decisionPoolElements = [data.data];
+                }
+                updateElementsForRemoval(decisionPoolElements);
+            }
+        }
+        else if (data.columnIndex === 0) {
+            if (data.rowType === 'header') {
+                const updated_mas: any[] = [];
+                if (dataInfo.unselectedItemsAmount === 0) {
+                    for (const decisionPoolObject of decisionPoolData) {
+                        const copy_obj: any = {...decisionPoolObject};
+                        copy_obj.impact = 'false';
+                        updated_mas.push(copy_obj);
+                    }
+                }
+                else {
+                    for (const decisionPoolObject of decisionPoolData) {
+                        const copy_obj: any = {...decisionPoolObject};
+                        copy_obj.impact = 'true';
+                        updated_mas.push(copy_obj);
+                    }
+                }
+                updateElementsForChangingStatus(updated_mas);
+            }
+            else if (data.rowType === 'data') {
+                const updated_mas: IDecisionPoolObject[] = [];
+                let elemenToUpdate: IDecisionPoolObject[] = [];
+                let is_need_to_add: boolean = true;
+                dataGridRef.current!.instance().getSelectedRowsData().forEach((element: IDecisionPoolObject) => {
+                    if (element._uuid === data.data._uuid) {
+                        is_need_to_add = false;
+                    }
+                });
+                if (is_need_to_add) {
+                    elemenToUpdate.push(data.data);
+                }
+                else {
+                    elemenToUpdate = dataGridRef.current!.instance().getSelectedRowsData();
+                }
+                for (const decisionPoolObject of elemenToUpdate) {
+                    const copy_obj: IDecisionPoolObject = {...decisionPoolObject};
+                    if (copy_obj.impact === 'false') {
+                        copy_obj.impact = 'true';
+                    }
+                    else {
+                        copy_obj.impact = 'false'
+                    }
+                    updated_mas.push(copy_obj);
+                }
+                updateElementsForChangingStatus(updated_mas);
+            }
+        }
+    };
 
     const onCategoryChange = (element: string) => {
         updateSelectedCategory(element);
@@ -69,9 +148,9 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
         updateIsUnselectedElementsVisible(!isUnselectedElementsVisible);
     }
 
-    const impactHeaderCellRender = (element: any) => {
+    const impactHeaderCellRender = () => {
         return (
-            <div className={`${styles['impact-check-box']} ${dataInfo.unselectedItemsAmount === 0 ? styles['checked'] : ''}`}>
+            <div className={`${styles['impact-check-box']} ${styles['header-impact-check-box']} ${dataInfo.unselectedItemsAmount === 0 ? styles['checked'] : ''}`}>
                 <div className={styles['icon-container']}>
                     <CheckIcon/>
                 </div>
@@ -89,7 +168,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
         );
     };
 
-    const deleteHeaderCellRender = (element: any) => {
+    const deleteHeaderCellRender = () => {
         return (
             <button className={`${styles['delete-button']} ${styles['header-delete-button']}`}>
                 <TrashIcon/>
@@ -97,7 +176,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
         );
     };
 
-    const deleteCellRender = (element: any) => {
+    const deleteCellRender = () => {
         return (
             <button className={styles['delete-button']}>
                 <TrashIcon/>
@@ -184,20 +263,24 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
             <div className={styles['table-border-container']}>
                 <div className={styles['table-container']}>
                     <DataGrid
+                        ref={dataGridRef}
                         id={'global-decision-pool-table'}
                         width={'100%'}
                         height={'100%'}
                         showBorders={false}
                         dataSource={filteringDecisionPoolData}
+                        onCellClick={onCellClick}
                     >
+                        <FilterRow visible={true} />
+                        <Selection mode="multiple" selectAllMode="page" showCheckBoxesMode='none'/>
                         <Column
                             allowSorting={false}
-                            allowFiltering={true}
+                            allowFiltering={false}
                             allowSearch={false}
                             caption={'Impact'}
                             dataField={'impact'}
                             alignment="left"
-                            sortOrder={'asc'}
+                            // sortOrder={'desc'}
                             cellRender={impactCellRender}
                             headerCellRender={impactHeaderCellRender}
                             width={'44px'}
@@ -225,7 +308,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                         <Column
                             width={'44px'}
                             allowSorting={false}
-                            allowFiltering={true}
+                            allowFiltering={false}
                             allowSearch={false}
                             caption={'Delete'}
                             dataField={''}
