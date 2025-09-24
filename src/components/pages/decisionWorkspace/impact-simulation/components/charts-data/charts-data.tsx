@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState }  from 'react';
-import './charts-data.scss';
+import styles from './charts-data.module.scss';
 import { PerformanceImpactTable } from '../performance-impact-table/performance-impact-table';
 import { IChart, IDiagram } from '../../../../../../models/impact-page/impactData';
 import Tooltip from '../../../../../../components/templates/tooltip/tooltip';
@@ -91,8 +91,8 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
 
         return (
             <>
-                <div className='performance-title'>
-                    <h2 className='performance-title-text'>Performance</h2>
+                <div className={styles['performance-title']}>
+                    <h2 className={styles['performance-title-text']}>Performance</h2>
                     <div>
                         <MynrButton
                             icon={<PlusIcon/>} 
@@ -101,7 +101,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                         />
                     </div>
                 </div>
-                <div className='charts-tables-1'>
+                <div className={styles['charts-tables-1']}>
                     {performanceCardIds.map((id) => (
                         <PerformanceImpactTable
                             key={id}
@@ -111,7 +111,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                         />
                     ))}
                     {moreCardAddable &&
-                        <div className='add-performance-card-hint'>
+                        <div className={styles['add-performance-card-hint']}>
                             <MynrButton
                                 icon={<PlusIcon/>} 
                                 onClick={handleAddPerformanceCard}
@@ -147,27 +147,27 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
 
         return (
             <>
-                <h2 className='chart-name'>Opportunities</h2>
+                <h2 className={styles['chart-name']}>Opportunities</h2>
                 <div></div>
-                <div className="impact-stats">
+                <div className={styles['impact-stats']}>
                     {/* Stat Boxes */}
-                    <div className="stats-container">
-                        <div className="stats-before-after">
-                            <div className="stat-box before">
+                    <div className={styles['stats-container']}>
+                        <div className={styles['stats-before-after']}>
+                            <div className={`${styles['stat-box']} ${styles['before']}`}>
                                 <span>Before</span>
                                 <h3>{opportunitiesPerformanceChartDiagrams.before}</h3>
                             </div>
-                            <div className="stat-box after">
+                            <div className={`${styles['stat-box']} ${styles['after']}`}>
                                 <span>After</span>
                                 <h3>{opportunitiesPerformanceChartDiagrams.after}</h3>
                             </div>
                         </div>
-                        <div className="stats-impacted-phased-out">
-                            <div className="stat-box impacted">
+                        <div className={styles['stats-impacted-phased-out']}>
+                            <div className={`${styles['stat-box']} ${styles['impacted']}`}>
                                 <span>Impacted</span>
                                 <h3>{opportunitiesPerformanceChartDiagrams.impacted} ({(opportunitiesPerformanceChartDiagrams.impacted_percent*100).toFixed(2)}%)</h3>
                             </div>
-                            <div className="stat-box phased-out">
+                            <div className={`${styles['stat-box']} ${styles['phased-out']}`}>
                                 <span>Phased Out</span>
                                 <h3>{opportunitiesPerformanceChartDiagrams.phased_out} ({(opportunitiesPerformanceChartDiagrams.phased_out_percent*100).toFixed(2)}%)</h3>
                             </div>
@@ -175,24 +175,24 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                     </div>
 
                     {/* Progress Bars */}
-                    <div className="progress-bars">
-                        <div className="progress-bar">
-                            <span className="bar-label">Before</span>
-                            <div className="bar-container">
+                    <div className={styles['progress-bars']}>
+                        <div className={styles['progress-bar']}>
+                            <span className={styles['bar-label']}>Before</span>
+                            <div className={styles['bar-container']}>
                                 <div
-                                    className="bar before-bar"
+                                    className={`${styles['bar']} ${styles['before-bar']}`}
                                     style={{ width: '100%' }}
                                     onMouseMove={(e) => handleMouseMove({ label: 'Before', value: getTooltipValue(opportunitiesChartDiagrams.before, 100) }, e)}
                                     onMouseLeave={handleMouseLeave}
                                 />
-                                <span className="percent">100.00%</span>
+                                <span className={styles['percent']}>100.00%</span>
                             </div>
                         </div>
-                        <div className="progress-bar">
-                            <span className="bar-label">After</span>
-                            <div className="bar-container">
+                        <div className={styles['progress-bar']}>
+                            <span className={styles['bar-label']}>After</span>
+                            <div className={styles['bar-container']}>
                                 <div
-                                    className="bar after-bar"
+                                    className={`${styles['bar']} ${styles['after-bar']}`}
                                     style={{ width: `${opportunitiesChartDiagrams.after_rel * 100}%` }}
                                     onMouseMove={(e) =>
                                         handleMouseMove({
@@ -201,14 +201,14 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                         }, e)}
                                     onMouseLeave={handleMouseLeave}
                                 />
-                                <span className="percent">{(opportunitiesChartDiagrams.after_rel * 100).toFixed(2)}%</span>
+                                <span className={styles['percent']}>{(opportunitiesChartDiagrams.after_rel * 100).toFixed(2)}%</span>
                             </div>
                         </div>
-                        <div className="progress-bar">
-                            <span className="bar-label">Impacted</span>
-                            <div className="bar-container">
+                        <div className={styles['progress-bar']}>
+                            <span className={styles['bar-label']}>Impacted</span>
+                            <div className={styles['bar-container']}>
                                 <div
-                                    className="bar impacted-bar"
+                                    className={`${styles['bar']} ${styles['impacted-bar']}`}
                                     style={{ width: `${opportunitiesChartDiagrams.impacted_percent * 100}%` }}
                                     onMouseMove={(e) =>
                                         handleMouseMove({
@@ -217,14 +217,14 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                         }, e)}
                                     onMouseLeave={handleMouseLeave}
                                 />
-                                <span className="percent">{(opportunitiesChartDiagrams.impacted_percent * 100).toFixed(2)}%</span>
+                                <span className={styles['percent']}>{(opportunitiesChartDiagrams.impacted_percent * 100).toFixed(2)}%</span>
                             </div>
                         </div>
-                        <div className="progress-bar">
-                            <span className="bar-label">Phased Out</span>
-                            <div className="bar-container">
+                        <div className={styles['progress-bar']}>
+                            <span className={styles['bar-label']}>Phased Out</span>
+                            <div className={styles['bar-container']}>
                             <div
-                                className="bar phased-out-bar"
+                                className={`${styles['bar']} ${styles['phased-out-bar']}`}
                                 style={{ width: `${opportunitiesChartDiagrams.phased_out_percent * 100}%` }}
                                 onMouseMove={(e) =>
                                     handleMouseMove({
@@ -233,7 +233,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                     }, e)}
                                 onMouseLeave={handleMouseLeave}
                             />
-                            <span className="percent">{(opportunitiesChartDiagrams.phased_out_percent * 100).toFixed(2)}%</span>
+                            <span className={styles['percent']}>{(opportunitiesChartDiagrams.phased_out_percent * 100).toFixed(2)}%</span>
                             </div>
                         </div>
                     </div>
@@ -283,12 +283,12 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
 
         return (
             <>
-                <h2 className='chart-name'>Complexity</h2>
-                <div className='big-chart-table-box'>
-                    <div className='chart-information-container'
+                <h2 className={styles['chart-name']}>Complexity</h2>
+                <div className={styles['big-chart-table-box']}>
+                    <div className={styles['chart-information-container']}
                     >
                         <div style={{height: '474px'}}></div>
-                        <div className='chart-grid'>
+                        <div className={styles['chart-grid']}>
                             <Chart id="chart-grid" dataSource={dataPercentage}
                                 width={`calc(${tableWidthPx}px)`}
                                 // className='big-chart'
@@ -325,46 +325,46 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                 </ValueAxis>
                             </Chart>
                         </div>
-                        <div className="progress-bars-container"
+                        <div className={styles['progress-bars-container']}
                             style={{width: `calc(${barsContainerWidthPx}px)`}}
                         >
                             {complexityDataDiagrams.map((diagram: IDiagram, index: number) => (
-                                <div key={index} className="progress-bars">
-                                    <div className="progress-bars-block">
-                                        <div className="bar-container">
+                                <div key={index} className={styles['progress-bars']}>
+                                    <div className={styles['progress-bars-block']}>
+                                        <div className={styles['bar-container']}>
                                             <div
-                                                className="bar before-bar"
+                                                className={`${styles['bar']} ${styles['before-bar']}`}
                                                 style={{ height: "100%" }}
                                                 onMouseMove={(e) => handleMouseMove({ label: 'Before', value: getTooltipValue(diagram.before, diagram.before) }, e)}
                                                 onMouseLeave={handleMouseLeave}
                                             />
                                         </div>
-                                        <div className="bar-container">
+                                        <div className={styles['bar-container']}>
                                             <div
-                                                className="bar after-bar"
+                                                className={`${styles['bar']} ${styles['after-bar']}`}
                                                 style={{ height: `${diagram.after / diagram.before * 100}%` }}
                                                 onMouseMove={(e) => handleMouseMove({ label: 'After', value: getTooltipValue(diagram.after, diagram.before) }, e)}
                                                 onMouseLeave={handleMouseLeave}
                                             />
                                         </div>
-                                        <div className="bar-container">
+                                        <div className={styles['bar-container']}>
                                             <div
-                                                className="bar impacted-bar"
+                                                className={`${styles['bar']} ${styles['impacted-bar']}`}
                                                 style={{ height: `${diagram.impacted / diagram.before * 100}%` }}
                                                 onMouseMove={(e) => handleMouseMove({ label: 'Impacted', value: getTooltipValue(diagram.impacted, diagram.before) }, e)}
                                                 onMouseLeave={handleMouseLeave}
                                             />
                                         </div>
-                                        <div className="bar-container">
+                                        <div className={styles['bar-container']}>
                                             <div
-                                                className="bar phased-out-bar"
+                                                className={`${styles['bar']} ${styles['phased-out-bar']}`}
                                                 style={{ height: `${diagram.phased_out / diagram.before * 100}%` }}
                                                 onMouseMove={(e) => handleMouseMove({ label: 'Phased out', value: getTooltipValue(diagram.phased_out, diagram.before) }, e)}
                                                 onMouseLeave={handleMouseLeave}
                                             />
                                         </div>
                                     </div>
-                                    <div className="bars-label">{diagram.diagram_name}</div>
+                                    <div className={styles['bars-label']}>{diagram.diagram_name}</div>
                                 </div>
                             ))}
                         </div>
@@ -402,7 +402,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                             })}
                         </DataGrid>
                     </div>
-                    <div className='shadow-line'></div>
+                    <div className={styles['shadow-line']}></div>
                 </div>
             </>
         );
@@ -429,7 +429,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
     // }, [props.chartsData, props.complexityImpactDiagrams]);
 
     return (
-        <div className='impact-charts-container'>
+        <div className={styles['impact-charts-container']}>
             {renderPerformance()}
             {renderOpportunities()}
             {renderComplexity()}
