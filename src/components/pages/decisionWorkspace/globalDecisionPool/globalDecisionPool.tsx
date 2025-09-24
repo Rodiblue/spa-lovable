@@ -57,7 +57,6 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
     //
 
     const onCellClick = (data: any) => {
-        console.log(dataGridRef.current!.instance())
         if (data.columnIndex === 3) {
             if (data.rowType === 'header') {
                 updateElementsForRemoval(filteringDecisionPoolData);
@@ -128,28 +127,6 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                 updateElementsForChangingStatus(updated_mas);
             }
         }
-    };
-
-    const tableToCSV = () => {
-        // Variable to store the final csv data
-        let csv_data: any = [];
-
-        // Get each row data
-        console.log(filteringDecisionPoolData)
-        for (const row of filteringDecisionPoolData) {
-            const newRow: string[] = [];
-            console.log(Object.values(row))
-            Object.values(row).forEach((value: any, index: number) => {
-                if (index !== 6) {
-                    newRow.push(value);
-                }
-            });
-            // csv_data.push(newRow.join(","));
-            csv_data.push(newRow.join(','));
-        }
-        csv_data = csv_data.join('\n');
-        console.log(csv_data);
-        return csv_data;
     };
 
     const onExportButtonClick = () => {
