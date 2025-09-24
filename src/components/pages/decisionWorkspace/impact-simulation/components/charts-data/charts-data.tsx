@@ -1,4 +1,4 @@
-import React, { useState }  from 'react';
+import React, { useCallback, useMemo, useState }  from 'react';
 import './charts-data.scss';
 import { PerformanceImpactTable } from '../performance-impact-table/performance-impact-table';
 import { IChart, IDiagram } from '../../../../../../models/impact-page/impactData';
@@ -25,31 +25,34 @@ interface IChartsDataProps {
 }
 
 export const ChartsData: React.FC<IChartsDataProps> = (props) => {
+    type TooltipContent = { label: string; value: string };
+    type TooltipPosition = { top: number; left: number };
+
     const [isTooltipHovered, setIsTooltipHovered] = useState<boolean>(false);
-    const [tooltipContent, setTooltipContent] = useState<{ label: string; value: string; }>({ label: '', value: '' });
-    const [tooltipPosition, setTooltipPosition] = useState<{ top: number; left: number; }>({ top: 0, left: 0 });
+    const [tooltipContent, setTooltipContent] = useState<TooltipContent>({ label: '', value: '' });
+    const [tooltipPosition, setTooltipPosition] = useState<TooltipPosition>({ top: 0, left: 0 });
     const [performanceCardIds, setPerformanceCardIds] = useState<number[]>([1, 2]);
     const [nextPerformanceCardId, setNextPerformanceCardId] = useState(3);
 
-    const handleMouseMove = (content: { label: string; value: string; }, event: React.MouseEvent) => {
+    const handleMouseMove = useCallback((content: TooltipContent, event: React.MouseEvent) => {
         const position = { top: event.clientY - 90, left: event.clientX - 135 };
         if (!isTooltipHovered) { setIsTooltipHovered(true); }
         setTooltipContent(content);
         setTooltipPosition(position);
-    };
+    }, [isTooltipHovered]);
 
-    const handleMouseLeave = () => {
+    const handleMouseLeave = useCallback(() => {
         setIsTooltipHovered(false);
-    };
+    }, []);
 
-    const handleAddPerformanceCard = (): void => {
-        setPerformanceCardIds([...performanceCardIds, nextPerformanceCardId]);
-        setNextPerformanceCardId(nextPerformanceCardId + 1);
-    };
+    const handleAddPerformanceCard = useCallback((): void => {
+        setPerformanceCardIds(prev => [...prev, nextPerformanceCardId]);
+        setNextPerformanceCardId(prev => prev + 1);
+    }, [nextPerformanceCardId]);
 
-    const handleRemovePerformanceCard = (id: number): void => {
-        setPerformanceCardIds(performanceCardIds.filter(cardId => cardId !== id));
-    };
+    const handleRemovePerformanceCard = useCallback((id: number): void => {
+        setPerformanceCardIds(prev => prev.filter(cardId => cardId !== id));
+    }, []);
 
     const cellTypeRender = (data: any) => {
         if (data.rowIndex === 5) {
@@ -77,10 +80,12 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
         }
     };
 
-    const renderPerformance = () => {
-        const performanceChart = props.chartsData.find((chart) => chart.category_name.toLowerCase() === "performance");
+    const performanceChart = useMemo(() => (
+        props.chartsData.find((chart) => chart.category_name.toLowerCase() === "performance")
+    ), [props.chartsData]);
 
-        if (performanceChart === undefined) { return; }
+    const renderPerformance = () => {
+        if (performanceChart === undefined) { return null; }
 
         const moreCardAddable = true;
 
@@ -120,12 +125,17 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
         );
     };
 
-    const renderOpportunities = () => {
-        const opportunitiesPerformanceChart = props.chartsData.find((chart) => chart.category_name.toLowerCase() === "opportunities_performance");
-        const opportunitiesChart = props.chartsData.find((chart) => chart.category_name.toLowerCase() === "opportunities");
+    const opportunitiesPerformanceChart = useMemo(() => (
+        props.chartsData.find((chart) => chart.category_name.toLowerCase() === "opportunities_performance")
+    ), [props.chartsData]);
 
+    const opportunitiesChart = useMemo(() => (
+        props.chartsData.find((chart) => chart.category_name.toLowerCase() === "opportunities")
+    ), [props.chartsData]);
+
+    const renderOpportunities = () => {
         if (opportunitiesPerformanceChart === undefined || opportunitiesChart === undefined) {
-            return;
+            return null;
         }
 
         const opportunitiesPerformanceChartDiagrams = opportunitiesPerformanceChart.diagrams[0];
@@ -232,28 +242,44 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
         );
     };
 
+    const complexityData = useMemo(() => (
+        props.chartsData.find((chart) => chart.category_name.toLowerCase() === "complexity")
+    ), [props.chartsData]);
+
+    // Derived values for complexity section (must be top-level hooks to preserve order)
+    const complexityDataDiagrams = complexityData?.diagrams ?? [];
+    const complexityDataTableData = complexityData?.tableData ?? [] as any[];
+    const dataPercentage = useMemo(() => (
+        complexityDataDiagrams.map((item) => ({
+            diagram_name: item.diagram_name,
+            beforePercentage: 100
+        }))
+    ), [complexityDataDiagrams]);
+
+    const numColumns = useMemo(() => (
+        complexityDataTableData.length > 0 ? Object.keys(complexityDataTableData[0]).length : 0
+    ), [complexityDataTableData]);
+
+    const tableWidthPx = useMemo(() => (
+        numColumns > 1 ? (numColumns - 1) * 120 + (numColumns - 2) * 40 + 110 : 0
+    ), [numColumns]);
+
+    const barsContainerWidthPx = useMemo(() => (
+        numColumns > 1 ? (numColumns - 1) * 120 + (numColumns - 2) * 40 : 0
+    ), [numColumns]);
+
     const renderComplexity = () => {
-        const complexityData = props.chartsData.find((chart) => chart.category_name.toLowerCase() === "complexity");
+        if (complexityData === undefined) { return null; }
 
-        if (complexityData === undefined) { return; }
-
-        const complexityDataDiagrams = complexityData.diagrams;
-        const complexityDataTableData = complexityData.tableData;
-
-        const dataPercentage = complexityDataDiagrams.map((item) => {
-            return {
-                diagram_name: item.diagram_name,
-                beforePercentage: 100
-            };
-        });
-
-        const customizePercentageText = ( valueText: any ): string => {
-            return `${valueText.value}%`;
+        const customizePercentageText = ( valueText: { value: number | string | Date; valueText: string } ): string => {
+            return `${valueText.value}%` as string;
         };
 
         const getTooltipValue = ( value: number, comparedTo: number ): string => {
             return `${value} (${(value/comparedTo*100).toFixed(2)}%)`;
         };
+
+        if (numColumns === 0) { return null; }
 
         return (
             <>
@@ -264,7 +290,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                         <div style={{height: '474px'}}></div>
                         <div className='chart-grid'>
                             <Chart id="chart-grid" dataSource={dataPercentage}
-                                width={`calc(${(Object.keys(complexityDataTableData[0]).length - 1) * 120 + (Object.keys(complexityDataTableData[0]).length - 2) * 40 + 110}px)`}
+                                width={`calc(${tableWidthPx}px)`}
                                 // className='big-chart'
                                 height={'430px'}
                             >
@@ -300,7 +326,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                             </Chart>
                         </div>
                         <div className="progress-bars-container"
-                            style={{width: `calc(${(Object.keys(complexityDataTableData[0]).length - 1) * 120 + (Object.keys(complexityDataTableData[0]).length - 2) * 40}px)`}}
+                            style={{width: `calc(${barsContainerWidthPx}px)`}}
                         >
                             {complexityDataDiagrams.map((diagram: IDiagram, index: number) => (
                                 <div key={index} className="progress-bars">
@@ -351,7 +377,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                             showColumnLines={false}
                             showRowLines={false}
                             showColumnHeaders={false}
-                            width={`calc(${(Object.keys(complexityDataTableData[0]).length - 1) * 120 + (Object.keys(complexityDataTableData[0]).length - 2) * 40 + 110}px)`}
+                            width={`calc(${tableWidthPx}px)`}
                         >
                             <Selection mode="none"/>
                             <Column
@@ -362,18 +388,17 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                 alignment="left"
                             ></Column>
                             {Object.keys(complexityDataTableData[0]).map((_keyIndex: any, index: number) => {
-                                if (index !== 0) {
-                                    return (
-                                        <Column
-                                            key={index}
-                                            caption={`${index}`}
-                                            dataField={`${index}`}
-                                            cellRender={cellHeaderRender}
-                                            alignment="center"
-                                            width={'max'}
-                                        ></Column>
-                                    );
-                                }
+                                if (index === 0) { return null; }
+                                return (
+                                    <Column
+                                        key={index}
+                                        caption={`${index}`}
+                                        dataField={`${index}`}
+                                        cellRender={cellHeaderRender}
+                                        alignment="center"
+                                        width={'max'}
+                                    ></Column>
+                                );
                             })}
                         </DataGrid>
                     </div>
