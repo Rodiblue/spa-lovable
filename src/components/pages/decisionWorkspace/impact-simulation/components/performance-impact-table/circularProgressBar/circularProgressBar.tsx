@@ -1,5 +1,5 @@
 import React from 'react';
-import './circularProgressBar.scss';
+import styles from './circularProgressBar.module.scss';
 
 interface CircularProgressBarProps {
   value: number;  // Value to display (before percentage)
@@ -24,7 +24,7 @@ const CircularProgressBar: React.FC<CircularProgressBarProps> = ({ value, radius
   const excessOffset = circumference - excessValue * circumference;
 
   return (
-    <div className="circular-progress-svg">
+    <div className={styles['circular-progress-svg']}>
         <svg width={svgSize} height={svgSize} viewBox={`0 0 ${svgSize} ${svgSize}`}>
             <defs>
                 {/* Gradient for the progress path */}
@@ -46,7 +46,7 @@ const CircularProgressBar: React.FC<CircularProgressBarProps> = ({ value, radius
 
             {/* Base trail circle */}
             <circle
-                className="progress-trail"
+                className={styles['progress-trail']}
                 cx={circleCxCy}
                 cy={circleCxCy}
                 r={radius}
@@ -56,7 +56,7 @@ const CircularProgressBar: React.FC<CircularProgressBarProps> = ({ value, radius
             />
             {/* Main progress path up to 100% */}
             <circle
-                className="progress-path"
+                className={styles['progress-path']}
                 cx={circleCxCy}
                 cy={circleCxCy}
                 r={radius}
@@ -68,7 +68,7 @@ const CircularProgressBar: React.FC<CircularProgressBarProps> = ({ value, radius
             />
             {/* Progress path that hides main progress path's gradient at 0-20% */}
             <circle
-                className="progress-path"
+                className={styles['progress-path']}
                 cx={circleCxCy}
                 cy={circleCxCy}
                 r={radius}
@@ -81,7 +81,7 @@ const CircularProgressBar: React.FC<CircularProgressBarProps> = ({ value, radius
             {/* Overlay path for values exceeding 100% */}
             {excessValue > 0 && (
                 <circle
-                    className="progress-path"
+                    className={styles['progress-path']}
                     cx={circleCxCy}
                     cy={circleCxCy}
                     r={radius}
@@ -93,7 +93,7 @@ const CircularProgressBar: React.FC<CircularProgressBarProps> = ({ value, radius
                 />
             )}
 
-            <text x="50%" y="50%" textAnchor="middle" dy=".3em" className="progress-text">
+            <text x="50%" y="50%" textAnchor="middle" dy=".3em" className={styles['progress-text']}>
                 {(value * 100).toFixed(2)}%
             </text>
         </svg>

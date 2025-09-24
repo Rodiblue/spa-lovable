@@ -1,5 +1,5 @@
 import React from 'react';
-import './performance-impact-table.scss';
+import styles from './performance-impact-table.module.scss';
 import { IChart, IDiagram } from '../../../../../../models/impact-page/impactData';
 import { ImpactSelectBox } from './impactSelectBox';
 import CircularProgressBar from './circularProgressBar/circularProgressBar';
@@ -52,10 +52,10 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
 
     return (
         <>
-            <div className='chart' id='chart-543'>
-                <div className='select-section'>
-                    <div className='select-section-title'>
-                        <div className='text-0912389345'>{selectedChartsData !== undefined ? 'Change' : 'Select'} Measure</div>
+            <div className={styles['chart']} id='chart-543'>
+                <div className={styles['select-section']}>
+                    <div className={styles['select-section-title']}>
+                        <div className={styles['text-0912389345']}>{selectedChartsData !== undefined ? 'Change' : 'Select'} Measure</div>
                         {props.id > 1 &&
                             <MynrButton
                                 icon={<MinusIcon/>}
@@ -64,14 +64,14 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                             />
                         }
                     </div>
-                    <div className='select-measure'>
+                    <div className={styles['select-measure']}>
                         <ImpactSelectBox
                             elements={props.performanceData.diagrams}
                             getValue={(diagram: IDiagram) => diagram.diagram_name}
                             getLabel={(diagram: IDiagram) => diagram.diagram_name}
                             onChange={(diagram: IDiagram) => selectChartsData(diagram)}
                         />
-                        <div className='financial-impact-percents'>
+                        <div className={styles['financial-impact-percents']}>
                             {selectedChartsData !== undefined ? (selectedChartsData.delta_percent * 100).toFixed(2) : '0.00'} %
                         </div>
                     </div>
@@ -79,31 +79,31 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                 {selectedChartsData === undefined
                     ? null
                     :
-                    <div className='impact-data'>
-                        <div className='numerical-impact-data'>
-                            <div className='numerical-impact-data-top'>
-                                <div className='before-block'>
-                                    <div className='before-content'>
+                    <div className={styles['impact-data']}>
+                        <div className={styles['numerical-impact-data']}>
+                            <div className={styles['numerical-impact-data-top']}>
+                                <div className={styles['before-block']}>
+                                    <div className={styles['before-content']}>
                                         <div>Before</div>
                                         <div>{selectedChartDataBefore}</div>
                                     </div>
                                 </div>
-                                <div className='after-block'>
-                                    <div className='after-content'>
+                                <div className={styles['after-block']}>
+                                    <div className={styles['after-content']}>
                                         <div>After</div>
                                         <div>{selectedChartDataAfter}</div>
                                     </div>
                                 </div>
                             </div>
-                            <div className='numerical-impact-data-bottom'>
-                                <div className='impacted-block'>
-                                    <div className='impacted-content'>
+                            <div className={styles['numerical-impact-data-bottom']}>
+                                <div className={styles['impacted-block']}>
+                                    <div className={styles['impacted-content']}>
                                         <div>Impacted</div>
                                         <div>{selectedChartsData.impacted.toFixed(2)} ({(selectedChartsData.impacted_percent*100).toFixed(2)}%)</div>
                                     </div>
                                 </div>
-                                <div className='phased-out-block'>
-                                    <div className='phased-out-content'>
+                                <div className={styles['phased-out-block']}>
+                                    <div className={styles['phased-out-content']}>
                                         <div>Phased-out</div>
                                         <div>{selectedChartsData.phased_out.toFixed(2)} ({(selectedChartsData.phased_out_percent*100).toFixed(2)}%)</div>
                                     </div>
