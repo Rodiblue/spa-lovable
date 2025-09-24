@@ -35,10 +35,17 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
     const [nextPerformanceCardId, setNextPerformanceCardId] = useState(3);
 
     const handleMouseMove = useCallback((content: TooltipContent, event: React.MouseEvent) => {
-        const position = { top: event.clientY - 90, left: event.clientX - 135 };
+        const cursorX = event.clientX;
+        const cursorY = event.clientY;
+        const OFFSET_X = -80; // small offset to avoid cursor overlap
+        const OFFSET_Y = -72;
+
+        let left = cursorX + OFFSET_X;
+        let top = cursorY + OFFSET_Y;
+
         if (!isTooltipHovered) { setIsTooltipHovered(true); }
         setTooltipContent(content);
-        setTooltipPosition(position);
+        setTooltipPosition({ top, left });
     }, [isTooltipHovered]);
 
     const handleMouseLeave = useCallback(() => {
