@@ -9,7 +9,7 @@ import { IDecisionPoolObject, IDecisionPoolState } from '../../../../redux/reduc
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
 import { decisionPoolConstants } from '../../../../redux/actions';
-import { Column, DataGridRef, FilterRow, Selection } from 'devextreme-react/cjs/data-grid';
+import { Column, DataGridRef, FilterRow, Pager, Paging, Selection } from 'devextreme-react/cjs/data-grid';
 import TrashIcon from './../../../../assets/icons/Trash-14.svg?react';
 
 interface IGlobalDecisionPoolProps {};
@@ -52,7 +52,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
     const updateElementsForChangingStatus = (elementsForChangingStatus: IDecisionPoolObject[]) => {
         dispatch({type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_CHANGING_STATUS, elementsForChangingStatus});
     }
-    // const isDataUpdating: boolean = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).isDataUpdating);
+    const isDataUpdating: boolean = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).isDataUpdating);
     // STATE
     //
 
@@ -129,6 +129,39 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
         }
     };
 
+    const onExportButtonClick = () => {
+        if (!isDataUpdating && filteringDecisionPoolData.length !== 0) {
+            let exportData: string | string[] = [];
+            const headerRow: string[] = [];
+            Object.keys(filteringDecisionPoolData[0]).forEach((key: any, index: number) => {
+                if (index !== 6) {
+                    headerRow.push(key);
+                }
+            });
+            exportData.push(headerRow.join(','));
+            for (const row of filteringDecisionPoolData) {
+                const newRow: string[] = [];
+                Object.values(row).forEach((value: any, index: number) => {
+                    if (index !== 6) {
+                        newRow.push(value);
+                    }
+                });
+                exportData.push(newRow.join(','));
+            }
+            exportData = exportData.join('\n');
+            const CSVFile = new Blob([exportData], { type: 'text/csv' });
+            let temp_link = document.createElement('a');
+            temp_link.download = "Example.csv";
+            let url = window.URL.createObjectURL(CSVFile);
+            temp_link.href = url;
+            temp_link.style.display = "none";
+            document.body.appendChild(temp_link);
+            temp_link.click();
+            document.body.removeChild(temp_link);
+
+        }
+    };
+
     const onCategoryChange = (element: string) => {
         updateSelectedCategory(element);
         updateDataFiltering({selectedCategory: element, isSelectedElementsVisible: dataFiltering.isSelectedElementsVisible, isUnselectedElementsVisible: dataFiltering.isUnselectedElementsVisible});
@@ -171,7 +204,9 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
     const deleteHeaderCellRender = () => {
         return (
             <button className={`${styles['delete-button']} ${styles['header-delete-button']}`}>
-                <TrashIcon/>
+                <div className={styles['icon-container']}>
+                    <TrashIcon/>
+                </div>
             </button>
         );
     };
@@ -179,8 +214,22 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
     const deleteCellRender = () => {
         return (
             <button className={styles['delete-button']}>
-                <TrashIcon/>
+                <div className={styles['icon-container']}>
+                    <TrashIcon/>
+                </div>
             </button>
+        );
+    };
+
+    const objectIdCellRender = (e: any) => {
+        return (
+            <div className={styles['object-id-cell']}>{e.value}</div>
+        );
+    };
+
+    const entityCellRender = (e: any) => {
+        return (
+            <div className={styles['entity-cell']}>{e.value}</div>
         );
     };
 
@@ -190,13 +239,30 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                 text='Export'
                 buttonStyle='secondary'
                 buttonColor='primary-color'
-                onClick={() => {}}
+                onClick={onExportButtonClick}
                 icon={<ExportIcon/>}
                 iconPosition='after'
                 buttonSize='XS'
             />
         );
     }, []);
+
+    const TableLoader = React.useMemo(() => {
+        if (isDataUpdating) {
+            return (
+                <div className={styles['loading-space']}>
+                    <div className={styles['loader-container']}>
+                        <div className={styles['loading-text']}>Loading</div>
+                        <div className={styles['loading-line-one']}></div>
+                        <div className={styles['loading-line-two']}></div>
+                    </div>
+                </div>
+            );
+        }
+        else {
+            return (<></>);
+        }
+    }, [isDataUpdating]);
 
     return (
         <div className={styles['global-decision-pool']}>
@@ -262,6 +328,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
             </div>
             <div className={styles['table-border-container']}>
                 <div className={styles['table-container']}>
+                    {TableLoader}
                     <DataGrid
                         ref={dataGridRef}
                         id={'global-decision-pool-table'}
@@ -271,6 +338,8 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                         dataSource={filteringDecisionPoolData}
                         onCellClick={onCellClick}
                     >
+                        <Paging defaultPageSize={20}/>
+                        <Pager showPageSizeSelector={true} allowedPageSizes={[20, 50, 100, 500]} showInfo={true}></Pager>
                         <FilterRow visible={true} />
                         <Selection mode="multiple" selectAllMode="page" showCheckBoxesMode='none'/>
                         <Column
@@ -291,7 +360,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                             dataField={'object_id'}
                             alignment="left"
                             sortOrder={undefined}
-                            // cellRender={objectIdCellRender}
+                            cellRender={objectIdCellRender}
                             // headerCellRender={impactHeaderCellRender}
                         />
                         <Column
@@ -301,7 +370,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                             dataField={'entity'}
                             alignment="left"
                             sortOrder={undefined}
-                            // cellRender={objectIdCellRender}
+                            cellRender={entityCellRender}
                             // headerCellRender={impactHeaderCellRender}
                         />
                         <Column
