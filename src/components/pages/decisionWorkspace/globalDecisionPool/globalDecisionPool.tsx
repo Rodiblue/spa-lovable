@@ -9,7 +9,7 @@ import { IDecisionPoolObject, IDecisionPoolState } from '../../../../redux/reduc
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
 import { decisionPoolConstants } from '../../../../redux/actions';
-import { Column, DataGridRef, FilterRow, Selection } from 'devextreme-react/cjs/data-grid';
+import { Column, DataGridRef, FilterRow, Pager, Paging, Selection } from 'devextreme-react/cjs/data-grid';
 import TrashIcon from './../../../../assets/icons/Trash-14.svg?react';
 
 interface IGlobalDecisionPoolProps {};
@@ -221,6 +221,18 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
         );
     };
 
+    const objectIdCellRender = (e: any) => {
+        return (
+            <div className={styles['object-id-cell']}>{e.value}</div>
+        );
+    };
+
+    const entityCellRender = (e: any) => {
+        return (
+            <div className={styles['entity-cell']}>{e.value}</div>
+        );
+    };
+
     const ExportButton = React.useMemo(() => {
         return (
             <MynrButton
@@ -326,6 +338,8 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                         dataSource={filteringDecisionPoolData}
                         onCellClick={onCellClick}
                     >
+                        <Paging defaultPageSize={20}/>
+                        <Pager showPageSizeSelector={true} allowedPageSizes={[20, 50, 100, 500]} showInfo={true}></Pager>
                         <FilterRow visible={true} />
                         <Selection mode="multiple" selectAllMode="page" showCheckBoxesMode='none'/>
                         <Column
@@ -346,7 +360,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                             dataField={'object_id'}
                             alignment="left"
                             sortOrder={undefined}
-                            // cellRender={objectIdCellRender}
+                            cellRender={objectIdCellRender}
                             // headerCellRender={impactHeaderCellRender}
                         />
                         <Column
@@ -356,7 +370,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                             dataField={'entity'}
                             alignment="left"
                             sortOrder={undefined}
-                            // cellRender={objectIdCellRender}
+                            cellRender={entityCellRender}
                             // headerCellRender={impactHeaderCellRender}
                         />
                         <Column

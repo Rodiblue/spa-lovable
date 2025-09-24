@@ -303,6 +303,9 @@
                         padding: 0px;
                         cursor: pointer;
                     }
+                    td:nth-child(2) {
+                        border-right-color: transparent;
+                    }
                     td:nth-child(4) {
                         padding: 0px;
                     }
@@ -311,11 +314,39 @@
                     td {
                         background-color: var(--Secondary-100);
                         border-color: var(--Secondary-100);
+                        border-top-width: 0px;
+                        border-bottom-width: 0px;
+                    }
+                    td:nth-child(1) {
+                        border-right-color: #e8e8e8;
+                    }
+                    td:nth-child(2) {
+                        div {
+                            font-weight: 700;
+                        }
                     }
                     td:nth-child(3) {
                         border-right-color: #e8e8e8;
+                        div {
+                            color: var(--Gray-900);
+                            font-weight: 700;
+                        }
                     }
                 }
+            }
+            .object-id-cell {
+                line-height: 19px;
+                color: var(--Secondary-300);
+                font-size: 13px;
+                padding: 0px 10px;
+                text-decoration: underline;
+                font-weight: 500;
+            }
+            .entity-cell {
+                line-height: 19px;
+                color: var(--Secondary-600);
+                font-size: 13px;
+                font-weight: 500;
             }
             .delete-button {
                 padding: 15px;
