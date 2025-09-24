@@ -97,7 +97,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
         const moreCardAddable = true;
 
         return (
-            <>
+            <div className={styles['performance-container']}>
                 <div className={styles['performance-title']}>
                     <h2 className={styles['performance-title-text']}>Performance</h2>
                     <div>
@@ -128,7 +128,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                         </div>
                     }
                 </div>
-            </>
+            </div>
         );
     };
 
@@ -153,7 +153,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
         };
 
         return (
-            <>
+            <div className={styles['opportunities-container']}>
                 <h2 className={styles['chart-name']}>Opportunities</h2>
                 <div></div>
                 <div className={styles['impact-stats']}>
@@ -245,7 +245,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                         </div>
                     </div>
                 </div>
-            </>
+            </div>
         );
     };
 
@@ -289,7 +289,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
         if (numColumns === 0) { return null; }
 
         return (
-            <>
+            <div className={styles['complexity-container']}>
                 <h2 className={styles['chart-name']}>Complexity</h2>
                 <div className={styles['big-chart-table-box']}>
                     <div className={styles['chart-information-container']}
@@ -411,7 +411,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                     </div>
                     <div className={styles['shadow-line']}></div>
                 </div>
-            </>
+            </div>
         );
     };
 
