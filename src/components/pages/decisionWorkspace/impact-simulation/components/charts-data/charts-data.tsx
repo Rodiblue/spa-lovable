@@ -94,12 +94,10 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
     const renderPerformance = () => {
         if (performanceChart === undefined) { return null; }
 
-        const moreCardAddable = true;
-
         return (
             <div className={styles['performance-container']}>
                 <div className={styles['performance-title']}>
-                    <h2 className={styles['performance-title-text']}>Performance</h2>
+                    <h5 className={styles['performance-title-text']}>Performance</h5>
                     <div>
                         <MynrButton
                             icon={<PlusIcon/>} 
@@ -117,16 +115,6 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                             performanceData={performanceChart}
                         />
                     ))}
-                    {moreCardAddable &&
-                        <div className={styles['add-performance-card-hint']}>
-                            <MynrButton
-                                icon={<PlusIcon/>} 
-                                onClick={handleAddPerformanceCard}
-                                buttonStyle='tertiary'
-                            />
-                            You can add performance card
-                        </div>
-                    }
                 </div>
             </div>
         );

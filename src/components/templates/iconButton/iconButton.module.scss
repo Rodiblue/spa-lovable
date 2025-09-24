@@ -1,0 +1,95 @@
+.icon-button {
+    padding: 6px 8px;
+    background-color: transparent;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: max-content;
+
+    .icon-container {
+        width: 20px;
+        height: 20px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        border: 0.5px solid transparent;
+        box-sizing: border-box;
+    }
+
+    // Icon button size
+
+    &.XXS {
+        height: 16px;
+        width: 16px;
+
+        .icon-container {
+            width: 14px;
+            height: 14px;
+        }
+    }
+
+    &.XS {
+        height: 24px;
+        width: 24px;
+
+        .icon-container {
+            width: 16px;
+            height: 16px;
+        }
+    }
+
+    &.small {
+        height: 32px;
+        width: 32px;
+    }
+
+    &.medium {
+        height: 40px;
+        width: 40px;
+    }
+
+    &.large {
+        height: 48px;
+        width: 48px;
+    }
+
+    // Button style
+
+    &.primary {
+        background-color: var(--Secondary-600);
+
+        &:hover {
+            background-color: var(--Primary-100);
+        }
+
+        &:active {
+            background-color: var(--Primary-200);
+        }
+    }
+
+    &.secondary {
+        border-color: var(--Secondary-600);
+
+        &:hover {
+            background-color: var(--Primary-50);
+            border-color: var(--Primary-700);
+        }
+
+        &:active {
+            background-color: var(--Primary-200);
+            border-color: var(--Primary-700);
+        }
+    }
+}
