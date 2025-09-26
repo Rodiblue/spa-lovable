@@ -16,7 +16,8 @@ import {
     Label
 } from 'devextreme-react/chart';
 import { MynrButton } from '../../../../../../components/templates/mynrButton/mynrButton';
-import PlusIcon from '../../../../../../assets/icons/plusIcon.svg?react';
+import PlusIcon from '../../../../../../assets/icons/plus-icon.svg?react';
+import { IconButton } from '../../../../../templates/iconButton/iconButton';
 
 interface IChartsDataProps {
     chartsData: IChart[];
@@ -98,13 +99,12 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
             <div className={styles['performance-container']}>
                 <div className={styles['performance-title']}>
                     <h5 className={styles['performance-title-text']}>Performance</h5>
-                    <div>
-                        <MynrButton
-                            icon={<PlusIcon/>} 
-                            onClick={handleAddPerformanceCard}
-                            buttonStyle='tertiary'
-                        />
-                    </div>
+                    <IconButton
+                        buttonSize='XS'
+                        icon={<PlusIcon/>}
+                        onClick={handleAddPerformanceCard}
+                        buttonStyle='primary'
+                    />
                 </div>
                 <div className={styles['charts-tables-1']}>
                     {performanceCardIds.map((id) => (
