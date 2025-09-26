@@ -15,8 +15,8 @@ import {
     Animation,
     Label
 } from 'devextreme-react/chart';
-import { MynrButton } from '../../../../../../components/templates/mynrButton/mynrButton';
 import PlusIcon from '../../../../../../assets/icons/plus-icon.svg?react';
+import { _t } from '../../../../../../localization';
 import { IconButton } from '../../../../../templates/iconButton/iconButton';
 
 interface IChartsDataProps {
@@ -98,7 +98,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
         return (
             <div className={styles['performance-container']}>
                 <div className={styles['performance-title']}>
-                    <h5 className={styles['performance-title-text']}>Performance</h5>
+                    <h5 className={styles['performance-title-text']}>{_t('performance_impact')}</h5>
                     <IconButton
                         buttonSize='XS'
                         icon={<PlusIcon/>}
@@ -278,10 +278,12 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
 
         return (
             <div className={styles['complexity-container']}>
-                <h2 className={styles['chart-name']}>Complexity</h2>
+                <div className={styles['complexity-title']}>
+                    <h5 className={styles['complexity-title-text']}>{_t('complexity_impact')}</h5>
+                    <div className={`${styles['complexity-title-subtitle']} h7`}>{_t('effects')}</div>
+                </div>
                 <div className={styles['big-chart-table-box']}>
-                    <div className={styles['chart-information-container']}
-                    >
+                    <div className={styles['chart-information-container']}>
                         <div style={{height: '474px'}}></div>
                         <div className={styles['chart-grid']}>
                             <Chart id="chart-grid" dataSource={dataPercentage}
