@@ -15,7 +15,6 @@ import TrashIcon from './../../../../assets/icons/Trash-14.svg?react';
 interface IGlobalDecisionPoolProps {};
 
 export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
-    // const [gridRef] = React.useState<{ref: any}>({ref: null});
     const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
     // REDUX
     const dispatch = useDispatch();

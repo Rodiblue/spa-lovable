@@ -9,12 +9,14 @@ import StatusIcon from './../../../../assets/icons/Status-Icon-24.svg?react';
 import { DataGrid } from 'devextreme-react';
 
 interface IResultSectionProps {
+    setIsAddTableVisible: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export const ResultSection: React.FC<IResultSectionProps> = () => {
+export const ResultSection: React.FC<IResultSectionProps> = (props) => {
     // REDUX
     const isLoading: boolean = useSelector((state: RootState) => state.workflowProcessPage.isLoading);
     const resultSectionData: any[] = useSelector((state: RootState) => state.workflowProcessPage.resultSectionData);
+    // STATE
 
     const ContentComponents = (): JSX.Element[] => {
         const contentComponents: JSX.Element[] = [];
@@ -49,7 +51,7 @@ export const ResultSection: React.FC<IResultSectionProps> = () => {
                 <div className={styles['title-container']}>
                     <div className={styles['title']}>
                         <div className={styles['icon-container']}><FileIcon/></div>
-                        <div className={styles['text']}>{resultSectionData.length !== 0 ? resultSectionData[0].notes : 'No data'}</div>
+                        <div className={styles['text']}>{resultSectionData.length !== 0 ? `${resultSectionData[0].description}\n${resultSectionData[0].notes}` : 'No data'}</div>
                         <div className={styles['icon-container']}><StatusIcon/></div>
                     </div>
                 </div>
@@ -87,35 +89,46 @@ export const ResultSection: React.FC<IResultSectionProps> = () => {
     };
 
     return (
-        <div className={styles['result-section']}>
-            <div className={styles['header']}>
-                <div className={styles['before-part']}>
-                    <div className={styles['title']}>Result</div>
+        <>
+            <div className={styles['result-section']}>
+                <div className={styles['header']}>
+                    <div className={styles['before-part']}>
+                        <div className={styles['title']}>Result</div>
+                    </div>
+                    <div className={styles['after-part']}>
+                        <MynrButton
+                            buttonSize='XS'
+                            text="Add to decision pool"
+                            buttonColor="primary-color"
+                            buttonStyle="primary"
+                            onClick={() => {
+                                props.setIsAddTableVisible(isAddTableVisible => !isAddTableVisible);
+                            }}
+                        />
+                        <MynrButton
+                            buttonSize='XS'
+                            text="Export"
+                            buttonColor="primary-color"
+                            buttonStyle="secondary"
+                            onClick={() => {
+                                console.log('Export button clicked');
+                            }}
+                        />
+                        <MynrButton
+                            buttonSize='XS'
+                            text="Create as workflow"
+                            buttonColor="primary-color"
+                            buttonStyle="primary"
+                            onClick={() => {
+                                console.log('Create as workflow button clicked');
+                            }}
+                        />
+                    </div>
                 </div>
-                <div className={styles['after-part']}>
-                    <MynrButton
-                        buttonSize='XS'
-                        text="Export"
-                        buttonColor="primary-color"
-                        buttonStyle="secondary"
-                        onClick={() => {
-                            console.log('Export button clicked');
-                        }}
-                    />
-                    <MynrButton
-                        buttonSize='XS'
-                        text="Create as workflow"
-                        buttonColor="primary-color"
-                        buttonStyle="primary"
-                        onClick={() => {
-                            console.log('Create as workflow button clicked');
-                        }}
-                    />
+                <div className={styles['content']}>
+                    {isLoading ? <LoaderComponent /> : ContentComponents()}
                 </div>
             </div>
-            <div className={styles['content']}>
-                {isLoading ? <LoaderComponent /> : ContentComponents()}
-            </div>
-        </div>
+        </>
     );
 };
