@@ -313,14 +313,14 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
                     </div>
                 </div>
                 {/* {CreateCategoryPopupComponent} */}
-                {/* {isCreateCategoryPopupVisible ?
+                {isCreateCategoryPopupVisible ?
                     <CreateCategoryPopup
                         setIsCreateCategoryPopupVisible={setIsCreateCategoryPopupVisible}
                         decisionPoolCategories={decisionPoolCategories}
                     />
                     :
                     <></>
-                } */}
+                }
             </div>
         </div>
     );
