@@ -83,14 +83,14 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
             if (data.rowType === 'header') {
                 const updated_mas: any[] = [];
                 if (dataInfo.unselectedItemsAmount === 0) {
-                    for (const decisionPoolObject of decisionPoolData) {
+                    for (const decisionPoolObject of filteringDecisionPoolData) {
                         const copy_obj: any = {...decisionPoolObject};
                         copy_obj.impact = 'false';
                         updated_mas.push(copy_obj);
                     }
                 }
                 else {
-                    for (const decisionPoolObject of decisionPoolData) {
+                    for (const decisionPoolObject of filteringDecisionPoolData) {
                         const copy_obj: any = {...decisionPoolObject};
                         copy_obj.impact = 'true';
                         updated_mas.push(copy_obj);

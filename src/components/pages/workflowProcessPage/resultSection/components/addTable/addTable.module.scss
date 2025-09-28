@@ -270,14 +270,10 @@
                             }
                             td:nth-child(1) {
                                 border-right-width: 0px;
-                                cursor: pointer;
                                 padding: 0px;
                             }
                             td:nth-child(2) {
                                 border-left-width: 0px;
-                            }
-                            td:nth-child(4) {
-                                padding: 0px;
                             }
                         }
                         .dx-row.dx-column-lines.dx-datagrid-filter-row {
@@ -299,12 +295,10 @@
                             td:nth-child(1) {
                                 padding: 0px;
                                 cursor: pointer;
+                                border-right-color: transparent;
                             }
                             td:nth-child(2) {
                                 border-right-color: transparent;
-                            }
-                            td:nth-child(4) {
-                                padding: 0px;
                             }
                         }
                         .dx-row.dx-data-row.dx-column-lines.dx-selection {
@@ -314,18 +308,8 @@
                                 border-top-width: 0px;
                                 border-bottom-width: 0px;
                             }
-                            td:nth-child(1) {
-                                border-right-color: #e8e8e8;
-                            }
                             td:nth-child(2) {
                                 div {
-                                    font-weight: 700;
-                                }
-                            }
-                            td:nth-child(3) {
-                                border-right-color: #e8e8e8;
-                                div {
-                                    color: var(--Gray-900);
                                     font-weight: 700;
                                 }
                             }
@@ -344,53 +328,6 @@
                         color: var(--Secondary-600);
                         font-size: 13px;
                         font-weight: 500;
-                    }
-                    .delete-button {
-                        padding: 15px;
-                        border: none;
-                        height: 34px;
-                        height: 44px;
-                        background-color: transparent;
-                        border-radius: 0px;
-                        transition: background-color 0.4s;
-                        .icon-container {
-                            width: 14px;
-                            height: 14px;
-                            position: relative;
-                        }
-                        .icon-container::after {
-                            content: '';
-                            position: absolute;
-                            top: 0px;
-                            left: 0px;
-                            width: 14px;
-                            height: 14px;
-                            border: 0.5px solid transparent;
-                            border-radius: 4px;
-                            box-sizing: border-box;
-                            transition: all 0.2s;
-                        }
-                    }
-                    .delete-button:hover {
-                        background-color: rgb(255, 212, 212);
-                        .icon-container {
-                            svg > path {
-                                fill: red;
-                            }
-                        }
-                        .icon-container::after {
-                            content: '';
-                            position: absolute;
-                            top: -1px;
-                            left: -1px;
-                            width: 16px;
-                            height: 16px;
-                            //border-color: rgba(255, 73, 73, 0.226);
-                        }
-                    }
-                    .header-delete-button {
-                        padding: 10px 15px;
-                        height: 34px;
                     }
                     .impact-check-box {
                         padding: 13px;

@@ -51,7 +51,7 @@ export const ResultSection: React.FC<IResultSectionProps> = (props) => {
                 <div className={styles['title-container']}>
                     <div className={styles['title']}>
                         <div className={styles['icon-container']}><FileIcon/></div>
-                        <div className={styles['text']}>{resultSectionData.length !== 0 ? `${resultSectionData[0].description}\n${resultSectionData[0].notes}` : 'No data'}</div>
+                        <div className={styles['text']}>{resultSectionData.length !== 0 ? resultSectionData[0].description : 'No data'}</div>
                         <div className={styles['icon-container']}><StatusIcon/></div>
                     </div>
                 </div>

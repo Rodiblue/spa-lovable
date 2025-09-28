@@ -82,6 +82,7 @@
             flex-direction: column;
             justify-content: flex-start;
             gap: 4px;
+            padding-bottom: 10px;
             .title-text {
                 line-height: 20px;
                 font-size: 15px;
@@ -95,6 +96,12 @@
                 border-radius: 8px;
                 width: calc(100% - 28px);
                 color: var(--Secondary-600);
+                outline: none;
+                font-size: 15px;
+            }
+            .input-area::placeholder {
+                color: var(--Gray-400);
+                font-size: 13px;
             }
             .input-area:focus {
                 border-width: 1px;
@@ -105,6 +112,20 @@
                 color: var(--Negative-red);
                 font-size: 13px;
                 text-align: left;
+                visibility: hidden;
+            }
+        }
+        .input-section.error-state {
+            .input-area, .input-area:focus {
+                border-color: var(--Negative-red);
+                border-width: 1px;
+                color: var(--Negative-red);
+            }
+            // .input-area::placeholder {
+            //     color: var(--Negative-red);
+            // }
+            .error-message {
+                visibility: visible;
             }
         }
         .footer {

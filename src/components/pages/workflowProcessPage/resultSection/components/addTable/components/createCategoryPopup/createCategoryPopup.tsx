@@ -7,6 +7,7 @@ import { MynrButton } from '../../../../../../../templates/mynrButton/mynrButton
 interface ICreateCategoryPopupProps {
     setIsCreateCategoryPopupVisible: React.Dispatch<React.SetStateAction<boolean>>;
     decisionPoolCategories: string[];
+    createNewDecisionPoolCategory: (newCategoryName: string) => void;
 };
 
 export const CreateCategoryPopup: React.FC<ICreateCategoryPopupProps> = (props) => {
@@ -18,7 +19,18 @@ export const CreateCategoryPopup: React.FC<ICreateCategoryPopupProps> = (props) 
     };
 
     const onCreateCategoryClick = () => {
-
+        const inputAreaComponent: HTMLInputElement | null = document.getElementById('input-area-create-category-28201') as HTMLInputElement;
+        if (inputAreaComponent !== null) {
+            if (inputAreaComponent.value !== '' && !props.decisionPoolCategories.find((value: string) => value === inputAreaComponent.value)) {
+                props.createNewDecisionPoolCategory(inputAreaComponent.value);
+                props.setIsCreateCategoryPopupVisible(false);
+                setisWrongCategoryName(false);
+                inputAreaComponent.value = '';
+            }
+            else {
+                setisWrongCategoryName(true);
+            }
+        }
     };
 
     return (
@@ -42,11 +54,12 @@ export const CreateCategoryPopup: React.FC<ICreateCategoryPopupProps> = (props) 
                         </button>
                     </div>
                 </div>
-                <div className={styles['input-section']}>
+                <div className={`${styles['input-section']} ${isWrongCategoryName ? styles['error-state'] : ''}`}>
                     <div className={styles['title-text']}>Category name</div>
                     <input
                         className={styles['input-area']}
                         id={'input-area-create-category-28201'}
+                        placeholder='Enter a category'
                     />
                     <div className={styles['error-message']}>Wrone category name</div>
                 </div>

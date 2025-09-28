@@ -12,6 +12,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '../../../../../../redux/reducers';
 import { IDecisionPoolObject } from '../../../../../../redux/reducers/decisionPool.reducer';
 import { CreateCategoryPopup } from './components/createCategoryPopup/createCategoryPopup';
+import CheckIcon from './../../../../../../assets/icons/Check-18.svg?react';
 
 interface IAddTableProps {
     isAddTableVisible: boolean;
@@ -25,22 +26,41 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
     const resultSectionData: any[] = useSelector((state: RootState) => state.workflowProcessPage.resultSectionData);
     // STATE
     const [decisionPoolCategories, setDecisionPoolCategories] = React.useState<string[]>([]);
-    const [selectedSelectedDecisionPoolCategory, setSelectedDecisionPoolCategory] = React.useState<string>('');
+    const [selectedDecisionPoolCategory, setSelectedDecisionPoolCategory] = React.useState<string>('');
     const [columnNames, setColumnNames] = React.useState<string[]>([]);
     const [isCreateCategoryPopupVisible, setIsCreateCategoryPopupVisible] = React.useState<boolean>(false);
+    const [existingSelectedCategoryDecisionPoolData, setExistingSelectedCategoryDecisionPoolData] = React.useState<Map<string, IDecisionPoolObject>>(new Map());
 
     const onChangeSelctedCategoryClick = (element: string) => {
         setSelectedDecisionPoolCategory(element);
     }
 
+    const createNewDecisionPoolCategory = (newCategoryName: string) => {
+        setSelectedDecisionPoolCategory(newCategoryName);
+        const newDecisionPoolCategoryNames: string[] = [...decisionPoolCategories];
+        newDecisionPoolCategoryNames.push(newCategoryName);
+        setDecisionPoolCategories(newDecisionPoolCategoryNames);
+    };
+
     const onCreateCategoryPopupClick = () => {
-        console.log('TEST')
         setIsCreateCategoryPopupVisible(value => !value);
     };
 
-    React.useEffect(() => {
-        console.log(props.isAddTableVisible);
-    }, [props.isAddTableVisible]);
+    const impactCellRender = (element: any) => {
+        return (
+            <div className={`${styles['impact-check-box']} ${existingSelectedCategoryDecisionPoolData.has(element.data.entity_id) ? styles['checked'] : ''}`}>
+                <div className={styles['icon-container']}>
+                    <CheckIcon/>
+                </div>
+            </div>
+        );
+    };
+
+    const objectIdCellRender = (e: any) => {
+        return (
+            <div className={styles['object-id-cell']}>{e.value}</div>
+        );
+    };
 
     const onCloseButtonclick = () => {
         props.setIsAddTableVisible(value => !value);
@@ -81,20 +101,21 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
 
     const TableColumns = () => {
         const tableColumns: JSX.Element[] = [];
+        console.log(resultSectionData)
         tableColumns.push (
             <Column
                 key={0}
                 allowSorting={false}
                 allowFiltering={false}
                 allowSearch={false}
-                caption={'Impact'}
+                caption={''}
                 dataField={'impact'}
                 alignment="left"
-                // cellRender={impactCellRender}
-                // headerCellRender={impactHeaderCellRender}
+                cellRender={impactCellRender}
                 width={'44px'}
             />
         );
+        console.log(columnNames)
         columnNames.forEach((columnName: string, index: number) => {
             switch (columnName) {
                 case 'id':
@@ -127,16 +148,18 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
                     );
                     break;
                 case 'entity_id':
-                    <Column
-                        allowFiltering={true}
-                        allowSearch={true}
-                        caption={'Entity ID'}
-                        dataField={columnName}
-                        alignment="left"
-                        sortOrder={undefined}
-                        // cellRender={objectIdCellRender}
-                        // headerCellRender={impactHeaderCellRender}
-                    />
+                    tableColumns.push(
+                        <Column
+                            allowFiltering={true}
+                            allowSearch={true}
+                            caption={'Object ID'}
+                            dataField={columnName}
+                            alignment="left"
+                            sortOrder={undefined}
+                            cellRender={objectIdCellRender}
+                            // headerCellRender={impactHeaderCellRender}
+                        />
+                    );
                     break;
                 default:
                     tableColumns.push(
@@ -156,17 +179,17 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
         return tableColumns;
     };
 
-    const CreateCategoryPopupComponent = React.useMemo(() => {
-        if (!isCreateCategoryPopupVisible) {
-                <CreateCategoryPopup
-                    setIsCreateCategoryPopupVisible={setIsCreateCategoryPopupVisible}
-                    decisionPoolCategories={decisionPoolCategories}
-                />
-        }
-        else {
-            return (<></>);
-        }
-    }, [isCreateCategoryPopupVisible, decisionPoolCategories, setIsCreateCategoryPopupVisible]);
+    // const CreateCategoryPopupComponent = React.useMemo(() => {
+    //     if (!isCreateCategoryPopupVisible) {
+    //             <CreateCategoryPopup
+    //                 setIsCreateCategoryPopupVisible={setIsCreateCategoryPopupVisible}
+    //                 decisionPoolCategories={decisionPoolCategories}
+    //             />
+    //     }
+    //     else {
+    //         return (<></>);
+    //     }
+    // }, [isCreateCategoryPopupVisible, decisionPoolCategories, setIsCreateCategoryPopupVisible]);
 
     const TableLoader = React.useMemo(() => {
         if (false) {
@@ -184,6 +207,16 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
             return (<></>);
         }
     }, []);
+
+    React.useEffect(() => {
+        const newExistingSelectedCategoryDecisionPoolData: Map<string, IDecisionPoolObject> = new Map();
+        decisionPoolData.forEach((element: IDecisionPoolObject) => {
+            if (element.category === selectedDecisionPoolCategory) {
+                newExistingSelectedCategoryDecisionPoolData.set(element.object_id, element);
+            }
+        });
+        setExistingSelectedCategoryDecisionPoolData(newExistingSelectedCategoryDecisionPoolData);
+    }, [selectedDecisionPoolCategory]);
 
     React.useEffect(() => {
         const column_names: string[] = [];
@@ -236,7 +269,7 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
                                     <div className={styles['text']}>Categories</div>
                                     <CustomSelectBox
                                         id='categories-select-box-12080924'
-                                        selectedElement={selectedSelectedDecisionPoolCategory}
+                                        selectedElement={selectedDecisionPoolCategory}
                                         elements={decisionPoolCategories}
                                         onSelectedElementChange={onChangeSelctedCategoryClick}
                                     />
@@ -288,7 +321,7 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
                                 width={'100%'}
                                 height={'100%'}
                                 showBorders={false}
-                                dataSource={[]}
+                                dataSource={resultSectionData}
                                 // onCellClick={onCellClick}
                             >
                                 <Paging defaultPageSize={20}/>
@@ -317,6 +350,7 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
                     <CreateCategoryPopup
                         setIsCreateCategoryPopupVisible={setIsCreateCategoryPopupVisible}
                         decisionPoolCategories={decisionPoolCategories}
+                        createNewDecisionPoolCategory={createNewDecisionPoolCategory}
                     />
                     :
                     <></>
