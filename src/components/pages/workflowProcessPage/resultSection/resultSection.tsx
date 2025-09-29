@@ -47,7 +47,9 @@ export const ResultSection: React.FC<IResultSectionProps> = (props) => {
         //     );
         // });
         contentComponents.push(
-            <div className={styles['data-item']}>
+            <div className={styles['data-item']}
+                key={0}
+            >
                 <div className={styles['title-container']}>
                     <div className={styles['title']}>
                         <div className={styles['icon-container']}><FileIcon/></div>

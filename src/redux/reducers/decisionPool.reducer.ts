@@ -51,6 +51,7 @@ export interface IDecisionPoolState {
     dataInfo: {selectedItemsAmount: number; unselectedItemsAmount: number;};
     elementsForRemoval: IDecisionPoolObject[];
     elementsForChangingStatus: IDecisionPoolObject[];
+    isDecisionPoolDataChanged: Object;
 }
 
 const initialState: IDecisionPoolState = {
@@ -81,6 +82,7 @@ const initialState: IDecisionPoolState = {
     dataInfo: {selectedItemsAmount: 0, unselectedItemsAmount: 0},
     elementsForRemoval: [],
     elementsForChangingStatus: [],
+    isDecisionPoolDataChanged: {},
 };
 
 // Werte im State ändern sich und action wird ausgewertet
@@ -116,6 +118,8 @@ export function decisionPool(state = initialState, action: any) {
             return {...state, elementsForRemoval: action.elementsForRemoval};
         case decisionPoolConstants.UPDATE_ELEMENTS_FOR_CHANGING_STATUS:
             return {...state, elementsForChangingStatus: action.elementsForChangingStatus};
+        case decisionPoolConstants.UPDATE_IS_DECISION_POOL_DATA_CHANGED:
+            return {...state, isDecisionPoolDataChanged: action.isDecisionPoolDataChanged};
 
 
         // CHANGE DECISION_POOL DATA

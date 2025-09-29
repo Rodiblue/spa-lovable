@@ -67,6 +67,7 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
     // const updateElementsForChangingStatus = (elementsForChangingStatus: IDecisionPoolObject[]) => {
     //     dispatch({type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_CHANGING_STATUS, elementsForChangingStatus});
     // }
+    const isDecisionPoolDataChanged: Object = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).isDecisionPoolDataChanged);
     // STATE
     //
 
@@ -189,7 +190,7 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
 
     React.useEffect(() => {
         getTableDecisionPoolTable();
-    }, [selectedWorkspace]);
+    }, [selectedWorkspace, isDecisionPoolDataChanged]);
 
     return (
         <></>

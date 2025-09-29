@@ -158,6 +158,106 @@
                             }
                         }
                     }
+                    .after-part {
+                        display: flex;
+                        flex-direction: row;
+                        .statistics-row {
+                            padding: 3px 10px;
+                            display: flex;
+                            flex-direction: row;
+                            gap: 10px;
+                            .title {
+                                padding: 0px 6px;
+                                size: 13px;
+                                font-weight: 500;
+                                line-height: 18px;
+                                color: var(--Secondary-600);
+                            }
+                            .buttons-container {
+                                display: flex;
+                                flex-direction: row;
+                                gap: 16px;
+                                .check-box-button {
+                                    display: flex;
+                                    flex-direction: row;
+                                    border: none;
+                                    padding: 0px;
+                                    background-color: transparent;
+                                    .icon-container {
+                                        width: 18px;
+                                        height: 18px;
+                                        border-radius: 4px;
+                                        position: relative;
+                                        svg {
+                                            visibility: hidden;
+                                        }
+                                    }
+                                    .icon-container::before {
+                                        content: '';
+                                        position: absolute;
+                                        top: 0px;
+                                        left: 0px;
+                                        width: 100%;
+                                        height: 100%;
+                                        border: 0.5px solid var(--Gray-200);
+                                        border-radius: 4px;
+                                        box-sizing: border-box;
+                                    }
+                                    .icon-container::after {
+                                        content: '';
+                                        position: absolute;
+                                        top: 0px;
+                                        left: 0px;
+                                        width: 14px;
+                                        height: 14px;
+                                        border: 0.5px solid transparent;
+                                        border-radius: 4px;
+                                        box-sizing: border-box;
+                                        transition: all 0.2s;
+                                    }
+                                    .text {
+                                        font-size: 13px;
+                                        font-weight: 500;
+                                        line-height: 18px;
+                                        color: var(--Secondary-600);
+                                        padding: 0px 6px;
+                                        display: flex;
+                                        flex-direction: row;
+                                        gap: 1px;
+                                        .counter {
+                                            font-size: 11px;
+                                            color: var(--Gray-400);
+                                        }
+                                    }
+                                }
+                                .check-box-button:hover {
+                                    .icon-container::before {
+                                        border-color: var(--Primary-300);
+                                    }
+                                    .icon-container::after {
+                                        width: 22px;
+                                        height: 22px;
+                                        top: -2px;
+                                        left: -2px;
+                                        border-color: var(--Primary-300);
+                                    }
+                                }
+                                .check-box-button.checked {
+                                    .icon-container {
+                                        background-color: var(--Primary-300);
+                                        svg {
+                                            visibility: visible;
+                                        }
+                                    }
+                                }
+                                .check-box-button.checked {
+                                    .icon-container::before {
+                                        border-color: var(--Primary-300);
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
                 .second-row::before {
                     content: '';
