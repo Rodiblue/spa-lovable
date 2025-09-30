@@ -74,7 +74,6 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
     // const updateElementsForChangingStatus = (elementsForChangingStatus: IDecisionPoolObject[]) => {
     //     dispatch({type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_CHANGING_STATUS, elementsForChangingStatus});
     // }
-    // const isDecisionPoolDataChanged: Object = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).isDecisionPoolDataChanged);
     // const elementsForAdding: 
     // STATE
     const [decisionPoolManagerStatus, SetDecisionPoolManagerStatus] = React.useState<EAppManagerStatus>(EAppManagerStatus.NONE);
