@@ -4,7 +4,7 @@ import { MynrButton } from '../../../../../templates/mynrButton/mynrButton';
 import BoxArrowDownIcon from './../../../../../../assets/sideMenu/BoxArrowDown-20.svg?react';
 import CloseIcon from './../../../../../../assets/sideMenu/remove-16.svg?react';
 import PlusIcon from './../../../../../../assets/sideMenu/plus-20.svg?react';
-import { SelectBox as CustomSelectBox } from './../../../../decisionWorkspace/globalDecisionPool/./components/selectBox/selectBox';
+import { SelectBox as CustomSelectBox } from './../../../../decisionWorkspace/globalDecisionPool/components/selectBox/selectBox';
 import ExportIcon from './../../../../../../assets/icons/export-20.svg?react';
 import { DataGrid } from 'devextreme-react';
 import { Column, DataGridRef, FilterRow, Pager, Paging, Selection } from 'devextreme-react/cjs/data-grid';
@@ -312,12 +312,13 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
         });
         setElementTypeAmounts(newElementTypeAmounts);
     }, [selectedDecisionPoolCategory]);
-
     React.useEffect(() => {
         const decisionPoolCategoriesSet: Set<string> = new Set();
         decisionPoolData.forEach((element: IDecisionPoolObject) => {
             decisionPoolCategoriesSet.add(element.category);
         });
+        console.log(decisionPoolCategoriesSet)
+        console.log(Array.from(decisionPoolCategoriesSet))
         const newDecisionPoolCategoriesArray: string[] = Array.from(decisionPoolCategoriesSet);
         setDecisionPoolCategories(newDecisionPoolCategoriesArray);
         //
@@ -364,7 +365,7 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
                                 <div className={styles['select-box-container']}>
                                     <div className={styles['text']}>Categories</div>
                                     <CustomSelectBox
-                                        id='categories-select-box-12080924'
+                                        id='categories-select-box-120809ss24'
                                         selectedElement={selectedDecisionPoolCategory}
                                         elements={decisionPoolCategories}
                                         onSelectedElementChange={onChangeSelctedCategoryClick}

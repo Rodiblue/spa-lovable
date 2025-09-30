@@ -25,11 +25,11 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
         dispatch({type: decisionPoolConstants.UPDATE_SELECTED_CATEGORY, selectedCategory});
     };
     const categories: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).categories);
-    const selectedWorkflow: string = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).selectedWorkflow);
-    const updateSelectedWorkflow = (selectedWorkflow: string) => {
-        dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
-    };
-    const workflows: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).workflows);
+    // const selectedWorkflow: string = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).selectedWorkflow);
+    // const updateSelectedWorkflow = (selectedWorkflow: string) => {
+    //     dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
+    // };
+    // const workflows: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).workflows);
     const dataFiltering: {selectedCategory: string; isSelectedElementsVisible: boolean; isUnselectedElementsVisible: boolean;} = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).dataFiltering);
     const updateDataFiltering = (dataFiltering: {selectedCategory: string; isSelectedElementsVisible: boolean; isUnselectedElementsVisible: boolean;}) => {
         dispatch({type: decisionPoolConstants.UPDATE_DATA_FILTERING, dataFiltering});
@@ -166,9 +166,9 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
         updateDataFiltering({selectedCategory: element, isSelectedElementsVisible: dataFiltering.isSelectedElementsVisible, isUnselectedElementsVisible: dataFiltering.isUnselectedElementsVisible});
     };
 
-    const onWorkflowChange = (element: string) => {
-        updateSelectedWorkflow(element);
-    };
+    // const onWorkflowChange = (element: string) => {
+    //     updateSelectedWorkflow(element);
+    // };
 
     const onIsSelectedElementsVisibleChange = () => {
         updateDataFiltering({selectedCategory: dataFiltering.selectedCategory, isSelectedElementsVisible: !isSelectedElementsVisible, isUnselectedElementsVisible: dataFiltering.isUnselectedElementsVisible});
@@ -289,7 +289,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                                 onSelectedElementChange={onCategoryChange}
                             />
                         </div>
-                        <div className={styles['select-box-container']}>
+                        {/* <div className={styles['select-box-container']}>
                             <div className={styles['text']}>{`Workflows (3)`}</div>
                             <CustomSelectBox
                                 id='workflow-select-box-120809'
@@ -298,7 +298,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                                 onSelectedElementChange={onWorkflowChange}
                                 isWorkflowType={true}
                             />
-                        </div>
+                        </div> */}
                     </div>
                     <div className={styles['after-part']}>
                         <div className={styles['statistics-row']}>

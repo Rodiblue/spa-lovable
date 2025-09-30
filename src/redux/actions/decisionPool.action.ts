@@ -14,8 +14,8 @@ export const decisionPoolActions = {
     updateIsDataUpdating,
     updateSelectedCategory,
     updateCategories,
-    updateSelectedWorkflow,
-    updateWorkflows,
+    // updateSelectedWorkflow,
+    // updateWorkflows,
     updateIsSelectedElementsVisible,
     updateIsUnselectedElementsVisible,
     updateDataFiltering,
@@ -61,17 +61,17 @@ function updateCategories (categories: string[]) {
     }
 };
 
-function updateSelectedWorkflow (selectedWorkflow: string) {
-    return async (dispatch: Function) => {
-        dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
-    }
-};
+// function updateSelectedWorkflow (selectedWorkflow: string) {
+//     return async (dispatch: Function) => {
+//         dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
+//     }
+// };
 
-function updateWorkflows (workflows: string[]) {
-    return async (dispatch: Function) => {
-        dispatch({type: decisionPoolConstants.UPDATE_WORKFLOWS, workflows});
-    }
-};
+// function updateWorkflows (workflows: string[]) {
+//     return async (dispatch: Function) => {
+//         dispatch({type: decisionPoolConstants.UPDATE_WORKFLOWS, workflows});
+//     }
+// };
 
 function updateIsSelectedElementsVisible (isSelectedElementsVisible: boolean) {
     return async (dispatch: Function) => {

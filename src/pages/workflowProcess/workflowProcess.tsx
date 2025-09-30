@@ -54,21 +54,21 @@ export const WorkflowProcessPage: React.FC<IWorkflowProcessProps> = () => {
         return contentComponents[contentType]();
     };
 
-    const AddTableComponent = React.useMemo(() => {
-        if (isAddTableVisible) {
-            return (
-                <AddTable
-                    isAddTableVisible={isAddTableVisible}
-                    setIsAddTableVisible={setIsAddTableVisible}
-                />
-            );
-        }
-        else {
-            return (
-                <></>
-            );
-        }
-    }, [isAddTableVisible]);
+    // const AddTableComponent = React.useMemo(() => {
+    //     if (isAddTableVisible) {
+    //         return (
+    //             <AddTable
+    //                 isAddTableVisible={isAddTableVisible}
+    //                 setIsAddTableVisible={setIsAddTableVisible}
+    //             />
+    //         );
+    //     }
+    //     else {
+    //         return (
+    //             <></>
+    //         );
+    //     }
+    // }, [isAddTableVisible]);
 
     React.useEffect(() => {
         if (isChartCreated) {
@@ -78,11 +78,26 @@ export const WorkflowProcessPage: React.FC<IWorkflowProcessProps> = () => {
             setContentType(EContentType.LOADING);
         }
     }, [isChartCreated]);
+    
+    const handleClick = (e: MouseEvent) => {
+        console.log('CLICK')
+        console.log((e.target as Element).id)
+    };
+    
+    React.useEffect(() => {
+        document.addEventListener('click', handleClick);
+        return () => {
+            document.removeEventListener('click', handleClick);
+        };
+    }, []);
 
     return (
         <div className={styles['workflow-process-page']}>
             {contentComponent()}
-            {AddTableComponent}
+            <AddTable
+                isAddTableVisible={isAddTableVisible}
+                setIsAddTableVisible={setIsAddTableVisible}
+            />
         </div>
     );
 };

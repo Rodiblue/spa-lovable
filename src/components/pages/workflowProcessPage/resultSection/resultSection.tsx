@@ -75,10 +75,6 @@ export const ResultSection: React.FC<IResultSectionProps> = (props) => {
         return contentComponents;
     };
 
-    React.useEffect(() => {
-        console.log('Result section data:', resultSectionData);
-    }, [resultSectionData]);
-
     const LoaderComponent = (): JSX.Element => {
         return (
             <div className={styles['loading']}>
