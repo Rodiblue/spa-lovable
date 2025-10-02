@@ -20,7 +20,6 @@ export const ResultSection: React.FC<IResultSectionProps> = (props) => {
 
     const ContentComponents = (): JSX.Element[] => {
         const contentComponents: JSX.Element[] = [];
-        console.log(resultSectionData)
         // resultSectionData.forEach((value: any, index: number) => {
         //     contentComponents.push(
         //         <div key={index} className={styles['data-item']}>

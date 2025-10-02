@@ -394,7 +394,6 @@
                             }
                             td:nth-child(1) {
                                 padding: 0px;
-                                cursor: pointer;
                                 border-right-color: transparent;
                             }
                             td:nth-child(2) {
@@ -466,20 +465,6 @@
                             transition: all 0.2s;
                         }
                     }
-                    .impact-check-box:hover {
-                        .icon-container::before {
-                            border-color: var(--Primary-300);
-                            background-color: var(--Primary-white);
-                        }
-                        .icon-container::after {
-                            width: 22px;
-                            height: 22px;
-                            top: -2px;
-                            left: -2px;
-                            border-color: var(--Primary-300);
-                            background-color: var(--Secondary-100);
-                        }
-                    }
                     .header-impact-check-box {
                         height: 34px;
                         width: 44px;
@@ -494,14 +479,6 @@
                         }
                         .icon-container::before {
                             border-color: var(--Primary-300);
-                        }
-                    }
-                    .impact-check-box.checked:hover {
-                        .icon-container::before {
-                            background-color: transparent;
-                        }
-                        .icon-container::after {
-                            background-color: transparent;
                         }
                     }
                 }

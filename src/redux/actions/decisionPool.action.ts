@@ -22,6 +22,7 @@ export const decisionPoolActions = {
     updateDataInfo,
     updateElementsForRemoval,
     updateElementsForChangingStatus,
+    updateElementsForAdding,
 };
 
 function updateDecisionPoolData (decisionPoolData: IDecisionPoolObject[]): Function {
@@ -106,6 +107,14 @@ function updateElementsForChangingStatus (elementsForChangingStatus: IDecisionPo
     return async (dispatch: Function) => {
         dispatch({type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_CHANGING_STATUS, elementsForChangingStatus});
     }
+};
+
+function updateElementsForAdding (elementsForAdding: {
+    data: IDecisionPoolObject[],
+    categoryName: string,
+    elementsInCategory?: Map<string, IDecisionPoolObject>
+}) {
+    return {type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_ADDING, elementsForAdding};
 };
 
 

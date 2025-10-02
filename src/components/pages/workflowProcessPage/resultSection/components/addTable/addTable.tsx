@@ -10,12 +10,10 @@ import { DataGrid } from 'devextreme-react';
 import { Column, DataGridRef, FilterRow, Pager, Paging, Selection } from 'devextreme-react/cjs/data-grid';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../../../redux/reducers';
-import { IDecisionPoolObject } from '../../../../../../redux/reducers/decisionPool.reducer';
+import { IDecisionPoolObject, IDecisionPoolState } from '../../../../../../redux/reducers/decisionPool.reducer';
 import { CreateCategoryPopup } from './components/createCategoryPopup/createCategoryPopup';
 import CheckIcon from './../../../../../../assets/icons/Check-18.svg?react';
-import { dataService } from '../../../../../../services';
-import { IWorkspace } from '../../../../../../models';
-import { decisionPoolConstants } from '../../../../../../redux/actions';
+import { decisionPoolActions } from '../../../../../../redux/actions';
 
 interface IAddTableProps {
     isAddTableVisible: boolean;
@@ -26,16 +24,17 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
     const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
     // REDUX
     const dispatch = useDispatch();
-    const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
+    // const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
     const decisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => state.decisionPool.decisionPoolData);
-    const updateDecisionPoolData = (decisionPoolData: IDecisionPoolObject[]) => {
-        dispatch({type: decisionPoolConstants.UPDATE_DECISION_POOL_DATA, decisionPoolData});
-    };
     const resultSectionData: any[] = useSelector((state: RootState) => state.workflowProcessPage.resultSectionData);
-    const updateIsDecisionPoolDataChanged = () => {
-        const isDecisionPoolDataChanged: Object = {};
-        dispatch({type: decisionPoolConstants.UPDATE_IS_DECISION_POOL_DATA_CHANGED, isDecisionPoolDataChanged});
+    const updateElementsForAdding = (elements_for_adding: {
+        data: IDecisionPoolObject[],
+        categoryName: string,
+        elementsInCategory?: Map<string, IDecisionPoolObject>
+    }) => {
+        dispatch(decisionPoolActions.updateElementsForAdding(elements_for_adding));
     };
+    const isDataUpdating: boolean = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).isDataUpdating);
     // STATE
     const [decisionPoolCategories, setDecisionPoolCategories] = React.useState<string[]>([]);
     const [selectedDecisionPoolCategory, setSelectedDecisionPoolCategory] = React.useState<string>('');
@@ -49,6 +48,24 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
 
     const onChangeSelctedCategoryClick = (element: string) => {
         setSelectedDecisionPoolCategory(element);
+        const newExistingSelectedCategoryDecisionPoolData: Map<string, IDecisionPoolObject> = new Map();
+        decisionPoolData.forEach((decisionPoolElement: IDecisionPoolObject) => {
+            if (decisionPoolElement.category === element) {
+                newExistingSelectedCategoryDecisionPoolData.set(decisionPoolElement.object_id, decisionPoolElement);
+            }
+        });
+        setExistingSelectedCategoryDecisionPoolData(newExistingSelectedCategoryDecisionPoolData);
+        //
+        const newElementTypeAmounts: {selectedItemsAmount: number; unselectedItemsAmount: number;} = {selectedItemsAmount: 0, unselectedItemsAmount: 0};
+        resultSectionData.forEach((element: any) => {
+            if (newExistingSelectedCategoryDecisionPoolData.has(element.entity_id)) {
+                newElementTypeAmounts.selectedItemsAmount += 1;
+            }
+            else {
+                newElementTypeAmounts.unselectedItemsAmount += 1;
+            }
+        });
+        setElementTypeAmounts(newElementTypeAmounts);
     }
 
     const createNewDecisionPoolCategory = (newCategoryName: string) => {
@@ -83,7 +100,7 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
     };
 
     const onIsSelectedElementsVisibleChange = () => {
-        updateFilteringDecisionPolData(!isSelectedElementsVisible);
+        updateFilteringDecisionPolData(!isSelectedElementsVisible, isUnselectedElementsVisible);
         setIsSelectedElementsVisible(value => !value);
     };
 
@@ -127,7 +144,6 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
 
     const TableColumns = () => {
         const tableColumns: JSX.Element[] = [];
-        console.log(resultSectionData)
         tableColumns.push (
             <Column
                 key={0}
@@ -141,7 +157,6 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
                 width={'44px'}
             />
         );
-        console.log(columnNames)
         columnNames.forEach((columnName: string, index: number) => {
             switch (columnName) {
                 case 'id':
@@ -218,7 +233,7 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
     // }, [isCreateCategoryPopupVisible, decisionPoolCategories, setIsCreateCategoryPopupVisible]);
 
     const TableLoader = React.useMemo(() => {
-        if (false) {
+        if (isDataUpdating) {
             return (
                 <div className={styles['loading-space']}>
                     <div className={styles['loader-container']}>
@@ -232,59 +247,26 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
         else {
             return (<></>);
         }
-    }, []);
+    }, [isDataUpdating]);
 
     const addElementsIntoDecisionPool = async () => {
-        console.log(dataGridRef.current!.instance().getSelectedRowsData());
-        const newElementsToAdd: {
-            basket_id: string;
-            object_id: string;
-            entity: string;
-            source: string;
-            category: string;
-            main_entity: string;
-            impact: string;
-        }[] = [];
-        dataGridRef.current!.instance().getSelectedRowsData().forEach((element: any) => {
-            if (!existingSelectedCategoryDecisionPoolData.has(element.entity_id)) {
-                newElementsToAdd.push(
-                    {
-                        basket_id: '9389201   Workflow-proccess',
-                        object_id: element.entity_id,
-                        entity: element.entity,
-                        source: 'workflow-proccess',
-                        category: selectedDecisionPoolCategory,
-                        main_entity: '',
-                        impact: 'false'
-                    }
-                );
-            }
+        console.log('--START--');
+        console.log({
+            data: dataGridRef.current!.instance().getSelectedRowsData(),
+            categoryName: selectedDecisionPoolCategory,
+            elementsInCategory: existingSelectedCategoryDecisionPoolData
+        })
+        updateElementsForAdding({
+            data: dataGridRef.current!.instance().getSelectedRowsData(),
+            categoryName: selectedDecisionPoolCategory,
+            elementsInCategory: existingSelectedCategoryDecisionPoolData
         });
-        console.log(newElementsToAdd)
-        const answer: any = await dataService.insertUserdatabaseDataRows(selectedWorkspace!.id, 'decision_pool', newElementsToAdd);
-        console.log(answer);
-        // const newSource: IDecisionPoolObject[] = await dataService.getTableDataForWorkspace(selectedWorkspace!.id, 'decision_pool');
-        // updateDecisionPoolData(newSource);
-        updateIsDecisionPoolDataChanged();
     };
 
-    const updateElementsTypeAmount = () => {
-        const newElementTypeAmounts: {selectedItemsAmount: number; unselectedItemsAmount: number;} = {selectedItemsAmount: 0, unselectedItemsAmount: 0};
-        resultSectionData.forEach((element: any) => {
-            if (existingSelectedCategoryDecisionPoolData.has(element.entity_id)) {
-                newElementTypeAmounts.selectedItemsAmount += 1;
-            }
-            else {
-                newElementTypeAmounts.unselectedItemsAmount += 1;
-            }
-        });
-        setElementTypeAmounts(newElementTypeAmounts);
-    };
-
-    const updateFilteringDecisionPolData = (is_createCategoryPopupVisible?: boolean, is_unselectedElementsVisible?: boolean) => {
+    const updateFilteringDecisionPolData = (is_selectedElementsVisible?: boolean, is_unselectedElementsVisible?: boolean) => {
         const newFilteringResultSectionData: any[] = [];
         resultSectionData.forEach((element: any) => {
-            if ((is_createCategoryPopupVisible && existingSelectedCategoryDecisionPoolData.has(element.entity_id))
+            if ((is_selectedElementsVisible && existingSelectedCategoryDecisionPoolData.has(element.entity_id))
                 || (is_unselectedElementsVisible && !existingSelectedCategoryDecisionPoolData.has(element.entity_id))) {
                     newFilteringResultSectionData.push(element);
             }
@@ -293,10 +275,26 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
     };
 
     React.useEffect(() => {
-        const newExistingSelectedCategoryDecisionPoolData: Map<string, IDecisionPoolObject> = new Map();
+        const decisionPoolCategoriesSet: Set<string> = new Set();
         decisionPoolData.forEach((element: IDecisionPoolObject) => {
-            if (element.category === selectedDecisionPoolCategory) {
-                newExistingSelectedCategoryDecisionPoolData.set(element.object_id, element);
+            decisionPoolCategoriesSet.add(element.category);
+        });
+        const newDecisionPoolCategoriesArray: string[] = Array.from(decisionPoolCategoriesSet);
+        setDecisionPoolCategories(newDecisionPoolCategoriesArray);
+        //
+        const column_names: string[] = [];
+        if (resultSectionData.length !== 0) {
+            Object.keys(resultSectionData[0]).forEach((name: string) => {
+                if (name !== '_uuid' && name !== 'description' && name !== 'notes') {
+                    column_names.push(name);
+                }
+            });
+        }
+        //
+        const newExistingSelectedCategoryDecisionPoolData: Map<string, IDecisionPoolObject> = new Map();
+        decisionPoolData.forEach((decisionPoolElement: IDecisionPoolObject) => {
+            if (decisionPoolElement.category === selectedDecisionPoolCategory) {
+                newExistingSelectedCategoryDecisionPoolData.set(decisionPoolElement.object_id, decisionPoolElement);
             }
         });
         setExistingSelectedCategoryDecisionPoolData(newExistingSelectedCategoryDecisionPoolData);
@@ -311,37 +309,24 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
             }
         });
         setElementTypeAmounts(newElementTypeAmounts);
-    }, [selectedDecisionPoolCategory]);
-    React.useEffect(() => {
-        const decisionPoolCategoriesSet: Set<string> = new Set();
-        decisionPoolData.forEach((element: IDecisionPoolObject) => {
-            decisionPoolCategoriesSet.add(element.category);
-        });
-        console.log(decisionPoolCategoriesSet)
-        console.log(Array.from(decisionPoolCategoriesSet))
-        const newDecisionPoolCategoriesArray: string[] = Array.from(decisionPoolCategoriesSet);
-        setDecisionPoolCategories(newDecisionPoolCategoriesArray);
         //
-        const column_names: string[] = [];
-        if (resultSectionData.length !== 0) {
-            Object.keys(resultSectionData[0]).forEach((name: string) => {
-                if (name !== '_uuid' && name !== 'description' && name !== 'notes') {
-                    column_names.push(name);
-                }
-            });
-        }
+        const newFilteringResultSectionData: any[] = [];
+        resultSectionData.forEach((element: any) => {
+            if ((isSelectedElementsVisible && newExistingSelectedCategoryDecisionPoolData.has(element.entity_id))
+                || (isUnselectedElementsVisible && !newExistingSelectedCategoryDecisionPoolData.has(element.entity_id))) {
+                    newFilteringResultSectionData.push(element);
+            }
+        });
         setColumnNames(column_names);
-        setIsSelectedElementsVisible(true);
-        setIsUnselectedElementsVisible(true);
         setFilteringResultSectionData(resultSectionData);
-    }, []);
+    }, [decisionPoolData]);
 
     return (
         <div className={styles['add-table-space']}
-            onClick={onCloseButtonclick}
+            // onClick={onCloseButtonclick}
         >
             <div className={styles['add-table-container']}
-                onClick={(e: React.MouseEvent<HTMLElement>) => {e.stopPropagation()}}
+                // onClick={(e: React.MouseEvent<HTMLElement>) => {e.stopPropagation()}}
             >
                 <div className={styles['add-table']}>
                     <div className={styles['header']}>
@@ -457,6 +442,7 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
                             buttonStyle="tertiary"
                             icon={<PlusIcon/>}
                             onClick={addElementsIntoDecisionPool}
+                            disabled={selectedDecisionPoolCategory === '' ? true : false}
                         />
                     </div>
                 </div>

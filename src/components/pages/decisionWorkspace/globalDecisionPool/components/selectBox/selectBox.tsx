@@ -42,6 +42,7 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
                     onClick={() => {
                         props.onSelectedElementChange(element);
                     }}
+                    title={getFilteringSelectedWorkflow(element)}
                 >
                     {getFilteringSelectedWorkflow(element)}
                 </button>
@@ -84,6 +85,7 @@ export const SelectBox: React.FC<ISelectBoxProps> = (props) => {
             <button className={`${styles['selected-element']} ${isOpen ? ` ${styles['open']}` : ''}`}
                 id={props.id}
                 disabled={props.elements.length === 0}
+                title={selectedElementText()}
             >
                 <span>{selectedElementText()}</span>
                 <div className={styles['icon-container']}>
