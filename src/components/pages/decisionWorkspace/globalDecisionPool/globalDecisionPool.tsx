@@ -150,7 +150,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
             exportData = exportData.join('\n');
             const CSVFile = new Blob([exportData], { type: 'text/csv' });
             let temp_link = document.createElement('a');
-            temp_link.download = "Example.csv";
+            temp_link.download = "Decision_Pool_Data.csv";
             let url = window.URL.createObjectURL(CSVFile);
             temp_link.href = url;
             temp_link.style.display = "none";

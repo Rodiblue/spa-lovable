@@ -18,6 +18,38 @@ export const ResultSection: React.FC<IResultSectionProps> = (props) => {
     const resultSectionData: any[] = useSelector((state: RootState) => state.workflowProcessPage.resultSectionData);
     // STATE
 
+    const onExportButtonClick = () => {
+        if (!isLoading && resultSectionData.length !== 0) {
+            let exportData: string | string[] = [];
+            const headerRow: string[] = [];
+            Object.keys(resultSectionData[0]).forEach((key: any, index: number) => {
+                if (index !== 6) {
+                    headerRow.push(key);
+                }
+            });
+            exportData.push(headerRow.join(','));
+            for (const row of resultSectionData) {
+                const newRow: string[] = [];
+                Object.values(row).forEach((value: any, index: number) => {
+                    if (index !== 6) {
+                        newRow.push(value);
+                    }
+                });
+                exportData.push(newRow.join(','));
+            }
+            exportData = exportData.join('\n');
+            const CSVFile = new Blob([exportData], { type: 'text/csv' });
+            let temp_link = document.createElement('a');
+            temp_link.download = "Result_Data.csv";
+            let url = window.URL.createObjectURL(CSVFile);
+            temp_link.href = url;
+            temp_link.style.display = "none";
+            document.body.appendChild(temp_link);
+            temp_link.click();
+            document.body.removeChild(temp_link);
+        }
+    };
+
     const ContentComponents = (): JSX.Element[] => {
         const contentComponents: JSX.Element[] = [];
         // resultSectionData.forEach((value: any, index: number) => {
@@ -107,9 +139,7 @@ export const ResultSection: React.FC<IResultSectionProps> = (props) => {
                             text="Export"
                             buttonColor="primary-color"
                             buttonStyle="secondary"
-                            onClick={() => {
-                                console.log('Export button clicked');
-                            }}
+                            onClick={onExportButtonClick}
                         />
                         <MynrButton
                             buttonSize='XS'

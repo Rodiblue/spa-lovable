@@ -110,36 +110,35 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
     }
 
     const onExportButtonClick = () => {
-        // if (!isDataUpdating && filteringDecisionPoolData.length !== 0) {
-        //     let exportData: string | string[] = [];
-        //     const headerRow: string[] = [];
-        //     Object.keys(filteringDecisionPoolData[0]).forEach((key: any, index: number) => {
-        //         if (index !== 6) {
-        //             headerRow.push(key);
-        //         }
-        //     });
-        //     exportData.push(headerRow.join(','));
-        //     for (const row of filteringDecisionPoolData) {
-        //         const newRow: string[] = [];
-        //         Object.values(row).forEach((value: any, index: number) => {
-        //             if (index !== 6) {
-        //                 newRow.push(value);
-        //             }
-        //         });
-        //         exportData.push(newRow.join(','));
-        //     }
-        //     exportData = exportData.join('\n');
-        //     const CSVFile = new Blob([exportData], { type: 'text/csv' });
-        //     let temp_link = document.createElement('a');
-        //     temp_link.download = "Example.csv";
-        //     let url = window.URL.createObjectURL(CSVFile);
-        //     temp_link.href = url;
-        //     temp_link.style.display = "none";
-        //     document.body.appendChild(temp_link);
-        //     temp_link.click();
-        //     document.body.removeChild(temp_link);
-
-        // }
+        if (!isDataUpdating && filteringResultSectionData.length !== 0) {
+            let exportData: string | string[] = [];
+            const headerRow: string[] = [];
+            Object.keys(filteringResultSectionData[0]).forEach((key: any, index: number) => {
+                if (index !== 6) {
+                    headerRow.push(key);
+                }
+            });
+            exportData.push(headerRow.join(','));
+            for (const row of filteringResultSectionData) {
+                const newRow: string[] = [];
+                Object.values(row).forEach((value: any, index: number) => {
+                    if (index !== 6) {
+                        newRow.push(value);
+                    }
+                });
+                exportData.push(newRow.join(','));
+            }
+            exportData = exportData.join('\n');
+            const CSVFile = new Blob([exportData], { type: 'text/csv' });
+            let temp_link = document.createElement('a');
+            temp_link.download = "Result_Data.csv";
+            let url = window.URL.createObjectURL(CSVFile);
+            temp_link.href = url;
+            temp_link.style.display = "none";
+            document.body.appendChild(temp_link);
+            temp_link.click();
+            document.body.removeChild(temp_link);
+        }
     };
 
     const TableColumns = () => {
@@ -220,17 +219,7 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
         return tableColumns;
     };
 
-    // const CreateCategoryPopupComponent = React.useMemo(() => {
-    //     if (!isCreateCategoryPopupVisible) {
-    //             <CreateCategoryPopup
-    //                 setIsCreateCategoryPopupVisible={setIsCreateCategoryPopupVisible}
-    //                 decisionPoolCategories={decisionPoolCategories}
-    //             />
-    //     }
-    //     else {
-    //         return (<></>);
-    //     }
-    // }, [isCreateCategoryPopupVisible, decisionPoolCategories, setIsCreateCategoryPopupVisible]);
+    
 
     const TableLoader = React.useMemo(() => {
         if (isDataUpdating) {
@@ -250,12 +239,6 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
     }, [isDataUpdating]);
 
     const addElementsIntoDecisionPool = async () => {
-        console.log('--START--');
-        console.log({
-            data: dataGridRef.current!.instance().getSelectedRowsData(),
-            categoryName: selectedDecisionPoolCategory,
-            elementsInCategory: existingSelectedCategoryDecisionPoolData
-        })
         updateElementsForAdding({
             data: dataGridRef.current!.instance().getSelectedRowsData(),
             categoryName: selectedDecisionPoolCategory,

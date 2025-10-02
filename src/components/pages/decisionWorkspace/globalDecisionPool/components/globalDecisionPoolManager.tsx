@@ -112,9 +112,7 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
     }, [elementsForRemoval]);
 
     const addElementsInDecisionPolData = async () => {
-        console.log('--START 2--');
         if (selectedWorkspace !== undefined && elementsForAdding.data.length > 0 && elementsForAdding.categoryName !== '') {
-        console.log('--START 3--');
             updateIsDataUpdating(true);
             let elements_in_category: Map<string, IDecisionPoolObject> = new Map(); 
             if (elementsForAdding.elementsInCategory) {
@@ -138,7 +136,6 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
                 main_entity: string;
                 impact: string;
             }[] = [];
-            console.log(elements_in_category)
             elementsForAdding.data.forEach((element: any) => {
                 if (!elements_in_category.has(element.entity_id)) {
                     newElementsToAdd.push(
@@ -154,7 +151,6 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
                     );
                 }
             });
-            console.log(newElementsToAdd)
             // const answer: any = 
             await dataService.insertUserdatabaseDataRows(selectedWorkspace!.id, 'decision_pool', newElementsToAdd);
             // console.log(answer);
@@ -162,7 +158,6 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
             elementsForAdding.categoryName = '';
             elementsForAdding.data = [];
             elementsForAdding.elementsInCategory = undefined;
-            console.log('--END--');
             //
             updateDecisionPoolManagerData(true);
         };
