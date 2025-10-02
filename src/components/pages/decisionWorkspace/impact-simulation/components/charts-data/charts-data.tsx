@@ -18,6 +18,7 @@ import {
 import PlusIcon from '../../../../../../assets/icons/plus-icon.svg?react';
 import { _t } from '../../../../../../localization';
 import { IconButton } from '../../../../../templates/iconButton/iconButton';
+import { ImpactChart } from './components/chart/impactChart';
 
 interface IChartsDataProps {
     chartsData: IChart[];
@@ -405,6 +406,26 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
         );
     };
 
+    const renderComplexity2 = () => {
+        if (complexityData === undefined) { return null; }
+
+        if (numColumns === 0) { return null; }
+
+        return (
+            <div className={styles['complexity-container']}>
+                <div className={styles['complexity-title']}>
+                    <h5 className={styles['complexity-title-text']}>{_t('complexity_impact')}</h5>
+                    <div className={`${styles['complexity-title-subtitle']} h7`}>{_t('effects')}</div>
+                </div>
+                <div className={styles['chart-row']}>
+                    <ImpactChart
+                        data={complexityDataDiagrams}
+                    />
+                </div>
+            </div>
+        );
+    };
+
     // Removed manual chart refresh - DevExtreme Chart automatically updates when dataSource changes
     // React.useEffect(() => {
     //     // Use a timeout to ensure the chart is fully rendered before trying to refresh
@@ -430,6 +451,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
             {renderPerformance()}
             {renderOpportunities()}
             {renderComplexity()}
+            {renderComplexity2()}
             <Tooltip content={tooltipContent} visible={isTooltipHovered} position={tooltipPosition} />
         </div>
     );
