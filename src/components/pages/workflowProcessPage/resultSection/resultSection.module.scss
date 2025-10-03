@@ -101,8 +101,38 @@
                         .table-grid {
                             max-height: 300px;
                         }
+                        :global #result-section-table-299832 {
+                            .dx-widget.dx-datagrid-pager.dx-pager {
+                                background-color: var(--Background);
+                                padding: 10px;
+                                .dx-page-sizes {
+                                    border: 1px solid #f2f2f2;
+                                    border-radius: 6px;
+                                    padding: 4px 6px;
+                                    .dx-page-size:hover {
+                                        background-color: var(--Primary-100);
+                                    }
+                                    .dx-page-size.dx-selection {
+                                        background-color: var(--Primary-300);
+                                    }
+                                }
+                                .dx-pages {
+                                    .dx-page-indexes {
+                                        .dx-page {
+                                            border: 1px solid #f2f2f2;
+                                            margin: 4px 1px 4px 5px;
+                                        }
+                                        .dx-page:hover {
+                                            background-color: var(--Primary-100);
+                                        }
+                                        .dx-page.dx-selection {
+                                            background-color: var(--Primary-300);
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
-
                 }
                 .table-border::before {
                     z-index: 10;

@@ -14,14 +14,15 @@ export const decisionPoolActions = {
     updateIsDataUpdating,
     updateSelectedCategory,
     updateCategories,
-    updateSelectedWorkflow,
-    updateWorkflows,
+    // updateSelectedWorkflow,
+    // updateWorkflows,
     updateIsSelectedElementsVisible,
     updateIsUnselectedElementsVisible,
     updateDataFiltering,
     updateDataInfo,
     updateElementsForRemoval,
     updateElementsForChangingStatus,
+    updateElementsForAdding,
 };
 
 function updateDecisionPoolData (decisionPoolData: IDecisionPoolObject[]): Function {
@@ -60,17 +61,17 @@ function updateCategories (categories: string[]) {
     }
 };
 
-function updateSelectedWorkflow (selectedWorkflow: string) {
-    return async (dispatch: Function) => {
-        dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
-    }
-};
+// function updateSelectedWorkflow (selectedWorkflow: string) {
+//     return async (dispatch: Function) => {
+//         dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
+//     }
+// };
 
-function updateWorkflows (workflows: string[]) {
-    return async (dispatch: Function) => {
-        dispatch({type: decisionPoolConstants.UPDATE_WORKFLOWS, workflows});
-    }
-};
+// function updateWorkflows (workflows: string[]) {
+//     return async (dispatch: Function) => {
+//         dispatch({type: decisionPoolConstants.UPDATE_WORKFLOWS, workflows});
+//     }
+// };
 
 function updateIsSelectedElementsVisible (isSelectedElementsVisible: boolean) {
     return async (dispatch: Function) => {
@@ -106,6 +107,14 @@ function updateElementsForChangingStatus (elementsForChangingStatus: IDecisionPo
     return async (dispatch: Function) => {
         dispatch({type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_CHANGING_STATUS, elementsForChangingStatus});
     }
+};
+
+function updateElementsForAdding (elementsForAdding: {
+    data: IDecisionPoolObject[],
+    categoryName: string,
+    elementsInCategory?: Map<string, IDecisionPoolObject>
+}) {
+    return {type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_ADDING, elementsForAdding};
 };
 
 

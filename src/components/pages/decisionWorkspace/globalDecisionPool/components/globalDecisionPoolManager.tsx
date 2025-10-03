@@ -8,6 +8,13 @@ import { decisionPoolConstants } from '../../../../../redux/actions';
 
 interface IGlobalDecisionPoolManagerProps {};
 
+export enum EAppManagerStatus {
+    NONE,
+    CREATING,
+    CREATED,
+    ERROR
+};
+
 export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps> = () => {
     // REDUX
     const dispatch = useDispatch();
@@ -36,14 +43,14 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
     const updateCategories = (categories: string[]) => {
         dispatch({type: decisionPoolConstants.UPDATE_CATEGORIES, categories});
     };
-    const selectedWorkflow: string = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).selectedWorkflow);
-    const updateSelectedWorkflow = (selectedWorkflow: string) => {
-        dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
-    };
+    // const selectedWorkflow: string = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).selectedWorkflow);
+    // const updateSelectedWorkflow = (selectedWorkflow: string) => {
+    //     dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
+    // };
     // const workflows: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).workflows);
-    const updateWorkflows = (workflows: string[]) => {
-        dispatch({type: decisionPoolConstants.UPDATE_WORKFLOWS, workflows});
-    };
+    // const updateWorkflows = (workflows: string[]) => {
+    //     dispatch({type: decisionPoolConstants.UPDATE_WORKFLOWS, workflows});
+    // };
     const isSelectedElementsVisible: boolean = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).isSelectedElementsVisible);
     const updateIsSelectedElementsVisible = (isSelectedElementsVisible: boolean) => {
         dispatch({type: decisionPoolConstants.UPDATE_IS_SELECTED_ELEMENTS_VISIBLE, isSelectedElementsVisible});
@@ -67,24 +74,28 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
     // const updateElementsForChangingStatus = (elementsForChangingStatus: IDecisionPoolObject[]) => {
     //     dispatch({type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_CHANGING_STATUS, elementsForChangingStatus});
     // }
+    const elementsForAdding: {
+        data: IDecisionPoolObject[],
+        categoryName: string,
+        elementsInCategory?: Map<string, IDecisionPoolObject>
+    } = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).elementsForAdding);
     // STATE
-    //
+    // const [decisionPoolManagerStatus, SetDecisionPoolManagerStatus] = React.useState<EAppManagerStatus>(EAppManagerStatus.NONE);
+    // ===
 
     const changingStatusInDecisionPoolData = async () => {
         if (selectedWorkspace !== undefined) {
             updateIsDataUpdating(true);
             await dataService.updateUserdatabaseDataRows(selectedWorkspace.id, 'decision_pool', elementsForChangingStatus);
-            getTableDecisionPoolTable(true);
+            updateDecisionPoolManagerData(true);
         };
     };
 
     React.useEffect(() => {
-        if (!isDataUpdating) {
-            changingStatusInDecisionPoolData();
-        }
+        changingStatusInDecisionPoolData();
     }, [elementsForChangingStatus]);
 
-    const deleteDecisionPoolData = async () => {
+    const deleteElementsInDecisionPoolData = async () => {
         if (selectedWorkspace !== undefined) {
             updateIsDataUpdating(true);
             let decision_pool_elements: string[] = [];
@@ -92,80 +103,80 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
                 decision_pool_elements.push(decisionPoolObject._uuid);
             });
             await dataService.deleteUserdatabaseDataRows(selectedWorkspace.id, 'decision_pool', decision_pool_elements);
-            getTableDecisionPoolTable(true);
+            updateDecisionPoolManagerData(true);
         }
     };
 
     React.useEffect(() => {
-        if (!isDataUpdating) {
-            deleteDecisionPoolData();
-        }
+        deleteElementsInDecisionPoolData();
     }, [elementsForRemoval]);
 
-    const getTableDecisionPoolTable = async (isUpdateContinues?: boolean) => {
-            updateIsDecisionPoolExist(false);
-        if (selectedWorkspace !== undefined && (!isDataUpdating || isUpdateContinues)) {
-            updateIsDecisionPoolExist(true);
+    const addElementsInDecisionPolData = async () => {
+        if (selectedWorkspace !== undefined && elementsForAdding.data.length > 0 && elementsForAdding.categoryName !== '') {
             updateIsDataUpdating(true);
-            updateIsSelectedElementsVisible(true);
-            updateIsUnselectedElementsVisible(true);
-            if (!isUpdateContinues) {
-                updateFilteringDecisionPoolData([]);
+            let elements_in_category: Map<string, IDecisionPoolObject> = new Map(); 
+            if (elementsForAdding.elementsInCategory) {
+                elements_in_category = elementsForAdding.elementsInCategory;
             }
-            updateDecisionPoolData([]);
-            const newDecisionPoolData: IDecisionPoolObject[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'decision_pool');
-            updateDecisionPoolData(newDecisionPoolData);
-            const newWorkflows: string[] = Array.from(new Set(newDecisionPoolData.map(item => item.basket_id))).sort();
-            let newSelectedWorkflow: string = '';
-            const isNewSelectedWorkflowInWorkflowsList: boolean = newWorkflows.includes(selectedWorkflow);
-            if (isNewSelectedWorkflowInWorkflowsList) {
-                newSelectedWorkflow = selectedWorkflow;
+            else {
+                const newExistingSelectedCategoryDecisionPoolData: Map<string, IDecisionPoolObject> = new Map();
+                decisionPoolData.forEach((decisionPoolElement: IDecisionPoolObject) => {
+                    if (decisionPoolElement.category === elementsForAdding.categoryName) {
+                        newExistingSelectedCategoryDecisionPoolData.set(decisionPoolElement.object_id, decisionPoolElement);
+                    }
+                });
+                elements_in_category = newExistingSelectedCategoryDecisionPoolData
             }
-            else if (newWorkflows.length > 0 && !isNewSelectedWorkflowInWorkflowsList) {
-                newSelectedWorkflow = newWorkflows[0];
-            };
-            updateSelectedWorkflow(newSelectedWorkflow);
-            if (newSelectedWorkflow === selectedWorkflow) {
-                onSelectedWorkflowChange();
-            }
-            updateWorkflows(newWorkflows);
-        }
-    };
-
-    const onSelectedWorkflowChange = () => {
-        const newCategoriesSet: Set<string> = new Set();
-        decisionPoolData.forEach((item: IDecisionPoolObject) => {
-            if (item.basket_id === selectedWorkflow) {
-                newCategoriesSet.add(item.category);
-            }
-        });
-        const newCategories: string[] = Array.from(newCategoriesSet);
-        updateCategories(newCategories);
-        let newSelectedCategory: string = '';
-        const isNewSelectedCategoryInCategoriesList: boolean = newCategories.includes(selectedCategory);
-        if (isNewSelectedCategoryInCategoriesList) {
-            newSelectedCategory = selectedCategory
-        }
-        else if (newCategories.length > 0 && !isNewSelectedCategoryInCategoriesList) {
-            newSelectedCategory = newCategories[0];
+            const newElementsToAdd: {
+                basket_id: string;
+                object_id: string;
+                entity: string;
+                source: string;
+                category: string;
+                main_entity: string;
+                impact: string;
+            }[] = [];
+            elementsForAdding.data.forEach((element: any) => {
+                if (!elements_in_category.has(element.entity_id)) {
+                    newElementsToAdd.push(
+                        {
+                            basket_id: '9389201   Workflow-proccess',
+                            object_id: element.entity_id,
+                            entity: element.entity,
+                            source: 'workflow-proccess',
+                            category: elementsForAdding.categoryName,
+                            main_entity: '',
+                            impact: 'false'
+                        }
+                    );
+                }
+            });
+            // const answer: any = 
+            await dataService.insertUserdatabaseDataRows(selectedWorkspace!.id, 'decision_pool', newElementsToAdd);
+            // console.log(answer);
+            // clearing elementsForAdding
+            elementsForAdding.categoryName = '';
+            elementsForAdding.data = [];
+            elementsForAdding.elementsInCategory = undefined;
+            //
+            updateDecisionPoolManagerData(true);
         };
-        updateSelectedCategory(newSelectedCategory);
-        updateDataFiltering({selectedCategory: newSelectedCategory, isSelectedElementsVisible: isSelectedElementsVisible, isUnselectedElementsVisible: isUnselectedElementsVisible});
     };
 
     React.useEffect(() => {
-        onSelectedWorkflowChange();
-    }, [selectedWorkflow]);
+        addElementsInDecisionPolData();
+    }, [elementsForAdding]);
 
-    React.useEffect(() => {
+    const onDataFilteringChange = (decision_pool_data?: IDecisionPoolObject[]) => {
         updateIsDataUpdating(true);
+        let newDecisionPoolData: IDecisionPoolObject[] = decisionPoolData;
+        if (decision_pool_data) {
+            newDecisionPoolData = decision_pool_data;
+        }
         const newDataInfo: {selectedItemsAmount: number; unselectedItemsAmount: number;} = {selectedItemsAmount: 0, unselectedItemsAmount: 0};
         const newFilteringDecisionPoolData: IDecisionPoolObject[] = [];
-        decisionPoolData.forEach((item: IDecisionPoolObject) => {
+        newDecisionPoolData.forEach((item: IDecisionPoolObject) => {
             if (item.category !== dataFiltering.selectedCategory || dataFiltering.selectedCategory === '') {
-                return;
-            };
-            if (item.basket_id !== selectedWorkflow || selectedWorkflow === '') {
                 return;
             };
             if (item.impact === 'true') {
@@ -185,10 +196,54 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
         updateDataInfo(newDataInfo);
         updateFilteringDecisionPoolData(newFilteringDecisionPoolData);
         updateIsDataUpdating(false);
+    };
+
+    const updateDecisionPoolManagerData = async (isUpdateContinues?: boolean) => {
+            updateIsDecisionPoolExist(false);
+        if (selectedWorkspace !== undefined && (!isDataUpdating || isUpdateContinues)) {
+            updateIsDecisionPoolExist(true);
+            if (!isDataUpdating) {
+                updateIsDataUpdating(true);
+            }
+            updateIsSelectedElementsVisible(true);
+            updateIsUnselectedElementsVisible(true);
+            if (!isUpdateContinues) {
+                updateFilteringDecisionPoolData([]);
+            }
+            updateDecisionPoolData([]);
+            const newDecisionPoolData: IDecisionPoolObject[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'decision_pool');
+            updateDecisionPoolData(newDecisionPoolData);
+            //
+            // console.log('--LOOKING FOR CATEGORIES--')
+            const newCategoriesSet: Set<string> = new Set();
+            newDecisionPoolData.forEach((item: IDecisionPoolObject) => {
+                newCategoriesSet.add(item.category);
+            });
+            const newCategories: string[] = Array.from(newCategoriesSet);
+            updateCategories(newCategories);
+            let newSelectedCategory: string = '';
+            const isNewSelectedCategoryInCategoriesList: boolean = newCategories.includes(selectedCategory);
+            if (isNewSelectedCategoryInCategoriesList) {
+                newSelectedCategory = selectedCategory
+            }
+            else if (newCategories.length > 0 && !isNewSelectedCategoryInCategoriesList) {
+                newSelectedCategory = newCategories[0];
+            };
+            updateSelectedCategory(newSelectedCategory);
+            updateDataFiltering({selectedCategory: newSelectedCategory, isSelectedElementsVisible: isSelectedElementsVisible, isUnselectedElementsVisible: isUnselectedElementsVisible});
+            // END
+            onDataFilteringChange(newDecisionPoolData);
+        }
+    };
+
+    React.useEffect(() => {
+        if (selectedWorkspace) {
+            onDataFilteringChange()
+        }
     }, [dataFiltering]);
 
     React.useEffect(() => {
-        getTableDecisionPoolTable();
+        updateDecisionPoolManagerData();
     }, [selectedWorkspace]);
 
     return (
