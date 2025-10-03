@@ -8,7 +8,7 @@ import { DataGrid } from 'devextreme-react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../../../redux/reducers/decisionPool.reducer';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
-import { decisionPoolActions, decisionPoolConstants } from '../../../../redux/actions';
+import { decisionPoolConstants } from '../../../../redux/actions';
 import { Column, DataGridRef, FilterRow, Pager, Paging, Selection } from 'devextreme-react/cjs/data-grid';
 import TrashIcon from './../../../../assets/icons/Trash-14.svg?react';
 

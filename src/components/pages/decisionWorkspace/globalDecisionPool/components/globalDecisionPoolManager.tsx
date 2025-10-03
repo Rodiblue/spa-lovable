@@ -80,7 +80,7 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
         elementsInCategory?: Map<string, IDecisionPoolObject>
     } = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).elementsForAdding);
     // STATE
-    const [decisionPoolManagerStatus, SetDecisionPoolManagerStatus] = React.useState<EAppManagerStatus>(EAppManagerStatus.NONE);
+    // const [decisionPoolManagerStatus, SetDecisionPoolManagerStatus] = React.useState<EAppManagerStatus>(EAppManagerStatus.NONE);
     // ===
 
     const changingStatusInDecisionPoolData = async () => {
