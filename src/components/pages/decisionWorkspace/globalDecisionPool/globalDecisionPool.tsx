@@ -15,7 +15,6 @@ import TrashIcon from './../../../../assets/icons/Trash-14.svg?react';
 interface IGlobalDecisionPoolProps {};
 
 export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
-    // const [gridRef] = React.useState<{ref: any}>({ref: null});
     const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
     // REDUX
     const dispatch = useDispatch();
@@ -26,11 +25,11 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
         dispatch({type: decisionPoolConstants.UPDATE_SELECTED_CATEGORY, selectedCategory});
     };
     const categories: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).categories);
-    const selectedWorkflow: string = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).selectedWorkflow);
-    const updateSelectedWorkflow = (selectedWorkflow: string) => {
-        dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
-    };
-    const workflows: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).workflows);
+    // const selectedWorkflow: string = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).selectedWorkflow);
+    // const updateSelectedWorkflow = (selectedWorkflow: string) => {
+    //     dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
+    // };
+    // const workflows: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).workflows);
     const dataFiltering: {selectedCategory: string; isSelectedElementsVisible: boolean; isUnselectedElementsVisible: boolean;} = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).dataFiltering);
     const updateDataFiltering = (dataFiltering: {selectedCategory: string; isSelectedElementsVisible: boolean; isUnselectedElementsVisible: boolean;}) => {
         dispatch({type: decisionPoolConstants.UPDATE_DATA_FILTERING, dataFiltering});
@@ -84,14 +83,14 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
             if (data.rowType === 'header') {
                 const updated_mas: any[] = [];
                 if (dataInfo.unselectedItemsAmount === 0) {
-                    for (const decisionPoolObject of decisionPoolData) {
+                    for (const decisionPoolObject of filteringDecisionPoolData) {
                         const copy_obj: any = {...decisionPoolObject};
                         copy_obj.impact = 'false';
                         updated_mas.push(copy_obj);
                     }
                 }
                 else {
-                    for (const decisionPoolObject of decisionPoolData) {
+                    for (const decisionPoolObject of filteringDecisionPoolData) {
                         const copy_obj: any = {...decisionPoolObject};
                         copy_obj.impact = 'true';
                         updated_mas.push(copy_obj);
@@ -151,7 +150,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
             exportData = exportData.join('\n');
             const CSVFile = new Blob([exportData], { type: 'text/csv' });
             let temp_link = document.createElement('a');
-            temp_link.download = "Example.csv";
+            temp_link.download = "Decision_Pool_Data.csv";
             let url = window.URL.createObjectURL(CSVFile);
             temp_link.href = url;
             temp_link.style.display = "none";
@@ -167,9 +166,9 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
         updateDataFiltering({selectedCategory: element, isSelectedElementsVisible: dataFiltering.isSelectedElementsVisible, isUnselectedElementsVisible: dataFiltering.isUnselectedElementsVisible});
     };
 
-    const onWorkflowChange = (element: string) => {
-        updateSelectedWorkflow(element);
-    };
+    // const onWorkflowChange = (element: string) => {
+    //     updateSelectedWorkflow(element);
+    // };
 
     const onIsSelectedElementsVisibleChange = () => {
         updateDataFiltering({selectedCategory: dataFiltering.selectedCategory, isSelectedElementsVisible: !isSelectedElementsVisible, isUnselectedElementsVisible: dataFiltering.isUnselectedElementsVisible});
@@ -290,7 +289,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                                 onSelectedElementChange={onCategoryChange}
                             />
                         </div>
-                        <div className={styles['select-box-container']}>
+                        {/* <div className={styles['select-box-container']}>
                             <div className={styles['text']}>{`Workflows (3)`}</div>
                             <CustomSelectBox
                                 id='workflow-select-box-120809'
@@ -299,7 +298,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                                 onSelectedElementChange={onWorkflowChange}
                                 isWorkflowType={true}
                             />
-                        </div>
+                        </div> */}
                     </div>
                     <div className={styles['after-part']}>
                         <div className={styles['statistics-row']}>
@@ -338,8 +337,8 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                         dataSource={filteringDecisionPoolData}
                         onCellClick={onCellClick}
                     >
-                        <Paging defaultPageSize={20}/>
-                        <Pager showPageSizeSelector={true} allowedPageSizes={[20, 50, 100, 500]} showInfo={true}></Pager>
+                        <Paging defaultPageSize={50}/>
+                        <Pager visible={true} showPageSizeSelector={true} allowedPageSizes={[20, 50, 100, 500]} showInfo={true}></Pager>
                         <FilterRow visible={true} />
                         <Selection mode="multiple" selectAllMode="page" showCheckBoxesMode='none'/>
                         <Column

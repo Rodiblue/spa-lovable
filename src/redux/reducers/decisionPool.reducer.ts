@@ -39,8 +39,8 @@ export interface IDecisionPoolState {
     isDataUpdating: boolean;
     selectedCategory: string;
     categories: string[];
-    selectedWorkflow: string;
-    workflows: string[];
+    // selectedWorkflow: string;
+    // workflows: string[];
     isSelectedElementsVisible: boolean;
     isUnselectedElementsVisible: boolean;
     dataFiltering: {
@@ -51,6 +51,11 @@ export interface IDecisionPoolState {
     dataInfo: {selectedItemsAmount: number; unselectedItemsAmount: number;};
     elementsForRemoval: IDecisionPoolObject[];
     elementsForChangingStatus: IDecisionPoolObject[];
+    elementsForAdding: {
+        data: IDecisionPoolObject[],
+        categoryName: string,
+        elementsInCategory?: Map<string, IDecisionPoolObject>
+    };
 }
 
 const initialState: IDecisionPoolState = {
@@ -69,8 +74,8 @@ const initialState: IDecisionPoolState = {
     isDataUpdating: false,
     selectedCategory: '',
     categories: [],
-    selectedWorkflow: '',
-    workflows: [],
+    // selectedWorkflow: '',
+    // workflows: [],
     isSelectedElementsVisible: true,
     isUnselectedElementsVisible: true,
     dataFiltering: {
@@ -81,6 +86,11 @@ const initialState: IDecisionPoolState = {
     dataInfo: {selectedItemsAmount: 0, unselectedItemsAmount: 0},
     elementsForRemoval: [],
     elementsForChangingStatus: [],
+    elementsForAdding: {
+        data: [],
+        categoryName: '',
+        elementsInCategory: undefined
+    },
 };
 
 // Werte im State ändern sich und action wird ausgewertet
@@ -100,10 +110,10 @@ export function decisionPool(state = initialState, action: any) {
             return {...state, selectedCategory: action.selectedCategory};
         case decisionPoolConstants.UPDATE_CATEGORIES:
             return {...state, categories: action.categories};
-        case decisionPoolConstants.UPDATE_SELECTED_WORKFLOW:
-            return {...state, selectedWorkflow: action.selectedWorkflow};
-        case decisionPoolConstants.UPDATE_WORKFLOWS:
-            return {...state, workflows: action.workflows};
+        // case decisionPoolConstants.UPDATE_SELECTED_WORKFLOW:
+        //     return {...state, selectedWorkflow: action.selectedWorkflow};
+        // case decisionPoolConstants.UPDATE_WORKFLOWS:
+        //     return {...state, workflows: action.workflows};
         case decisionPoolConstants.UPDATE_IS_SELECTED_ELEMENTS_VISIBLE:
             return {...state, isSelectedElementsVisible: action.isSelectedElementsVisible};
         case decisionPoolConstants.UPDATE_IS_UNSELECTED_ELEMENTS_VISIBLE:
@@ -116,6 +126,8 @@ export function decisionPool(state = initialState, action: any) {
             return {...state, elementsForRemoval: action.elementsForRemoval};
         case decisionPoolConstants.UPDATE_ELEMENTS_FOR_CHANGING_STATUS:
             return {...state, elementsForChangingStatus: action.elementsForChangingStatus};
+        case decisionPoolConstants.UPDATE_ELEMENTS_FOR_ADDING:
+            return {...state, elementsForAdding: action.elementsForAdding};
 
 
         // CHANGE DECISION_POOL DATA

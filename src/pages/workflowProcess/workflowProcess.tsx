@@ -4,6 +4,7 @@ import { ChartSection } from '../../components/pages/workflowProcessPage/chartSe
 import { ResultSection } from '../../components/pages/workflowProcessPage/resultSection/resultSection';
 import { RootState } from '../../redux/reducers';
 import { useSelector } from 'react-redux';
+import { AddTable } from '../../components/pages/workflowProcessPage/resultSection/components/addTable/addTable';
 
 interface IWorkflowProcessProps {
 }
@@ -19,6 +20,7 @@ export const WorkflowProcessPage: React.FC<IWorkflowProcessProps> = () => {
     const isChartCreated = useSelector((state: RootState) => state.workflowProcessPage.isChartCreted);
     // STATE
     const [contentType, setContentType] = React.useState<EContentType>(EContentType.LOADING);
+    const [isAddTableVisible, setIsAddTableVisible] = React.useState<boolean>(false);
 
 
     const errorComponent = (): JSX.Element => {
@@ -28,7 +30,9 @@ export const WorkflowProcessPage: React.FC<IWorkflowProcessProps> = () => {
     const dataComponent = (): JSX.Element => {
         return <>
             <ChartSection/>
-            <ResultSection/>
+            <ResultSection
+                setIsAddTableVisible={setIsAddTableVisible}
+            />
         </>;
     };
 
@@ -62,6 +66,14 @@ export const WorkflowProcessPage: React.FC<IWorkflowProcessProps> = () => {
     return (
         <div className={styles['workflow-process-page']}>
             {contentComponent()}
+            {isAddTableVisible ?
+                <AddTable
+                    isAddTableVisible={isAddTableVisible}
+                    setIsAddTableVisible={setIsAddTableVisible}
+                />
+                :
+                <></>
+            }
         </div>
     );
 };
