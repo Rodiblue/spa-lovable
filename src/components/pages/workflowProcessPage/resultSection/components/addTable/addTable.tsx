@@ -409,8 +409,8 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
                                 showBorders={false}
                                 dataSource={filteringResultSectionData}
                             >
-                                <Paging defaultPageSize={20}/>
-                                <Pager showPageSizeSelector={true} allowedPageSizes={[20, 50, 100, 500]} showInfo={true}></Pager>
+                                <Paging defaultPageSize={50}/>
+                                <Pager visible={true} showPageSizeSelector={true} allowedPageSizes={[20, 50, 100, 500]} showInfo={true}></Pager>
                                 <FilterRow visible={true} />
                                 <Selection mode="multiple" selectAllMode="page" showCheckBoxesMode='none'/>
                                 {TableColumns()}

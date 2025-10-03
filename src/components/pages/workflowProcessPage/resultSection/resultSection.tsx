@@ -92,6 +92,7 @@ export const ResultSection: React.FC<IResultSectionProps> = (props) => {
                     <div className={styles['table-border']}>
                         <div className={styles['table-area']}>
                             <DataGrid
+                                id={'result-section-table-299832'}
                                 className={styles['table-grid']}
                                 dataSource={resultSectionData}
                                 showBorders={true}
