@@ -1,4 +1,4 @@
-FROM node:22.14.0-alpine
+FROM node:22.14.0-alpine AS build
 
 # Set working directory
 WORKDIR /app
@@ -15,7 +15,7 @@ COPY lib/yfiles-26.0.3.tgz ./lib/
 RUN npm install
 
 # added for to serve the build
-RUN npm i -g serve
+# RUN npm i -g serve
 
 # Copy source files
 COPY . .
@@ -24,8 +24,8 @@ COPY . .
 EXPOSE 5173 24678
 
 # Start Vite dev serverx
-# CMD ["npm", "run", "dev"] # old version
-CMD [ "serve", "-s", "dist" ] # serve -s dist 
+CMD ["npm", "run", "dev"] # old version
+# CMD [ "serve", "-s", "dist" ] # serve -s dist 
 
 # Healthcheck
 #HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
