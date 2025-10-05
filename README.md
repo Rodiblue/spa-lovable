@@ -1,3 +1,7 @@
+# Build Status:
+![Run Build Status](https://dev.azure.com/mynrdev/mynr/_apis/build/status%2Fmynr-spa-vite-run?repoName=mynr-spa-vite&branchName=run
+
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
