@@ -11,6 +11,7 @@ export default defineConfig({
     pluginChecker({ typescript: true })
   ],
     server: {
+      allowedHosts: ['run.mynr.io'],
       host: true,         // <-- this exposes it to the host machine
       port: 5173,
       strictPort: true,
