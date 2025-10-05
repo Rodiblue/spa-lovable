@@ -24,8 +24,8 @@ COPY . .
 # Expose Vite dev and HMR ports
 EXPOSE 5173 24678
 
-# Start Vite dev serverx
-CMD ["npm", "run", "dev"] # old version
+# Start Vite dev serverx # old version
+CMD ["npm", "run", "dev"] 
 # CMD [ "serve", "-s", "dist" ] # serve -s dist 
 
 # Healthcheck
