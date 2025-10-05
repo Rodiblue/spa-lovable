@@ -10,7 +10,8 @@ interface IMynrButtonProps {
     buttonColor?: 'primary-color' | 'negative' | 'positive';
     buttonStyle?: 'primary' | 'secondary' | 'tertiary';
     width?: string;
-    style?: any;
+    // style?: any;
+    disabled?: boolean;
 }
 
 export const MynrButton: React.FC<IMynrButtonProps> = (
@@ -22,17 +23,23 @@ export const MynrButton: React.FC<IMynrButtonProps> = (
         text,
         buttonColor = 'positive',
         buttonStyle = 'primary',
-        width
+        width,
+        disabled = false,
     }
 ) => {
+
+    const buttonIcon = React.useMemo(() => {
+        return icon;
+    }, [icon]);
 
     return (
         <button className={`${styles['mynr-button']} ${styles[buttonSize]} ${styles[iconPosition]} ${styles[buttonColor]} ${styles[buttonStyle]}`}
             onClick={onClick}
             style={width !== undefined ? {width: width} : {}}
+            disabled={disabled}
         >
             {iconPosition === 'before' && icon !== undefined ?
-                <div className={styles['icon-container']}>{icon}</div>
+                <div className={styles['icon-container']}>{buttonIcon}</div>
                 :
                 <></>
             }
@@ -42,7 +49,7 @@ export const MynrButton: React.FC<IMynrButtonProps> = (
                 <></>
             }
             {iconPosition === 'after' && icon !== undefined ?
-                <div className={styles['icon-container']}>{icon}</div>
+                <div className={styles['icon-container']}>{buttonIcon}</div>
                 :
                 <></>
             }

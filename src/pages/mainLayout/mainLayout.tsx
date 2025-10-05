@@ -8,6 +8,7 @@ import { WorkplacePage } from '../workplace/workplace';
 import { WorkflowProcessPage } from '../workflowProcess/workflowProcess';
 import WorkflowProcessPageManager from '../../components/pages/workflowProcessPage/workflowProcessPageManager/workflowProcessPageManager';
 import { DecisionWorkspace } from '../decisionWorkplace/decisionWorkspace';
+import { GlobalDecisionPoolManager } from '../../components/pages/decisionWorkspace/globalDecisionPool/components/globalDecisionPoolManager';
 import { StreeringCockpitPage } from '../steeringCockpit/steeringCockpit';
 
 export const MainLayout: React.FC = () => {
@@ -47,6 +48,7 @@ export const MainLayout: React.FC = () => {
                 </div>
             </div>
             <WorkflowProcessPageManager/>
+            <GlobalDecisionPoolManager/>
         </div>
     );
 };
