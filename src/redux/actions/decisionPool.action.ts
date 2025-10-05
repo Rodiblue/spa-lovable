@@ -4,31 +4,122 @@ import { decisionPoolConstants } from './../actions/constants.action';
 export const decisionPoolActions = {
     setDecisionPoolData, 
     updateLoading,
-    updateDecisionPoolData,
     updateDecisionPoolExist,
     updateDecisionPoolVisible,
     clearAllData,
+
+    updateDecisionPoolData,
+    updateFilteringDecisionPoolData,
+    updateIsDecisionPoolExist,
+    updateIsDataUpdating,
+    updateSelectedCategory,
+    updateCategories,
+    // updateSelectedWorkflow,
+    // updateWorkflows,
+    updateIsSelectedElementsVisible,
+    updateIsUnselectedElementsVisible,
+    updateDataFiltering,
+    updateDataInfo,
+    updateElementsForRemoval,
+    updateElementsForChangingStatus,
+    updateElementsForAdding,
 };
 
-/**
- *
- * @param {IDecisionPoolObject} decisionPoolDiscoverData
- * @param {IDecisionPoolObject} decisionPoolOptimizeData
- * @returns {Function} Async action func
- */
- function updateDecisionPoolData (decisionPoolDiscoverData: IDecisionPoolObject[], decisionPoolOptimizeData: IDecisionPoolObject[]): Function {
+function updateDecisionPoolData (decisionPoolData: IDecisionPoolObject[]): Function {
     return async (dispatch: Function) => {
-        let data: IDecisionPoolObject[] = [];
-
-        data = decisionPoolDiscoverData.concat(decisionPoolOptimizeData);
-
-        dispatch(updateDecisionPoolData(data));
+        dispatch({type: decisionPoolConstants.UPDATE_DECISION_POOL_DATA, decisionPoolData});
     }
-
-    function updateDecisionPoolData (data: IDecisionPoolObject[]) {
-        return {type: decisionPoolConstants.UPDATE_DECISION_POOL_DATA, data};
-    };
 };
+
+function updateFilteringDecisionPoolData (filteringDecisionPoolData: IDecisionPoolObject[]): Function {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_FILTERING_DECISION_POOL_DATA, filteringDecisionPoolData});
+    }
+};
+
+function updateIsDecisionPoolExist (isDecisionPoolExist: boolean) {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_IS_DECISION_POOL_EXIST, isDecisionPoolExist});
+    }
+};
+
+function updateIsDataUpdating (isDataUpdating: boolean) {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_IS_DATA_UPDATING, isDataUpdating});
+    }
+};
+
+function updateSelectedCategory (selectedCategory: string) {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_SELECTED_CATEGORY, selectedCategory});
+    }
+};
+
+function updateCategories (categories: string[]) {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_CATEGORIES, categories});
+    }
+};
+
+// function updateSelectedWorkflow (selectedWorkflow: string) {
+//     return async (dispatch: Function) => {
+//         dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
+//     }
+// };
+
+// function updateWorkflows (workflows: string[]) {
+//     return async (dispatch: Function) => {
+//         dispatch({type: decisionPoolConstants.UPDATE_WORKFLOWS, workflows});
+//     }
+// };
+
+function updateIsSelectedElementsVisible (isSelectedElementsVisible: boolean) {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_IS_SELECTED_ELEMENTS_VISIBLE, isSelectedElementsVisible});
+    }
+};
+
+function updateIsUnselectedElementsVisible (isUnselectedElementsVisible: boolean) {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_IS_UNSELECTED_ELEMENTS_VISIBLE, isUnselectedElementsVisible});
+    }
+};
+
+function updateDataFiltering (dataFiltering: {selectedCategory: string; isSelectedElementsVisible: boolean; isUnselectedElementsVisible: boolean;}) {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_DATA_FILTERING, dataFiltering});
+    }
+};
+
+function updateDataInfo (dataInfo: {selectedItemsAmount: number; unselectedItemsAmount: number;}) {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_DATA_INFO, dataInfo});
+    }
+};
+
+function updateElementsForRemoval (elementsForRemoval: IDecisionPoolObject[]) {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_REMOVAL, elementsForRemoval});
+    }
+};
+
+function updateElementsForChangingStatus (elementsForChangingStatus: IDecisionPoolObject[]) {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_CHANGING_STATUS, elementsForChangingStatus});
+    }
+};
+
+function updateElementsForAdding (elementsForAdding: {
+    data: IDecisionPoolObject[],
+    categoryName: string,
+    elementsInCategory?: Map<string, IDecisionPoolObject>
+}) {
+    return {type: decisionPoolConstants.UPDATE_ELEMENTS_FOR_ADDING, elementsForAdding};
+};
+
+
+
+
 
 function setDecisionPoolData (decisionPoolData: IDecisionPoolObject[])  {
     return async (dispatch: Function) => {
