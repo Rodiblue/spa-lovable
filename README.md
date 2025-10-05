@@ -1,5 +1,5 @@
 # Build Status:
-![Run Build Status](https://dev.azure.com/mynrdev/mynr/_apis/build/status%2Fmynr-spa-vite-run?repoName=mynr-spa-vite&branchName=run
+![Run Build Status](https://dev.azure.com/mynrdev/mynr/_apis/build/status%2Fmynr-spa-vite-run?repoName=mynr-spa-vite&branchName=run)
 
 
 # React + TypeScript + Vite
