@@ -5,6 +5,8 @@ import { IWorkspace } from '../../../../../models';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../../../../redux/reducers/decisionPool.reducer';
 import { dataService } from '../../../../../services';
 import { decisionPoolConstants } from '../../../../../redux/actions';
+import { useStatsigClient } from "@statsig/react-bindings";
+
 
 interface IGlobalDecisionPoolManagerProps {};
 
@@ -16,6 +18,7 @@ export enum EAppManagerStatus {
 };
 
 export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps> = () => {
+    const { client, isLoading } = useStatsigClient();
     // REDUX
     const dispatch = useDispatch();
     const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
@@ -85,6 +88,11 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
 
     const changingStatusInDecisionPoolData = async () => {
         if (selectedWorkspace !== undefined) {
+            client.logEvent("change_selection_in_decision_pool_elements", elementsForChangingStatus[0].impact, {
+                price: "19.99",
+                item_name: "diet_coke_48_pack",
+            });
+            console.log(isLoading);
             updateIsDataUpdating(true);
             await dataService.updateUserdatabaseDataRows(selectedWorkspace.id, 'decision_pool', elementsForChangingStatus);
             updateDecisionPoolManagerData(true);

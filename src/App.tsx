@@ -9,6 +9,7 @@ import LoginPage from './pages/login/login';
 import { IJwt, IUser, IUserRegistration } from './models';
 import { API } from './api';
 import { RootState } from './redux/reducers';
+import { StatsigProvider } from "@statsig/react-bindings";
 
 import { licenseKey } from './devextreme-license';
 import config from 'devextreme/core/config';
@@ -76,15 +77,24 @@ function App({
     }
   }, [loggedIn])
 
+  const userID: string = props.user !== undefined && props.user.id !== undefined ? props.user.id : 'anonymous';
+  console.log('User ID for Statsig:', userID);
+
   return (
-    <Routes>
-      {loggedIn ? (
-        <Route path="/*" element={<MainLayout />} />
-      ) : (
-        <Route path="/*" element={<LoginPage {...props} logIn={logIn} register={register} />} />
-      )}
-      {/* <Route path="*" element={<Navigate to={loggedIn ? "/" : "/login"} replace />} /> */}
-    </Routes>
+      <StatsigProvider
+        sdkKey={'secret-XLdCI7ho2eEaR6U5MvFJCdLXlvomWXemGa30vrmXazs'}
+        user={{ userID: userID }}
+        loadingComponent={<div>Loading...</div>}  
+      >
+        <Routes>
+          {loggedIn ? (
+            <Route path="/*" element={<MainLayout />} />
+          ) : (
+            <Route path="/*" element={<LoginPage {...props} logIn={logIn} register={register} />} />
+          )}
+          {/* <Route path="*" element={<Navigate to={loggedIn ? "/" : "/login"} replace />} /> */}
+        </Routes>
+      </StatsigProvider>
   );
 }
 
