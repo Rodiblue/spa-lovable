@@ -98,7 +98,6 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
 
     const changingStatusInDecisionPoolData = async () => {
         if (selectedWorkspace !== undefined) {
-            client.checkGate('test');
             elementsForChangingStatus.forEach((item: IDecisionPoolObject) => {
                 if (item.impact === 'true') {
                     client.logEvent("change_impact_status_on_false_of_decision_pool_element", item.impact, {
