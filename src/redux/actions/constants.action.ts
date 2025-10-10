@@ -423,6 +423,11 @@ export const mainLayoutConstants = {
     UPDATE_PAGE_CONTENT_TYPE: 'UPDATE_PAGE_CONTENT_TYPE',
 };
 
+export const overviewPageConstants = {
+    UPDATE_IS_LOADING: 'UPDATE_IS_LOADING',
+    UPDATE_IS_NEED_DATA_REFRESH: 'UPDATE_IS_NEED_DATA_REFRESH',
+};
+
 export const workflowProcessPageCanstants = {
     UPDATE_REQUEST_TEXT: 'UPDATE_REQUEST_TEXT',
     UPDATE_CHART_SECTION_DATA: 'UPDATE_CHART_SECTION_DATA',
