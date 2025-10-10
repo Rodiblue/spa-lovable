@@ -304,6 +304,11 @@
     .chart-row {
       position: relative;
       height: 239px;
+      padding: 16px;
+      border: 0.5px solid var(--Gray-200);
+      border-radius: var(--border-radius-md);
+      background-color: var(--Background);
+      box-shadow: var(--shadow-down);
     }
   }
 }

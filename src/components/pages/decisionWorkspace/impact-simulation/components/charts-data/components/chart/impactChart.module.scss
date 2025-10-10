@@ -56,14 +56,14 @@ $text-color: #BDBDBD;
 
     // Digital scale section
     .digital-scale {
-        height: 214px;
+        height: 100%;
         padding-right: 10px;
         @include flex-column;
         flex-direction: column-reverse;
+        justify-content: space-between;
         gap: 14px;
 
         .scale-value {
-            line-height: 24px;
             text-align: right;
             font-size: 10px;
             font-weight: 400;
@@ -82,12 +82,13 @@ $text-color: #BDBDBD;
 
         .grid {
             position: relative;
-            height: 190px;
-            margin-top: 12px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
 
             .section-row {
                 width: 100%;
-                height: 38px;
+                flex: 1;
                 border-top: 0.5px solid $chart-border-color;
             }
 
@@ -133,7 +134,7 @@ $text-color: #BDBDBD;
 
             // Individual bar container
             .bar-container {
-                height: 221px;
+                height: 100%;
                 padding: 0px 14px 0px 14px;
                 position: relative;
                 @include flex-column;
