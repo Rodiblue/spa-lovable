@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { Dispatch } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../../redux/reducers';
 import { IWorkspace } from '../../../../../models';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../../../../redux/reducers/decisionPool.reducer';
 import { dataService } from '../../../../../services';
 import { decisionPoolConstants } from '../../../../../redux/actions';
+import { UnknownAction } from '@reduxjs/toolkit';
 
 interface IGlobalDecisionPoolManagerProps {};
 
@@ -17,11 +18,15 @@ export enum EAppManagerStatus {
 
 export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps> = () => {
     // REDUX
-    const dispatch = useDispatch();
+    const dispatch: Dispatch<UnknownAction> = useDispatch();
     const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
     const decisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => state.decisionPool.decisionPoolData);
     const updateDecisionPoolData = (decisionPoolData: IDecisionPoolObject[]) => {
         dispatch({type: decisionPoolConstants.UPDATE_DECISION_POOL_DATA, decisionPoolData});
+    };
+    // const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => state.decisionPool.decisionPoolDataMap);
+    const updateDecisionPoolDataMap = (decisionPoolDataMap: Map<string, IDecisionPoolObject>) => {
+        dispatch({type: decisionPoolConstants.UPDATE_DECISION_POOL_DATA_MAP, decisionPoolDataMap});
     };
     // const newFilteringDecisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).filteringDecisionPoolData);
     const updateFilteringDecisionPoolData = (filteringDecisionPoolData: IDecisionPoolObject[]) => {
@@ -211,7 +216,12 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
                 updateFilteringDecisionPoolData([]);
             }
             updateDecisionPoolData([]);
+            updateDecisionPoolDataMap(new Map<string, IDecisionPoolObject>());
             const newDecisionPoolData: IDecisionPoolObject[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'decision_pool');
+            const newDecisionPoolDataMap: Map<string, IDecisionPoolObject> = new Map<string, IDecisionPoolObject>();
+            newDecisionPoolData.forEach(item => {
+                newDecisionPoolDataMap.set(item.object_id, item);
+            });
             updateDecisionPoolData(newDecisionPoolData);
             //
             // console.log('--LOOKING FOR CATEGORIES--')
