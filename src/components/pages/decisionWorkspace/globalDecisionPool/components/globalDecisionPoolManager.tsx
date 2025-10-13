@@ -5,6 +5,8 @@ import { IWorkspace } from '../../../../../models';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../../../../redux/reducers/decisionPool.reducer';
 import { dataService } from '../../../../../services';
 import { decisionPoolConstants } from '../../../../../redux/actions';
+import { useStatsigClient } from "@statsig/react-bindings";
+
 
 interface IGlobalDecisionPoolManagerProps {};
 
@@ -15,7 +17,18 @@ export enum EAppManagerStatus {
     ERROR
 };
 
+interface INewDecisionPoolObject {
+    basket_id: string;
+    object_id: string;
+    entity: string;
+    source: string;
+    category: string;
+    main_entity: string;
+    impact: string;
+};
+
 export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps> = () => {
+    const { client, isLoading } = useStatsigClient();
     // REDUX
     const dispatch = useDispatch();
     const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
@@ -85,6 +98,19 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
 
     const changingStatusInDecisionPoolData = async () => {
         if (selectedWorkspace !== undefined) {
+            elementsForChangingStatus.forEach((item: IDecisionPoolObject) => {
+                if (item.impact === 'true') {
+                    client.logEvent("change_impact_status_on_false_of_decision_pool_element", item.impact, {
+                        object_id: item.object_id,
+                    });
+                }
+                else {
+                    client.logEvent("change_impact_status_on_true_of_decision_pool_element", item.impact, {
+                        object_id: item.object_id,
+                    });
+                }
+            });
+            console.log(isLoading);
             updateIsDataUpdating(true);
             await dataService.updateUserdatabaseDataRows(selectedWorkspace.id, 'decision_pool', elementsForChangingStatus);
             updateDecisionPoolManagerData(true);
@@ -98,6 +124,11 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
     const deleteElementsInDecisionPoolData = async () => {
         if (selectedWorkspace !== undefined) {
             updateIsDataUpdating(true);
+            elementsForRemoval.forEach((item: IDecisionPoolObject) => {
+                client.logEvent("remove_element_from_decision_pool", item.object_id, {
+                    object_uuid: item._uuid,
+                });
+            });
             let decision_pool_elements: string[] = [];
             elementsForRemoval.forEach((decisionPoolObject: IDecisionPoolObject) => {
                 decision_pool_elements.push(decisionPoolObject._uuid);
@@ -127,15 +158,7 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
                 });
                 elements_in_category = newExistingSelectedCategoryDecisionPoolData
             }
-            const newElementsToAdd: {
-                basket_id: string;
-                object_id: string;
-                entity: string;
-                source: string;
-                category: string;
-                main_entity: string;
-                impact: string;
-            }[] = [];
+            const newElementsToAdd: INewDecisionPoolObject[] = [];
             elementsForAdding.data.forEach((element: any) => {
                 if (!elements_in_category.has(element.entity_id)) {
                     newElementsToAdd.push(
@@ -150,6 +173,17 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
                         }
                     );
                 }
+            });
+            newElementsToAdd.forEach((item: INewDecisionPoolObject) => {
+                client.logEvent("add_element_into_decision_pool", item.object_id, {
+                    object_id: item.object_id,
+                    category: item.category,
+                    entity: item.entity,
+                    source: item.source,
+                    impact: item.impact,
+                    main_entity: item.main_entity,
+                    basket_id: item.basket_id,
+                });
             });
             // const answer: any = 
             await dataService.insertUserdatabaseDataRows(selectedWorkspace!.id, 'decision_pool', newElementsToAdd);
