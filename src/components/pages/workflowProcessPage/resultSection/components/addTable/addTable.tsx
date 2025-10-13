@@ -22,6 +22,7 @@ interface IAddTableProps {
 
 export const AddTable: React.FC<IAddTableProps> = (props) => {
     const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
+    // const isGate = client.checkGate('test');
     // REDUX
     const dispatch = useDispatch();
     // const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
@@ -176,6 +177,7 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
                 case 'entity':
                     tableColumns.push(
                         <Column
+                            key={index + 1}
                             allowFiltering={true}
                             allowSearch={true}
                             caption={'Entity'}
@@ -190,6 +192,7 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
                 case 'entity_id':
                     tableColumns.push(
                         <Column
+                            key={index + 1}
                             allowFiltering={true}
                             allowSearch={true}
                             caption={'Object ID'}
@@ -204,6 +207,7 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
                 default:
                     tableColumns.push(
                         <Column
+                            key={index + 1}
                             allowFiltering={true}
                             allowSearch={true}
                             caption={columnName}
@@ -275,11 +279,13 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
         }
         //
         const newExistingSelectedCategoryDecisionPoolData: Map<string, IDecisionPoolObject> = new Map();
-        decisionPoolData.forEach((decisionPoolElement: IDecisionPoolObject) => {
-            if (decisionPoolElement.category === selectedDecisionPoolCategory) {
-                newExistingSelectedCategoryDecisionPoolData.set(decisionPoolElement.object_id, decisionPoolElement);
-            }
-        });
+        if (selectedDecisionPoolCategory !== '') {
+            decisionPoolData.forEach((decisionPoolElement: IDecisionPoolObject) => {
+                if (decisionPoolElement.category === selectedDecisionPoolCategory) {
+                    newExistingSelectedCategoryDecisionPoolData.set(decisionPoolElement.object_id, decisionPoolElement);
+                }
+            });
+        }
         setExistingSelectedCategoryDecisionPoolData(newExistingSelectedCategoryDecisionPoolData);
         //
         const newElementTypeAmounts: {selectedItemsAmount: number; unselectedItemsAmount: number;} = {selectedItemsAmount: 0, unselectedItemsAmount: 0};
