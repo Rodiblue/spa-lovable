@@ -6,10 +6,15 @@ import ExportIcon from './../../assets/icons/export-20.svg?react';
 import FadersIcon from './../../assets/icons/Faders-20.svg?react';
 import { DataGrid } from 'devextreme-react';
 import { FilterRow, Pager, Paging, Selection } from 'devextreme-react/cjs/data-grid';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../redux/reducers';
+import { IProductOverviewState } from '../../redux/reducers/productOverview.reducer';
 
 interface IProductOverviewProps {};
 
 export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
+    //REDUX
+    const filteringProductOverviewData: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewData);
 
     const onExportButtonClick = () => {
         console.log('Export button clicked');
@@ -25,6 +30,11 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                             <FunnelIcon/>
                             <div className={styles['family-text']}>All families</div>
                         </button>
+                        <div className={styles['family-list']}>
+                            <div className={styles['family-item']}>Family 1</div>
+                            <div className={styles['family-item']}>Family 2</div>
+                            <div className={styles['family-item']}>Family 3</div>
+                        </div>
                     </div>
                 </div>
                 <div className={styles['after-part']}>
@@ -55,7 +65,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         width={'100%'}
                         height={'100%'}
                         showBorders={false}
-                        dataSource={[]}
+                        dataSource={filteringProductOverviewData}
                     >
                         <Paging defaultPageSize={50}/>
                         <Pager visible={true} showPageSizeSelector={true} allowedPageSizes={[20, 50, 100, 500]} showInfo={true}></Pager>

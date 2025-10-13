@@ -1,4 +1,4 @@
-import { overviewPageConstants } from "../actions";
+import { productOverviewConstants } from "../actions";
 
 export interface IProductOverviewState {
     isNeedDataRefresh: boolean;
@@ -18,15 +18,15 @@ const initialState: IProductOverviewState = {
 
 export function productOverview(state = initialState, action: any) {
     switch (action.type) {
-        case overviewPageConstants.UPDATE_IS_NEED_DATA_REFRESH:
+        case productOverviewConstants.UPDATE_IS_NEED_DATA_REFRESH:
             return { ...state, isNeedDataRefresh: action.isNeedDataRefresh };
-        case overviewPageConstants.UPDATE_IS_LOADING:
+        case productOverviewConstants.UPDATE_IS_PRODUCT_OVERVIEW_LOADING:
             return { ...state, isLoading: action.isLoading };
-        case overviewPageConstants.UPDATE_PRODUCT_OVERVIEW_DATA:
+        case productOverviewConstants.UPDATE_PRODUCT_OVERVIEW_DATA:
             return { ...state, productOverviewData: action.productOverviewData };
-        case overviewPageConstants.UPDATE_FILTERING_PRODUCT_OVERVIEW_DATA:
+        case productOverviewConstants.UPDATE_FILTERING_PRODUCT_OVERVIEW_DATA:
             return { ...state, filteringProductOverviewData: action.filteringProductOverviewData };
-        case overviewPageConstants.UPDATE_SELECTED_CATEGORIES:
+        case productOverviewConstants.UPDATE_SELECTED_CATEGORIES:
             return { ...state, selectedCategories: action.selectedCategories };
         default:
             return state;

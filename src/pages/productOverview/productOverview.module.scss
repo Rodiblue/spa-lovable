@@ -21,7 +21,7 @@
                 }
                 .filter-button {
                     border: none;
-                    padding: 6px 10px;
+                    padding: 4px 10px;
                     background-color: var(--Secondary-50);
                     border-radius: 4px;
                     display: flex;
@@ -32,6 +32,7 @@
                         line-height: 18px;
                         color: var(--Gray-900); 
                         font-size: 13px;
+                        font-weight: 500;
                     }
                 }
                 .filter-button:hover {
@@ -51,6 +52,12 @@
                     .family-text {
                         color: var(--Secondary-600);
                     }
+                }
+                .family-list {
+                    padding-top: 10px;
+                    display: flex;
+                    flex-direction: row;
+                    gap: 10px;
                 }
             }
         }
@@ -143,7 +150,7 @@
                     }
                 }
             }
-            :global #table-3489982 {
+            :global #product-overview-table-34100982 {
                 background-color: transparent;
                     // td, div {
                     //     border-color: var(--Gray-200);

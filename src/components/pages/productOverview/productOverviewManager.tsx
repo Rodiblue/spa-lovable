@@ -14,6 +14,7 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     // REDUX
     const dispatch: Dispatch<UnknownAction> = useDispatch();
     const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
+    // Product Overview
     const isNeedDataRefresh: boolean = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).isNeedDataRefresh);
     const updateIsNeedDataRefresh = (is_need_data_refresh: boolean) => {
         dispatch(productOverviewActions.updateIsNeedDataRefresh(is_need_data_refresh));
@@ -22,22 +23,26 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     const updateIsLoadingInProductOverview = (is_loading: boolean) => {
         dispatch(productOverviewActions.updateIsLoading(is_loading));
     };
-    const isLoadingInDecisionPool: boolean = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).isDataUpdating);
-    const updateIsLoadingInDecisionPool = (is_loading: boolean) => {
-        const isDataUpdating: boolean = is_loading;
-        dispatch({type: decisionPoolConstants.UPDATE_IS_DATA_UPDATING, isDataUpdating});
-    };
-    const decisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => state.decisionPool.decisionPoolData);
-    const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
-    const categories: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).categories);
     const productOverviewData: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewData);
     const updateProductOverviewData = (new_product_overview_data: Object[]) => {
         dispatch(productOverviewActions.updateProductOverviewData(new_product_overview_data));
     };
     const selectedCategories: Set<string> = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).selectedCategories);
-    const newFilteringProductOverviewData: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewData);
+    const updateSelectedCategories = (new_selected_categories: Set<string>) => {
+        dispatch(productOverviewActions.updateSelectedCategories(new_selected_categories));
+    };
+    const filteringProductOverviewData: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewData);
     const updateFilteringProductOverviewData = (new_filtering_product_overview_data: Object[]) => {
         dispatch(productOverviewActions.updateFilteringProductOverviewData(new_filtering_product_overview_data));
+    };
+    // Decision Pool
+    const decisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => state.decisionPool.decisionPoolData);
+    const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
+    const categories: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).categories);
+    const isLoadingInDecisionPool: boolean = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).isDataUpdating);
+    const updateIsLoadingInDecisionPool = (is_loading: boolean) => {
+        const isDataUpdating: boolean = is_loading;
+        dispatch({type: decisionPoolConstants.UPDATE_IS_DATA_UPDATING, isDataUpdating});
     };
     // STATE
     const [dataInfo] = React.useState<{
@@ -49,13 +54,29 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     // METHODS
 
     const refreshProductOverviewData = async () => {
-        if (isNeedDataRefresh && !isLoadingInProductOverview && !isLoadingInDecisionPool) {
-            updateIsLoadingInProductOverview(true);
-            updateIsNeedDataRefresh(false);
-            
-            // END
-            updateIsLoadingInProductOverview(false);
+        if (!isNeedDataRefresh
+            && isLoadingInProductOverview
+            && isLoadingInDecisionPool) {
+            return null;
         }
+        updateIsLoadingInProductOverview(true);
+        updateIsNeedDataRefresh(false);
+        const newSelectedCategories: Set<string> = new Set();
+        categories.forEach((category: string) => {
+            if (selectedCategories.has(category)) {
+                newSelectedCategories.add(category);
+            }
+        });
+        updateSelectedCategories(newSelectedCategories);
+        const newFilteringProductOverviewData: Object[] = [];
+        decisionPoolData.forEach((item: IDecisionPoolObject) => {
+            if (newSelectedCategories.size === 0 || newSelectedCategories.has(item.category)) {
+                newFilteringProductOverviewData.push(item);
+            }
+        });
+        updateFilteringProductOverviewData(newFilteringProductOverviewData);
+        // END
+        updateIsLoadingInProductOverview(false);
     };
 
     const createDataForProductOverviewManager = async () => {
@@ -66,7 +87,9 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
             return null;
         }
         updateIsLoadingInProductOverview(true);
+        updateIsNeedDataRefresh(false);
         dataInfo.lastSelectedWorkspace = selectedWorkspace;
+        updateSelectedCategories(new Set());
         const newProductOverviewData: Object[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'decision_pool');
         updateProductOverviewData(newProductOverviewData);
         const newFilteringProductOverviewData: Object[] = newProductOverviewData;
