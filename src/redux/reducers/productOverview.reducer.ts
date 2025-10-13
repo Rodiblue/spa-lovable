@@ -5,7 +5,9 @@ export interface IProductOverviewState {
     isLoading: boolean;
     productOverviewData: Object[];
     filteringProductOverviewData: Object[];
-    selectedCategories: Set<string>;
+    allFamilies: string[];
+    selectedFamilies: Set<string>;
+    elementsToChangeSelectedFamilies: Set<string>;
 };
 
 const initialState: IProductOverviewState = {
@@ -13,7 +15,9 @@ const initialState: IProductOverviewState = {
     isLoading: false,
     productOverviewData: [],
     filteringProductOverviewData: [],
-    selectedCategories: new Set(),
+    allFamilies: [],
+    selectedFamilies: new Set(),
+    elementsToChangeSelectedFamilies: new Set(),
 };
 
 export function productOverview(state = initialState, action: any) {
@@ -26,8 +30,12 @@ export function productOverview(state = initialState, action: any) {
             return { ...state, productOverviewData: action.productOverviewData };
         case productOverviewConstants.UPDATE_FILTERING_PRODUCT_OVERVIEW_DATA:
             return { ...state, filteringProductOverviewData: action.filteringProductOverviewData };
-        case productOverviewConstants.UPDATE_SELECTED_CATEGORIES:
-            return { ...state, selectedCategories: action.selectedCategories };
+        case productOverviewConstants.UPDATE_ALL_FAMILIES:
+            return { ...state, allFamilies: action.allFamilies };
+        case productOverviewConstants.UPDATE_SELECTED_FAMILIES:
+            return { ...state, selectedFamilies: action.selectedFamilies };
+        case productOverviewConstants.UPDATE_ELEMENTS_TO_CHANGE_SELECTED_FAMILIES:
+            return { ...state, elementsToChangeSelectedFamilies: action.elementsToChangeSelectedFamilies };
         default:
             return state;
     }

@@ -27,22 +27,29 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     const updateProductOverviewData = (new_product_overview_data: Object[]) => {
         dispatch(productOverviewActions.updateProductOverviewData(new_product_overview_data));
     };
-    const selectedCategories: Set<string> = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).selectedCategories);
-    const updateSelectedCategories = (new_selected_categories: Set<string>) => {
-        dispatch(productOverviewActions.updateSelectedCategories(new_selected_categories));
+    const selectedFamilies: Set<string> = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).selectedFamilies);
+    const updateSelectedFamilies = (new_selected_families: Set<string>) => {
+        dispatch(productOverviewActions.updateSelectedFamilies(new_selected_families));
     };
     const filteringProductOverviewData: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewData);
     const updateFilteringProductOverviewData = (new_filtering_product_overview_data: Object[]) => {
         dispatch(productOverviewActions.updateFilteringProductOverviewData(new_filtering_product_overview_data));
     };
+    const elementsToChangeSelectedFamilies: Set<string> = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).elementsToChangeSelectedFamilies);
+    const updateElementsToChangeSelectedFamilies = (new_elements_to_change_selected_families: Set<string>) => {
+        dispatch(productOverviewActions.updateElementsToChangeSelectedFamilies(new_elements_to_change_selected_families));
+    };
     // Decision Pool
     const decisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => state.decisionPool.decisionPoolData);
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
-    const categories: string[] = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).categories);
     const isLoadingInDecisionPool: boolean = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).isDataUpdating);
     const updateIsLoadingInDecisionPool = (is_loading: boolean) => {
         const isDataUpdating: boolean = is_loading;
         dispatch({type: decisionPoolConstants.UPDATE_IS_DATA_UPDATING, isDataUpdating});
+    };
+    const allFamilies: string[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).allFamilies);
+    const updateAllFamilies = (new_all_families: string[]) => {
+        dispatch(productOverviewActions.updateAllFamilies(new_all_families));
     };
     // STATE
     const [dataInfo] = React.useState<{
@@ -53,24 +60,18 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
 
     // METHODS
 
-    const refreshProductOverviewData = async () => {
-        if (!isNeedDataRefresh
-            && isLoadingInProductOverview
-            && isLoadingInDecisionPool) {
+    const refreshProductOverviewDataAfterSelectedFamiliesChange = async () => {
+        if (isLoadingInProductOverview
+            || elementsToChangeSelectedFamilies.size === 0) {
             return null;
         }
         updateIsLoadingInProductOverview(true);
-        updateIsNeedDataRefresh(false);
-        const newSelectedCategories: Set<string> = new Set();
-        categories.forEach((category: string) => {
-            if (selectedCategories.has(category)) {
-                newSelectedCategories.add(category);
-            }
-        });
-        updateSelectedCategories(newSelectedCategories);
+        const newSelectedFamilies: Set<string> = new Set(elementsToChangeSelectedFamilies);
+        updateSelectedFamilies(newSelectedFamilies);
+        updateElementsToChangeSelectedFamilies(new Set());
         const newFilteringProductOverviewData: Object[] = [];
         decisionPoolData.forEach((item: IDecisionPoolObject) => {
-            if (newSelectedCategories.size === 0 || newSelectedCategories.has(item.category)) {
+            if (newSelectedFamilies.size === 0 || newSelectedFamilies.has(item.category)) {
                 newFilteringProductOverviewData.push(item);
             }
         });
@@ -78,6 +79,24 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
         // END
         updateIsLoadingInProductOverview(false);
     };
+
+    // const refreshProductOverviewData = async () => {
+    //     if (!isNeedDataRefresh
+    //         && isLoadingInProductOverview
+    //         && isLoadingInDecisionPool) {
+    //         return null;
+    //     }
+    //     updateIsLoadingInProductOverview(true);
+    //     updateIsNeedDataRefresh(false);
+    //     const newFilteringProductOverviewData: Object[] = [];
+    //     decisionPoolData.forEach((item: IDecisionPoolObject) => {
+    //         if (newSelectedFamilies.size === 0 || newSelectedFamilies.has(item.category)) {
+    //             newFilteringProductOverviewData.push(item);
+    //         }
+    //     });
+    //     updateFilteringProductOverviewData(newFilteringProductOverviewData);
+    //     updateIsLoadingInProductOverview(false);
+    // };
 
     const createDataForProductOverviewManager = async () => {
         if (dataInfo.lastSelectedWorkspace === selectedWorkspace
@@ -89,26 +108,26 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
         updateIsLoadingInProductOverview(true);
         updateIsNeedDataRefresh(false);
         dataInfo.lastSelectedWorkspace = selectedWorkspace;
-        updateSelectedCategories(new Set());
+        updateAllFamilies([]);
+        updateSelectedFamilies(new Set());
         const newProductOverviewData: Object[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'decision_pool');
         updateProductOverviewData(newProductOverviewData);
         const newFilteringProductOverviewData: Object[] = newProductOverviewData;
-        // newProductOverviewData.forEach((item: any) => {
-        //     if (selectedCategories.size === 0 || selectedCategories.has(item.category)) {
-        //         newFilteringProductOverviewData.push(item);
-        //     }
-        // });
         updateFilteringProductOverviewData(newFilteringProductOverviewData);
         updateIsLoadingInProductOverview(false);
     };
 
     React.useEffect(() => {
+        refreshProductOverviewDataAfterSelectedFamiliesChange();
+    }, [elementsToChangeSelectedFamilies, isLoadingInProductOverview]);
+
+    React.useEffect(() => {
         createDataForProductOverviewManager();
     }, [selectedWorkspace, isLoadingInProductOverview]);
 
-    React.useEffect(() => {
-        refreshProductOverviewData();
-    }, [isLoadingInProductOverview, isNeedDataRefresh, isLoadingInDecisionPool]);
+    // React.useEffect(() => {
+    //     refreshProductOverviewData();
+    // }, [isLoadingInProductOverview, isNeedDataRefresh, isLoadingInDecisionPool]);
 
     React.useEffect(() => {
         updateIsNeedDataRefresh(true);

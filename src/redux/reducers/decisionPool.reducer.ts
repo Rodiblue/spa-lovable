@@ -74,8 +74,6 @@ const initialState: IDecisionPoolState = {
     isDataUpdating: false,
     selectedCategory: '',
     categories: [],
-    // selectedWorkflow: '',
-    // workflows: [],
     isSelectedElementsVisible: true,
     isUnselectedElementsVisible: true,
     dataFiltering: {

@@ -11,55 +11,8 @@
         justify-content: space-between;
         padding-bottom: 10px;
         .before-part {
-            .filtering-select-box {
-                .title {
-                    line-height: 13px;
-                    font-size: 11px;
-                    color: var(--Gray-500);
-                    padding-bottom: 4px;
-                    text-align: left;
-                }
-                .filter-button {
-                    border: none;
-                    padding: 4px 10px;
-                    background-color: var(--Secondary-50);
-                    border-radius: 4px;
-                    display: flex;
-                    flex-direction: row;
-                    align-items: center;
-                    gap: 10px;
-                    .family-text {
-                        line-height: 18px;
-                        color: var(--Gray-900); 
-                        font-size: 13px;
-                        font-weight: 500;
-                    }
-                }
-                .filter-button:hover {
-                    background-color: var(--Secondary-100);
-                    svg > path {
-                        fill: var(--Secondary-400);
-                    }
-                    .family-text {
-                        color: var(--Secondary-400);
-                    }
-                }
-                .filter-button.is-open {
-                    background-color: var(--Secondary-200);
-                    svg > path {
-                        fill: var(--Secondary-600);
-                    }
-                    .family-text {
-                        color: var(--Secondary-600);
-                    }
-                }
-                .family-list {
-                    padding-top: 10px;
-                    display: flex;
-                    flex-direction: row;
-                    gap: 10px;
-                }
-            }
+            position: relative;
+            flex: 1;
         }
         .after-part {
             display: flex;
