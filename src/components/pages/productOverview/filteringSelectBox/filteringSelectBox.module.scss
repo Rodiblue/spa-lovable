@@ -57,13 +57,15 @@
             .input-component {
                 width: 100%;
                 position: relative;
-                padding-bottom: 8px;
                 .icon-container {
                     position: absolute;
                     top: 4px;
                     left: 10px;
                     width: 18px;
                     height: 18px;
+                    svg > path {
+                        stroke: var(--Gray-600);
+                    }
                 }
                 .input-text {
                     padding: 3.5px 10px 3.5px 30px;
@@ -73,19 +75,233 @@
                     border: 0.5px solid var(--Gray-200);
                     font-size: 11px;
                     line-height: 18px;
+                    font-weight: 500;
+
+                }
+                .input-text::placeholder {
+                    color: var(--Gray-600);
+                    font-weight: 300;
                 }
             }
             .table-of-families {
+                position: relative;
+                height: calc(100% - 64px);
+                padding-top: 8px;
+                display: flex;
+                flex-direction: column;
                 .table-header {
                     display: flex;
                     flex-direction: row;
-                    
+                    position: relative;
+                    background-color: var(--Gray-50);
+                    .select-all-button {
+                        padding: 7px 4px 7px 10px;
+                        border: none;
+                        background-color: transparent;
+                        .icon-container {
+                            width: 18px;
+                            height: 18px;
+                            border-radius: 4px;
+                            position: relative;
+                            svg {
+                                visibility: hidden;
+                            }
+                        }
+                        .icon-container::before {
+                            z-index: 21;
+                            content: '';
+                            position: absolute;
+                            top: 0px;
+                            left: 0px;
+                            width: 18px;
+                            height: 18px;
+                            border: 0.5px solid var(--Gray-200);
+                            border-radius: 4px;
+                            box-sizing: border-box;
+                        }
+                        .icon-container::after {
+                            z-index: 20;
+                            content: '';
+                            position: absolute;
+                            top: 0px;
+                            left: 0px;
+                            width: 18px;
+                            height: 18px;
+                            border: 0.5px solid var(--Gray-200);
+                            border-radius: 4px;
+                            box-sizing: border-box;
+                            transition: all 0.2s;
+                        }
+                    }
+                    .select-all-button:hover {
+                        .icon-container::before {
+                            border-color: var(--Primary-300);
+                            background-color: var(--Primary-white);
+                        }
+                        .icon-container::after {
+                            width: 22px;
+                            height: 22px;
+                            top: -2px;
+                            left: -2px;
+                            border-color: var(--Primary-300);
+                            background-color: var(--Secondary-100);
+                        }
+                    }
+                    .select-all-button.checked {
+                        .icon-container {
+                            background-color: var(--Primary-300);
+                            svg {
+                                visibility: visible;
+                            }
+                        }
+                        .icon-container::before {
+                            border-color: var(--Primary-300);
+                        }
+                    }
+                    .select-all-button.checked:hover {
+                        .icon-container::before {
+                            background-color: transparent;
+                        }
+                        .icon-container::after {
+                            background-color: transparent;
+                        }
+                    }
+                    .header-text {
+                        padding: 7px 20px 7px 10px;
+                        line-height: 18px;
+                        font-size: 13px;
+                        color: var(--Gray-900);
+                        font-weight: 500;
+                    }
+                }
+                .table-header::before {
+                    content: '';
+                    position: absolute;
+                    bottom: 0px;
+                    left: 0px;
+                    width: 100%;
+                    height: 0px;
+                    border-bottom: 0.5px solid var(--Gray-200);
+                    box-sizing: border-box;
                 }
                 .table-body {
                     padding-top: 8px;
-                    display: flex;
+                    height: 100px;
                     flex-grow: 1;
                     position: relative;
+                    overflow-y: auto;
+                    :global #filtering-select-box-all-families-34100982 {
+                        background-color: transparent;
+                        .dx-row.dx-data-row {
+                            border-width: 0px;
+                            td {
+                                border-width: 0px;
+                            }
+                            td:nth-child(1) {
+                                padding: 7px 4px 7px 10px;
+                            }
+                            td:nth-child(2) {
+                                padding: 7px 20px 7px 10px;
+                                line-height: 18px;
+                                font-size: 13px;
+                                color: var(--Gray-900);
+                                font-weight: 500;
+                            }
+                        }
+                        .dx-row.dx-data-row:hover {
+                            background-color: var(--Gray-100);
+                        }
+                        .dx-row.dx-data-row.dx-column-lines.dx-selection {
+                            background-color: var(--Secondary-200);
+                            td {
+                                background-color: var(--Secondary-100);
+                            }
+                            td:nth-child(1) {
+                                div {
+                                    div {
+                                        background-color: var(--Primary-300);
+                                        svg {
+                                            visibility: visible;
+                                        }
+                                    }
+                                    div::before {
+                                        border-color: var(--Primary-300);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .selected-check-box {
+                        border: none;
+                        background-color: transparent;
+                        .icon-container {
+                            width: 18px;
+                            height: 18px;
+                            border-radius: 4px;
+                            position: relative;
+                            svg {
+                                visibility: hidden;
+                            }
+                        }
+                        .icon-container::before {
+                            z-index: 21;
+                            content: '';
+                            position: absolute;
+                            top: 0px;
+                            left: 0px;
+                            width: 18px;
+                            height: 18px;
+                            border: 0.5px solid var(--Gray-200);
+                            border-radius: 4px;
+                            box-sizing: border-box;
+                        }
+                        .icon-container::after {
+                            z-index: 20;
+                            content: '';
+                            position: absolute;
+                            top: 0px;
+                            left: 0px;
+                            width: 18px;
+                            height: 18px;
+                            border: 0.5px solid var(--Gray-200);
+                            border-radius: 4px;
+                            box-sizing: border-box;
+                            transition: all 0.2s;
+                        }
+                    }
+                    // .selected-check-box:hover {
+                    //     .icon-container::before {
+                    //         border-color: var(--Primary-300);
+                    //         background-color: var(--Primary-white);
+                    //     }
+                    //     .icon-container::after {
+                    //         width: 22px;
+                    //         height: 22px;
+                    //         top: -2px;
+                    //         left: -2px;
+                    //         border-color: var(--Primary-300);
+                    //         background-color: var(--Secondary-100);
+                    //     }
+                    // }
+                    .selected-check-box.checked {
+                        .icon-container {
+                            background-color: var(--Primary-300);
+                            svg {
+                                visibility: visible;
+                            }
+                        }
+                        .icon-container::before {
+                            border-color: var(--Primary-300);
+                        }
+                    }
+                    // .selected-check-box.checked:hover {
+                    //     .icon-container::before {
+                    //         background-color: transparent;
+                    //     }
+                    //     .icon-container::after {
+                    //         background-color: transparent;
+                    //     }
+                    // }
                 }
             }
             .buttons-row {

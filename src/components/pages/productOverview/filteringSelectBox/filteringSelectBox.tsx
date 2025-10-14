@@ -8,10 +8,14 @@ import CloseIcon from '../../../../assets/sideMenu/remove-16.svg?react';
 import { IProductOverviewState } from '../../../../redux/reducers/productOverview.reducer';
 import LoopIcon from './../../../../assets/icons/MagnifyingGlass-16.svg?react';
 import { MynrButton } from '../../../templates/mynrButton/mynrButton';
+import { DataGrid } from 'devextreme-react';
+import CheckIcon from './../../../../assets/icons/Check-18.svg?react';
+import { Column, DataGridRef, Selection } from 'devextreme-react/cjs/data-grid';
 
 interface IFilteringSelectProps {};
 
 export const FilteringSelectBox: React.FC<IFilteringSelectProps> = () => {
+    const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
     // REDUX
     const dispatch = useDispatch();
     const allFamilies: string[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).allFamilies);
@@ -19,30 +23,68 @@ export const FilteringSelectBox: React.FC<IFilteringSelectProps> = () => {
     const updateSelectedFamilies = (new_selected_families: Set<string>) => {
         dispatch(productOverviewActions.updateSelectedFamilies(new_selected_families));
     };
-    const updateElementsToChangeSelectedFamilies = (new_elements_to_change_selected_families: Set<string>) => {
-        dispatch(productOverviewActions.updateElementsToChangeSelectedFamilies(new_elements_to_change_selected_families));
-    };
+    // const updateElementsToChangeSelectedFamilies = (new_elements_to_change_selected_families: Set<string>) => {
+    //     dispatch(productOverviewActions.updateElementsToChangeSelectedFamilies(new_elements_to_change_selected_families));
+    // };
     // STATE
     const [isFilteringPopupOpened, setIsFilteringPopupOpened] = React.useState<boolean>(true);
-    const [filteringSelectedFamilies, setFilteringSelectedFamilies] = React.useState<string[]>(Array.from(selectedFamilies));
+    const [filteringAllFamilies, setFilteringAllFamilies] = React.useState<{family: string}[]>([]);
+    const [searchText, setSearchText] = React.useState<string>('');
+    const [selectedTableElements, setSelectedTableElements] = React.useState<{family: string}[]>([]);
 
     // METHODS
 
+    const onSelectedRowKeysChange = (value: any) => {
+        setSelectedTableElements(value);
+    };
+
+    const onMultipleFamiliesSectionClick = () => {
+        // if (selectedFamilies.size === allFamilies.length) {
+        //     updateSelectedFamilies(new Set<string>());
+        // }
+        // else {
+        //     updateSelectedFamilies(new Set<string>([...allFamilies]));
+        // }
+        if (dataGridRef.current === null) {
+            return null;
+        }
+        if (dataGridRef.current!.instance().getSelectedRowKeys().length === allFamilies.length) {
+            dataGridRef.current!.instance().selectRowsByIndexes([]);
+        }
+        else {
+            dataGridRef.current!.instance().selectRowsByIndexes(allFamilies.map((item: string, index: number) => index));
+        }
+    };
+
     const onApplyButtonClick = () => {
+        const newSelectedFamilies: Set<string> = new Set(selectedFamilies);
+        selectedTableElements.forEach((item: {family: string}) => {
+            if (newSelectedFamilies.has(item.family)) {
+                newSelectedFamilies.delete(item.family);
+            }
+            else {
+                newSelectedFamilies.add(item.family);
+            }
+        });
+        updateSelectedFamilies(newSelectedFamilies);
+        setIsFilteringPopupOpened(false);
     };
 
     const onClearAllButtonClick = () => {
+        dataGridRef.current!.instance().selectRowsByIndexes([])
+        // updateSelectedFamilies(new Set());
     };
 
     const onSearchTextChanged = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const searchText: string = e.target.value.toLowerCase();
-        const newFilteringSelectedFamilies: string[] = [];
-        selectedFamilies.forEach((family: string) => {
-            if (family.toLowerCase().includes(searchText) || searchText === '') {
-                newFilteringSelectedFamilies.push(family);
+        const search_text: string = e.target.value.toLowerCase();
+        setSearchText(search_text);
+        const newFilteringAllFamilies: {family: string}[] = [];
+        allFamilies.forEach((family: string) => {
+            if (family.toLowerCase().includes(search_text) || search_text === '') {
+                newFilteringAllFamilies.push({family});
             }
         });
-        setFilteringSelectedFamilies(newFilteringSelectedFamilies);
+        setFilteringAllFamilies(newFilteringAllFamilies);
     };
 
     const changeFilteringPopupVisibility = () => {
@@ -52,7 +94,7 @@ export const FilteringSelectBox: React.FC<IFilteringSelectProps> = () => {
     const onSelectedFamilyClick = (family: string) => {
         const newSelectedFamilies: Set<string> = new Set(selectedFamilies);
         newSelectedFamilies.delete(family);
-        updateElementsToChangeSelectedFamilies(new Set(newSelectedFamilies));
+        updateSelectedFamilies(newSelectedFamilies);
     };
 
     const SelectedFamiliesList = () => {
@@ -68,8 +110,28 @@ export const FilteringSelectBox: React.FC<IFilteringSelectProps> = () => {
                 </button>
             );
         });
-        return selectedFamilies;
+        return selectedFamiliesComponents;
     };
+
+    const selectedCellRender = (element: any) => {
+        return (
+            <div className={`${styles['selected-check-box']} ${selectedFamilies.has(element.data.family) ? styles['checked'] : ''}`}>
+                <div className={styles['icon-container']}>
+                    <CheckIcon/>
+                </div>
+            </div>
+        );
+    };
+
+    React.useEffect(() => {
+        const newFilteringAllFamilies: {family: string}[] = [];
+        allFamilies.forEach((family: string) => {
+            if (family.toLowerCase().includes(searchText) || searchText === '') {
+                newFilteringAllFamilies.push({family});
+            }
+        });
+        setFilteringAllFamilies(newFilteringAllFamilies);
+    }, [allFamilies]);
 
     return (
         <div className={styles['filtering-select-box']}>
@@ -97,17 +159,39 @@ export const FilteringSelectBox: React.FC<IFilteringSelectProps> = () => {
                         <div className={styles['table-of-families']}>
                             <div className={styles['table-header']}>
                                 <button
-                                    className={true ? `${styles['select-all-button']} ${styles['']}` : styles['select-all-button']}
-                                    onClick={() => {}}
+                                    className={selectedTableElements.length === allFamilies.length || allFamilies.length === selectedFamilies.size ? `${styles['select-all-button']} ${styles['checked']}` : styles['select-all-button']}
+                                    onClick={onMultipleFamiliesSectionClick}
                                 >
-                                    <div className={styles['check-box-container']}>
-                                        
+                                    <div className={styles['icon-container']}>
+                                        <CheckIcon/>
                                     </div>
                                 </button>
                                 <div className={styles['header-text']}>Family</div>
                             </div>
                             <div className={styles['table-body']}>
-
+                                <DataGrid
+                                    ref={dataGridRef}
+                                    id={'filtering-select-box-all-families-34100982'}
+                                    width={'100%'}
+                                    showBorders={false}
+                                    dataSource={filteringAllFamilies}
+                                    showColumnHeaders={false}
+                                    onSelectedRowKeysChange={onSelectedRowKeysChange}
+                                >
+                                    <Selection mode="multiple" selectAllMode="page" showCheckBoxesMode='none'/>
+                                    <Column
+                                        dataField={'selected'}
+                                        alignment="left"
+                                        cellRender={selectedCellRender}
+                                        width={'32px'}
+                                    />
+                                    <Column
+                                        dataField={'family'}
+                                        alignment="left"
+                                        sortOrder={undefined}
+                                        // cellRender={objectIdCellRender}
+                                    />
+                                </DataGrid>
                             </div>
                         </div>
                         <div className={styles['buttons-row']}>
