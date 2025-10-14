@@ -222,6 +222,7 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
             newDecisionPoolData.forEach(item => {
                 newDecisionPoolDataMap.set(item.object_id, item);
             });
+            updateDecisionPoolDataMap(newDecisionPoolDataMap);
             updateDecisionPoolData(newDecisionPoolData);
             //
             // console.log('--LOOKING FOR CATEGORIES--')

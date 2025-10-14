@@ -105,58 +105,63 @@
             }
             :global #product-overview-table-34100982 {
                 background-color: transparent;
-                    // td, div {
-                    //     border-color: var(--Gray-200);
-                    // }
                 .dx-row.dx-header-row {
                     td {
-                        padding: 8px 13px;
+                        padding: 5px 10px;
+                        .dx-datagrid-text-content.dx-text-content-alignment-left {
+                            line-height: 24px;
+                            font-size: 11px;
+                            font-weight: 500;
+                            color: var(--Gray-400);
+                        }
+                        .dx-datagrid-text-content.dx-text-content-alignment-left::first-letter {
+                            text-transform: uppercase;
+                        }
                         .dx-column-indicators {
-                            height: 18px;
+                            height: 24px;
                         }
                     }
                     td:nth-child(1) {
                         border-right-width: 0px;
-                        padding: 0px;
-                    }
-                    td:nth-child(2) {
-                        border-left-width: 0px;
+                        padding: 8px 13px;
                     }
                 }
-                .dx-row.dx-column-lines.dx-datagrid-filter-row {
-                    td {
-                        border-bottom-width: 0px;
-                    }
-                    td:nth-child(1) {
-                        border-right-width: 0px;
-                    }
-                    td:nth-child(2) {
-                        border-left-width: 0px;
-                    }
+                .dx-bordered-bottom-view.dx-datagrid-rowsview.dx-datagrid-nowrap.dx-scrollable.dx-visibility-change-handler.dx-scrollable-both.dx-scrollable-simulated {
+                    border: none;
                 }
                 .dx-row.dx-data-row {
                     border-width: 0px;
+                    cursor: pointer;
                     td {
-                        padding: 13px;
-                    }
-                    td:nth-child(1) {
-                        padding: 0px;
-                        border-right-color: transparent;
-                    }
-                    td:nth-child(2) {
-                        border-right-color: transparent;
+                        border-width: 0px;
+                        padding: 10px 12px;
+                        line-height: 24px;
+                        font-size: 13px;
+                        font-weight: 500;
+                        color: var(--Gray-900);
                     }
                 }
                 .dx-row.dx-data-row.dx-column-lines.dx-selection {
                     td {
                         background-color: var(--Secondary-100);
-                        border-color: var(--Secondary-100);
-                        border-top-width: 0px;
-                        border-bottom-width: 0px;
-                    }
-                    td:nth-child(2) {
-                        div {
+                        font-weight: 700;
+                        div > div {
                             font-weight: 700;
+                        }
+                    }
+                    td:nth-child(1) {
+                        div {
+                            padding: 3px 1px;
+                            div {
+                                padding: 0px;
+                                background-color: var(--Primary-300);
+                                svg {
+                                    visibility: visible;
+                                }
+                            }
+                            div::before {
+                                border-color: var(--Primary-300);
+                            }
                         }
                     }
                 }
@@ -190,22 +195,9 @@
                     }
                 }
             }
-            .object-id-cell {
-                line-height: 19px;
-                color: var(--Secondary-300);
-                font-size: 13px;
-                padding: 0px 10px;
-                text-decoration: underline;
-                font-weight: 500;
-            }
-            .entity-cell {
-                line-height: 19px;
-                color: var(--Secondary-600);
-                font-size: 13px;
-                font-weight: 500;
-            }
-            .impact-check-box {
-                padding: 13px;
+            .selected-check-box {
+                border: none;
+                background-color: transparent;
                 .icon-container {
                     width: 18px;
                     height: 18px;
@@ -241,12 +233,21 @@
                     transition: all 0.2s;
                 }
             }
-            .header-impact-check-box {
-                height: 34px;
-                width: 44px;
-                padding: 8px 13px;
-            }
-            .impact-check-box.checked {
+            // .selected-check-box:hover {
+            //     .icon-container::before {
+            //         border-color: var(--Primary-300);
+            //         background-color: var(--Primary-white);
+            //     }
+            //     .icon-container::after {
+            //         width: 22px;
+            //         height: 22px;
+            //         top: -2px;
+            //         left: -2px;
+            //         border-color: var(--Primary-300);
+            //         background-color: var(--Secondary-100);
+            //     }
+            // }
+            .selected-check-box.checked {
                 .icon-container {
                     background-color: var(--Primary-300);
                     svg {
@@ -255,6 +256,30 @@
                 }
                 .icon-container::before {
                     border-color: var(--Primary-300);
+                }
+            }
+            // .selected-check-box.checked:hover {
+            //     .icon-container::before {
+            //         background-color: transparent;
+            //     }
+            //     .icon-container::after {
+            //         background-color: transparent;
+            //     }
+            // }
+            .id-cell-content {
+                display: flex;
+                flex-direction: row;
+                .decision-pool-icon-container {
+                    width: 24px;
+                    height: 24px;
+                    padding: 2px;
+                }
+                .id-cell-text {
+                    padding: 3px 0px;
+                    line-height: 18px;
+                    color: var(--Secondary-300);
+                    font-size: 13px;
+                    font-weight: 500;
                 }
             }
         }

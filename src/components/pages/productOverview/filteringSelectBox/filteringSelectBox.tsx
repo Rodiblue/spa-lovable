@@ -11,6 +11,7 @@ import { MynrButton } from '../../../templates/mynrButton/mynrButton';
 import { DataGrid } from 'devextreme-react';
 import CheckIcon from './../../../../assets/icons/Check-18.svg?react';
 import { Column, DataGridRef, Selection } from 'devextreme-react/cjs/data-grid';
+import { IDecisionPoolObject, IDecisionPoolState } from '../../../../redux/reducers/decisionPool.reducer';
 
 interface IFilteringSelectProps {};
 
@@ -23,11 +24,8 @@ export const FilteringSelectBox: React.FC<IFilteringSelectProps> = () => {
     const updateSelectedFamilies = (new_selected_families: Set<string>) => {
         dispatch(productOverviewActions.updateSelectedFamilies(new_selected_families));
     };
-    // const updateElementsToChangeSelectedFamilies = (new_elements_to_change_selected_families: Set<string>) => {
-    //     dispatch(productOverviewActions.updateElementsToChangeSelectedFamilies(new_elements_to_change_selected_families));
-    // };
     // STATE
-    const [isFilteringPopupOpened, setIsFilteringPopupOpened] = React.useState<boolean>(true);
+    const [isFilteringPopupOpened, setIsFilteringPopupOpened] = React.useState<boolean>(false);
     const [filteringAllFamilies, setFilteringAllFamilies] = React.useState<{family: string}[]>([]);
     const [searchText, setSearchText] = React.useState<string>('');
     const [selectedTableElements, setSelectedTableElements] = React.useState<{family: string}[]>([]);
