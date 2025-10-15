@@ -62,7 +62,6 @@ $grid-container-inside-padding-bottom: 32px;
         @include flex-column;
         flex-direction: column-reverse;
         justify-content: space-between;
-        gap: 14px;
         padding-bottom: $grid-container-inside-padding-bottom;
 
         .scale-value {
@@ -93,7 +92,6 @@ $grid-container-inside-padding-bottom: 32px;
                 width: 100%;
                 flex: 1;
                 border-top: 0.5px solid $chart-border-color;
-                border-left: 0.5px solid $chart-border-color;
 
                 &:last-child {
                     border-bottom: 0.5px solid $chart-border-color;
@@ -128,7 +126,7 @@ $grid-container-inside-padding-bottom: 32px;
             position: absolute;
             top: 0px;
             left: 0px;
-            padding: 12px 14px $grid-container-inside-padding-bottom 14px;
+            padding: 0 14px $grid-container-inside-padding-bottom 14px;
             height: 100%;
             width: 100%;
             overflow-x: auto;
@@ -153,6 +151,7 @@ $grid-container-inside-padding-bottom: 32px;
                     flex-direction: row;
                     align-items: flex-end;
                     gap: 2px;
+                    height: 100%;
                 }
 
                 // Bar styling

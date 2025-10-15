@@ -18,6 +18,7 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
     // Props
     const selectedFamily: string = '';
     const onFamilyChange: (family: string) => void = () => {};
+    const scaleSteps: number = 10;
 
     // State
     const [hoverFamily, setHoverFamily] = React.useState<string>('');
@@ -67,8 +68,7 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
     const scaleData = useMemo(() => {
         if (supportingData.maxValue === 0) return [];
 
-        const scaleSteps = 5;
-        const step = Math.ceil(supportingData.maxValue / scaleSteps);
+        const step = Math.ceil(100 / scaleSteps);
         const scaleValues: number[] = [];
 
         for (let i = 0; i <= scaleSteps; i++) {
@@ -84,19 +84,13 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
             return [];
         }
 
+        const maxBarHeight = 100;
+
         return props.data.map((element, index) => {
-            const beforeHeight = supportingData.maxValue
-                ? (Number(element.before) / supportingData.maxValue) * 190
-                : 0;
-            const afterHeight = supportingData.maxValue
-                ? (Number(element.after) / supportingData.maxValue) * 190
-                : 0;
-            const impactedHeight = supportingData.maxValue
-                ? (Number(element.impacted) / supportingData.maxValue) * 190
-                : 0;
-            const phasedOutHeight = supportingData.maxValue
-                ? (Number(element.phased_out) / supportingData.maxValue) * 190
-                : 0;
+            const beforeHeight = maxBarHeight;
+            const afterHeight = (element.after / element.before * maxBarHeight);
+            const impactedHeight = (element.impacted / element.before * maxBarHeight);
+            const phasedOutHeight = (element.phased_out / element.before * maxBarHeight);
 
             const isSelected = selectedFamily !== '';
             const label = element.diagram_name || '';
@@ -111,7 +105,7 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
                     <div className={styles['bar-group']}>
                         <div
                             className={`${styles['bar']} ${styles['bar--before']} ${isSelected ? styles['selected'] : ''}`}
-                            style={{ height: `${beforeHeight}px` }}
+                            style={{ height: `${beforeHeight}%` }}
                             onClick={() => onFamilyChange(label)}
                             onMouseEnter={(e) => handleBarHover(e, label)}
                             onMouseLeave={handleBarLeave}
@@ -119,7 +113,7 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
                         />
                         <div
                             className={`${styles['bar']} ${styles['bar--after']} ${isSelected ? styles['selected'] : ''}`}
-                            style={{ height: `${afterHeight}px` }}
+                            style={{ height: `${afterHeight}%` }}
                             onClick={() => onFamilyChange(label)}
                             onMouseEnter={(e) => handleBarHover(e, label)}
                             onMouseLeave={handleBarLeave}
@@ -127,7 +121,7 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
                         />
                         <div
                             className={`${styles['bar']} ${styles['bar--impacted']} ${isSelected ? styles['selected'] : ''}`}
-                            style={{ height: `${impactedHeight}px` }}
+                            style={{ height: `${impactedHeight}%` }}
                             onClick={() => onFamilyChange(label)}
                             onMouseEnter={(e) => handleBarHover(e, label)}
                             onMouseLeave={handleBarLeave}
@@ -135,7 +129,7 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
                         />
                         <div
                             className={`${styles['bar']} ${styles['bar--phased-out']} ${isSelected ? styles['selected'] : ''}`}
-                            style={{ height: `${phasedOutHeight}px` }}
+                            style={{ height: `${phasedOutHeight}%` }}
                             onClick={() => onFamilyChange(label)}
                             onMouseEnter={(e) => handleBarHover(e, label)}
                             onMouseLeave={handleBarLeave}
@@ -166,14 +160,14 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
             <div className={styles['digital-scale']}>
                 {scaleData.map((value, index) => (
                     <div key={index} className={styles['scale-value']}>
-                        {value.toLocaleString()}
+                        {value.toFixed(0)}%
                     </div>
                 ))}
             </div>
             
             <div className={styles['grid-container']}>
                 <div className={styles['grid']}>
-                    {Array.from({ length: 5 }, (_, index) => (
+                    {Array.from({ length: scaleSteps }, (_, index) => (
                         <div key={index} className={styles['section-row']} />
                     ))}
                 </div>
