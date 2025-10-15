@@ -48,7 +48,16 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
             return { maxValue: 0 };
         }
 
-        const values = props.data.map(element => Number(element.before));
+        const values: number[] = [];
+        for (const element of props.data) {
+            values.push(
+                Number(element.before) || 0,
+                Number(element.after) || 0,
+                Number(element.impacted) || 0,
+                Number(element.phased_out) || 0
+            );
+        }
+
         return {
             maxValue: Math.max(...values)
         };
@@ -76,25 +85,65 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
         }
 
         return props.data.map((element, index) => {
-            const barHeight = (Number(element.before) / supportingData.maxValue) * 190;
+            const beforeHeight = supportingData.maxValue
+                ? (Number(element.before) / supportingData.maxValue) * 190
+                : 0;
+            const afterHeight = supportingData.maxValue
+                ? (Number(element.after) / supportingData.maxValue) * 190
+                : 0;
+            const impactedHeight = supportingData.maxValue
+                ? (Number(element.impacted) / supportingData.maxValue) * 190
+                : 0;
+            const phasedOutHeight = supportingData.maxValue
+                ? (Number(element.phased_out) / supportingData.maxValue) * 190
+                : 0;
+
             const isSelected = selectedFamily !== '';
-            
+            const label = element.diagram_name || '';
+
             return (
-                <div 
+                <div
                     className={styles['bar-container']}
-                    key={element.diagram_name || `bar-${index}`}
-                    data-family={''}
-                    data-value={element.before}
+                    key={label || `bar-${index}`}
+                    data-family={label}
+                    data-value={label}
                 >
-                    <div 
-                        className={`${styles['bar']} ${isSelected ? styles['selected'] : ''}`}
-                        style={{ height: `${barHeight}px` }}
-                        onClick={() => onFamilyChange('')}
-                        onMouseEnter={(e) => handleBarHover(e, '')}
-                        onMouseLeave={handleBarLeave}
-                    />
-                    <div className={styles['bar-name']} title={''}>
-                        {''}
+                    <div className={styles['bar-group']}>
+                        <div
+                            className={`${styles['bar']} ${styles['bar--before']} ${isSelected ? styles['selected'] : ''}`}
+                            style={{ height: `${beforeHeight}px` }}
+                            onClick={() => onFamilyChange(label)}
+                            onMouseEnter={(e) => handleBarHover(e, label)}
+                            onMouseLeave={handleBarLeave}
+                            title={`Before: ${Number(element.before).toLocaleString()}`}
+                        />
+                        <div
+                            className={`${styles['bar']} ${styles['bar--after']} ${isSelected ? styles['selected'] : ''}`}
+                            style={{ height: `${afterHeight}px` }}
+                            onClick={() => onFamilyChange(label)}
+                            onMouseEnter={(e) => handleBarHover(e, label)}
+                            onMouseLeave={handleBarLeave}
+                            title={`After: ${Number(element.after).toLocaleString()}`}
+                        />
+                        <div
+                            className={`${styles['bar']} ${styles['bar--impacted']} ${isSelected ? styles['selected'] : ''}`}
+                            style={{ height: `${impactedHeight}px` }}
+                            onClick={() => onFamilyChange(label)}
+                            onMouseEnter={(e) => handleBarHover(e, label)}
+                            onMouseLeave={handleBarLeave}
+                            title={`Impacted: ${Number(element.impacted).toLocaleString()}`}
+                        />
+                        <div
+                            className={`${styles['bar']} ${styles['bar--phased-out']} ${isSelected ? styles['selected'] : ''}`}
+                            style={{ height: `${phasedOutHeight}px` }}
+                            onClick={() => onFamilyChange(label)}
+                            onMouseEnter={(e) => handleBarHover(e, label)}
+                            onMouseLeave={handleBarLeave}
+                            title={`Phased out: ${Number(element.phased_out).toLocaleString()}`}
+                        />
+                    </div>
+                    <div className={styles['bar-name']} title={label}>
+                        {label}
                     </div>
                 </div>
             );
