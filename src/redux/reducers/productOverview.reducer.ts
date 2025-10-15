@@ -6,6 +6,8 @@ export interface IProductOverviewState {
     filteringProductOverviewData: Object[];
     allFamilies: string[];
     selectedFamilies: Set<string>;
+    allTableColumns: string[];
+    selectedTableColumns: Set<string>;
 };
 
 const initialState: IProductOverviewState = {
@@ -14,6 +16,8 @@ const initialState: IProductOverviewState = {
     filteringProductOverviewData: [],
     allFamilies: [],
     selectedFamilies: new Set(),
+    allTableColumns: [],
+    selectedTableColumns: new Set(),
 };
 
 export function productOverview(state = initialState, action: any) {
@@ -28,6 +32,10 @@ export function productOverview(state = initialState, action: any) {
             return { ...state, allFamilies: action.allFamilies };
         case productOverviewConstants.UPDATE_SELECTED_FAMILIES:
             return { ...state, selectedFamilies: action.selectedFamilies };
+        case productOverviewConstants.UPDATE_ALL_TABLE_COLUMNS:
+            return { ...state, allTableColumns: action.allTableColumns };
+        case productOverviewConstants.UPDATE_SELECTED_TABLE_COLUMNS:
+            return { ...state, selectedTableColumns: action.selectedTableColumns };
         default:
             return state;
     }

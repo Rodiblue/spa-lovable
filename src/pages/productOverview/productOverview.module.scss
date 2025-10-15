@@ -119,11 +119,13 @@
                         }
                         .dx-column-indicators {
                             height: 24px;
+                            padding: 4px 0px;
                         }
                     }
                     td:nth-child(1) {
                         border-right-width: 0px;
                         padding: 8px 13px;
+                        cursor: pointer;
                     }
                 }
                 .dx-bordered-bottom-view.dx-datagrid-rowsview.dx-datagrid-nowrap.dx-scrollable.dx-visibility-change-handler.dx-scrollable-both.dx-scrollable-simulated {

@@ -22,8 +22,8 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     const filteringProductOverviewData: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewData);
     const isLoadingInProductOverview: boolean = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).isLoading);
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
+    const allTableColumns: string[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).allTableColumns);
     // STATE
-    const [tableColumnNames, setTableColumnNames] = React.useState<string[]>([]);
 
     // METHODS
     
@@ -98,19 +98,16 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         tableColumns.push(
             <Column
                 key={0}
-                allowSorting={false}
-                allowFiltering={false}
-                allowSearch={false}
+                // allowSorting={false}
                 caption={'Impact'}
                 dataField={'selected'}
                 alignment="left"
                 headerCellRender={selectedHeaderCellRender}
                 cellRender={selectedCellRender}
-                width={'44px'}
+                width={'44.5px'}
             />
         );
-        console.log(tableColumnNames)
-        tableColumnNames.forEach((tableColumnName: string, index: number) => {
+        allTableColumns.forEach((tableColumnName: string, index: number) => {
             if (tableColumnName === 'status') {
                 tableColumns.push(
                     <Column
@@ -167,13 +164,6 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
             return (<></>);
         }
     }, [isLoadingInProductOverview]);
-
-    React.useEffect(() => {
-        if (productOverviewData.length > 0) {
-            const newTableColumnNames: string[] = Object.keys(productOverviewData[0]);
-            setTableColumnNames(newTableColumnNames);
-        }
-    }, [productOverviewData]);
 
     return (
         <div className={styles['product-overview-page']}>

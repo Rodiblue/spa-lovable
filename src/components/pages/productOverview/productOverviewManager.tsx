@@ -30,6 +30,10 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     const updateFilteringProductOverviewData = (new_filtering_product_overview_data: Object[]) => {
         dispatch(productOverviewActions.updateFilteringProductOverviewData(new_filtering_product_overview_data));
     };
+    const allTableColumns: string[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).allTableColumns);
+    const updateAllTableColumns = (all_table_columns: string[]) => {
+        dispatch(productOverviewActions.updateAllTableColumns(all_table_columns));
+    };
     // Decision Pool
     // const decisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => state.decisionPool.decisionPoolData);
     // const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
@@ -56,6 +60,7 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     const refreshProductOverviewDataAfterSelectedFamiliesChange = async () => {
         if (!isLoadingInProductOverview
             && dataInfo.lastSelectedFamilies !== selectedFamilies
+            && selectedWorkspace !== undefined
         )
         { 
             updateIsLoadingInProductOverview(true);
@@ -89,6 +94,13 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
                 newAllFamiliesSet.add(item.category);
             }
         });
+        // looking for table columns
+        let newAllTableColumns: string[] = [];
+        if (newProductOverviewData.length > 0) {
+            newAllTableColumns = Object.keys(newProductOverviewData[0]);
+        }
+        updateAllTableColumns(newAllTableColumns);
+        //
         const newAllFamilies: string[] = Array.from(newAllFamiliesSet);
         updateAllFamilies(newAllFamilies);
         const newFilteringProductOverviewData: Object[] = newProductOverviewData;
