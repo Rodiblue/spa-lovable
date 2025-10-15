@@ -7,6 +7,7 @@ $bar-hover-color: #0ED9A9;
 $bar-selected-color: #0ED9A9;
 $bar-selected-hover-color: #BDBDBD;
 $text-color: #BDBDBD;
+$grid-container-inside-padding-bottom: 32px;
 
 // Mixins
 @mixin flex-center {
@@ -62,6 +63,7 @@ $text-color: #BDBDBD;
         flex-direction: column-reverse;
         justify-content: space-between;
         gap: 14px;
+        padding-bottom: $grid-container-inside-padding-bottom;
 
         .scale-value {
             text-align: right;
@@ -85,11 +87,17 @@ $text-color: #BDBDBD;
             height: 100%;
             display: flex;
             flex-direction: column;
+            padding-bottom: $grid-container-inside-padding-bottom;
 
             .section-row {
                 width: 100%;
                 flex: 1;
                 border-top: 0.5px solid $chart-border-color;
+                border-left: 0.5px solid $chart-border-color;
+
+                &:last-child {
+                    border-bottom: 0.5px solid $chart-border-color;
+                }
             }
 
             // Grid borders
@@ -100,8 +108,7 @@ $text-color: #BDBDBD;
                 top: 0px;
                 left: 0px;
                 width: 1px;
-                height: 100%;
-                border-left: 0.5px solid $chart-border-color;
+                height: 100%;                
             }
 
             &::before {
@@ -112,7 +119,6 @@ $text-color: #BDBDBD;
                 left: 0px;
                 width: 100%;
                 height: 1px;
-                border-bottom: 0.5px solid $chart-border-color;
             }
         }
 
@@ -122,7 +128,7 @@ $text-color: #BDBDBD;
             position: absolute;
             top: 0px;
             left: 0px;
-            padding: 12px 14px 0px 14px;
+            padding: 12px 14px $grid-container-inside-padding-bottom 14px;
             height: 100%;
             width: 100%;
             overflow-x: auto;
@@ -217,6 +223,10 @@ $text-color: #BDBDBD;
 
                 // Bar name label
                 .bar-name {
+                    position: absolute;
+                    bottom: -28px;
+                    left: 50%;
+                    transform: translateX(-50%);
                     white-space: nowrap;
                     padding-top: 3px;
                     line-height: 28px;
