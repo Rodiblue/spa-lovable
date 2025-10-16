@@ -64,29 +64,27 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
     }, []);
 
     const cellTypeRender = (data: any) => {
-        if (data.rowIndex === 5) {
+        const rowLabel = data?.data?.['0'];
+        if (rowLabel === 'Delta Percent') {
             return (
                 <div style={{fontWeight: '600', color: '#0ED9A9'}}>{data.value}</div>
             );
         }
-        else {
-            return (
-                <div style={{fontWeight: '600'}}>{data.value}</div>
-            );
-        }
+        return (
+            <div style={{fontWeight: '600'}}>{data.value}</div>
+        );
     };
 
     const cellHeaderRender = (data: any) => {
-        if (data.rowIndex === 0 || data.rowIndex === 3 || data.rowIndex === 5) {
+        const rowLabel = data?.data?.['0'];
+        if (rowLabel === 'Impacted' || rowLabel === 'Before' || rowLabel === 'Delta Percent') {
             return (
                 <div style={{fontWeight: '600'}}>{data.value}</div>
             );
         }
-        else {
-            return (
-                <div>{data.value}</div>
-            );
-        }
+        return (
+            <div>{data.value}</div>
+        );
     };
 
     const performanceChart = useMemo(() => (
@@ -369,7 +367,6 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                         <DataGrid className='data-grid'
                             id='dataGrid'
                             dataSource={complexityDataTableData}
-                            keyExpr="_uuid"
                             showBorders={false}
                             columnAutoWidth={true}
                             showColumnLines={false}
@@ -426,6 +423,56 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
         );
     };
 
+    const renderComplexityMetrics = () => {
+        const headerRow: Record<string, any> | undefined = complexityDataTableData[0];
+        const dataRows: any[] = complexityDataTableData.length > 0 ? complexityDataTableData.slice(1) : [];
+        return (
+            <div className={styles['complexity-metrics-container']}>
+                <div className={styles['content-container']}>
+                    <div className={styles['metrics-table-container']}>
+                        {complexityDataTableData.length === 0 ? (
+                            <div style={{ padding: '2rem', textAlign: 'center', color: '#888' }}>No data available for the selected category.</div>
+                        ) : (
+                            <DataGrid
+                                id="complexity-metrics-table"
+                                className={styles['metrics-table']}
+                                dataSource={dataRows}
+                                showBorders={true}
+                                columnAutoWidth={true}
+                                showColumnLines={false}
+                                showRowLines={true}
+                                showColumnHeaders={true}
+                                height={'100%'}
+                            >
+                                <Selection mode="none" />
+                                <Column
+                                    width={'130px'}
+                                    caption={(headerRow && headerRow['0']) ? headerRow['0'] : 'Metrics'}
+                                    dataField="0"
+                                    cellRender={cellTypeRender}
+                                    alignment="left"
+                                ></Column>
+                                {Object.keys(complexityDataTableData[0]).map((_keyIndex: any, index: number) => {
+                                    if (index === 0) { return null; }
+                                    return (
+                                        <Column
+                                            key={index}
+                                            caption={headerRow && headerRow[`${index}`] ? headerRow[`${index}`] : `${index}`}
+                                            dataField={`${index}`}
+                                            cellRender={cellHeaderRender}
+                                            alignment="center"
+                                            width={'max'}
+                                        ></Column>
+                                    );
+                                })}
+                            </DataGrid>
+                        )}
+                    </div>
+                </div>
+            </div>
+        );
+    };
+
     // Removed manual chart refresh - DevExtreme Chart automatically updates when dataSource changes
     // React.useEffect(() => {
     //     // Use a timeout to ensure the chart is fully rendered before trying to refresh
@@ -452,6 +499,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
             {renderOpportunities()}
             {renderComplexity()}
             {renderComplexity2()}
+            {renderComplexityMetrics()}
             <Tooltip content={tooltipContent} visible={isTooltipHovered} position={tooltipPosition} />
         </div>
     );

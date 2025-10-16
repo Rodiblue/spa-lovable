@@ -311,6 +311,15 @@
       box-shadow: var(--shadow-down);
     }
   }
+
+  .complexity-metrics-container {
+    width: 100%;
+    min-width: 560px;
+    border: 0.5px solid var(--Gray-200);
+    border-radius: var(--border-radius-md);
+    padding: 6px;
+    background-color: var(--Gray-100);
+  }
 }
 
 
