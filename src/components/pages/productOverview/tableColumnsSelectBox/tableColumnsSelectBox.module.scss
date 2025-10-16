@@ -1,0 +1,91 @@
+.table-columns-select-box {
+    position: relative;
+    .table-columns-popup {
+        z-index: 1000;
+        position: absolute;
+        top: 38px;
+        right: 0px;
+        width: 382px;
+        height: 491px;
+        .table-columns-popup-content {
+            position: relative;
+            z-index: 1001;
+            width: 100%;
+            height: 100%;
+            padding: 10px;
+            .header {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                padding-bottom: 24px;
+                .before-part {
+                    padding: 0px 10px;
+                    .title {
+                        color: var(--Gray-900);
+                        font-weight: 700;
+                        font-size: 19px;
+                        text-align: left;
+                        line-height: 27px;
+                    }
+                    .description {
+                        color: var(--Gray-600);
+                        font-weight: 500;
+                        font-size: 11px;
+                        line-height: 13px;
+                        text-align: left;
+                    }
+                }
+                .after-part {
+                    .close-button {
+                        position: relative;
+                        width: 16px;
+                        height: 16px;
+                        border-radius: 4px;
+                        padding: 0px;
+                        background-color: transparent;
+                        border: none;
+                    }
+                    .close-button::before {
+                        content: '';
+                        position: absolute;
+                        top: 0px;
+                        left: 0px;
+                        width: 100%;
+                        height: 100%;
+                        border: 0.5px solid transparent;
+                        border-radius: 4px;
+                        box-sizing: border-box;
+                    }
+                    .close-button:hover {
+                        svg > path {
+                            stroke: var(--Negative-red);
+                        }
+                    }
+                    .close-button:hover::before {
+                        border: 1.5px solid var(--Negative-red);
+                    }
+                }
+            }
+            .body {
+
+            }
+            .footer {
+                display: flex;
+                justify-content: flex-end;
+            }
+        }
+    }
+    .table-columns-popup::before {
+        content: '';
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        border: 0.5px solid var(--Gray-200);
+        border-radius: 8px;
+        box-sizing: border-box;
+        background-color: var(--Background);
+        box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
+    }
+}

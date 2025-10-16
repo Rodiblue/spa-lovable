@@ -2,7 +2,6 @@ import React from 'react';
 import styles from './productOverview.module.scss';
 import { MynrButton } from '../../components/templates/mynrButton/mynrButton';
 import ExportIcon from './../../assets/icons/export-20.svg?react';
-import FadersIcon from './../../assets/icons/Faders-20.svg?react';
 import { DataGrid } from 'devextreme-react';
 import { Column, DataGridRef, Pager, Paging, Selection } from 'devextreme-react/cjs/data-grid';
 import { useSelector } from 'react-redux';
@@ -12,6 +11,7 @@ import { FilteringSelectBox } from '../../components/pages/productOverview/filte
 import CheckIcon from './../../assets/icons/Check-18.svg?react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../redux/reducers/decisionPool.reducer';
 import DecisionPoolIcon from './../../assets/sideMenu/BoxArrowDown-20.svg?react';
+import { TableColumnsSelectBox } from '../../components/pages/productOverview/tableColumnsSelectBox/tableColumnsSelectBox';
 
 interface IProductOverviewProps {};
 
@@ -180,14 +180,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         icon={<ExportIcon/>}
                         buttonSize='small'
                     />
-                    <MynrButton
-                        text='Columns'
-                        buttonStyle='primary'
-                        buttonColor='primary-color'
-                        onClick={onExportButtonClick}
-                        icon={<FadersIcon/>}
-                        buttonSize='small'
-                    />
+                    <TableColumnsSelectBox/>
                 </div>
             </div>
             <div className={styles['table-border-container']}>
