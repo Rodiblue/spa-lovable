@@ -436,3 +436,8 @@ export const workflowProcessPageCanstants = {
 
     UPDATE_THREADS_LIST: 'UPDATE_THREADS_LIST',
 };
+
+export const statsigConstatns = { // code 3291093
+    CHANGE_IMPACT_STATUS_ON_FALSE_IN_DECISION_POOL_ELEMENT: 'change_impact_status_on_false_in_decision_pool_element_3291093',
+    
+};

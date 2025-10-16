@@ -28,7 +28,7 @@ interface INewDecisionPoolObject {
 };
 
 export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps> = () => {
-    const { client, isLoading } = useStatsigClient();
+    const { client } = useStatsigClient();
     // REDUX
     const dispatch = useDispatch();
     const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
@@ -100,17 +100,16 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
         if (selectedWorkspace !== undefined) {
             elementsForChangingStatus.forEach((item: IDecisionPoolObject) => {
                 if (item.impact === 'true') {
-                    client.logEvent("change_impact_status_on_false_of_decision_pool_element", item.impact, {
+                    client.logEvent("change_impact_status_on_false_in_decision_pool_element", item.impact, {
                         object_id: item.object_id,
                     });
                 }
                 else {
-                    client.logEvent("change_impact_status_on_true_of_decision_pool_element", item.impact, {
+                    client.logEvent("change_impact_status_on_true_in_decision_pool_element", item.impact, {
                         object_id: item.object_id,
                     });
                 }
             });
-            console.log(isLoading);
             updateIsDataUpdating(true);
             await dataService.updateUserdatabaseDataRows(selectedWorkspace.id, 'decision_pool', elementsForChangingStatus);
             updateDecisionPoolManagerData(true);

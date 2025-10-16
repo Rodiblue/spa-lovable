@@ -11,11 +11,13 @@ import { RootState } from '../../../../redux/reducers';
 import { decisionPoolConstants } from '../../../../redux/actions';
 import { Column, DataGridRef, FilterRow, Pager, Paging, Selection } from 'devextreme-react/cjs/data-grid';
 import TrashIcon from './../../../../assets/icons/Trash-14.svg?react';
+import { useStatsigClient } from '@statsig/react-bindings';
 
 interface IGlobalDecisionPoolProps {};
 
 export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
     const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
+    const { client } = useStatsigClient();
     // REDUX
     const dispatch = useDispatch();
     const decisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => state.decisionPool.decisionPoolData);
@@ -130,6 +132,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
 
     const onExportButtonClick = () => {
         if (!isDataUpdating && filteringDecisionPoolData.length !== 0) {
+            client.logEvent("export_exel_file_of_selected_elements_from_decision_pool", filteringDecisionPoolData.length, {});
             let exportData: string | string[] = [];
             const headerRow: string[] = [];
             Object.keys(filteringDecisionPoolData[0]).forEach((key: any, index: number) => {
@@ -163,6 +166,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
 
     const onCategoryChange = (element: string) => {
         updateSelectedCategory(element);
+        client.logEvent("change_category_in_decision_pool", element, {last_selected_category: selectedCategory});
         updateDataFiltering({selectedCategory: element, isSelectedElementsVisible: dataFiltering.isSelectedElementsVisible, isUnselectedElementsVisible: dataFiltering.isUnselectedElementsVisible});
     };
 
