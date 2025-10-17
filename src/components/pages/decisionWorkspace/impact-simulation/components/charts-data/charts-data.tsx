@@ -16,6 +16,9 @@ import {
     Label
 } from 'devextreme-react/chart';
 import PlusIcon from '../../../../../../assets/icons/plus-icon.svg?react';
+import CheckCircleIcon from '../../../../../../assets/impact-page/charts-view/check-circle-icon.svg?react';
+import CircleIcon from '../../../../../../assets/impact-page/charts-view/circle-icon.svg?react';
+import CrosshairIcon from '../../../../../../assets/impact-page/charts-view/crosshair-icon.svg?react';
 import { _t } from '../../../../../../localization';
 import { IconButton } from '../../../../../templates/iconButton/iconButton';
 import { ImpactChart } from './components/chart/impactChart';
@@ -229,6 +232,79 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                             />
                             <span className={styles['percent']}>{(opportunitiesChartDiagrams.phased_out_percent * 100).toFixed(2)}%</span>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    };
+
+    const renderOpenOpportunities = () => {
+        if (opportunitiesChart === undefined) { return null; }
+        return (
+            <div className={styles['open-opportunities-container']}>
+                <h5 className={styles['open-opportunities-title']}>Open Opportunities</h5>
+                <div className={styles['open-opportunities-content']}>
+                    <div className={styles['impact-summary-container']}>
+                        <div className={`${styles['impact-summary-title']} h7`}>
+                            Impact Summary
+                        </div>
+                        <div className={styles['impact-summary-content']}>
+                            <div className={styles['before-vs-after-container']}>
+                                <div className={styles['before-vs-after-title']}>
+                                    <CheckCircleIcon/>
+                                    <span className={`${styles['before-vs-after-title-text']} h7`}>Before vs After Analysis</span>                                    
+                                </div>
+                                <div className={styles['before-vs-after-content']}>
+                                    <div className={`${styles['card']} ${styles['before']}`}>
+                                        <div className={styles['card-title']}>
+                                            <CircleIcon className={styles['card-title-icon-before']}/>
+                                            <span className={`${styles['card-title-text']} ${styles['before']} h8`}>Before</span>
+                                        </div>
+                                        <h6 className={styles['card-content']}>123123</h6>
+                                    </div>
+                                    <div className={`${styles['card']} ${styles['after']}`}>
+                                        <div className={styles['card-title']}>
+                                            <CircleIcon className={styles['card-title-icon-after']}/>
+                                            <span className={`${styles['card-title-text']} ${styles['after']} h8`}>After</span>
+                                        </div>
+                                        <h6 className={styles['card-content']}>456456</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className={styles['impact-breakdown-container']}>
+                                <div className={styles['impact-breakdown-title']}>
+                                    <CrosshairIcon/>
+                                    <span className={`${styles['impact-breakdown-title-text']} h7`}>Impact Breakdown</span>                                    
+                                </div>
+                                <div className={styles['impact-breakdown-content']}>
+                                    <div className={`${styles['card']} ${styles['impacted']}`}>
+                                        <div className={styles['card-title']}>
+                                            <CircleIcon className={styles['card-title-icon-impacted']}/>
+                                            <span className={`${styles['card-title-text']} ${styles['impacted']} h8`}>Impacted</span>
+                                        </div>
+                                        <div className={styles['card-content']}>
+                                            <h4 className={`${styles['card-content-number-absolute']} ${styles['impacted']}`}>123123</h4>
+                                            <div className={`${styles['card-content-number-percentage']} ${styles['impacted']} h8`}>(100.00%)</div>
+                                        </div>
+                                    </div>
+                                    <div className={`${styles['card']} ${styles['phased-out']}`}>
+                                        <div className={styles['card-title']}>
+                                            <CircleIcon className={styles['card-title-icon-phased-out']}/>
+                                            <span className={`${styles['card-title-text']} ${styles['phased-out']} h8`}>Phased Out</span>
+                                        </div>
+                                        <div className={styles['card-content']}>
+                                            <h4 className={`${styles['card-content-number-absolute']} ${styles['phased-out']}`}>456456</h4>
+                                            <div className={`${styles['card-content-number-percentage']} ${styles['phased-out']} h8`}>(150.00%)</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className={styles['progress-visualization-container']}>
+                        <div className={styles['progress-visualization-title']}>Progress Visualization</div>
+                        <div className={styles['progress-visualization-content']}>
                         </div>
                     </div>
                 </div>
@@ -498,6 +574,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
             {renderPerformance()}
             {renderOpportunities()}
             {renderComplexity()}
+            {renderOpenOpportunities()}
             {renderComplexity2()}
             {renderComplexityMetrics()}
             <Tooltip content={tooltipContent} visible={isTooltipHovered} position={tooltipPosition} />
