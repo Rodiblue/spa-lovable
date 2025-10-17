@@ -240,7 +240,13 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
     };
 
     const renderOpenOpportunities = () => {
-        if (opportunitiesChart === undefined) { return null; }
+        if (opportunitiesPerformanceChart === undefined || opportunitiesChart === undefined) {
+            return null;
+        }
+
+        const opportunitiesPerformanceChartDiagrams = opportunitiesPerformanceChart.diagrams[0];
+        const opportunitiesChartDiagrams = opportunitiesChart.diagrams[0];
+
         return (
             <div className={styles['open-opportunities-container']}>
                 <h5 className={styles['open-opportunities-title']}>Open Opportunities</h5>
@@ -261,14 +267,14 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                             <CircleIcon className={styles['card-title-icon-before']}/>
                                             <span className={`${styles['card-title-text']} ${styles['before']} h8`}>Before</span>
                                         </div>
-                                        <h6 className={styles['card-content']}>123123</h6>
+                                        <h6 className={styles['card-content']}>{opportunitiesPerformanceChartDiagrams.before}</h6>
                                     </div>
                                     <div className={`${styles['card']} ${styles['after']}`}>
                                         <div className={styles['card-title']}>
                                             <CircleIcon className={styles['card-title-icon-after']}/>
                                             <span className={`${styles['card-title-text']} ${styles['after']} h8`}>After</span>
                                         </div>
-                                        <h6 className={styles['card-content']}>456456</h6>
+                                        <h6 className={styles['card-content']}>{opportunitiesPerformanceChartDiagrams.after}</h6>
                                     </div>
                                 </div>
                             </div>
@@ -284,8 +290,8 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                             <span className={`${styles['card-title-text']} ${styles['impacted']} h8`}>Impacted</span>
                                         </div>
                                         <div className={styles['card-content']}>
-                                            <h4 className={`${styles['card-content-number-absolute']} ${styles['impacted']}`}>123123</h4>
-                                            <div className={`${styles['card-content-number-percentage']} ${styles['impacted']} h8`}>(100.00%)</div>
+                                            <h4 className={`${styles['card-content-number-absolute']} ${styles['impacted']}`}>{opportunitiesPerformanceChartDiagrams.impacted}</h4>
+                                            <div className={`${styles['card-content-number-percentage']} ${styles['impacted']} h8`}>({(opportunitiesPerformanceChartDiagrams.impacted_percent*100).toFixed(2)}%)</div>
                                         </div>
                                     </div>
                                     <div className={`${styles['card']} ${styles['phased-out']}`}>
@@ -294,8 +300,8 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                             <span className={`${styles['card-title-text']} ${styles['phased-out']} h8`}>Phased Out</span>
                                         </div>
                                         <div className={styles['card-content']}>
-                                            <h4 className={`${styles['card-content-number-absolute']} ${styles['phased-out']}`}>456456</h4>
-                                            <div className={`${styles['card-content-number-percentage']} ${styles['phased-out']} h8`}>(150.00%)</div>
+                                            <h4 className={`${styles['card-content-number-absolute']} ${styles['phased-out']}`}>{opportunitiesPerformanceChartDiagrams.phased_out}</h4>
+                                            <div className={`${styles['card-content-number-percentage']} ${styles['phased-out']} h8`}>({(opportunitiesPerformanceChartDiagrams.phased_out_percent*100).toFixed(2)}%)</div>
                                         </div>
                                     </div>
                                 </div>
@@ -303,8 +309,54 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                         </div>
                     </div>
                     <div className={styles['progress-visualization-container']}>
-                        <div className={styles['progress-visualization-title']}>Progress Visualization</div>
+                        <div className={`${styles['progress-visualization-title']} h7`}>
+                            Progress Visualization
+                        </div>
                         <div className={styles['progress-visualization-content']}>
+                            {/* Before Progress Bar */}
+                            <div className={`${styles['progress-bar-container']} ${styles['before']}`}>
+                                <div className={styles['progress-bar-title']}>
+                                    <CircleIcon className={styles['progress-bar-title-icon-before']}/>
+                                    <span className={`${styles['progress-bar-title-text']} h7`}>Before</span>
+                                </div>
+                                <div 
+                                    className={`${styles['progress-bar']} ${styles['before']}`}
+                                    style={{ width: '100%' }}
+                                />
+                            </div>
+                            {/* After Progress Bar */}
+                            <div className={`${styles['progress-bar-container']} ${styles['after']}`}>
+                                <div className={styles['progress-bar-title']}>
+                                    <CircleIcon className={styles['progress-bar-title-icon-after']}/>
+                                    <span className={`${styles['progress-bar-title-text']} h7`}>After</span>
+                                </div>
+                                <div 
+                                    className={`${styles['progress-bar']} ${styles['after']}`}
+                                    style={{ width: `${opportunitiesChartDiagrams.after_rel * 100}%` }}
+                                />
+                            </div>
+                            {/* Impacted Progress Bar */}
+                            <div className={`${styles['progress-bar-container']} ${styles['impacted']}`}>
+                                <div className={styles['progress-bar-title']}>
+                                    <CircleIcon className={styles['progress-bar-title-icon-impacted']}/>
+                                    <span className={`${styles['progress-bar-title-text']} h7`}>Impacted</span>
+                                </div>
+                                <div 
+                                    className={`${styles['progress-bar']} ${styles['impacted']}`}
+                                    style={{ width: `${opportunitiesChartDiagrams.impacted_percent * 100}%` }}
+                                />
+                            </div>
+                            {/* Phased Out Progress Bar */}
+                            <div className={`${styles['progress-bar-container']} ${styles['phased-out']}`}>
+                                <div className={styles['progress-bar-title']}>
+                                    <CircleIcon className={styles['progress-bar-title-icon-phased-out']}/>
+                                    <span className={`${styles['progress-bar-title-text']} h7`}>Phased Out</span>
+                                </div>
+                                <div 
+                                    className={`${styles['progress-bar']} ${styles['phased-out']}`}
+                                    style={{ width: `${opportunitiesChartDiagrams.phased_out_percent * 100}%` }}
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>
