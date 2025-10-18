@@ -1,0 +1,50 @@
+#mynr-button-3200098348.XS {
+    padding: 2px 8px;
+    min-height: 24px;
+    border-radius: 4px;
+    .span {
+        line-height: 18px;
+        font-size: 13px;
+
+    }
+}
+#mynr-button-3200098348.XS::before {
+    border-radius: 4px;
+}
+
+#mynr-button-3200098348.small {
+    padding: 6px 12px;
+    min-height: 32px;
+    border-radius: 4px;
+    span {
+        line-height: 20px;
+        font-size: 15px;
+    }
+}
+#mynr-button-3200098348.small::before {
+    border-radius: 4px;
+}
+
+#mynr-button-3200098348.medium {
+    padding: 10px 16px;
+    border-radius: 8px;
+    span {
+        line-height: 20px;
+        font-size: 15px;
+    }
+}
+#mynr-button-3200098348.medium::before {
+    border-radius: 8px;
+}
+
+#mynr-button-3200098348.large {
+    padding: 14px 24px;
+    border-radius: 8px;
+    span {
+        line-height: 20px;
+        font-size: 15px;
+    }
+}
+#mynr-button-3200098348.large::before {
+    border-radius: 8px;
+}
