@@ -1,123 +1,213 @@
 // primary
 #mynr-button-3200098348.primary:disabled {
     background-color: var(--Gray-100);
+    .text {
+        color: var(--Gray-200);
+    }
+}
+#mynr-button-3200098348.primary.stroke-icon:disabled {
     .icon-container {
         svg > path {
             stroke: var(--Gray-200);
         }
     }
-    .text {
-        color: var(--Gray-200);
+}
+#mynr-button-3200098348.primary.fill-icon:disabled {
+    .icon-container {
+        svg > path {
+            fill: var(--Gray-200);
+        }
     }
 }
 
 // => primary-color
 #mynr-button-3200098348.primary.primary-color {
     background-color: var(--Secondary-600);
+    .text {
+        color: var(--Background);
+    }
+}
+#mynr-button-3200098348.primary.primary-color.stroke-icon {
     .icon-container {
         svg > path {
             stroke: var(--Background);
         }
     }
-    .text {
-        color: var(--Background);
+}
+#mynr-button-3200098348.primary.primary-color.fill-icon {
+    .icon-container {
+        svg > path {
+            fill: var(--Background);
+        }
     }
 }
-//
+// hover
 #mynr-button-3200098348.primary.primary-color:hover {
     background-color: var(--Secondary-200);
-    .icon-container {
-        svg > path {
-            stroke: var(--Gray-900);
-        }
-    }
     .text {
         color: var(--Gray-900);
     }
 }
-//
-#mynr-button-3200098348.primary.primary-color:active {
-    background-color: var(--Gray-100);
+#mynr-button-3200098348.primary.primary-color.stroke-icon:hover {
     .icon-container {
         svg > path {
             stroke: var(--Gray-900);
         }
     }
+}
+#mynr-button-3200098348.primary.primary-color.fill-icon:hover {
+    .icon-container {
+        svg > path {
+            fill: var(--Gray-900);
+        }
+    }
+}
+// active
+#mynr-button-3200098348.primary.primary-color:active {
+    background-color: var(--Gray-100);
     .text {
         color: var(--Gray-900);
+    }
+}
+#mynr-button-3200098348.primary.primary-color.stroke-icon:active {
+    .icon-container {
+        svg > path {
+            stroke: var(--Gray-900);
+        }
+    }
+}
+#mynr-button-3200098348.primary.primary-color.fill-icon:active {
+    .icon-container {
+        svg > path {
+            fill: var(--Gray-900);
+        }
     }
 }
 
 // => negative
 #mynr-button-3200098348.primary.negative {
     background-color: var(--Negative-red);
+    .text {
+        color: var(--Primary-white);
+    }
+}
+#mynr-button-3200098348.primary.negative.stroke-icon {
     .icon-container {
         svg > path {
             stroke: var(--Primary-white);
         }
     }
-    .text {
-        color: var(--Primary-white);
+}
+#mynr-button-3200098348.primary.negative.fill-icon {
+    .icon-container {
+        svg > path {
+            fill: var(--Primary-white);
+        }
     }
 }
-//
+// hover
 #mynr-button-3200098348.primary.negative:hover {
     background-color: var(--Negative-pink);
+    .text {
+        color: var(--Negative-red);
+    }
+}
+#mynr-button-3200098348.primary.negative.stroke-icon:hover {
     .icon-container {
         svg > path {
             stroke: var(--Negative-red);
         }
     }
-    .text {
-        color: var(--Negative-red);
+}
+#mynr-button-3200098348.primary.negative.fill-icon:hover {
+    .icon-container {
+        svg > path {
+            fill: var(--Negative-red);
+        }
     }
 }
-//
+// active
 #mynr-button-3200098348.primary.negative:active {
     background-color: var(--Negative-rose);
+    .text {
+        color: var(--Primary-white);
+    }
+}
+#mynr-button-3200098348.primary.negative.stroke-icon:active {
     .icon-container {
         svg > path {
             stroke: var(--Primary-white);
         }
     }
-    .text {
-        color: var(--Primary-white);
+}
+#mynr-button-3200098348.primary.negative.fill-icon:active {
+    .icon-container {
+        svg > path {
+            fill: var(--Primary-white);
+        }
     }
 }
 
 // => positive
 #mynr-button-3200098348.primary.positive {
     background-color: var(--Primary-500);
+    .text {
+        color: var(--Primary-50);
+    }
+}
+#mynr-button-3200098348.primary.positive.stroke-icon {
     .icon-container {
         svg > path {
             stroke: var(--Primary-50);
         }
     }
-    .text {
-        color: var(--Primary-50);
+}
+#mynr-button-3200098348.primary.positive.fill-icon {
+    .icon-container {
+        svg > path {
+            fill: var(--Primary-50);
+        }
     }
 }
-//
+// hover
 #mynr-button-3200098348.primary.positive:hover {
     background-color: var(--Primary-300);
+    .text {
+        color: var(--Gray-900);
+    }
+}
+#mynr-button-3200098348.primary.positive.stroke-icon:hover {
     .icon-container {
         svg > path {
             stroke: var(--Gray-900);
         }
     }
-    .text {
-        color: var(--Gray-900);
+}
+#mynr-button-3200098348.primary.positive.fill-icon:hover {
+    .icon-container {
+        svg > path {
+            fill: var(--Gray-900);
+        }
     }
 }
-//
+// active
 #mynr-button-3200098348.primary.positive:active {
     background-color: var(--Primary-600);
+    .text {
+        color: var(--Primary-50);
+    }
+}
+#mynr-button-3200098348.primary.positive.stroke-icon:active {
     .icon-container {
         svg > path {
             stroke: var(--Primary-50);
         }
     }
-    .text {
-        color: var(--Primary-50);
+}
+#mynr-button-3200098348.primary.positive.fill-icon:active {
+    .icon-container {
+        svg > path {
+            fill: var(--Primary-50);
+        }
     }
 }
