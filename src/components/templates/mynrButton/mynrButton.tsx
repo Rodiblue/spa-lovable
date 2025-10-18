@@ -11,7 +11,7 @@ interface IMynrButtonProps {
     onClick?: (e: any) => any;
     icon?: ReactNode;
     iconPosition?: 'before' | 'after';
-    iconPaining?: 'stroke-icon' | 'fill-icon';
+    iconPainting?: 'stroke-icon' | 'fill-icon';
     text?: string;
     buttonColor?: 'primary-color' | 'negative' | 'positive';
     buttonStyle?: 'primary' | 'secondary' | 'tertiary';
@@ -24,7 +24,7 @@ export const MynrButton: React.FC<IMynrButtonProps> = (
         onClick = () => {return null},
         icon,
         iconPosition = 'before',
-        iconPaining = 'stroke-icon',
+        iconPainting = 'stroke-icon',
         text,
         buttonColor = 'positive',
         buttonStyle = 'primary',
@@ -33,7 +33,7 @@ export const MynrButton: React.FC<IMynrButtonProps> = (
 ) => {
 
     return (
-        <button className={`${buttonSize} ${iconPosition} ${buttonStyle} ${buttonColor} ${iconPaining}`}
+        <button className={`${buttonSize} ${iconPosition} ${buttonStyle} ${buttonColor} ${iconPainting}`}
             onClick={onClick}
             disabled={disabled}
             id={'mynr-button-3200098348'}

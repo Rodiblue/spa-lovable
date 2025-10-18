@@ -23,11 +23,6 @@
 // => primary-color
 #mynr-button-3200098348.tertiary.primary-color {
     background-color: var(--Primary-300);
-    .icon-container {
-        svg > path {
-            stroke: var(--Gray-50);
-        }
-    }
     .text {
         color: var(--Gray-50);
     }
