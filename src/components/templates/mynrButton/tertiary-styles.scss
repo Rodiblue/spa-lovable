@@ -1,0 +1,172 @@
+// tertiary
+#mynr-button-3200098348.tertiary:disabled {
+    background-color: var(--Gray-100);
+    .text {
+        color: var(--Gray-200);
+    }
+}
+#mynr-button-3200098348.tertiary.stroke-icon:disabled {
+    .icon-container {
+        svg > path {
+            stroke: var(--Gray-200);
+        }
+    }
+}
+#mynr-button-3200098348.tertiary.fill-icon:disabled {
+    .icon-container {
+        svg > path {
+            fill: var(--Gray-200);
+        }
+    }
+}
+
+// => primary-color
+#mynr-button-3200098348.tertiary.primary-color {
+    background-color: var(--Primary-300);
+    .text {
+        color: var(--Gray-50);
+    }
+}
+#mynr-button-3200098348.tertiary.primary-color.stroke-icon {
+    .icon-container {
+        svg > path {
+            stroke: var(--Gray-50);
+        }
+    }
+}
+#mynr-button-3200098348.tertiary.primary-color.fill-icon {
+    .icon-container {
+        svg > path {
+            fill: var(--Gray-50);
+        }
+    }
+}
+// hover
+#mynr-button-3200098348.tertiary.primary-color:hover {
+    background-color: var(--Primary-500);
+    .text {
+        color: var(--Gray-50);
+    }
+}
+// active
+#mynr-button-3200098348.tertiary.primary-color:active {
+    background-color: var(--Primary-100);
+    .text {
+        color: var(--Gray-900);
+    }
+}
+#mynr-button-3200098348.tertiary.primary-color.stroke-icon:active {
+    .icon-container {
+        svg > path {
+            stroke: var(--Gray-900);
+        }
+    }
+}
+#mynr-button-3200098348.tertiary.primary-color.fill-icon:active {
+    .icon-container {
+        svg > path {
+            fill: var(--Gray-900);
+        }
+    }
+}
+
+// => negative
+#mynr-button-3200098348.tertiary.negative {
+    background-color: transparent;
+    .text {
+        color: var(--Negative-red);
+    }
+}
+#mynr-button-3200098348.tertiary.negative.stroke-icon {
+    .icon-container {
+        svg > path {
+            stroke: var(--Negative-red);
+        }
+    }
+}
+#mynr-button-3200098348.tertiary.negative.fill-icon {
+    .icon-container {
+        svg > path {
+            fill: var(--Negative-red);
+        }
+    }
+}
+// hover
+#mynr-button-3200098348.tertiary.negative:hover {
+    background-color: var(--Negative-pink);
+    .text {
+        color: var(--Negative-red);
+    }
+}
+// active
+#mynr-button-3200098348.tertiary.negative:active {
+    background-color: var(--Negative-pink);
+    .text {
+        color: var(--Negative-red);
+    }
+}
+
+// => positive
+#mynr-button-3200098348.tertiary.positive {
+    background-color: transparent;
+    .text {
+        color: var(--Primary-500);
+    }
+}
+#mynr-button-3200098348.tertiary.positive.stroke-icon {
+    .icon-container {
+        svg > path {
+            stroke: var(--Primary-500);
+        }
+    }
+}
+#mynr-button-3200098348.tertiary.positive.fill-icon {
+    .icon-container {
+        svg > path {
+            fill: var(--Primary-500);
+        }
+    }
+}
+// hover
+#mynr-button-3200098348.tertiary.positive:hover {
+    background-color: transparent;
+    .text {
+        color: var(--Primary-600);
+        font-weight: 700;
+    }
+}
+#mynr-button-3200098348.tertiary.positive.stroke-icon:hover {
+    .icon-container {
+        svg > path {
+            stroke: var(--Primary-600);
+        }
+    }
+}
+#mynr-button-3200098348.tertiary.positive.fill-icon:hover {
+    .icon-container {
+        svg > path {
+            fill: var(--Primary-600);
+        }
+    }
+}
+// active
+#mynr-button-3200098348.tertiary.positive:active {
+    background-color: transparent;
+    .text {
+        color: var(--Gray-900);
+    }
+}
+#mynr-button-3200098348.tertiary.positive.stroke-icon:hover {
+    .icon-container {
+        svg > path {
+            stroke: var(--Gray-900);
+        }
+    }
+}
+#mynr-button-3200098348.tertiary.positive.fill-icon:hover {
+    .icon-container {
+        svg > path {
+            fill: var(--Gray-900);
+        }
+    }
+}
