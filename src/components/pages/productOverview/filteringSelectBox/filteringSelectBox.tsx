@@ -11,7 +11,6 @@ import { MynrButton } from '../../../templates/mynrButton/mynrButton';
 import { DataGrid } from 'devextreme-react';
 import CheckIcon from './../../../../assets/icons/Check-18.svg?react';
 import { Column, DataGridRef, Selection } from 'devextreme-react/cjs/data-grid';
-import { IDecisionPoolObject, IDecisionPoolState } from '../../../../redux/reducers/decisionPool.reducer';
 
 interface IFilteringSelectProps {};
 
@@ -50,7 +49,11 @@ export const FilteringSelectBox: React.FC<IFilteringSelectProps> = () => {
             dataGridRef.current!.instance().selectRowsByIndexes([]);
         }
         else {
-            dataGridRef.current!.instance().selectRowsByIndexes(allFamilies.map((item: string, index: number) => index));
+            const selectedRows: number[] = [];
+            for (let i: number = 0; i < allFamilies.length; ++i) {
+                selectedRows.push(i);
+            }
+            dataGridRef.current!.instance().selectRowsByIndexes(selectedRows);
         }
     };
 

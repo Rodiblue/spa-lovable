@@ -1,7 +1,7 @@
 import React, { Dispatch } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../redux/reducers';
-import { IProductOverviewState } from '../../../redux/reducers/productOverview.reducer';
+import { IProductOverviewManagerFunctions, IProductOverviewState } from '../../../redux/reducers/productOverview.reducer';
 import { UnknownAction } from '@reduxjs/toolkit';
 import { productOverviewActions } from '../../../redux/actions';
 import { dataService } from '../../../services';
@@ -30,7 +30,7 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     const updateFilteringProductOverviewData = (new_filtering_product_overview_data: Object[]) => {
         dispatch(productOverviewActions.updateFilteringProductOverviewData(new_filtering_product_overview_data));
     };
-    const allTableColumns: string[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).allTableColumns);
+    // const allTableColumns: string[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).allTableColumns);
     const updateAllTableColumns = (all_table_columns: string[]) => {
         dispatch(productOverviewActions.updateAllTableColumns(all_table_columns));
     };
@@ -46,6 +46,8 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     const updateAllFamilies = (new_all_families: string[]) => {
         dispatch(productOverviewActions.updateAllFamilies(new_all_families));
     };
+    // const userdatabase = useSelector((state: RootState) => state.userdatabase.db);
+    const productOverviewManagerFunctions: IProductOverviewManagerFunctions = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewManagerFunctions);
     // STATE
     const [dataInfo] = React.useState<{
         lastSelectedWorkspace: IWorkspace | undefined,
@@ -57,17 +59,35 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
 
     // METHODS
 
+    const changeSelectedFamilies = async (selected_families: Set<string>) => {
+        if (!isLoadingInProductOverview) {
+            updateIsLoadingInProductOverview(true);
+            const newFilteringProductOverviewData: any[] = [];
+            productOverviewData.forEach((item: any) => {
+                if (selectedFamilies.size === 0 || selected_families.has(item.product_family_id)) {
+                    newFilteringProductOverviewData.push(item);
+                }
+            });
+            updateFilteringProductOverviewData(newFilteringProductOverviewData);
+            updateIsLoadingInProductOverview(false);
+        }
+    };
+
+    const changeSelectedTableColumns = async (selected_table_columns: Set<string>) => {
+        console.log(selected_table_columns);
+    };
+
     const refreshProductOverviewDataAfterSelectedFamiliesChange = async () => {
         if (!isLoadingInProductOverview
             && dataInfo.lastSelectedFamilies !== selectedFamilies
             && selectedWorkspace !== undefined
         )
-        { 
+        {
             updateIsLoadingInProductOverview(true);
             dataInfo.lastSelectedFamilies = selectedFamilies;
             const newFilteringProductOverviewData: any[] = [];
-            productOverviewData.forEach((item: any) => { // NEED TO CHANGE <>
-                if (selectedFamilies.size === 0 || selectedFamilies.has(item.category)) {
+            productOverviewData.forEach((item: any) => {
+                if (selectedFamilies.size === 0 || selectedFamilies.has(item.product_family_id)) {
                     newFilteringProductOverviewData.push(item);
                 }
             });
@@ -86,12 +106,12 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
         updateIsLoadingInProductOverview(true);
         dataInfo.lastSelectedWorkspace = selectedWorkspace;
         updateSelectedFamilies(new Set());
-        const newProductOverviewData: Object[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'decision_pool');
+        const newProductOverviewData: Object[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_695d95a5mynrdd69mynr4d04mynrba52mynr87d31e78423b_1');
         updateProductOverviewData(newProductOverviewData);
         const newAllFamiliesSet: Set<string> = new Set();
         newProductOverviewData.forEach((item: any) => {
-            if (item.category) { // FIX +++
-                newAllFamiliesSet.add(item.category);
+            if (item.category) {
+                newAllFamiliesSet.add(item.product_family_id);
             }
         });
         // looking for table columns
@@ -115,6 +135,12 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     React.useEffect(() => {
         refreshProductOverviewDataAfterSelectedFamiliesChange();
     }, [selectedFamilies, isLoadingInProductOverview]);
+
+    React.useEffect(() => {
+        productOverviewManagerFunctions.changeSelectedFamilies = changeSelectedFamilies;
+        productOverviewManagerFunctions.changeSelectedTableColumns = changeSelectedTableColumns;
+        productOverviewManagerFunctions.updateProductOverviewManagerData = createDataForProductOverviewManager;
+    });
 
     return (<></>);
 };

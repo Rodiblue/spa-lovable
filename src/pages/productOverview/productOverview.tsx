@@ -18,7 +18,7 @@ interface IProductOverviewProps {};
 export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
     //REDUX
-    const productOverviewData: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewData);
+    // const productOverviewData: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewData);
     const filteringProductOverviewData: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewData);
     const isLoadingInProductOverview: boolean = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).isLoading);
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
@@ -117,6 +117,8 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         dataField={tableColumnName}
                         alignment="left"
                         // cellRender={statusCellRender}
+                        minWidth={120}
+                        width={'auto'}
                     />
                 );
             }
@@ -129,6 +131,8 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         dataField={tableColumnName}
                         alignment="left"
                         cellRender={idCellRender}
+                        minWidth={120}
+                        width={'auto'}
                     />
                 );
             }
@@ -141,6 +145,8 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         dataField={tableColumnName}
                         alignment="left"
                         // cellRender={textCellRender}
+                        minWidth={120}
+                        width={'auto'}
                     />
                 );
             }
@@ -165,8 +171,24 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         }
     }, [isLoadingInProductOverview]);
 
+    const resizeFunc = () => {
+        const sideMenuComponent = document.getElementById('side-menu-1040391');
+        const productOverviewPageComponent = document.getElementById('product-overview-page-23010833');
+        productOverviewPageComponent!.style.width = `calc(100vw - ${sideMenuComponent!.offsetWidth}px)`;
+    };
+
+    React.useEffect(() => {
+        resizeFunc();
+        window.addEventListener('resize', resizeFunc);
+        return () => {
+            window.removeEventListener('resize', resizeFunc);
+        };
+    }, []);
+
     return (
-        <div className={styles['product-overview-page']}>
+        <div className={styles['product-overview-page']}
+            id={'product-overview-page-23010833'}
+        >
             <div className={styles['tools-row']}>
                 <div className={styles['before-part']}>
                    <FilteringSelectBox/>
@@ -189,10 +211,10 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                     <DataGrid
                         ref={dataGridRef}
                         id={'product-overview-table-34100982'}
-                        width={'100%'}
                         height={'100%'}
                         showBorders={false}
                         dataSource={filteringProductOverviewData}
+                        columnAutoWidth={true}
                     >
                         <Paging defaultPageSize={50}/>
                         <Pager visible={true} showPageSizeSelector={true} allowedPageSizes={[20, 50, 100, 500]} showInfo={true}></Pager>

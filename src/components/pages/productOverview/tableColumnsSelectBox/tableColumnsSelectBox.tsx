@@ -8,7 +8,7 @@ interface ITableColumnsSelectBoxProps {};
 
 export const TableColumnsSelectBox: React.FC<ITableColumnsSelectBoxProps> = () => {
     // STATE
-    const [isTableColumnsPopupOpened, setIsTableColumnsPopupOpened] = React.useState<boolean>(true);
+    const [isTableColumnsPopupOpened, setIsTableColumnsPopupOpened] = React.useState<boolean>(false);
 
     // METHODS
 

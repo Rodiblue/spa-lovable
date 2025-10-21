@@ -1,5 +1,11 @@
 import { productOverviewConstants } from "../actions";
 
+export interface IProductOverviewManagerFunctions {
+    changeSelectedFamilies: (selected_families: Set<string>) => void;
+    changeSelectedTableColumns: (selected_table_columns: Set<string>) => void;
+    updateProductOverviewManagerData: () => void;
+}
+
 export interface IProductOverviewState {
     isLoading: boolean;
     productOverviewData: Object[];
@@ -8,6 +14,7 @@ export interface IProductOverviewState {
     selectedFamilies: Set<string>;
     allTableColumns: string[];
     selectedTableColumns: Set<string>;
+    productOverviewManagerFunctions: IProductOverviewManagerFunctions;
 };
 
 const initialState: IProductOverviewState = {
@@ -18,6 +25,11 @@ const initialState: IProductOverviewState = {
     selectedFamilies: new Set(),
     allTableColumns: [],
     selectedTableColumns: new Set(),
+    productOverviewManagerFunctions: {
+        changeSelectedFamilies: (selected_families: Set<string>) => {selected_families},
+        changeSelectedTableColumns: (selected_table_columns: Set<string>) => {selected_table_columns},
+        updateProductOverviewManagerData: () => {},
+    },
 };
 
 export function productOverview(state = initialState, action: any) {
