@@ -157,7 +157,6 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
             document.body.appendChild(temp_link);
             temp_link.click();
             document.body.removeChild(temp_link);
-
         }
     };
 
@@ -238,6 +237,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                 text='Export'
                 buttonStyle='secondary'
                 buttonColor='primary-color'
+                iconPainting='fill-icon'
                 onClick={onExportButtonClick}
                 icon={<ExportIcon/>}
                 iconPosition='after'

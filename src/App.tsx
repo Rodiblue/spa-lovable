@@ -9,6 +9,7 @@ import LoginPage from './pages/login/login';
 import { IJwt, IUser, IUserRegistration } from './models';
 import { API } from './api';
 import { RootState } from './redux/reducers';
+import { StatsigProvider, useStatsigUser, useStatsigClient } from "@statsig/react-bindings";
 
 import { licenseKey } from './devextreme-license';
 import config from 'devextreme/core/config';
@@ -45,6 +46,8 @@ function App({
   const navigate = useNavigate();
   const location = useLocation();
   const { loggingIn } = useSelector((state: RootState) => state.authentication);
+  const { client } = useStatsigClient();
+  const { user, updateUserSync } = useStatsigUser();
 
   const handleLoginClick = async () => {
     await logIn();
@@ -73,13 +76,27 @@ function App({
   useEffect(() => {
     if (loggedIn) {
       navigate('/main');
+      //
+      if (user.userID !== undefined && props.user.id !== user.userID) {
+        client.checkGate('test');
+        updateUserSync({ userID: props.user.id });
+      }
     }
   }, [loggedIn])
 
   return (
     <Routes>
       {loggedIn ? (
-        <Route path="/*" element={<MainLayout />} />
+        <Route path="/*" element={
+          <StatsigProvider
+            sdkKey={'secret-XLdCI7ho2eEaR6U5MvFJCdLXlvomWXemGa30vrmXazs'}
+            user={{ userID: props.user.id }}
+            // loadingComponent={<div>Loading...</div>}
+          >
+            <MainLayout />
+          </StatsigProvider>
+        }>
+        </Route>
       ) : (
         <Route path="/*" element={<LoginPage {...props} logIn={logIn} register={register} />} />
       )}

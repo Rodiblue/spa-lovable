@@ -43,6 +43,7 @@ async function loginRedirectSuccess(token: string) {
     // Send request to /api/users/signin-callbackco
     const response = await API.signin_callback();
     const result = handleResponse(response);
+    console.log(result)
     let user: any, jwt: any;
 
     // On success, return user data in response
