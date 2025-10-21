@@ -147,9 +147,10 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                     <div className={styles['button-container']}>
                         <MynrButton
                             onClick={onCreateChatButtonClick}
-                            buttonStyle='tertiary'
+                            buttonStyle='primary'
                             buttonColor={'primary-color'}
                             iconPainting='fill-icon'
+                            buttonSize='small'
                             text={'Solve it'}
                             icon={<DataModelIcon/>}
                         /> 
