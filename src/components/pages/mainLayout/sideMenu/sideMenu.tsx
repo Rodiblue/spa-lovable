@@ -155,6 +155,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
 
     return (
         <div className={`${styles['side-menu']}${isSideMenuOpened ? ` ${styles['opened']}` : ''}`}
+            id={'side-menu-1040391'}
         >
             <div className={styles['content']}
                 onClick={handleSideMenuContentClick}

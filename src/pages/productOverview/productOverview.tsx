@@ -174,7 +174,9 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     const resizeFunc = () => {
         const sideMenuComponent = document.getElementById('side-menu-1040391');
         const productOverviewPageComponent = document.getElementById('product-overview-page-23010833');
-        productOverviewPageComponent!.style.width = `calc(100vw - ${sideMenuComponent!.offsetWidth}px)`;
+        if (sideMenuComponent !== null && productOverviewPageComponent !== null) {
+            productOverviewPageComponent!.style.width = `calc(100vw - ${sideMenuComponent!.offsetWidth}px)`;   
+        }
     };
 
     React.useEffect(() => {
