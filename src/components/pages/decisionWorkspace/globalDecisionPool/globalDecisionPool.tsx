@@ -237,6 +237,7 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
                 text='Export'
                 buttonStyle='secondary'
                 buttonColor='primary-color'
+                iconPainting='fill-icon'
                 onClick={onExportButtonClick}
                 icon={<ExportIcon/>}
                 iconPosition='after'

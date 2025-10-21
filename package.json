@@ -14,6 +14,7 @@
     "@microsoft/signalr": "^8.0.7",
     "@redux-devtools/extension": "^3.3.0",
     "@reduxjs/toolkit": "^2.8.2",
+    "@statsig/react-bindings": "^3.25.6",
     "@yworks/react-yfiles-process-mining": "^1.0.2",
     "axios": "^1.9.0",
     "d3": "^7.9.0",
