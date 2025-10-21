@@ -9,6 +9,7 @@ export const decisionPoolActions = {
     clearAllData,
 
     updateDecisionPoolData,
+    updateDecisionPoolDataMap,
     updateFilteringDecisionPoolData,
     updateIsDecisionPoolExist,
     updateIsDataUpdating,
@@ -28,6 +29,12 @@ export const decisionPoolActions = {
 function updateDecisionPoolData (decisionPoolData: IDecisionPoolObject[]): Function {
     return async (dispatch: Function) => {
         dispatch({type: decisionPoolConstants.UPDATE_DECISION_POOL_DATA, decisionPoolData});
+    }
+};
+
+function updateDecisionPoolDataMap (decisionPoolDataMap: Map<string, IDecisionPoolObject>): Function {
+    return async (dispatch: Function) => {
+        dispatch({type: decisionPoolConstants.UPDATE_DECISION_POOL_DATA_MAP, decisionPoolDataMap});
     }
 };
 

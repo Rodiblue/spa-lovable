@@ -157,7 +157,6 @@ export const GlobalDecisionPool: React.FC<IGlobalDecisionPoolProps> = () => {
             document.body.appendChild(temp_link);
             temp_link.click();
             document.body.removeChild(temp_link);
-
         }
     };
 
