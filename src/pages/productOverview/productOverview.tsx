@@ -12,14 +12,15 @@ import CheckIcon from './../../assets/icons/Check-18.svg?react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../redux/reducers/decisionPool.reducer';
 import DecisionPoolIcon from './../../assets/sideMenu/BoxArrowDown-20.svg?react';
 import { TableColumnsSelectBox } from '../../components/pages/productOverview/tableColumnsSelectBox/tableColumnsSelectBox';
+import { IProductOverviewDataTableElement } from '../../components/pages/productOverview/models/productOverviewTableElements';
 
 interface IProductOverviewProps {};
 
 export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
     //REDUX
-    // const productOverviewData: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewData);
-    const filteringProductOverviewData: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewData);
+    // const productOverviewDataTable: IProductOverviewDataTableElement[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewDataTable);
+    const filteringProductOverviewDataTable: IProductOverviewDataTableElement[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewDataTable);
     const isLoadingInProductOverview: boolean = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).isLoading);
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
     const allTableColumns: string[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).allTableColumns);
@@ -28,16 +29,16 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     // METHODS
     
     const onExportButtonClick = () => {
-        if (!isLoadingInProductOverview && filteringProductOverviewData.length !== 0) {
+        if (!isLoadingInProductOverview && filteringProductOverviewDataTable.length !== 0) {
             let exportData: string | string[] = [];
             const headerRow: string[] = [];
-            Object.keys(filteringProductOverviewData[0]).forEach((key: any, index: number) => {
+            Object.keys(filteringProductOverviewDataTable[0]).forEach((key: any, index: number) => {
                 if (index !== 6) {
                     headerRow.push(key);
                 }
             });
             exportData.push(headerRow.join(','));
-            for (const row of filteringProductOverviewData) {
+            for (const row of filteringProductOverviewDataTable) {
                 const newRow: string[] = [];
                 Object.values(row).forEach((value: any, index: number) => {
                     if (index !== 6) {
@@ -201,6 +202,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         buttonStyle='secondary'
                         buttonColor='primary-color'
                         onClick={onExportButtonClick}
+                        iconPainting='fill-icon'
                         icon={<ExportIcon/>}
                         buttonSize='small'
                     />
@@ -215,7 +217,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         id={'product-overview-table-34100982'}
                         height={'100%'}
                         showBorders={false}
-                        dataSource={filteringProductOverviewData}
+                        dataSource={filteringProductOverviewDataTable}
                         columnAutoWidth={true}
                     >
                         <Paging defaultPageSize={50}/>

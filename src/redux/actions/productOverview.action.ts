@@ -1,9 +1,10 @@
+import { IProductOverviewDataTableElement } from "../../components/pages/productOverview/models/productOverviewTableElements";
 import { productOverviewConstants } from "./constants.action";
 
 export const productOverviewActions = {
     updateIsLoading,
-    updateProductOverviewData,
-    updateFilteringProductOverviewData,
+    updateProductOverviewDataTable,
+    updateFilteringProductOverviewDataTable,
     updateAllFamilies,
     updateSelectedFamilies,
     updateAllTableColumns,
@@ -14,12 +15,12 @@ function updateIsLoading (isLoading: boolean) {
     return { type: productOverviewConstants.UPDATE_IS_PRODUCT_OVERVIEW_LOADING, isLoading };
 };
 
-function updateProductOverviewData (productOverviewData: Object[]) {
-    return { type: productOverviewConstants.UPDATE_PRODUCT_OVERVIEW_DATA, productOverviewData };
+function updateProductOverviewDataTable (productOverviewDataTable: IProductOverviewDataTableElement[]) {
+    return { type: productOverviewConstants.UPDATE_PRODUCT_OVERVIEW_DATA_TABLE, productOverviewDataTable };
 };
 
-function updateFilteringProductOverviewData (filteringProductOverviewData: Object[]) {
-    return { type: productOverviewConstants.UPDATE_FILTERING_PRODUCT_OVERVIEW_DATA, filteringProductOverviewData };
+function updateFilteringProductOverviewDataTable (filteringProductOverviewDataTable: IProductOverviewDataTableElement[]) {
+    return { type: productOverviewConstants.UPDATE_FILTERING_PRODUCT_OVERVIEW_DATA_TABLE, filteringProductOverviewDataTable };
 };
 
 function updateAllFamilies (allFamilies: string[]) {

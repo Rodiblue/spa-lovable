@@ -1,3 +1,4 @@
+import { IProductOverviewDataTableElement } from "../../components/pages/productOverview/models/productOverviewTableElements";
 import { productOverviewConstants } from "../actions";
 
 export interface IProductOverviewManagerFunctions {
@@ -8,8 +9,8 @@ export interface IProductOverviewManagerFunctions {
 
 export interface IProductOverviewState {
     isLoading: boolean;
-    productOverviewData: Object[];
-    filteringProductOverviewData: Object[];
+    productOverviewDataTable: IProductOverviewDataTableElement[];
+    filteringProductOverviewDataTable: IProductOverviewDataTableElement[];
     allFamilies: string[];
     selectedFamilies: Set<string>;
     allTableColumns: string[];
@@ -19,8 +20,8 @@ export interface IProductOverviewState {
 
 const initialState: IProductOverviewState = {
     isLoading: false,
-    productOverviewData: [],
-    filteringProductOverviewData: [],
+    productOverviewDataTable: [],
+    filteringProductOverviewDataTable: [],
     allFamilies: [],
     selectedFamilies: new Set(),
     allTableColumns: [],
@@ -36,10 +37,10 @@ export function productOverview(state = initialState, action: any) {
     switch (action.type) {
         case productOverviewConstants.UPDATE_IS_PRODUCT_OVERVIEW_LOADING:
             return { ...state, isLoading: action.isLoading };
-        case productOverviewConstants.UPDATE_PRODUCT_OVERVIEW_DATA:
-            return { ...state, productOverviewData: action.productOverviewData };
-        case productOverviewConstants.UPDATE_FILTERING_PRODUCT_OVERVIEW_DATA:
-            return { ...state, filteringProductOverviewData: action.filteringProductOverviewData };
+        case productOverviewConstants.UPDATE_PRODUCT_OVERVIEW_DATA_TABLE:
+            return { ...state, productOverviewDataTable: action.productOverviewDataTable };
+        case productOverviewConstants.UPDATE_FILTERING_PRODUCT_OVERVIEW_DATA_TABLE:
+            return { ...state, filteringProductOverviewDataTable: action.filteringProductOverviewDataTable };
         case productOverviewConstants.UPDATE_ALL_FAMILIES:
             return { ...state, allFamilies: action.allFamilies };
         case productOverviewConstants.UPDATE_SELECTED_FAMILIES:
