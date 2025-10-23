@@ -1,64 +1,46 @@
-import React from 'react';
+import React, { Dispatch } from 'react';
 import styles from './productOverview.module.scss';
 import { MynrButton } from '../../components/templates/mynrButton/mynrButton';
 import ExportIcon from './../../assets/icons/export-20.svg?react';
 import { DataGrid } from 'devextreme-react';
 import { Column, DataGridRef, Pager, Paging, Selection } from 'devextreme-react/cjs/data-grid';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../redux/reducers';
-import { IProductOverviewState } from '../../redux/reducers/productOverview.reducer';
+import { EProductOverviewContentType, IProductOverviewManagerFunctions, IProductOverviewState } from '../../redux/reducers/productOverview.reducer';
 import { FilteringSelectBox } from '../../components/pages/productOverview/filteringSelectBox/filteringSelectBox';
 import CheckIcon from './../../assets/icons/Check-18.svg?react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../redux/reducers/decisionPool.reducer';
 import DecisionPoolIcon from './../../assets/sideMenu/BoxArrowDown-20.svg?react';
 import { TableColumnsSelectBox } from '../../components/pages/productOverview/tableColumnsSelectBox/tableColumnsSelectBox';
-import { IProductOverviewDataTableElement } from '../../components/pages/productOverview/models/productOverviewTableElements';
+import { UnknownAction } from '@reduxjs/toolkit';
+import { productOverviewActions } from '../../redux/actions';
 
 interface IProductOverviewProps {};
 
 export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
     //REDUX
+    const dispatch: Dispatch<UnknownAction> = useDispatch();
     // const productOverviewDataTable: IProductOverviewDataTableElement[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewDataTable);
-    const filteringProductOverviewDataTable: IProductOverviewDataTableElement[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewDataTable);
+    const filteringProductOverviewDataTable: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewDataTable);
     const isLoadingInProductOverview: boolean = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).isLoading);
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
     const allTableColumns: string[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).allTableColumns);
+    const productOverviewManagerFunctions: IProductOverviewManagerFunctions = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewManagerFunctions);
+    const productOverviewContentType: EProductOverviewContentType = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).contentType);
+    const updateProductOverviewContentType = (content_type: EProductOverviewContentType) => {
+        dispatch(productOverviewActions.updateContentType(content_type));
+    };
     // STATE
 
     // METHODS
     
     const onExportButtonClick = () => {
-        if (!isLoadingInProductOverview && filteringProductOverviewDataTable.length !== 0) {
-            let exportData: string | string[] = [];
-            const headerRow: string[] = [];
-            Object.keys(filteringProductOverviewDataTable[0]).forEach((key: any, index: number) => {
-                if (index !== 6) {
-                    headerRow.push(key);
-                }
-            });
-            exportData.push(headerRow.join(','));
-            for (const row of filteringProductOverviewDataTable) {
-                const newRow: string[] = [];
-                Object.values(row).forEach((value: any, index: number) => {
-                    if (index !== 6) {
-                        newRow.push(value);
-                    }
-                });
-                exportData.push(newRow.join(','));
-            }
-            exportData = exportData.join('\n');
-            const CSVFile = new Blob([exportData], { type: 'text/csv' });
-            let temp_link = document.createElement('a');
-            temp_link.download = "Decision_Pool_Data.csv";
-            let url = window.URL.createObjectURL(CSVFile);
-            temp_link.href = url;
-            temp_link.style.display = "none";
-            document.body.appendChild(temp_link);
-            temp_link.click();
-            document.body.removeChild(temp_link);
+        productOverviewManagerFunctions.exportDataToCsvFile();
+    };
 
-        }
+    const onTabButtonClick = (content_type: EProductOverviewContentType) => {
+        updateProductOverviewContentType(content_type);
     };
 
     const selectedHeaderCellRender = () => {
@@ -192,9 +174,16 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         <div className={styles['product-overview-page']}
             id={'product-overview-page-23010833'}
         >
-            <div className={styles['tools-row']}>
+            <div className={styles['content-row']}>
                 <div className={styles['before-part']}>
-                   <FilteringSelectBox/>
+                    <div className={styles['content']}>
+                        <button className={`${styles['tab-button']}${productOverviewContentType === EProductOverviewContentType.PRODUCT_OVERVIEW ? ` ${styles['selected']}` : ''}`}
+                            onClick={() => onTabButtonClick(EProductOverviewContentType.PRODUCT_OVERVIEW_FAMILY)}
+                        >Families</button>
+                        <button className={`${styles['tab-button']}${productOverviewContentType === EProductOverviewContentType.PRODUCT_OVERVIEW ? ` ${styles['selected']}` : ''}`}
+                            onClick={() => onTabButtonClick(EProductOverviewContentType.PRODUCT_OVERVIEW)}
+                        >Products</button>
+                    </div>
                 </div>
                 <div className={styles['after-part']}>
                     <MynrButton
@@ -207,6 +196,11 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         buttonSize='small'
                     />
                     <TableColumnsSelectBox/>
+                </div>
+            </div>
+            <div className={styles['tools-row']}>
+                <div className={styles['before-part']}>
+                   <FilteringSelectBox/>
                 </div>
             </div>
             <div className={styles['table-border-container']}>

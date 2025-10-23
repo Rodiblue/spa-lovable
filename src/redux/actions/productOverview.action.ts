@@ -1,4 +1,4 @@
-import { IProductOverviewDataTableElement } from "../../components/pages/productOverview/models/productOverviewTableElements";
+import { EProductOverviewContentType } from "../reducers/productOverview.reducer";
 import { productOverviewConstants } from "./constants.action";
 
 export const productOverviewActions = {
@@ -9,17 +9,18 @@ export const productOverviewActions = {
     updateSelectedFamilies,
     updateAllTableColumns,
     updateSelectedTableColumns,
+    updateContentType
 };
 
 function updateIsLoading (isLoading: boolean) {
     return { type: productOverviewConstants.UPDATE_IS_PRODUCT_OVERVIEW_LOADING, isLoading };
 };
 
-function updateProductOverviewDataTable (productOverviewDataTable: IProductOverviewDataTableElement[]) {
+function updateProductOverviewDataTable (productOverviewDataTable: Object[]) {
     return { type: productOverviewConstants.UPDATE_PRODUCT_OVERVIEW_DATA_TABLE, productOverviewDataTable };
 };
 
-function updateFilteringProductOverviewDataTable (filteringProductOverviewDataTable: IProductOverviewDataTableElement[]) {
+function updateFilteringProductOverviewDataTable (filteringProductOverviewDataTable: Object[]) {
     return { type: productOverviewConstants.UPDATE_FILTERING_PRODUCT_OVERVIEW_DATA_TABLE, filteringProductOverviewDataTable };
 };
 
@@ -37,4 +38,8 @@ function updateAllTableColumns (allTableColumns: string[]) {
 
 function updateSelectedTableColumns (selectedTableColumns: Set<string>) {
     return { type: productOverviewConstants.UPDATE_SELECTED_TABLE_COLUMNS, selectedTableColumns };
+};
+
+function updateContentType (contentType: EProductOverviewContentType) {
+    return { type: productOverviewConstants.UPDATE_CONTENT_TYPE, contentType };
 };

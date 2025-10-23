@@ -6,7 +6,6 @@ import { UnknownAction } from '@reduxjs/toolkit';
 import { productOverviewActions } from '../../../redux/actions';
 import { dataService } from '../../../services';
 import { IWorkspace } from '../../../models';
-import { IProductOverviewDataTableElement, IProductOverviewFamilyTableElement } from './models/productOverviewTableElements';
 
 interface IProductOverviewManagerProps {};
 
@@ -19,16 +18,16 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     const updateIsLoadingInProductOverview = (is_loading: boolean) => {
         dispatch(productOverviewActions.updateIsLoading(is_loading));
     };
-    const productOverviewDataTable: IProductOverviewDataTableElement[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewDataTable);
-    const updateProductOverviewDataTable = (new_product_overview_data_table: IProductOverviewDataTableElement[]) => {
+    const productOverviewDataTable: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewDataTable);
+    const updateProductOverviewDataTable = (new_product_overview_data_table: Object[]) => {
         dispatch(productOverviewActions.updateProductOverviewDataTable(new_product_overview_data_table));
     };
     const selectedFamilies: Set<string> = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).selectedFamilies);
     const updateSelectedFamilies = (new_selected_families: Set<string>) => {
         dispatch(productOverviewActions.updateSelectedFamilies(new_selected_families));
     };
-    // const filteringProductOverviewDataTable: IProductOverviewDataTableElement[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewDataTable);
-    const updateFilteringProductOverviewDataTable = (new_filtering_product_overview_data_table: IProductOverviewDataTableElement[]) => {
+    const filteringProductOverviewDataTable: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewDataTable);
+    const updateFilteringProductOverviewDataTable = (new_filtering_product_overview_data_table: Object[]) => {
         dispatch(productOverviewActions.updateFilteringProductOverviewDataTable(new_filtering_product_overview_data_table));
     };
     // const allTableColumns: string[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).allTableColumns);
@@ -59,6 +58,38 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     });
 
     // METHODS
+
+    const exportDataToCsvFile = async () => {
+        if (!isLoadingInProductOverview && filteringProductOverviewDataTable.length !== 0) {
+            let exportData: string | string[] = [];
+            const headerRow: string[] = [];
+            Object.keys(filteringProductOverviewDataTable[0]).forEach((key: any, index: number) => {
+                if (index !== 6) {
+                    headerRow.push(key);
+                }
+            });
+            exportData.push(headerRow.join(','));
+            for (const row of filteringProductOverviewDataTable) {
+                const newRow: string[] = [];
+                Object.values(row).forEach((value: any, index: number) => {
+                    if (index !== 6) {
+                        newRow.push(value);
+                    }
+                });
+                exportData.push(newRow.join(','));
+            }
+            exportData = exportData.join('\n');
+            const CSVFile = new Blob([exportData], { type: 'text/csv' });
+            let temp_link = document.createElement('a');
+            temp_link.download = "Decision_Pool_Data.csv";
+            let url = window.URL.createObjectURL(CSVFile);
+            temp_link.href = url;
+            temp_link.style.display = "none";
+            document.body.appendChild(temp_link);
+            temp_link.click();
+            document.body.removeChild(temp_link);
+        }
+    };
 
     const changeSelectedFamilies = async (selected_families: Set<string>) => {
         if (!isLoadingInProductOverview) {
@@ -107,10 +138,10 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
         updateIsLoadingInProductOverview(true);
         dataInfo.lastSelectedWorkspace = selectedWorkspace;
         updateSelectedFamilies(new Set());
-        const newProductOverviewDataTable: IProductOverviewDataTableElement[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_01810797mynr4917mynr498cmynrafb8mynr2c0f2757c9e6_1');
+        const newProductOverviewDataTable: Object[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_01810797mynr4917mynr498cmynrafb8mynr2c0f2757c9e6_1');
         updateProductOverviewDataTable(newProductOverviewDataTable);
         // TEST STATRT
-        const newProductOverviewFamilyTable: IProductOverviewFamilyTableElement[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_01810797mynr4917mynr498cmynrafb8mynr2c0f2757c9e6_2');
+        const newProductOverviewFamilyTable: Object[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_01810797mynr4917mynr498cmynrafb8mynr2c0f2757c9e6_2');
         console.log(newProductOverviewFamilyTable);
         // TEST END
         const newAllFamiliesSet: Set<string> = new Set();
@@ -128,7 +159,7 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
         //
         const newAllFamilies: string[] = Array.from(newAllFamiliesSet);
         updateAllFamilies(newAllFamilies);
-        const newFilteringProductOverviewDataTable: IProductOverviewDataTableElement[] = newProductOverviewDataTable;
+        const newFilteringProductOverviewDataTable: Object[] = newProductOverviewDataTable;
         updateFilteringProductOverviewDataTable(newFilteringProductOverviewDataTable);
         updateIsLoadingInProductOverview(false);
     };
@@ -145,6 +176,7 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
         productOverviewManagerFunctions.changeSelectedFamilies = changeSelectedFamilies;
         productOverviewManagerFunctions.changeSelectedTableColumns = changeSelectedTableColumns;
         productOverviewManagerFunctions.updateProductOverviewManagerData = createDataForProductOverviewManager;
+        productOverviewManagerFunctions.exportDataToCsvFile = exportDataToCsvFile;
     });
 
     return (<></>);
