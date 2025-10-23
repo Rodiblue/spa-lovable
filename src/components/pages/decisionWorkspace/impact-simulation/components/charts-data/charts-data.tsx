@@ -6,15 +6,6 @@ import Tooltip from '../../../../../../components/templates/tooltip/tooltip';
 import DataGrid, {
     Column, Selection
 } from 'devextreme-react/data-grid';
-import {
-    Chart,
-    Series,
-    ArgumentAxis,
-    Grid,
-    ValueAxis,
-    Animation,
-    Label
-} from 'devextreme-react/chart';
 import PlusIcon from '../../../../../../assets/icons/plus-icon.svg?react';
 import CheckCircleIcon from '../../../../../../assets/impact-page/charts-view/check-circle-icon.svg?react';
 import CircleIcon from '../../../../../../assets/impact-page/charts-view/circle-icon.svg?react';
