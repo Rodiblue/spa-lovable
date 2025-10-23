@@ -116,11 +116,11 @@ div {
 
 a {
   font-weight: 500;
-  color: var(--base-accent);
+  color: var(--Secondary-300);
   text-decoration: inherit;
 }
 a:hover {
-  color: var(--base-accent-3);
+  color: var(--Secondary-300);
 }
 
 body {
@@ -181,18 +181,19 @@ button {
   border-radius: var(--dx-border-radius);
   border: var(--dx-border-width) solid transparent;
   padding: 0.6em 1.2em;
-  background-color: var(--base-accent);
-  color: var(--gray-8);
+  background-color: var(--Secondary-600);
+  color: var(--Background);
   cursor: pointer;
   transition: border-color 0.25s;
 }
 button:hover {
-  border-color: var(--base-accent-2);
-  background-color: var(--base-accent-3);
+  background-color: var(--Secondary-200);
+  color: var(--Gray-900);
 }
 button:focus,
 button:focus-visible {
-  outline: 4px auto var(--base-accent-3);
+  background-color: var(--Gray-100);
+  color: var(--Gray-900);
 }
 
 .label {
@@ -219,7 +220,7 @@ button:focus-visible {
     background-color: var(--dx-color-main-bg);
   }
   a:hover {
-    color: var(--base-accent-4);
+    color: var(--Secondary-300);
   }
   button {
     background-color: var(--dx-component-color-bg);
