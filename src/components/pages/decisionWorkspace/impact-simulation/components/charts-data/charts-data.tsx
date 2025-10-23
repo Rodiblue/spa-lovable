@@ -322,6 +322,8 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                 <div 
                                     className={`${styles['progress-bar']} ${styles['before']}`}
                                     style={{ width: '100%' }}
+                                    onMouseMove={(e) => handleMouseMove({ label: 'Before', value: getTooltipValue(opportunitiesChartDiagrams.before, 100) }, e)}
+                                    onMouseLeave={handleMouseLeave}
                                 />
                             </div>
                             {/* After Progress Bar */}
@@ -333,6 +335,12 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                 <div 
                                     className={`${styles['progress-bar']} ${styles['after']}`}
                                     style={{ width: `${opportunitiesChartDiagrams.after_rel * 100}%` }}
+                                    onMouseMove={(e) =>
+                                        handleMouseMove({
+                                            label: 'After',
+                                            value: getTooltipValue(opportunitiesChartDiagrams.after, parseFloat((opportunitiesChartDiagrams.after_rel * 100).toFixed(2)))
+                                        }, e)}
+                                    onMouseLeave={handleMouseLeave}
                                 />
                             </div>
                             {/* Impacted Progress Bar */}
@@ -344,6 +352,12 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                 <div 
                                     className={`${styles['progress-bar']} ${styles['impacted']}`}
                                     style={{ width: `${opportunitiesChartDiagrams.impacted_percent * 100}%` }}
+                                    onMouseMove={(e) =>
+                                        handleMouseMove({
+                                            label: 'Impacted',
+                                            value: getTooltipValue(opportunitiesChartDiagrams.impacted, parseFloat((opportunitiesChartDiagrams.impacted_percent * 100).toFixed(2)))
+                                        }, e)}
+                                    onMouseLeave={handleMouseLeave}
                                 />
                             </div>
                             {/* Phased Out Progress Bar */}
@@ -355,6 +369,12 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                 <div 
                                     className={`${styles['progress-bar']} ${styles['phased-out']}`}
                                     style={{ width: `${opportunitiesChartDiagrams.phased_out_percent * 100}%` }}
+                                    onMouseMove={(e) =>
+                                        handleMouseMove({
+                                            label: 'Phased Out',
+                                            value: getTooltipValue(opportunitiesChartDiagrams.phased_out, parseFloat((opportunitiesChartDiagrams.phased_out_percent * 100).toFixed(2)))
+                                        }, e)}
+                                    onMouseLeave={handleMouseLeave}
                                 />
                             </div>
                         </div>
@@ -545,6 +565,8 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                 <div className={styles['chart-row']}>
                     <ImpactChart
                         data={complexityDataDiagrams}
+                        onMouseMove={handleMouseMove}
+                        onMouseLeave={handleMouseLeave}
                     />
                 </div>
             </div>

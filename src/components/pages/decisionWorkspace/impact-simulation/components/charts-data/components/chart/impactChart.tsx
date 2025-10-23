@@ -5,6 +5,8 @@ import { IDiagram } from '../../../../../../../../models/impact-page/impactData'
 
 interface IChartProps {
     data: IDiagram[];
+    onMouseMove?: (content: { label: string; value: string }, event: React.MouseEvent) => void;
+    onMouseLeave?: () => void;
 }
 
 interface SupportingData {
@@ -24,6 +26,11 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
     const [hoverFamily, setHoverFamily] = React.useState<string>('');
     const [isPopupVisible, setIsPopupVisible] = React.useState<boolean>(false);
     const [popupPosition, setPopupPosition] = React.useState<{ top: number; left: number }>({ top: 0, left: 0 });
+
+    // Helper function for tooltip values
+    const getTooltipValue = (value: number, comparedTo: number): string => {
+        return `${value} (${(value/comparedTo*100).toFixed(2)}%)`;
+    };
 
     // Event handlers - defined before useMemo hooks that use them
     const handleBarHover = useCallback((event: React.MouseEvent, family: string) => {
@@ -107,32 +114,36 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
                             className={`${styles['bar']} ${styles['bar--before']} ${isSelected ? styles['selected'] : ''}`}
                             style={{ height: `${beforeHeight}%` }}
                             onClick={() => onFamilyChange(label)}
-                            onMouseEnter={(e) => handleBarHover(e, label)}
-                            onMouseLeave={handleBarLeave}
+                            onMouseMove={props.onMouseMove ? (e) => props.onMouseMove!({ label: 'Before', value: getTooltipValue(element.before, element.before) }, e) : undefined}
+                            onMouseLeave={props.onMouseLeave || handleBarLeave}
+                            onMouseEnter={!props.onMouseMove ? (e) => handleBarHover(e, label) : undefined}
                             title={`Before: ${Number(element.before).toLocaleString()}`}
                         />
                         <div
                             className={`${styles['bar']} ${styles['bar--after']} ${isSelected ? styles['selected'] : ''}`}
                             style={{ height: `${afterHeight}%` }}
                             onClick={() => onFamilyChange(label)}
-                            onMouseEnter={(e) => handleBarHover(e, label)}
-                            onMouseLeave={handleBarLeave}
+                            onMouseMove={props.onMouseMove ? (e) => props.onMouseMove!({ label: 'After', value: getTooltipValue(element.after, element.before) }, e) : undefined}
+                            onMouseLeave={props.onMouseLeave || handleBarLeave}
+                            onMouseEnter={!props.onMouseMove ? (e) => handleBarHover(e, label) : undefined}
                             title={`After: ${Number(element.after).toLocaleString()}`}
                         />
                         <div
                             className={`${styles['bar']} ${styles['bar--impacted']} ${isSelected ? styles['selected'] : ''}`}
                             style={{ height: `${impactedHeight}%` }}
                             onClick={() => onFamilyChange(label)}
-                            onMouseEnter={(e) => handleBarHover(e, label)}
-                            onMouseLeave={handleBarLeave}
+                            onMouseMove={props.onMouseMove ? (e) => props.onMouseMove!({ label: 'Impacted', value: getTooltipValue(element.impacted, element.before) }, e) : undefined}
+                            onMouseLeave={props.onMouseLeave || handleBarLeave}
+                            onMouseEnter={!props.onMouseMove ? (e) => handleBarHover(e, label) : undefined}
                             title={`Impacted: ${Number(element.impacted).toLocaleString()}`}
                         />
                         <div
                             className={`${styles['bar']} ${styles['bar--phased-out']} ${isSelected ? styles['selected'] : ''}`}
                             style={{ height: `${phasedOutHeight}%` }}
                             onClick={() => onFamilyChange(label)}
-                            onMouseEnter={(e) => handleBarHover(e, label)}
-                            onMouseLeave={handleBarLeave}
+                            onMouseMove={props.onMouseMove ? (e) => props.onMouseMove!({ label: 'Phased out', value: getTooltipValue(element.phased_out, element.before) }, e) : undefined}
+                            onMouseLeave={props.onMouseLeave || handleBarLeave}
+                            onMouseEnter={!props.onMouseMove ? (e) => handleBarHover(e, label) : undefined}
                             title={`Phased out: ${Number(element.phased_out).toLocaleString()}`}
                         />
                     </div>
