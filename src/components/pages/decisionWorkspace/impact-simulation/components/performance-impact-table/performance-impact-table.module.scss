@@ -1,368 +1,374 @@
-.chart {
-    width: 480px;
-    height: 360px;
-    border-radius: 16px;
-    padding: 28px 14px;
-    background-color: white;
-    box-shadow: 
-      0px 5px 10px 0px #2A473F1A,
-      0px 18px 18px 0px #2A473F17,
-      0px 41px 25px 0px #2A473F0D,
-      0px 73px 29px 0px #2A473F03,
-      0px 114px 32px 0px #2A473F00;
-    position: relative;
+.performance-dashboard {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  position: relative;
+
+  .dashboard-header {
     display: flex;
-    flex-direction: column;
-    gap: 29px;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    gap: 16px;
 
-    .select-section {
-      .select-section-title {
-        display: flex;
-        justify-content: space-between;
-
-        .text-0912389345 {
-          font-size: 12px;
-          font-weight: 700;
-          line-height: 24px;
-          text-align: left;
-        }
-
-        .remove-performance-card-btn {
-          padding: 0 7px;
-          border-radius: 4px;
-        }
-      }
-
-      .select-measure {
-        display: flex;
-        padding-bottom: 10px;
-        border-bottom: 1px solid #e2e2e2;
-        gap: 10px;
-  
-        .financial-impact-percents {
-          font-size: 14px;
-          font-weight: 600;
-          align-content: center;
-          margin: 0 10px;
-        }
-      }
-    }
-
-    .impact-data {
-      flex: 1;
+    .dropdowns-container {
       display: flex;
-      justify-content: space-between;
+      gap: 24px;
+      flex: 1;
+      justify-content: flex-start;
 
-      .numerical-impact-data {
-        width: 194px;
+      .dropdown-group {
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        gap: 8px;
 
-        .numerical-impact-data-top {
-          display: flex;
-          gap: 10px;
-
-          .before-block {
-            width: 92px;
-            padding: 4px 10px 4px 10px;
-            gap: 10px;
-            border-radius: 8px;
-            background: #F1F2F6;
-
-            .before-content {
-              gap: 4px;
-            }
-          }
-
-          .after-block {
-            width: 92px;
-            padding: 4px 10px 4px 10px;
-            gap: 10px;
-            border-radius: 8px;
-            background: #F0FFFA;
-            box-shadow: 
-              0px 1px 2px 0px #2A463F1A,
-              1px 4px 4px 0px #2A463F17,
-              3px 8px 5px 0px #2A463F0D,
-              5px 14px 6px 0px #2A463F03,
-              8px 22px 7px 0px #2A463F00;
-
-            .after-content {
-              gap: 4px;
-            }
-          }
+        .dropdown-label {
+          font-size: 12px;
+          font-weight: 600;
+          color: #374151;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
         }
 
-        .numerical-impact-data-bottom {
+        .dropdown {
           display: flex;
-          flex-direction: column;
-          gap: 6px;
+          align-items: center;
+          justify-content: space-between;
+          padding: 8px 12px;
+          border: 1px solid #D1D5DB;
+          border-radius: 6px;
+          background: white;
+          cursor: pointer;
+          min-width: 120px;
+          transition: border-color 0.2s ease;
 
-          .impacted-block {
-            padding: 4px 10px 4px 10px;
-            gap: 10px;
-            border-radius: 8px;
-            background: #F0FFFA;
-            box-shadow: 
-              0px 1px 3px 0px #253C361A,
-              0px 5px 5px 0px #253C3617,
-              0px 11px 6px 0px #253C360D,
-              0px 19px 8px 0px #253C3603,
-              0px 30px 8px 0px #253C3600;
-
-            .impacted-content {
-              gap: 4px;
-            }
+          &:hover {
+            border-color: #9CA3AF;
           }
 
-          .phased-out-block {
-            padding: 4px 10px 4px 10px;
-            gap: 10px;
-            border-radius: 8px;
-            background: #343E4A;
+          .dropdown-text {
+            font-size: 14px;
+            color: #111827;
+            font-weight: 500;
+          }
 
-            .phased-out-content {
-              gap: 4px;
-
-              > * {
-                color: #fff;
-              }
-            }
+          .dropdown-arrow {
+            font-size: 12px;
+            color: #6B7280;
+            transition: transform 0.2s ease;
           }
         }
       }
     }
 
-    .select-box-category-012398437 {
-      height: 34px;
-      width: 100%;
-      background-color: #4F5B6E;
+    .button-percentage-container {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      cursor: pointer;
-      .text-0912389345 {
-        color: #FFFFFF;
-        font-size: 15px;
-        font-weight: 500;
-      }
-      .arrow-123400000 {
-        width: 20px;
-        height: 20px;
-        position: absolute;
-        right: 10px;
-        .dx-icon-chevrondown {
-          font: 20px/1 DXIcons;
-          color: #FFFFFF;
-        }
-      }
+      gap: 8px;
     }
-    .select-box-category-012398437:hover {
-      .text-0912389345 {
-        color: #E8FFF7;
-      }
-      .arrow-123400000 {
-        .dx-icon-chevrondown {
-          color: #E8FFF7;
-        }
-      }
-    }
-    .drawer-098 {
-        width: 100%;
-        overflow: hidden;
-        transition: all 0.7s ease;
-        position: absolute;
-        top: 34px;
-        background-color: #D8D8D8;
-        opacity: 0.9;
-    }
-    .drawer-098.opened {
-        height: 100px;
-    }
-    .drawer-098.closed {
-        height: 0px;
-    }
-    .performance-diagram-row-12809434 {
-        width: 100%;
-        height: 30px;
-        margin-top: 5px;
-        background-color: #35FCBD;
-        font-size: 14px;
-        padding-left: 10px;
-        padding-top: 5px;
-        font-weight: 500;
-        color: #333333;
-        cursor: pointer;
-    }
-    .performance-diagram-row-12809434:hover {
-        background-color: #E8FFF7;
-    }
-    .first-part {
-      width: calc(100% - 20px);
-      height: 60px;
-      background-color: rgb(255, 255, 255);
-      margin: 10px 10px 0px 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e2e2e2;
-      position: relative;
-      .financial-impact {
-        color: rgb(170, 170, 170);
-      }
-      .unit-sales {
-        font-size: 20px;
-        font-weight: 600;
-      }
-      .unit-sales::first-letter {
-        text-transform: uppercase;
-      }
-      .us-current {
-        position: absolute;
-        right: 0;
-        font-size: 13px;
-        top: 24px;
-        font-weight: 500;
-        color: rgb(170, 170, 170);
-      }
-    }
-    .second-part {
-      width: calc(100% - 20px);
-      height: 60px;
-      margin: 10px 10px 0px 10px;
-      position: relative;
-      .before {
-        color: rgb(170, 170, 170);
-        position: absolute;
-        right: 0;
 
-      }
-      .before-number {
-        position: absolute;
-        right: 0;
-        font-size: 23px;
-        font-weight: 600;
-      }
-      .after {
-        color: rgb(170, 170, 170);
-
-      }
-      .after-number {
-        font-size: 23px;
-        font-weight: 600;
-      }
-    }
-    .progress{
-      position: relative;
-      bottom: 10px;
-      margin: 0px auto 0px auto;
-      // float: left;
+    .percentage-display {
+      background: #1E40AF;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      min-width: 80px;
       text-align: center;
-      width: 220px;
-      height: 110px;
-      span {
-        font-size: 36px;
-        font-weight: 600;
+    }
+
+    .remove-button {
+      background: white;
+      border: 1px solid #3B82F6;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      min-width: 40px;
+      height: 40px;
+
+      &:hover {
+        background: #F8FAFC;
+        border-color: #2563EB;
+      }
+
+      &:active {
+        background: #EFF6FF;
+      }
+
+      svg {
+        width: 16px;
+        height: 16px;
+        color: #374151;
       }
     }
-    .barOverflow-three-circle{ /* Wraps the rotating .bar */
-      height: calc(100% + 26px);
-      width: calc(100% + 52px);
-      position: absolute;
-      top: -26px;
-      left: -26px;
-      overflow: hidden; /* Comment this line to understand the trick */
-      // width: 100%; // height: 100%; /* Half circle (overflow) */
-      margin-bottom: -37px; /* bring the numbers up */
-      margin-left: auto;
-      margin-right: auto;
-      >.bar-three-circle{
-        position: absolute;
-        top: 0; left: 0;
-        width: 272px;  height: 272px; /* full circle! */
-        border-radius: 50%;
-        box-sizing: border-box;
-        border: 12px solid #eee;     /* half gray, */
-        border-bottom-color: #35FCBD;  /* half azure */
-        border-right-color: #35FCBD;
-        animation-duration: 1.5s;
+
+  }
+
+  .dashboard-content {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+
+    .stats-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      .before-after-container {
+        display: flex;
+        gap: 12px;
+
+        .stat-box {
+          flex: 1;
+          padding: 16px;
+          border-radius: 8px;
+          text-align: center;
+
+          &.before {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+          }
+
+          &.after {
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+          }
+
+          .stat-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748B;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+          }
+
+          .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1E293B;
+            margin: 0;
+            line-height: 1.2;
+          }
+        }
+      }
+
+      .impact-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        .stat-box {
+          padding: 16px;
+          border-radius: 8px;
+          text-align: center;
+
+          &.impacted {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+          }
+
+          &.phased-out {
+            background: #1E293B;
+            border: 1px solid #334155;
+
+            .stat-label,
+            .stat-value {
+              color: white;
+            }
+
+            .stat-percentage {
+              color: #CBD5E1;
+            }
+          }
+
+          .stat-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748B;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+          }
+
+          .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1E293B;
+            margin: 0;
+            line-height: 1.2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+
+            .stat-percentage {
+              font-size: 14px;
+              font-weight: 500;
+              color: #64748B;
+            }
+          }
+        }
       }
     }
-    .barOverflow-two-circle{ /* Wraps the rotating .bar */
-      height: calc(100% + 13px);
-      width: calc(100% + 26px);
-      position: absolute;
-      top: -13px;
-      left: -13px;
-      overflow: hidden; /* Comment this line to understand the trick */
-      // width: 100%; // height: 100%; /* Half circle (overflow) */
-      margin-bottom: -37px; /* bring the numbers up */
-      margin-left: auto;
-      margin-right: auto;
-      >.bar-two-circle{
-        position: absolute;
-        top: 0; left: 0;
-        width: 246px;  height: 246px; /* full circle! */
-        border-radius: 50%;
-        box-sizing: border-box;
-        border: 12px solid #eee;     /* half gray, */
-        border-bottom-color: #35FCBD;  /* half azure */
-        border-right-color: #35FCBD;
-        animation-duration: 1.5s;
+
+    .chart-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .donut-chart {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+
+        .donut-progress {
+          transition: stroke-dashoffset 0.5s ease-in-out;
+        }
+
+        .donut-center {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          text-align: center;
+          pointer-events: none;
+
+          .donut-total-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #6B7280;
+            margin-bottom: 4px;
+          }
+
+          .donut-total-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1F2937;
+          }
+        }
       }
     }
-    .barOverflow{ /* Wraps the rotating .bar */
-      height: 100%;
-      width: 100%;
-      position: relative;
-      overflow: hidden; /* Comment this line to understand the trick */
-      // width: 100%; // height: 100%; /* Half circle (overflow) */
-      margin-bottom: -37px; /* bring the numbers up */
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .bar{
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%;  height: 220px; /* full circle! */
-      border-radius: 50%;
-      box-sizing: border-box;
-      border: 24px solid #eee;     /* half gray, */
-      border-bottom-color: #35FCBD;  /* half azure */
-      border-right-color: #35FCBD;
-      animation-duration: 1.5s;
-    }
-    @keyframes bar-one {
-      from {
-        transform: rotate(45deg);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .performance-dashboard {
+    padding: 16px;
+
+    .dashboard-header {
+      flex-direction: column;
+      gap: 12px;
+
+      .dropdowns-container {
+        gap: 12px;
       }
-      to {
-        transform: rotate(45deg + 0deg);
+
+      .percentage-display {
+        align-self: flex-start;
       }
     }
-    .bar.two {
-      transform: rotate(45deg + 90.18deg);
-      animation-duration: 1.5s;
-      animation-name: bar-two;
-    }
-    @keyframes bar-two {
-      from {
-        transform: rotate(45deg);
-      }
-      to {
-        transform: rotate(45deg + 90.18deg);
+
+    .dashboard-content {
+      flex-direction: column;
+      gap: 24px;
+
+      .stats-section {
+        .before-after-container {
+          flex-direction: column;
+        }
       }
     }
-    .bar.three {
-      transform: rotate(45deg + 42.48deg);
-      animation-duration: 1.5s;
-      animation-name: bar-three;
+  }
+}
+
+// Legacy styles cleanup - keeping only what might be needed for ImpactSelectBox
+.select-box-category-012398437 {
+  height: 34px;
+  width: 100%;
+  background-color: #4F5B6E;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  
+  .text-0912389345 {
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  
+  .arrow-123400000 {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    right: 10px;
+    
+    .dx-icon-chevrondown {
+      font: 20px/1 DXIcons;
+      color: #FFFFFF;
     }
-    @keyframes bar-three {
-      from {
-        transform: rotate(45deg);
-      }
-      to {
-        transform: rotate(45deg + 42.48deg);
-      }
+  }
+}
+
+.select-box-category-012398437:hover {
+  .text-0912389345 {
+    color: #E8FFF7;
+  }
+  
+  .arrow-123400000 {
+    .dx-icon-chevrondown {
+      color: #E8FFF7;
     }
+  }
+}
+
+.drawer-098 {
+  width: 100%;
+  overflow: hidden;
+  transition: all 0.7s ease;
+  position: absolute;
+  top: 34px;
+  background-color: #D8D8D8;
+  opacity: 0.9;
+}
+
+.drawer-098.opened {
+  height: 100px;
+}
+
+.drawer-098.closed {
+  height: 0px;
+}
+
+.performance-diagram-row-12809434 {
+  width: 100%;
+  height: 30px;
+  margin-top: 5px;
+  background-color: #35FCBD;
+  font-size: 14px;
+  padding-left: 10px;
+  padding-top: 5px;
+  font-weight: 500;
+  color: #333333;
+  cursor: pointer;
+}
+
+.performance-diagram-row-12809434:hover {
+  background-color: #E8FFF7;
 }
