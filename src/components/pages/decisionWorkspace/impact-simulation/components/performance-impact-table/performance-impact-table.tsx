@@ -65,7 +65,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                 </svg>
                 <div className={styles['donut-center']}>
                     <div className={styles['donut-total-label']}>Total:</div>
-                    <div className={styles['donut-total-value']}>{value < 0 ? '-' : '+'}{Math.abs(value).toFixed(2)}%</div>
+                    <div className={styles['donut-total-value']}>{value.toFixed(2)}%</div>
                 </div>
             </div>
         );
@@ -141,7 +141,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                     {/* Right side - Donut Chart */}
                     <div className={styles['chart-section']}>
                         <DonutChart 
-                            value={selectedChartsData.delta_percent * 100} 
+                            value={selectedChartsData.delta * 100} 
                             total={100} 
                         />
                     </div>
