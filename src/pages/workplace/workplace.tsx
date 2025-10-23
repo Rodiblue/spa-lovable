@@ -124,10 +124,6 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
         <div className={styles['workplace-page']}>
             <div className={styles['content']}>
                 <div className={styles['header']}>
-                    
-                    <div className={styles['loader']}>
-                        <div className={styles['loading-line']}></div>
-                    </div>
                     <div className={styles['title']}>What challenge are you facing today?</div>
                     <div className={styles['description']}>Describe your business challenge and get AI-powered insights, recommendations, and actionable strategies tailored to your specific needs.</div>
                 </div>
@@ -154,12 +150,6 @@ export const WorkplacePage: React.FC<IWorkplacePageProps> = () => {
                             text={'Solve it'}
                             icon={<DataModelIcon/>}
                         /> 
-                    </div>
-                </div>
-                <div className={styles['prompt-section']}>
-                    <div className={styles['title']}>Or choose a predefined path:</div>
-                    <div className={styles['prompt-container']}>
-                        {getpromptComponents()}
                     </div>
                 </div>
                 {operationalWorkflowsSectionComponent}
