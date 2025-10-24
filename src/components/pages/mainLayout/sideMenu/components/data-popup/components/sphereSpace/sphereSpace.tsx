@@ -120,20 +120,19 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                             }
                         </div>
                         <div className={styles['buttons-container']}>
-                            {cardsType === ECardsType.LIST ?
+                            {/* {cardsType === ECardsType.LIST ?
                                 <button className={styles['edit-button']}>
                                     <OutlineIcon/>
                                 </button>
                                 :
                                 <></>
-                            }
+                            } */}
                             <MynrButton
                                 onClick={() => {OnSelectProjectClick(project)}}
                                 text={selectedProject !== undefined && selectedProject === project ? 'Selected' : 'Launch'}
                                 buttonSize={cardsType === ECardsType.LIST ? 'XS' : 'small'}
                                 buttonStyle='tertiary'
                                 buttonColor='primary-color'
-                                width='100%'
                             />
                         </div>
                     </div>

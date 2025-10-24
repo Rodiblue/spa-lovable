@@ -1,0 +1,49 @@
+.tab-button {
+    width: 65px;
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--Gray-200);
+    padding: 4px;
+    background-color: var(--Primary-white);
+    box-shadow: var(--shadow-down);
+
+    .tab-button-content {
+        border-radius: 4px;
+        padding: 6px 8px;
+        gap: 6px;
+        background-color: transparent;
+        border: none;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+    
+        * {
+            font-weight: var(--font-medium-weight);
+            font-size: var(--h7-font-size);
+            color: var(--Secondary-600);
+            fill: var(--Secondary-600);
+        }
+    
+        &:hover {
+            background-color: var(--Gray-100);
+        }
+    
+        &:active, &.selected {
+            background-color: var(--Primary-500);
+    
+            * {
+                color: var(--Gray-50);
+                fill: var(--Gray-50);
+            }
+        }
+    
+        &:disabled {
+            background-color: var(--Gray-200);
+    
+            * {
+                color: var(--Gray-50);
+                fill: var(--Gray-50);
+            }
+        }
+    }
+}
