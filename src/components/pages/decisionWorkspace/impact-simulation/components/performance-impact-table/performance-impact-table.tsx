@@ -29,39 +29,82 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
         return num.toLocaleString();
     };
 
-    const DonutChart: React.FC<{ value: number; total: number }> = ({ value, total }) => {
-        const percentage = Math.abs((value / total) * 100);
-        const circumference = 2 * Math.PI * 45; // radius = 45
-        const strokeDasharray = circumference;
-        // For anti-clockwise from right: start with full offset and reduce it
-        const strokeDashoffset = circumference - (percentage / 100) * circumference;
+    const DonutChart: React.FC<{ value: number; total: number }> = ({ value }) => {
+        const absValue = Math.abs(value);
+        const svgSize = 172;
+        const center = svgSize / 2; // 86
         
-        // Use green for positive values, blue for negative values
-        const strokeColor = value >= 0 ? "#10B981" : "#1E40AF";
+        // Define the three circles with specific radii, stroke widths, and gaps
+        // Outer layer touches SVG limits (86px from center), stroke width 8.5px
+        // Gap between outer and middle: 4.5px, middle stroke width: 7.5px
+        // Gap between middle and inner: 2.5px, inner stroke width: 6px
+        const circles = [
+            { 
+                radius: 60, 
+                strokeWidth: 6, 
+                range: [0, 100], 
+                color: value >= 0 ? "#10B981" : "#1E40AF" 
+            }, // Inner layer: 0-100%
+            { 
+                radius: 69.25, 
+                strokeWidth: 7.5, 
+                range: [100, 200], 
+                color: value >= 0 ? "#059669" : "#1D4ED8" 
+            }, // Middle layer: 100-200%
+            { 
+                radius: 81.75, 
+                strokeWidth: 8.5, 
+                range: [200, Infinity], 
+                color: value >= 0 ? "#047857" : "#1E3A8A" 
+            } // Outer layer: 200%+
+        ];
 
-        return (
-            <div className={styles['donut-chart']}>
-                <svg width="120" height="120" className={styles['donut-svg']}>
+        const renderCircle = (circle: typeof circles[0], index: number) => {
+            const circumference = 2 * Math.PI * circle.radius;
+            const strokeDasharray = circumference;
+            
+            // Calculate how much of this circle should be filled
+            let progress = 0;
+            if (absValue > circle.range[0]) {
+                const rangeSize = circle.range[1] === Infinity ? 100 : circle.range[1] - circle.range[0];
+                const valueInRange = Math.min(absValue - circle.range[0], rangeSize);
+                progress = Math.min(valueInRange / rangeSize, 1);
+            }
+            
+            const strokeDashoffset = circumference - (progress * circumference);
+            
+            return (
+                <g key={index}>
+                    {/* Background circle */}
                     <circle
-                        cx="60"
-                        cy="60"
-                        r="45"
+                        cx={center}
+                        cy={center}
+                        r={circle.radius}
                         fill="none"
                         stroke="#E5E7EB"
-                        strokeWidth="8"
+                        strokeWidth={circle.strokeWidth}
                     />
+                    {/* Progress circle */}
                     <circle
-                        cx="60"
-                        cy="60"
-                        r="45"
+                        cx={center}
+                        cy={center}
+                        r={circle.radius}
                         fill="none"
-                        stroke={strokeColor}
-                        strokeWidth="8"
+                        stroke={circle.color}
+                        strokeWidth={circle.strokeWidth}
                         strokeDasharray={strokeDasharray}
                         strokeDashoffset={strokeDashoffset}
                         strokeLinecap="round"
                         className={styles['donut-progress']}
                     />
+                </g>
+            );
+        };
+
+        return (
+            <div className={styles['donut-chart']}>
+                <svg width={svgSize} height={svgSize} className={styles['donut-svg']}>
+                    {circles.map((circle, index) => renderCircle(circle, index))}
                 </svg>
                 <div className={styles['donut-center']}>
                     <div className={styles['donut-total-label']}>Total:</div>
@@ -73,6 +116,15 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
 
     return (
         <div className={styles['performance-dashboard']}>
+            {/* Close button positioned absolutely in top right corner */}
+            <IconButton
+                icon={<XIcon/>}
+                onClick={() => props.onRemove(props.id)}
+                buttonStyle='tertiary'
+                buttonSize='XS'
+                className={styles['close-button']}
+            />
+            
             {/* Header with dropdown and percentage */}
             <div className={styles['dashboard-header']}>
                 <div className={styles['dropdowns-container']}>
@@ -86,13 +138,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         />
                     </div>
                 </div>
-                <div className={styles['button-percentage-container']}>
-                    <IconButton
-                        icon={<XIcon/>}
-                        onClick={() => props.onRemove(props.id)}
-                        buttonStyle='tertiary'
-                        buttonSize='XS'
-                    />
+                <div className={styles['percentage-container']}>
                     <div className={styles['percentage-display']}>
                         {selectedChartsData ? (selectedChartsData.delta_percent * 100).toFixed(2) : '0.00'}%
                     </div>
@@ -108,11 +154,11 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         <div className={styles['before-after-container']}>
                             <div className={`${styles['stat-box']} ${styles['before']}`}>
                                 <span className={`${styles['stat-label']} ${styles['before']}`}>Before</span>
-                                <h3 className={styles['stat-value']}>{formatNumber(selectedChartsData.before)}</h3>
+                                <h6 className={styles['stat-value']}>{formatNumber(selectedChartsData.before)}</h6>
                             </div>
                             <div className={`${styles['stat-box']} ${styles['after']}`}>
                                 <span className={`${styles['stat-label']} ${styles['after']}`}>After</span>
-                                <h3 className={styles['stat-value']}>{formatNumber(selectedChartsData.after)}</h3>
+                                <h6 className={`${styles['stat-value']} ${styles['after']}`}>{formatNumber(selectedChartsData.after)}</h6>
                             </div>
                         </div>
 
@@ -120,21 +166,21 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         <div className={styles['impact-container']}>
                             <div className={`${styles['stat-box']} ${styles['impacted']}`}>
                                 <span className={`${styles['stat-label']} ${styles['impacted']}`}>Impacted</span>
-                                <h3 className={styles['stat-value']}>
-                                    {formatNumber(selectedChartsData.impacted)} 
-                                    <span className={styles['stat-percentage']}>
+                                <div className={styles['stat-value']}>
+                                    <h4 className={`${styles['stat-value-number']} ${styles['impacted']}`}>{formatNumber(selectedChartsData.impacted)}</h4>
+                                    <span className={`${styles['stat-percentage']} ${styles['impacted']}`}>
                                         ({(selectedChartsData.impacted_percent * 100).toFixed(2)}%)
-                                    </span>
-                                </h3>
+                                    </span> 
+                                </div>
                             </div>
                             <div className={`${styles['stat-box']} ${styles['phased-out']}`}>
                                 <span className={`${styles['stat-label']} ${styles['phased-out']}`}>Phased out</span>
-                                <h3 className={styles['stat-value']}>
-                                    {formatNumber(selectedChartsData.phased_out)}
-                                    <span className={styles['stat-percentage']}>
+                                <div className={styles['stat-value']}>
+                                    <h4 className={`${styles['stat-value-number']} ${styles['phased-out']}`}>{formatNumber(selectedChartsData.phased_out)}</h4>
+                                    <span className={`${styles['stat-percentage']} ${styles['phased-out']}`}>
                                         ({(selectedChartsData.phased_out_percent * 100).toFixed(2)}%)
                                     </span>
-                                </h3>
+                                </div>
                             </div>
                         </div>
                     </div>
