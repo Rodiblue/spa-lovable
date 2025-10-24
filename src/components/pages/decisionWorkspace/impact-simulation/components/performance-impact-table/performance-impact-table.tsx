@@ -3,7 +3,7 @@ import styles from './performance-impact-table.module.scss';
 import { IChart, IDiagram } from '../../../../../../models/impact-page/impactData';
 import { ImpactSelectBox } from './impactSelectBox';
 import { IconButton } from '../../../../../templates/iconButton/iconButton';
-import MinusIcon from '../../../../../../assets/icons/minusIcon.svg?react';
+import XIcon from '../../../../../../assets/icons/x-icon.svg?react';
 
 interface IPerformanceImpactTableProps {
     performanceData: IChart;
@@ -77,7 +77,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
             <div className={styles['dashboard-header']}>
                 <div className={styles['dropdowns-container']}>
                     <div className={styles['dropdown-group']}>
-                        <label className={styles['dropdown-label']}>Change measure</label>
+                        <label className={`${styles['dropdown-label']} h8`}>Change measure</label>
                         <ImpactSelectBox
                             elements={props.performanceData.diagrams}
                             getValue={(diagram: IDiagram) => diagram.diagram_name}
@@ -88,9 +88,10 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                 </div>
                 <div className={styles['button-percentage-container']}>
                     <IconButton
-                        icon={<MinusIcon/>}
+                        icon={<XIcon/>}
                         onClick={() => props.onRemove(props.id)}
                         buttonStyle='tertiary'
+                        buttonSize='XS'
                     />
                     <div className={styles['percentage-display']}>
                         {selectedChartsData ? (selectedChartsData.delta_percent * 100).toFixed(2) : '0.00'}%
@@ -106,11 +107,11 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         {/* Before/After comparison */}
                         <div className={styles['before-after-container']}>
                             <div className={`${styles['stat-box']} ${styles['before']}`}>
-                                <span className={styles['stat-label']}>Before</span>
+                                <span className={`${styles['stat-label']} ${styles['before']}`}>Before</span>
                                 <h3 className={styles['stat-value']}>{formatNumber(selectedChartsData.before)}</h3>
                             </div>
                             <div className={`${styles['stat-box']} ${styles['after']}`}>
-                                <span className={styles['stat-label']}>After</span>
+                                <span className={`${styles['stat-label']} ${styles['after']}`}>After</span>
                                 <h3 className={styles['stat-value']}>{formatNumber(selectedChartsData.after)}</h3>
                             </div>
                         </div>
@@ -118,7 +119,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         {/* Impacted/Phased out */}
                         <div className={styles['impact-container']}>
                             <div className={`${styles['stat-box']} ${styles['impacted']}`}>
-                                <span className={styles['stat-label']}>Impacted</span>
+                                <span className={`${styles['stat-label']} ${styles['impacted']}`}>Impacted</span>
                                 <h3 className={styles['stat-value']}>
                                     {formatNumber(selectedChartsData.impacted)} 
                                     <span className={styles['stat-percentage']}>
@@ -127,7 +128,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                                 </h3>
                             </div>
                             <div className={`${styles['stat-box']} ${styles['phased-out']}`}>
-                                <span className={styles['stat-label']}>Phased out</span>
+                                <span className={`${styles['stat-label']} ${styles['phased-out']}`}>Phased out</span>
                                 <h3 className={styles['stat-value']}>
                                     {formatNumber(selectedChartsData.phased_out)}
                                     <span className={styles['stat-percentage']}>

@@ -1,18 +1,23 @@
 .performance-dashboard {
   width: 100%;
-  max-width: 600px;
-  background: white;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  min-width: 208px;
+  max-width: 444px;
+  height: 320px;
+  background: var(--Background);
+  border: 0.5px solid var(--Gray-200, #D9D9D9);
+  border-radius: var(--border-radius-md);
+  padding: 10px;
+  box-shadow: var(--shadow-down);
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
 
   .dashboard-header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 24px;
-    gap: 16px;
+    align-items: flex-end;
+    gap: 10px;
 
     .dropdowns-container {
       display: flex;
@@ -23,14 +28,10 @@
       .dropdown-group {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 4px;
 
         .dropdown-label {
-          font-size: 12px;
-          font-weight: 600;
-          color: #374151;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
+          color: var(--Gray-400);
         }
 
         .dropdown {
@@ -67,19 +68,22 @@
     .button-percentage-container {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 8px;
+      align-items: flex-end;
+      gap: 5px;
     }
 
     .percentage-display {
-      background: #1E40AF;
-      color: white;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      min-width: 80px;
-      text-align: center;
+      height: 32px;
+      border-radius: var(--border-radius-sm);
+      padding: 4px 10px;
+      background: var(--Secondary-50, #F7FAFD);
+      border: 0.5px solid var(--Secondary-300, #408CD9);
+      color: var(--Gray-900, #262626);
+      font-weight: var(--font-bold-weight);
+      font-size: var(--h7-font-size);
+      display: flex;
+      align-items: center;     /* vertically center the text */
+      justify-content: center; /* horizontally center the text */
     }
 
     .remove-button {
@@ -115,14 +119,13 @@
 
   .dashboard-content {
     display: flex;
-    gap: 32px;
-    align-items: flex-start;
+    gap: 24px;
 
     .stats-section {
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 20px;
 
       .before-after-container {
         display: flex;
@@ -130,13 +133,19 @@
 
         .stat-box {
           flex: 1;
-          padding: 16px;
-          border-radius: 8px;
-          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 4px;
+          min-width: 60px;
+          border-radius: var(--border-radius-md);
+          border: 0.3px solid var(--Gray-200);
+          padding: 6px 10px;
 
           &.before {
-            background: #F8FAFC;
-            border: 1px solid #E2E8F0;
+            background: var(--Secondary-50, #F7FAFD);
+            border: 0.3px solid var(--Secondary-300, #408CD9);
           }
 
           &.after {
@@ -146,33 +155,38 @@
 
           .stat-label {
             display: block;
-            font-size: 12px;
-            font-weight: 600;
-            color: #64748B;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            font-weight: var(--font-medium-weight);
+            font-size: var(--h8-font-size);
+
+            &.before {
+              color: var(--Secondary-400, #15406A);
+            }
+  
+            &.after {
+              color: var(--Primary-600, #067A5E);
+            }
           }
 
           .stat-value {
-            font-size: 24px;
-            font-weight: 700;
-            color: #1E293B;
-            margin: 0;
-            line-height: 1.2;
+            font-weight: var(--font-medium-weight);
+            font-size: var(--h6-font-size);
           }
         }
       }
 
       .impact-container {
+        min-height: 101px;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 6px;
 
         .stat-box {
-          padding: 16px;
-          border-radius: 8px;
-          text-align: center;
+          padding: 6px 10px;
+          border-radius: var(--border-radius-md);
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: center;
 
           &.impacted {
             background: #F8FAFC;
