@@ -14,6 +14,7 @@ import DecisionPoolIcon from './../../assets/sideMenu/BoxArrowDown-20.svg?react'
 import { TableColumnsSelectBox } from '../../components/pages/productOverview/tableColumnsSelectBox/tableColumnsSelectBox';
 import { UnknownAction } from '@reduxjs/toolkit';
 import { productOverviewActions } from '../../redux/actions';
+import { SearchField } from '../../components/pages/productOverview/searchField/searchField';
 
 interface IProductOverviewProps {};
 
@@ -21,16 +22,16 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
     //REDUX
     const dispatch: Dispatch<UnknownAction> = useDispatch();
-    // const productOverviewDataTable: IProductOverviewDataTableElement[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewDataTable);
-    const filteringProductOverviewDataTable: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewDataTable);
+    // ProductOverview
     const isLoadingInProductOverview: boolean = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).isLoading);
-    const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
-    const allTableColumns: string[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).allTableColumns);
-    const productOverviewManagerFunctions: IProductOverviewManagerFunctions = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewManagerFunctions);
     const productOverviewContentType: EProductOverviewContentType = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).contentType);
+    const dataTables: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).dataTables);
+    const productOverviewManagerFunctions: IProductOverviewManagerFunctions = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewManagerFunctions);
     const updateProductOverviewContentType = (content_type: EProductOverviewContentType) => {
         dispatch(productOverviewActions.updateContentType(content_type));
     };
+    // DecisionPool
+    const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
     // STATE
 
     // METHODS
@@ -76,66 +77,66 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         );
     };
 
-    const TableColumns = () => {
-        const tableColumns: JSX.Element[] = [];
-        tableColumns.push(
-            <Column
-                key={0}
-                // allowSorting={false}
-                caption={'Impact'}
-                dataField={'selected'}
-                alignment="left"
-                headerCellRender={selectedHeaderCellRender}
-                cellRender={selectedCellRender}
-                width={'44.5px'}
-            />
-        );
-        allTableColumns.forEach((tableColumnName: string, index: number) => {
-            if (tableColumnName === 'status') {
-                tableColumns.push(
-                    <Column
-                        key={index + 1}
-                        allowSorting={true}
-                        caption={tableColumnName}
-                        dataField={tableColumnName}
-                        alignment="left"
-                        // cellRender={statusCellRender}
-                        minWidth={120}
-                        width={'auto'}
-                    />
-                );
-            }
-            else if (tableColumnName === 'object_id') {
-                tableColumns.push(
-                    <Column
-                        key={index + 1}
-                        allowSorting={true}
-                        caption={tableColumnName}
-                        dataField={tableColumnName}
-                        alignment="left"
-                        cellRender={idCellRender}
-                        minWidth={120}
-                        width={'auto'}
-                    />
-                );
-            }
-            else if (tableColumnName !== 'sdafk' && tableColumnName !== 'qoiwoi') {
-                tableColumns.push(
-                    <Column
-                        key={index + 1}
-                        allowSorting={true}
-                        caption={tableColumnName}
-                        dataField={tableColumnName}
-                        alignment="left"
-                        // cellRender={textCellRender}
-                        minWidth={120}
-                        width={'auto'}
-                    />
-                );
-            }
-        });
-        return tableColumns;
-    };
+    // const TableColumns = () => {
+    //     const tableColumns: JSX.Element[] = [];
+    //     tableColumns.push(
+    //         <Column
+    //             key={0}
+    //             // allowSorting={false}
+    //             caption={'Impact'}
+    //             dataField={'selected'}
+    //             alignment="left"
+    //             headerCellRender={selectedHeaderCellRender}
+    //             cellRender={selectedCellRender}
+    //             width={'44.5px'}
+    //         />
+    //     );
+    //     allTableColumns.forEach((tableColumnName: string, index: number) => {
+    //         if (tableColumnName === 'status') {
+    //             tableColumns.push(
+    //                 <Column
+    //                     key={index + 1}
+    //                     allowSorting={true}
+    //                     caption={tableColumnName}
+    //                     dataField={tableColumnName}
+    //                     alignment="left"
+    //                     // cellRender={statusCellRender}
+    //                     minWidth={120}
+    //                     width={'auto'}
+    //                 />
+    //             );
+    //         }
+    //         else if (tableColumnName === 'object_id') {
+    //             tableColumns.push(
+    //                 <Column
+    //                     key={index + 1}
+    //                     allowSorting={true}
+    //                     caption={tableColumnName}
+    //                     dataField={tableColumnName}
+    //                     alignment="left"
+    //                     cellRender={idCellRender}
+    //                     minWidth={120}
+    //                     width={'auto'}
+    //                 />
+    //             );
+    //         }
+    //         else if (tableColumnName !== 'sdafk' && tableColumnName !== 'qoiwoi') {
+    //             tableColumns.push(
+    //                 <Column
+    //                     key={index + 1}
+    //                     allowSorting={true}
+    //                     caption={tableColumnName}
+    //                     dataField={tableColumnName}
+    //                     alignment="left"
+    //                     // cellRender={textCellRender}
+    //                     minWidth={120}
+    //                     width={'auto'}
+    //                 />
+    //             );
+    //         }
+    //     });
+    //     return tableColumns;
+    // };
 
     const TableLoader = React.useMemo(() => {
         if (isLoadingInProductOverview) {
@@ -177,7 +178,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
             <div className={styles['content-row']}>
                 <div className={styles['before-part']}>
                     <div className={styles['content']}>
-                        <button className={`${styles['tab-button']}${productOverviewContentType === EProductOverviewContentType.PRODUCT_OVERVIEW ? ` ${styles['selected']}` : ''}`}
+                        <button className={`${styles['tab-button']}${productOverviewContentType === EProductOverviewContentType.PRODUCT_OVERVIEW_FAMILY ? ` ${styles['selected']}` : ''}`}
                             onClick={() => onTabButtonClick(EProductOverviewContentType.PRODUCT_OVERVIEW_FAMILY)}
                         >Families</button>
                         <button className={`${styles['tab-button']}${productOverviewContentType === EProductOverviewContentType.PRODUCT_OVERVIEW ? ` ${styles['selected']}` : ''}`}
@@ -200,7 +201,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
             </div>
             <div className={styles['tools-row']}>
                 <div className={styles['before-part']}>
-                   <FilteringSelectBox/>
+                    <SearchField/>
                 </div>
             </div>
             <div className={styles['table-border-container']}>
@@ -211,13 +212,13 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         id={'product-overview-table-34100982'}
                         height={'100%'}
                         showBorders={false}
-                        dataSource={filteringProductOverviewDataTable}
+                        dataSource={dataTables[productOverviewContentType]}
                         columnAutoWidth={true}
                     >
                         <Paging defaultPageSize={50}/>
                         <Pager visible={true} showPageSizeSelector={true} allowedPageSizes={[20, 50, 100, 500]} showInfo={true}></Pager>
                         <Selection mode="multiple" selectAllMode="page" showCheckBoxesMode='none'/>
-                        {TableColumns()}
+                        {/* {TableColumns()} */}
                     </DataGrid>
                 </div>
             </div>

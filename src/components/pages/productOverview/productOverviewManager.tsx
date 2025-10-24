@@ -1,7 +1,7 @@
 import React, { Dispatch } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../redux/reducers';
-import { IProductOverviewManagerFunctions, IProductOverviewState } from '../../../redux/reducers/productOverview.reducer';
+import { EProductOverviewContentType, IProductOverviewManagerFunctions, IProductOverviewState } from '../../../redux/reducers/productOverview.reducer';
 import { UnknownAction } from '@reduxjs/toolkit';
 import { productOverviewActions } from '../../../redux/actions';
 import { dataService } from '../../../services';
@@ -18,21 +18,37 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     const updateIsLoadingInProductOverview = (is_loading: boolean) => {
         dispatch(productOverviewActions.updateIsLoading(is_loading));
     };
-    const productOverviewDataTable: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewDataTable);
-    const updateProductOverviewDataTable = (new_product_overview_data_table: Object[]) => {
-        dispatch(productOverviewActions.updateProductOverviewDataTable(new_product_overview_data_table));
+    const contentType: EProductOverviewContentType = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).contentType);
+    const updateContentType = (content_type: EProductOverviewContentType) => {
+        dispatch(productOverviewActions.updateContentType(content_type));
     };
-    const selectedFamilies: Set<string> = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).selectedFamilies);
-    const updateSelectedFamilies = (new_selected_families: Set<string>) => {
-        dispatch(productOverviewActions.updateSelectedFamilies(new_selected_families));
+    const dataTables: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).dataTables);
+    const updateDataTables = (data_tables: {productOverview: any[]; productOverviewFamily: any[];}) => {
+        dispatch(productOverviewActions.updateDataTables(data_tables));
     };
-    const filteringProductOverviewDataTable: Object[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringProductOverviewDataTable);
-    const updateFilteringProductOverviewDataTable = (new_filtering_product_overview_data_table: Object[]) => {
-        dispatch(productOverviewActions.updateFilteringProductOverviewDataTable(new_filtering_product_overview_data_table));
+    const filteringDataTables: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filteringDataTables);
+    const updateFilteringDataTables = (filtering_data_tables: {productOverview: any[]; productOverviewFamily: any[];}) => {
+        dispatch(productOverviewActions.updateFilteringDataTables(filtering_data_tables));
     };
-    // const allTableColumns: string[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).allTableColumns);
-    const updateAllTableColumns = (all_table_columns: string[]) => {
-        dispatch(productOverviewActions.updateAllTableColumns(all_table_columns));
+    const totalResultTables: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).totalResultTables);
+    const updateTotalResultTables = (total_result_tables: {productOverview: any[]; productOverviewFamily: any[];}) => {
+        dispatch(productOverviewActions.updateTotalResultTables(total_result_tables));
+    };
+    const columnStateTables: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).columnStateTables);
+    const updateColumnStateTables = (column_state_tables: {productOverview: any[]; productOverviewFamily: any[];}) => {
+        dispatch(productOverviewActions.updateColumnStateTables(column_state_tables));
+    };
+    const trendReferenceColumnTables: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).trendReferenceColumnTables);
+    const updateTrendReferenceColumnTables = (trend_reference_column: {productOverview: any[]; productOverviewFamily: any[];}) => {
+        dispatch(productOverviewActions.updateTrendReferenceColumnTables(trend_reference_column));
+    };
+    const dropDownColumnTables: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).dropDownColumnTables);
+    const updateDropDownColumnTables = (drop_down_column_tables: {productOverview: any[]; productOverviewFamily: any[];}) => {
+        dispatch(productOverviewActions.updateDropDownColumnTables(drop_down_column_tables));
+    };
+    const filterSavingTables: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).filterSavingTables);
+    const updateFilterSavingTables = (filter_saving_tables: {productOverview: any[]; productOverviewFamily: any[];}) => {
+        dispatch(productOverviewActions.updateFilterSavingTables(filter_saving_tables));
     };
     // Decision Pool
     // const decisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => state.decisionPool.decisionPoolData);
@@ -42,10 +58,6 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     //     const isDataUpdating: boolean = is_loading;
     //     dispatch({type: decisionPoolConstants.UPDATE_IS_DATA_UPDATING, isDataUpdating});
     // };
-    // const allFamilies: string[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).allFamilies);
-    const updateAllFamilies = (new_all_families: string[]) => {
-        dispatch(productOverviewActions.updateAllFamilies(new_all_families));
-    };
     // const userdatabase = useSelector((state: RootState) => state.userdatabase.db);
     const productOverviewManagerFunctions: IProductOverviewManagerFunctions = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewManagerFunctions);
     // STATE
@@ -60,16 +72,16 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     // METHODS
 
     const exportDataToCsvFile = async () => {
-        if (!isLoadingInProductOverview && filteringProductOverviewDataTable.length !== 0) {
+        if (!isLoadingInProductOverview && filteringDataTables[contentType].length !== 0) {
             let exportData: string | string[] = [];
             const headerRow: string[] = [];
-            Object.keys(filteringProductOverviewDataTable[0]).forEach((key: any, index: number) => {
+            Object.keys(filteringDataTables[contentType][0]).forEach((key: any, index: number) => {
                 if (index !== 6) {
                     headerRow.push(key);
                 }
             });
             exportData.push(headerRow.join(','));
-            for (const row of filteringProductOverviewDataTable) {
+            for (const row of filteringDataTables[contentType]) {
                 const newRow: string[] = [];
                 Object.values(row).forEach((value: any, index: number) => {
                     if (index !== 6) {
@@ -94,13 +106,13 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
     const changeSelectedFamilies = async (selected_families: Set<string>) => {
         if (!isLoadingInProductOverview) {
             updateIsLoadingInProductOverview(true);
-            const newFilteringProductOverviewDataTable: any[] = [];
-            productOverviewDataTable.forEach((item: any) => {
-                if (selectedFamilies.size === 0 || selected_families.has(item.product_family_id)) {
-                    newFilteringProductOverviewDataTable.push(item);
-                }
-            });
-            updateFilteringProductOverviewDataTable(newFilteringProductOverviewDataTable);
+            // const newFilteringProductOverviewDataTable: any[] = [];
+            // productOverviewDataTable.forEach((item: any) => {
+            //     if (selectedFamilies.size === 0 || selected_families.has(item.product_family_id)) {
+            //         newFilteringProductOverviewDataTable.push(item);
+            //     }
+            // });
+            // updateFilteringProductOverviewDataTable(newFilteringProductOverviewDataTable);
             updateIsLoadingInProductOverview(false);
         }
     };
@@ -109,26 +121,26 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
         console.log(selected_table_columns);
     };
 
-    const refreshProductOverviewDataAfterSelectedFamiliesChange = async () => {
-        if (!isLoadingInProductOverview
-            && dataInfo.lastSelectedFamilies !== selectedFamilies
-            && selectedWorkspace !== undefined
-        )
-        {
-            updateIsLoadingInProductOverview(true);
-            dataInfo.lastSelectedFamilies = selectedFamilies;
-            const newFilteringProductOverviewDataTable: any[] = [];
-            productOverviewDataTable.forEach((item: any) => {
-                if (selectedFamilies.size === 0 || selectedFamilies.has(item.product_family_id)) {
-                    newFilteringProductOverviewDataTable.push(item);
-                }
-            });
-            updateFilteringProductOverviewDataTable(newFilteringProductOverviewDataTable);
-            updateIsLoadingInProductOverview(false);
-        }
-    };
+    // const refreshProductOverviewDataAfterSelectedFamiliesChange = async () => {
+    //     if (!isLoadingInProductOverview
+    //         && dataInfo.lastSelectedFamilies !== selectedFamilies
+    //         && selectedWorkspace !== undefined
+    //     )
+    //     {
+    //         updateIsLoadingInProductOverview(true);
+    //         dataInfo.lastSelectedFamilies = selectedFamilies;
+    //         const newFilteringProductOverviewDataTable: any[] = [];
+    //         productOverviewDataTable.forEach((item: any) => {
+    //             if (selectedFamilies.size === 0 || selectedFamilies.has(item.product_family_id)) {
+    //                 newFilteringProductOverviewDataTable.push(item);
+    //             }
+    //         });
+    //         updateFilteringProductOverviewDataTable(newFilteringProductOverviewDataTable);
+    //         updateIsLoadingInProductOverview(false);
+    //     }
+    // };
 
-    const createDataForProductOverviewManager = async () => {
+    const updateProductOverviewManagerData = async () => {
         if (dataInfo.lastSelectedWorkspace === selectedWorkspace
             || selectedWorkspace === undefined
             || isLoadingInProductOverview
@@ -137,47 +149,106 @@ export const ProductOverviewManager: React.FC<IProductOverviewManagerProps> = ()
         }
         updateIsLoadingInProductOverview(true);
         dataInfo.lastSelectedWorkspace = selectedWorkspace;
-        updateSelectedFamilies(new Set());
-        const newProductOverviewDataTable: Object[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_01810797mynr4917mynr498cmynrafb8mynr2c0f2757c9e6_1');
-        updateProductOverviewDataTable(newProductOverviewDataTable);
-        // TEST STATRT
-        const newProductOverviewFamilyTable: Object[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_01810797mynr4917mynr498cmynrafb8mynr2c0f2757c9e6_2');
-        console.log(newProductOverviewFamilyTable);
-        // TEST END
-        const newAllFamiliesSet: Set<string> = new Set();
-        newProductOverviewDataTable.forEach((item: any) => {
-            if (item.category) {
-                newAllFamiliesSet.add(item.product_family_id);
+        // Getting => dataTables
+        const newDataTables: {productOverview: any[]; productOverviewFamily: any[];} = {productOverview: [], productOverviewFamily: []};
+        const newProductOverviewDataTable: any[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_01810797mynr4917mynr498cmynrafb8mynr2c0f2757c9e6_1');
+        newDataTables.productOverview = newProductOverviewDataTable;
+        const newProductOverviewFamilyDataTable: any[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_01810797mynr4917mynr498cmynrafb8mynr2c0f2757c9e6_2');
+        newDataTables.productOverviewFamily = newProductOverviewFamilyDataTable;
+        updateDataTables(newDataTables);
+        // Getting => totalResultTables
+        const newTotalResultTables: {productOverview: any[]; productOverviewFamily: any[];} = {productOverview: [], productOverviewFamily: []};
+        const newProductOverviewTotalResultTables: any[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_01810797mynr4917mynr498cmynrafb8mynr2c0f2757c9e6_3');
+        const newProductOverviewTotalResultTable: any[] = [];
+        const newProductOverviewFamilyTotalResultTable: any[] = [];
+        newProductOverviewTotalResultTables.forEach((item: any) => {
+            if (item.table_name = 'overview_product') {
+                newProductOverviewTotalResultTable.push(item);
+            }
+            else {
+                newProductOverviewFamilyTotalResultTable.push(item);
             }
         });
-        // looking for table columns
-        let newAllTableColumns: string[] = [];
-        if (newProductOverviewDataTable.length > 0) {
-            newAllTableColumns = Object.keys(newProductOverviewDataTable[0]);
-        }
-        updateAllTableColumns(newAllTableColumns);
-        //
-        const newAllFamilies: string[] = Array.from(newAllFamiliesSet);
-        updateAllFamilies(newAllFamilies);
-        const newFilteringProductOverviewDataTable: Object[] = newProductOverviewDataTable;
-        updateFilteringProductOverviewDataTable(newFilteringProductOverviewDataTable);
+        newTotalResultTables.productOverview = newProductOverviewTotalResultTable;
+        newTotalResultTables.productOverviewFamily = newProductOverviewFamilyTotalResultTable;
+        updateTotalResultTables(newTotalResultTables);
+        // Getting => columnStateTables
+        const newColumnStateTables: {productOverview: any[]; productOverviewFamily: any[];} = {productOverview: [], productOverviewFamily: []};
+        const newProductOverviewColumnStateTables: any[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_01810797mynr4917mynr498cmynrafb8mynr2c0f2757c9e6_4');
+        const newProductOverviewColumnStateTable: any[] = [];
+        const newProductOverviewFamilyColumnStateTable: any[] = [];
+        newProductOverviewColumnStateTables.forEach((item: any) => {
+            if (item.table_name = 'overview_product') {
+                newProductOverviewColumnStateTable.push(item);
+            }
+            else {
+                newProductOverviewFamilyColumnStateTable.push(item);
+            }
+        });
+        newColumnStateTables.productOverview = newProductOverviewColumnStateTable;
+        newColumnStateTables.productOverviewFamily = newProductOverviewFamilyColumnStateTable;
+        updateColumnStateTables(newColumnStateTables);
+        // Getting => trendReferenceColumnTables
+        const newTrendReferenceColumnTables: {productOverview: any[]; productOverviewFamily: any[];} = {productOverview: [], productOverviewFamily: []};
+        const newProductOverviewTrendReferenceColumnTables: any[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_01810797mynr4917mynr498cmynrafb8mynr2c0f2757c9e6_5');
+        const newProductOverviewTrendReferenceColumnTable: any[] = [];
+        const newProductOverviewFamilyTrendReferenceColumnTable: any[] = [];
+        newProductOverviewTrendReferenceColumnTables.forEach((item: any) => {
+            if (item.table_name = 'overview_product') {
+                newProductOverviewTrendReferenceColumnTable.push(item);
+            }
+            else {
+                newProductOverviewFamilyTrendReferenceColumnTable.push(item);
+            }
+        });
+        newTrendReferenceColumnTables.productOverview = newProductOverviewTrendReferenceColumnTable;
+        newTrendReferenceColumnTables.productOverviewFamily = newProductOverviewFamilyTrendReferenceColumnTable;
+        updateTrendReferenceColumnTables(newTrendReferenceColumnTables);
+        // Getting => dropDownColumnTables
+        const newDropDownColumnTables: {productOverview: any[]; productOverviewFamily: any[];} = {productOverview: [], productOverviewFamily: []};
+        const newProductOverviewDropDownColumnTables: any[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_01810797mynr4917mynr498cmynrafb8mynr2c0f2757c9e6_6');
+        const newProductOverviewDropDownColumnTable: any[] = [];
+        const newProductOverviewFamilyDropDownColumnTable: any[] = [];
+        newProductOverviewDropDownColumnTables.forEach((item: any) => {
+            if (item.table_name = 'overview_product') {
+                newProductOverviewDropDownColumnTable.push(item);
+            }
+            else {
+                newProductOverviewFamilyDropDownColumnTable.push(item);
+            }
+        });
+        newDropDownColumnTables.productOverview = newProductOverviewDropDownColumnTable;
+        newDropDownColumnTables.productOverviewFamily = newProductOverviewFamilyDropDownColumnTable;
+        updateDropDownColumnTables(newDropDownColumnTables);
+        // Getting => filterSavingTables
+        const newFilterSavingTables: {productOverview: any[]; productOverviewFamily: any[];} = {productOverview: [], productOverviewFamily: []};
+        const newProductOverviewFilterSavingTables: any[] = await dataService.getTableDataForWorkspace(selectedWorkspace.id, 'apdm_01810797mynr4917mynr498cmynrafb8mynr2c0f2757c9e6_7');
+        const newProductOverviewFilterSavingTable: any[] = [];
+        const newProductOverviewFamilyFilterSavingTable: any[] = [];
+        newProductOverviewFilterSavingTables.forEach((item: any) => {
+            if (item.table_name = 'overview_product') {
+                newProductOverviewFilterSavingTable.push(item);
+            }
+            else {
+                newProductOverviewFamilyFilterSavingTable.push(item);
+            }
+        });
+        newFilterSavingTables.productOverview = newProductOverviewFilterSavingTable;
+        newFilterSavingTables.productOverviewFamily = newProductOverviewFamilyFilterSavingTable;
+        updateFilterSavingTables(newFilterSavingTables);
+        // 
+        const newFilteringDataTables: {productOverview: Object[]; productOverviewFamily: Object[];} = {productOverview: [], productOverviewFamily: []};
         updateIsLoadingInProductOverview(false);
     };
 
     React.useEffect(() => {
-        createDataForProductOverviewManager();
+        updateProductOverviewManagerData();
     }, [selectedWorkspace, isLoadingInProductOverview]);
 
     React.useEffect(() => {
-        refreshProductOverviewDataAfterSelectedFamiliesChange();
-    }, [selectedFamilies, isLoadingInProductOverview]);
-
-    React.useEffect(() => {
-        productOverviewManagerFunctions.changeSelectedFamilies = changeSelectedFamilies;
-        productOverviewManagerFunctions.changeSelectedTableColumns = changeSelectedTableColumns;
-        productOverviewManagerFunctions.updateProductOverviewManagerData = createDataForProductOverviewManager;
+        productOverviewManagerFunctions.updateProductOverviewManagerData = updateProductOverviewManagerData;
         productOverviewManagerFunctions.exportDataToCsvFile = exportDataToCsvFile;
     });
 
-    return (<></>);
+    return null;
 };
