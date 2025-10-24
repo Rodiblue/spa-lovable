@@ -1,7 +1,6 @@
 .decision-workspace {
     width: 100%;
     height: 100%;
-    padding: 0 10px 10px 10px;
     overflow: auto;
     box-sizing: border-box;
     position: relative;
@@ -30,7 +29,7 @@
         width: 100%;
         margin-left: 0;
         margin-right: 0;
-        padding: 10px 0 8px 0;
+        padding: 10px 10px 8px 10px;
         background-color: #ffffff;
         margin-bottom: 10px;
         .content-row {
