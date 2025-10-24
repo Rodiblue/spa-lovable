@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
 
 :root {
   font-family: "Source Sans 3", sans-serif;
@@ -14,57 +14,100 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  font-family: "Source Sans 3", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
 
-  /* Typography CSS Custom Properties */
-  --h1-font-size: 38px;
-  --h2-font-size: 32px;
-  --h3-font-size: 27px;
-  --h4-font-size: 22px;
-  --h5-font-size: 19px;
-  --h6-font-size: 15px;
-  --h7-font-size: 13px;
-  --h8-font-size: 11px;
-  
-  /* Text Classes CSS Custom Properties */
-  --text-1-font-size: 22px;
-  --text-2-font-size: 19px;
-  --text-3-font-size: 15px;
-  --text-4-font-size: 13px;
-  --text-5-font-size: 11px;
-  
-  /* Weight Utilities CSS Custom Properties */
-  --font-light-weight: 300;
-  --font-medium-weight: 500;
-  --font-bold-weight: 700;
+  //Color-Palette
+  //Light theme on default
 
-  /* Border Radius CSS Custom Properties */
-  --border-radius-sm: 4px;
-  --border-radius-md: 8px;
-  --border-radius-lg: 16px;
+  //Primary
+  --Primary-white: #ffffff;
+  --Primary-black: #07080B;
+  
+  --Primary-50: #f5fffc;
+  --Primary-100: #e0f0ea;
+  --Primary-200: #c8e8dc;
+  --Primary-300: #78cbb2;
+  --Primary-400: #0ed9a9;
+  --Primary-500: #08ab84;
+  --Primary-600: #067a5e;
+  --Primary-700: #034939;
 
-  /* Box Shadow CSS Custom Properties */
-  --shadow-down: 
-    0px 3px 7px 0px #7A7F851A, 
-    0px 82px 23px 0px #00040800;
-  --shadow-up: 
-    0px -3px 8px 0px #7A7F851A, 
-    0px -56px 22px 0px #7A7F8503, 
-    0px -88px 24px 0px #7A7F8500;
-  --shadow-left: 
-    -4px 0px 8px 0px #7A7F851A, 
-    -15px 0px 15px 0px #7A7F8517, 
-    -34px 0px 20px 0px #7A7F850D, 
-    -60px 0px 24px 0px #7A7F8503, 
-    -94px 0px 26px 0px #7A7F8500;
-  --shadow-right: 
-    4px 0px 8px 0px #7A7F851A,
-    15px 0px 15px 0px #7A7F8517,
-    35px 0px 21px 0px #7A7F850D,
-    61px 0px 25px 0px #7A7F8503,
-    96px 0px 27px 0px #7A7F8500;
+  //Secondary
+  --Secondary-50: #f7fafd;
+  --Secondary-100: #eaf2fb;
+  --Secondary-200: #bfd9f2;
+  --Secondary-300: #408cd9;
+  --Secondary-400: #15406a;
+  --Secondary-500: #0d2640;
+  --Secondary-600: #07080b;
+
+  //Gray
+  --Gray-50: #fbfbfb;
+  --Gray-100: #f2f2f2;
+  --Gray-200: #d9d9d9;
+  --Gray-300: #bfbfbf;
+  --Gray-400: #a6a6a6;
+  --Gray-500: #8c8c8c;
+  --Gray-600: #737373;
+  --Gray-700: #595959;
+  --Gray-800: #404040;
+  --Gray-900: #262626;
+
+  //Accent
+  --Accent-300: #e4daf8;
+  --Accent-200: #7c3aed;
+  --Accent-100: #5e3caf;
+
+  //Warning
+  --Warning-light-yellow: #fceba1;
+  --Warning-yellow: #ffcb00;
+  --Warning-dark-yellow: #eaaa15;
+
+  //Negative
+  --Negative-pink: #eec2ca;
+  --Negative-rose: #d83349;
+  --Negative-red: #b63546;
+
+  --Background: #fefefe;
+
+  //Dark theme with .dark class
+  &.dark {
+    //Primary
+    --Primary-50: #034939;
+    --Primary-100: #067a5e;
+    --Primary-200: #08ab84;
+    --Primary-300: #78cbb2;
+    --Primary-400: #0ed9a9;
+    --Primary-500: #c8e8dc;
+    --Primary-600: #e0f0ea;
+    --Primary-700: #f5fffc;
+
+    //Secondary
+    --Secondary-50: #07080b;
+    --Secondary-100: #0d2640;
+    --Secondary-200: #15406a;
+    --Secondary-300: #408cd9;
+    --Secondary-400: #bfd9f2;
+    --Secondary-500: #eaf2fb;
+    --Secondary-600: #f8f8f8;
+
+    //Gray
+    --Gray-50: #262626;
+    --Gray-100: #404040;
+    --Gray-200: #595959;
+    --Gray-300: #737373;
+    --Gray-400: #8c8c8c;
+    --Gray-500: #a6a6a6;
+    --Gray-600: #bfbfbf;
+    --Gray-700: #d9d9d9;
+    --Gray-800: #f2f2f2;
+    --Gray-900: #f8f8f8;
+
+    --Background: #121212;
+
+    //Accent, Warning and Negative  are the same as in the light theme
+  }
 }
 
 div {
@@ -208,77 +251,4 @@ button {
   button {
     background-color: var(--dx-component-color-bg);
   }
-}
-
-body {
-  --Primary-white: #FFFFFF;
-  --Primary-50: #F5FFFC;
-  --Primary-100: #E0F0EA;
-  --Primary-200: #C8E8DC;
-  --Primary-300: #78CBB2;
-  --Primary-500: #08AB84;
-  --Primary-600: #067A5E;
-  --Primary-700: #034939;
-
-  --Gray-50: #FBFBFB;
-  --Gray-100: #F2F2F2;
-  --Gray-200: #D9D9D9;
-  --Gray-300: #BFBFBF;
-  --Gray-400: #A6A6A6;
-  --Gray-500: #8C8C8C;
-  --Gray-600: #737373;
-  --Gray-700: #595959;
-  --Gray-900: #262626;
-
-  --Secondary-50: #F7FAFD;
-  --Secondary-100: #EAF2FB;
-  --Secondary-200: #BFD9F2;
-  --Secondary-300: #408CD9;
-  --Secondary-400: #15406A;
-  --Secondary-500: #0D2640;
-  --Secondary-600: #07080B;
-
-  --Background: #FEFEFE;
-
-  --Accent-100: #5E3CAF;
-  --Accent-300: #E4DAF8;
-
-  --Negative-red: #B63546;
-
-  --Warning-light-yellow: #FCEBA1;
-}
-
-.dark {
-  --Primary-white: #FFFFFF;
-  --Primary-50: ##034939;
-  --Primary-100: #067A5E;
-  --Primary-500: #C8E8DC;
-  --Primary-600: #E0F0EA;
-  --Primary-700: #F5FFFC;
-  
-  --Gray-50: #262626;
-  --Gray-100: #404040;
-  --Gray-200: #595959;
-  --Gray-300: #737373;
-  --Gray-400: #8C8C8C;
-  --Gray-500: #A6A6A6;
-  --Gray-600: #BFBFBF;
-  --Gray-700: #D9D9D9;
-  --Gray-900: #F8F8F8;
-
-  --Secondary-50: #07080B;
-  --Secondary-100: #0D2640;
-  --Secondary-200:  #15406A;
-  --Secondary-300:  #408CD9;
-  --Secondary-400:  #BFD9F2;
-  --Secondary-600: #F8F8F8;
-
-  --Background: #121212;
-
-  --Accent-100: #5E3CAF;
-  --Accent-300: #E4DAF8;
-
-  --Negative-red: #B63546;
-
-  --Warning-light-yellow: #FCEBA1;
 }

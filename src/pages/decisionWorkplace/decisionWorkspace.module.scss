@@ -4,6 +4,7 @@
     padding: 0 10px 10px 10px;
     overflow: auto;
     box-sizing: border-box;
+    position: relative;
     &::-webkit-scrollbar {
         width: 6px;
     }
@@ -137,5 +138,8 @@
     }
     .content-row {
         width: 100%;
+        position: relative;
+        height: calc(100% - 76px);
+        // min-height: calc(100% - 76px);
     }
 }

@@ -18,6 +18,7 @@ import { optimizePage } from './optimizePage.reducer';
 import { aiAssistentPage } from './aiAssistentPage.reducer';
 import { workflowProcessPage } from './workflowProcessPage.reducer';
 import { mainLayout } from './mainLayout.reducer';
+import { productOverview } from './productOverview.reducer';
 
 const rootReducer = combineReducers({
     alert,
@@ -33,11 +34,12 @@ const rootReducer = combineReducers({
     dataGraph,
     dashboardData: dashboards,
     websocket: websocketReducer,
-    decisionPool: decisionPool,
     discoverGraphs,
     optimizePage,
     aiAssistentPage,
     workflowProcessPage,
+    decisionPool,
+    productOverview,
     mainLayout,
 });
 

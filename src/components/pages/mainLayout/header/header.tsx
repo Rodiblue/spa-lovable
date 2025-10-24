@@ -13,7 +13,7 @@ export const Header: React.FC<IHeaderProps> = () => {
 
     React.useEffect(() => {
         const url: string[] = params['*']!.split('/');
-        setTitleName(url[url.length - 1]);
+        setTitleName(url[url.length - 1].split('-').map((word: string) => word[0].toUpperCase() + word.substring(1)).join(' '));
     }, [params]);
     
     return (

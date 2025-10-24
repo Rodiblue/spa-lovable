@@ -13,6 +13,7 @@ import DecisionWorkspaceIcon from './../../../../assets/icons/aim-icon-20.svg?re
 import DataModelIcon from './../../../../assets/sideMenu/FediverseLogo-20.svg?react';
 import ConnectIcon from './../../../../assets/sideMenu/Database-20.svg?react';
 import UserIcon from './../../../../assets/sideMenu/User-20.svg?react';
+import ProductOverviewIcon from './../../../../assets/sideMenu/BagIcon-20.svg?react';
 import { IProject, IUser, IWorkspace } from '../../../../models';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
@@ -31,6 +32,7 @@ export enum EPopupContentType {
 
 enum EButtonType {
     WORKPLACE_PAGE = 'workplace',
+    PRODUCT_OVERVIEW_PAGE = 'product-overview',
     STEERING_COCKPIT_PAGE = 'steering-cockpit',
     DECISION_WORKSPACE_PAGE = 'decision-workspace',
     WORKFLOW_PROCESS_PAGE = 'workflow-process',
@@ -99,6 +101,10 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                 updatePageContentType(EPageContentType.WORKPLACE_PAGE);
                 navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workplace`);
                 break;
+            case EButtonType.PRODUCT_OVERVIEW_PAGE:
+                updatePageContentType(EPageContentType.PRODUCT_OVERVIEW_PAGE);
+                navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/product-overview`);
+                break;
             case EButtonType.WORKFLOW_PROCESS_PAGE:
                 updatePageContentType(EPageContentType.WORKFLOW_PROCESS_PAGE);
                 navigate(`/sphere/${selectedProject ? getStringWithoutSpace(selectedProject.name) : 'NoSphere'}/analysis/${selectedWorkspace ? getStringWithoutSpace(selectedWorkspace.name) : 'NoAnalysis'}/workflow-process`);
@@ -149,6 +155,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
 
     return (
         <div className={`${styles['side-menu']}${isSideMenuOpened ? ` ${styles['opened']}` : ''}`}
+            id={'side-menu-1040391'}
         >
             <div className={styles['content']}
                 onClick={handleSideMenuContentClick}
@@ -185,6 +192,12 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                                 onClick={handleButtonClick(EButtonType.WORKPLACE_PAGE)}
                                 icon={<WorkplaceIcon />}
                                 text="Workplace"
+                            />
+                            <NavButton
+                                selected={pageContentType === EPageContentType.PRODUCT_OVERVIEW_PAGE}
+                                onClick={handleButtonClick(EButtonType.PRODUCT_OVERVIEW_PAGE)}
+                                icon={<ProductOverviewIcon />}
+                                text="Product Overview"
                             />
                             <NavButton
                                 selected={pageContentType === EPageContentType.STEERING_COCKPIT_PAGE}
