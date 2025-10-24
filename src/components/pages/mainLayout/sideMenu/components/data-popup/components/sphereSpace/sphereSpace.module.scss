@@ -434,6 +434,9 @@
                 }
                 .buttons-container {
                     position: relative;
+                    button {
+                        width: 100%;
+                    }
                 }
             }  
             .card-content::before {

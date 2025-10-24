@@ -1,10 +1,9 @@
 import React from 'react';
-import './performance-impact-table.scss';
+import styles from './performance-impact-table.module.scss';
 import { IChart, IDiagram } from '../../../../../../models/impact-page/impactData';
 import { ImpactSelectBox } from './impactSelectBox';
-import CircularProgressBar from './circularProgressBar/circularProgressBar';
-import { MynrButton } from '../../../../../templates/mynrButton/mynrButton';
-import MinusIcon from '../../../../../../assets/icons/minusIcon.svg?react';
+import { IconButton } from '../../../../../templates/iconButton/iconButton';
+import XIcon from '../../../../../../assets/icons/x-icon.svg?react';
 
 interface IPerformanceImpactTableProps {
     performanceData: IChart;
@@ -14,109 +13,187 @@ interface IPerformanceImpactTableProps {
 
 export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (props) => {
     const [selectedChartsData, setSelectedChartsData] = React.useState<IDiagram | undefined>(undefined);
-    const [selectedChartDataBefore, setSelectedChartDataBefore] = React.useState<string>('');
-    const [selectedChartDataAfter, setSelectedChartDataAfter] = React.useState<string>('');
-
-    const addSeparator = (lineNumber: number, setMethod: Function) => {
-        let counterAfter: number = lineNumber.toFixed(0).length % 3;
-        if (counterAfter !== 0) {
-            counterAfter = 3 - counterAfter;
-        }
-        let selectedChartDataAfterString: string = lineNumber.toFixed(0).toString() ;
-        let newSelectedChartDataAfter: string = '';
-        for (let i: number = 0; i < selectedChartDataAfterString.length; ++i) {
-            if (counterAfter === 3) {
-                newSelectedChartDataAfter = newSelectedChartDataAfter + ',';
-                counterAfter = 0;
-            }
-            newSelectedChartDataAfter = newSelectedChartDataAfter + selectedChartDataAfterString[i];
-            counterAfter++;
-        }
-        setMethod(newSelectedChartDataAfter);
-    }
 
     const selectChartsData = (diagram: IDiagram) => {
         setSelectedChartsData(diagram);
-        addSeparator(diagram.after, setSelectedChartDataAfter);
-        addSeparator(diagram.before, setSelectedChartDataBefore);
     };
 
     React.useEffect(() => {
         if (selectedChartsData !== undefined) {
             const diagram: IDiagram = props.performanceData.diagrams.find((diagramOne: IDiagram) => diagramOne.diagram_name === selectedChartsData.diagram_name)!;
             setSelectedChartsData(diagram);
-            addSeparator(diagram.after, setSelectedChartDataAfter);
-            addSeparator(diagram.before, setSelectedChartDataBefore);
         }
     }, [props.performanceData])
 
+    const formatNumber = (num: number): string => {
+        return num.toLocaleString();
+    };
+
+    const DonutChart: React.FC<{ value: number; total: number }> = ({ value }) => {
+        const absValue = Math.abs(value);
+        const svgSize = 172;
+        const center = svgSize / 2; // 86
+        
+        // Define the three circles with specific radii, stroke widths, and gaps
+        // Outer layer touches SVG limits (86px from center), stroke width 8.5px
+        // Gap between outer and middle: 4.5px, middle stroke width: 7.5px
+        // Gap between middle and inner: 2.5px, inner stroke width: 6px
+        const circles = [
+            { 
+                radius: 60, 
+                strokeWidth: 6, 
+                range: [0, 100], 
+                color: value >= 0 ? "#10B981" : "#1E40AF" 
+            }, // Inner layer: 0-100%
+            { 
+                radius: 69.25, 
+                strokeWidth: 7.5, 
+                range: [100, 200], 
+                color: value >= 0 ? "#059669" : "#1D4ED8" 
+            }, // Middle layer: 100-200%
+            { 
+                radius: 81.75, 
+                strokeWidth: 8.5, 
+                range: [200, Infinity], 
+                color: value >= 0 ? "#047857" : "#1E3A8A" 
+            } // Outer layer: 200%+
+        ];
+
+        const renderCircle = (circle: typeof circles[0], index: number) => {
+            const circumference = 2 * Math.PI * circle.radius;
+            const strokeDasharray = circumference;
+            
+            // Calculate how much of this circle should be filled
+            let progress = 0;
+            if (absValue > circle.range[0]) {
+                const rangeSize = circle.range[1] === Infinity ? 100 : circle.range[1] - circle.range[0];
+                const valueInRange = Math.min(absValue - circle.range[0], rangeSize);
+                progress = Math.min(valueInRange / rangeSize, 1);
+            }
+            
+            const strokeDashoffset = circumference - (progress * circumference);
+            
+            return (
+                <g key={index}>
+                    {/* Background circle */}
+                    <circle
+                        cx={center}
+                        cy={center}
+                        r={circle.radius}
+                        fill="none"
+                        stroke="#E5E7EB"
+                        strokeWidth={circle.strokeWidth}
+                    />
+                    {/* Progress circle */}
+                    <circle
+                        cx={center}
+                        cy={center}
+                        r={circle.radius}
+                        fill="none"
+                        stroke={circle.color}
+                        strokeWidth={circle.strokeWidth}
+                        strokeDasharray={strokeDasharray}
+                        strokeDashoffset={strokeDashoffset}
+                        strokeLinecap="round"
+                        className={styles['donut-progress']}
+                    />
+                </g>
+            );
+        };
+
+        return (
+            <div className={styles['donut-chart']}>
+                <svg width={svgSize} height={svgSize} className={styles['donut-svg']}>
+                    {circles.map((circle, index) => renderCircle(circle, index))}
+                </svg>
+                <div className={styles['donut-center']}>
+                    <div className={styles['donut-total-label']}>Total:</div>
+                    <div className={styles['donut-total-value']}>{value.toFixed(2)}%</div>
+                </div>
+            </div>
+        );
+    };
+
     return (
-        <>
-            <div className='chart' id='chart-543'>
-                <div className='select-section'>
-                    <div className='select-section-title'>
-                        <div className='text-0912389345'>{selectedChartsData !== undefined ? 'Change' : 'Select'} Measure</div>
-                        {props.id > 1 &&
-                            <MynrButton
-                                icon={<MinusIcon/>}
-                                onClick={() => props.onRemove(props.id)}
-                                buttonStyle='tertiary'
-                            />
-                        }
-                    </div>
-                    <div className='select-measure'>
+        <div className={styles['performance-dashboard']}>
+            {/* Close button positioned absolutely in top right corner */}
+            <IconButton
+                icon={<XIcon/>}
+                onClick={() => props.onRemove(props.id)}
+                buttonStyle='tertiary'
+                buttonSize='XS'
+                className={styles['close-button']}
+            />
+            
+            {/* Header with dropdown and percentage */}
+            <div className={styles['dashboard-header']}>
+                <div className={styles['dropdowns-container']}>
+                    <div className={styles['dropdown-group']}>
+                        <label className={`${styles['dropdown-label']} h8`}>Change measure</label>
                         <ImpactSelectBox
                             elements={props.performanceData.diagrams}
                             getValue={(diagram: IDiagram) => diagram.diagram_name}
                             getLabel={(diagram: IDiagram) => diagram.diagram_name}
                             onChange={(diagram: IDiagram) => selectChartsData(diagram)}
                         />
-                        <div className='financial-impact-percents'>
-                            {selectedChartsData !== undefined ? (selectedChartsData.delta_percent * 100).toFixed(2) : '0.00'} %
-                        </div>
                     </div>
                 </div>
-                {selectedChartsData === undefined
-                    ? null
-                    :
-                    <div className='impact-data'>
-                        <div className='numerical-impact-data'>
-                            <div className='numerical-impact-data-top'>
-                                <div className='before-block'>
-                                    <div className='before-content'>
-                                        <div>Before</div>
-                                        <div>{selectedChartDataBefore}</div>
-                                    </div>
-                                </div>
-                                <div className='after-block'>
-                                    <div className='after-content'>
-                                        <div>After</div>
-                                        <div>{selectedChartDataAfter}</div>
-                                    </div>
+                <div className={styles['percentage-container']}>
+                    <div className={styles['percentage-display']}>
+                        {selectedChartsData ? (selectedChartsData.delta_percent * 100).toFixed(2) : '0.00'}%
+                    </div>
+                </div>
+            </div>
+
+            {/* Main content area */}
+            {selectedChartsData && (
+                <div className={styles['dashboard-content']}>
+                    {/* Left side - Stats */}
+                    <div className={styles['stats-section']}>
+                        {/* Before/After comparison */}
+                        <div className={styles['before-after-container']}>
+                            <div className={`${styles['stat-box']} ${styles['before']}`}>
+                                <span className={`${styles['stat-label']} ${styles['before']}`}>Before</span>
+                                <h6 className={styles['stat-value']}>{formatNumber(selectedChartsData.before)}</h6>
+                            </div>
+                            <div className={`${styles['stat-box']} ${styles['after']}`}>
+                                <span className={`${styles['stat-label']} ${styles['after']}`}>After</span>
+                                <h6 className={`${styles['stat-value']} ${styles['after']}`}>{formatNumber(selectedChartsData.after)}</h6>
+                            </div>
+                        </div>
+
+                        {/* Impacted/Phased out */}
+                        <div className={styles['impact-container']}>
+                            <div className={`${styles['stat-box']} ${styles['impacted']}`}>
+                                <span className={`${styles['stat-label']} ${styles['impacted']}`}>Impacted</span>
+                                <div className={styles['stat-value']}>
+                                    <h4 className={`${styles['stat-value-number']} ${styles['impacted']}`}>{formatNumber(selectedChartsData.impacted)}</h4>
+                                    <span className={`${styles['stat-percentage']} ${styles['impacted']}`}>
+                                        ({(selectedChartsData.impacted_percent * 100).toFixed(2)}%)
+                                    </span> 
                                 </div>
                             </div>
-                            <div className='numerical-impact-data-bottom'>
-                                <div className='impacted-block'>
-                                    <div className='impacted-content'>
-                                        <div>Impacted</div>
-                                        <div>{selectedChartsData.impacted.toFixed(2)} ({(selectedChartsData.impacted_percent*100).toFixed(2)}%)</div>
-                                    </div>
-                                </div>
-                                <div className='phased-out-block'>
-                                    <div className='phased-out-content'>
-                                        <div>Phased-out</div>
-                                        <div>{selectedChartsData.phased_out.toFixed(2)} ({(selectedChartsData.phased_out_percent*100).toFixed(2)}%)</div>
-                                    </div>
+                            <div className={`${styles['stat-box']} ${styles['phased-out']}`}>
+                                <span className={`${styles['stat-label']} ${styles['phased-out']}`}>Phased out</span>
+                                <div className={styles['stat-value']}>
+                                    <h4 className={`${styles['stat-value-number']} ${styles['phased-out']}`}>{formatNumber(selectedChartsData.phased_out)}</h4>
+                                    <span className={`${styles['stat-percentage']} ${styles['phased-out']}`}>
+                                        ({(selectedChartsData.phased_out_percent * 100).toFixed(2)}%)
+                                    </span>
                                 </div>
                             </div>
                         </div>
-                        <CircularProgressBar
-                            value={selectedChartsData.delta}
-                            radius={87}
+                    </div>
+
+                    {/* Right side - Donut Chart */}
+                    <div className={styles['chart-section']}>
+                        <DonutChart 
+                            value={selectedChartsData.delta * 100} 
+                            total={100} 
                         />
                     </div>
-                }
-            </div>
-        </>
+                </div>
+            )}
+        </div>
     );
 };
