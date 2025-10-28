@@ -11,7 +11,9 @@ import { FilteringSelectBox } from '../../components/pages/productOverview/filte
 import CheckIcon from './../../assets/icons/Check-18.svg?react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../redux/reducers/decisionPool.reducer';
 import DecisionPoolIcon from './../../assets/sideMenu/BoxArrowDown-20.svg?react';
+import CirclesFourIcon from './../../assets/sideMenu/CirclesFour-20.svg?react';
 import { TableColumnsSelectBox } from '../../components/pages/productOverview/tableColumnsSelectBox/tableColumnsSelectBox';
+import { ProductRelationsNetwork } from '../../components/pages/productOverview/productRelationsNetwork/ProductRelationsNetwork';
 
 interface IProductOverviewProps {};
 
@@ -24,6 +26,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
     const allTableColumns: string[] = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).allTableColumns);
     // STATE
+    const [isProductRelationsPopupVisible, setIsProductRelationsPopupVisible] = React.useState<boolean>(false);
 
     // METHODS
     
@@ -58,6 +61,14 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
             document.body.removeChild(temp_link);
 
         }
+    };
+
+    const onProductRelationsButtonClick = () => {
+        setIsProductRelationsPopupVisible(true);
+    };
+
+    const onProductRelationsPopupClose = () => {
+        setIsProductRelationsPopupVisible(false);
     };
 
     const selectedHeaderCellRender = () => {
@@ -196,6 +207,15 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                    <FilteringSelectBox/>
                 </div>
                 <div className={styles['after-part']}>
+                    {/* Popup for product relations network */}
+                    <MynrButton
+                        text='Product Relations Network'
+                        buttonStyle='secondary'
+                        buttonColor='primary-color'
+                        onClick={onProductRelationsButtonClick}
+                        icon={<CirclesFourIcon/>}
+                        buttonSize='small'
+                    />
                     <MynrButton
                         text='Export'
                         buttonStyle='secondary'
@@ -225,6 +245,12 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                     </DataGrid>
                 </div>
             </div>
+            
+            {/* Product Relations Network Popup */}
+            <ProductRelationsNetwork
+                visible={isProductRelationsPopupVisible}
+                onClose={onProductRelationsPopupClose}
+            />
         </div>
     );
 };
