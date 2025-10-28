@@ -142,100 +142,107 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
                     />
                 </div>
 
-                {/* Tabs */}
-                <div className={styles['prn-tabs']}>
-                    {tabs.map(tab => (
-                        <button
-                            key={tab.key}
-                            className={`${styles['prn-tab']} ${selectedTab === tab.key ? styles['active'] : ''}`}
-                            onClick={() => setSelectedTab(tab.key)}
-                        >
-                            {tab.label}
-                        </button>
-                    ))}
-                </div>
-
-                {/* Main Content */}
-                <div className={styles['prn-content']}>
-                    {/* Left Panel */}
-                    <div className={styles['prn-left-panel']}>
-                        <h3 className={styles['prn-panel-title']}>{_t('product_relations_selected_products')}</h3>
-                        <div className={styles['prn-search-container']}>
-                            <TextBox
-                                value={searchTerm}
-                                onValueChanged={(e) => setSearchTerm(e.value)}
-                                placeholder={_t('product_relations_search')}
-                                showClearButton={true}
-                                className={styles['prn-search-input']}
-                            />
+                {/* Content Section */}
+                <div className={styles['prn-content-section']}>
+                    {/* Tabs */}
+                    <div className={styles['prn-tabs']}>
+                        <div className={styles['content-row']}>
+                            <div className={styles['content']}>
+                                {tabs.map(tab => (
+                                    <button
+                                        key={tab.key}
+                                        className={`${styles['tab-button']}${selectedTab === tab.key ? ` ${styles['selected']}` : ''}`}
+                                        onClick={() => setSelectedTab(tab.key)}
+                                    >
+                                        {tab.label}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
-                        <div className={styles['prn-product-list']}>
-                            {filteredProducts.map(product => (
-                                <div
-                                    key={product.id}
-                                    className={`${styles['prn-product-item']} ${product.selected ? styles['selected'] : ''}`}
-                                    onClick={() => handleProductToggle(product.id)}
-                                >
-                                    <span className={styles['prn-product-name']}>{product.name}</span>
-                                    {product.selected && (
-                                        <span className={styles['prn-check-icon']}>✓</span>
-                                    )}
-                                </div>
-                            ))}
-                        </div>
+                        <Button
+                            text={_t('product_relations_export')}
+                            icon="download"
+                            type="default"
+                            className={styles['prn-export-btn']}
+                        />
                     </div>
 
-                    {/* Right Panel */}
-                    <div className={styles['prn-right-panel']}>
-                        <div className={styles['prn-controls']}>
-                            <div className={styles['prn-focus-filter']}>
-                                <span className={styles['prn-filter-label']}>{_t('product_relations_focus')}</span>
-                                <div className={styles['prn-focus-chips']}>
-                                    {focusProducts.map(productId => (
-                                        <div key={productId} className={styles['prn-focus-chip']}>
-                                            <span>{productId}</span>
-                                            <button
-                                                className={styles['prn-chip-remove']}
-                                                onClick={() => removeFocusProduct(productId)}
-                                            >
-                                                ×
-                                            </button>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                            <div className={styles['prn-export-section']}>
-                                <Button
-                                    text={_t('product_relations_export')}
-                                    icon="download"
-                                    type="default"
-                                    className={styles['prn-export-btn']}
+                    {/* Main Content */}
+                    <div className={styles['prn-content']}>
+                        {/* Left Panel */}
+                        <div className={styles['prn-left-panel']}>
+                            <h3 className={styles['prn-panel-title']}>{_t('product_relations_selected_products')}</h3>
+                            <div className={styles['prn-search-container']}>
+                                <TextBox
+                                    value={searchTerm}
+                                    onValueChanged={(e) => setSearchTerm(e.value)}
+                                    placeholder={_t('product_relations_search')}
+                                    showClearButton={true}
+                                    className={styles['prn-search-input']}
                                 />
-                                <div className={styles['prn-total-items']}>
-                                    {_t('product_relations_total_items')} <span className={styles['prn-total-count']}>72</span>
-                                </div>
+                            </div>
+                            <div className={styles['prn-product-list']}>
+                                {filteredProducts.map(product => (
+                                    <div
+                                        key={product.id}
+                                        className={`${styles['prn-product-item']} ${product.selected ? styles['selected'] : ''}`}
+                                        onClick={() => handleProductToggle(product.id)}
+                                    >
+                                        <span className={styles['prn-product-name']}>{product.name}</span>
+                                        {product.selected && (
+                                            <span className={styles['prn-check-icon']}>✓</span>
+                                        )}
+                                    </div>
+                                ))}
                             </div>
                         </div>
 
-                        <div className={styles['prn-table-container']}>
-                            <DataGrid
-                                dataSource={mockTableData}
-                                columns={columns}
-                                showBorders={true}
-                                showRowLines={true}
-                                showColumnLines={true}
-                                columnAutoWidth={false}
-                                scrolling={{ mode: 'virtual' }}
-                                paging={{ pageSize: 20 }}
-                                pager={{
-                                    visible: true,
-                                    allowedPageSizes: [10, 20, 50],
-                                    showPageSizeSelector: true,
-                                    showInfo: true,
-                                    showNavigationButtons: true
-                                }}
-                                className={styles['prn-data-grid']}
-                            />
+                        {/* Right Panel */}
+                        <div className={styles['prn-right-panel']}>
+                            <div className={styles['prn-controls']}>
+                                <div className={styles['prn-focus-filter']}>
+                                    <span className={styles['prn-filter-label']}>{_t('product_relations_focus')}</span>
+                                    <div className={styles['prn-focus-chips']}>
+                                        {focusProducts.map(productId => (
+                                            <div key={productId} className={styles['prn-focus-chip']}>
+                                                <span>{productId}</span>
+                                                <button
+                                                    className={styles['prn-chip-remove']}
+                                                    onClick={() => removeFocusProduct(productId)}
+                                                >
+                                                    ×
+                                                </button>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div className={styles['prn-export-section']}>
+                                    <div className={styles['prn-total-items']}>
+                                        {_t('product_relations_total_items')} <span className={styles['prn-total-count']}>72</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className={styles['prn-table-container']}>
+                                <DataGrid
+                                    dataSource={mockTableData}
+                                    columns={columns}
+                                    showBorders={true}
+                                    showRowLines={true}
+                                    showColumnLines={true}
+                                    columnAutoWidth={false}
+                                    scrolling={{ mode: 'virtual' }}
+                                    paging={{ pageSize: 20 }}
+                                    pager={{
+                                        visible: true,
+                                        allowedPageSizes: [10, 20, 50],
+                                        showPageSizeSelector: true,
+                                        showInfo: true,
+                                        showNavigationButtons: true
+                                    }}
+                                    className={styles['prn-data-grid']}
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>
