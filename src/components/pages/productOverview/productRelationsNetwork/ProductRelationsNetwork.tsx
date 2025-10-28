@@ -4,7 +4,10 @@ import { DataGrid } from 'devextreme-react/data-grid';
 import { TextBox } from 'devextreme-react/text-box';
 import { Button } from 'devextreme-react/button';
 import { _t } from '../../../../localization';
-import './ProductRelationsNetwork.scss';
+import styles from './ProductRelationsNetwork.module.scss';
+import TreeStructureIcon from './../../../../assets/icons/product-overview/tree-structure-icon.svg?react';
+import { IconButton } from '../../../templates/iconButton/iconButton';
+import XIcon from './../../../../assets/icons/x-icon.svg?react';
 
 interface ProductRelationsNetworkProps {
     visible: boolean;
@@ -118,33 +121,33 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
             width={980}
             height={600}
             showCloseButton={true}
-            className="product-relations-network-popup"
+            className={styles['product-relations-network-popup']}
         >
-            <div className="product-relations-network">
+            <div className={styles['product-relations-network']}>
                 {/* Header */}
-                <div className="prn-header">
-                    <div className="prn-title-section">
-                        <div className="prn-icon">🔗</div>
-                        <div>
-                            <h2 className="prn-title">{_t('product_relations_network.title')}</h2>
-                            <p className="prn-subtitle">{_t('product_relations_network.subtitle', selectedProducts.length.toString())}</p>
+                <div className={styles['prn-header']}>
+                    <div className={styles['prn-title-section']}>
+                        <div className={styles['prn-icon']}><TreeStructureIcon/></div>
+                        <div className={styles['prn-title-subtitle']}>
+                            <h6 className={styles['prn-title']}>{_t('product_relations_network.title')}</h6>
+                            <p className={`${styles['prn-subtitle']} 'h8'`}>{_t('product_relations_network.subtitle', selectedProducts.length.toString())}</p>
                         </div>
                     </div>
-                    <button 
-                        className="prn-close-btn"
+                    <IconButton
+                        icon={<XIcon/>}
                         onClick={onClose}
-                        aria-label="Close"
-                    >
-                        ×
-                    </button>
+                        className={styles['prn-close-btn']}
+                        buttonStyle='tertiary'
+                        buttonSize='XXS'
+                    />
                 </div>
 
                 {/* Tabs */}
-                <div className="prn-tabs">
+                <div className={styles['prn-tabs']}>
                     {tabs.map(tab => (
                         <button
                             key={tab.key}
-                            className={`prn-tab ${selectedTab === tab.key ? 'active' : ''}`}
+                            className={`${styles['prn-tab']} ${selectedTab === tab.key ? styles['active'] : ''}`}
                             onClick={() => setSelectedTab(tab.key)}
                         >
                             {tab.label}
@@ -153,29 +156,29 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
                 </div>
 
                 {/* Main Content */}
-                <div className="prn-content">
+                <div className={styles['prn-content']}>
                     {/* Left Panel */}
-                    <div className="prn-left-panel">
-                        <h3 className="prn-panel-title">{_t('product_relations_network.selected_products')}</h3>
-                        <div className="prn-search-container">
+                    <div className={styles['prn-left-panel']}>
+                        <h3 className={styles['prn-panel-title']}>{_t('product_relations_network.selected_products')}</h3>
+                        <div className={styles['prn-search-container']}>
                             <TextBox
                                 value={searchTerm}
                                 onValueChanged={(e) => setSearchTerm(e.value)}
                                 placeholder={_t('product_relations_network.search')}
                                 showClearButton={true}
-                                className="prn-search-input"
+                                className={styles['prn-search-input']}
                             />
                         </div>
-                        <div className="prn-product-list">
+                        <div className={styles['prn-product-list']}>
                             {filteredProducts.map(product => (
                                 <div
                                     key={product.id}
-                                    className={`prn-product-item ${product.selected ? 'selected' : ''}`}
+                                    className={`${styles['prn-product-item']} ${product.selected ? styles['selected'] : ''}`}
                                     onClick={() => handleProductToggle(product.id)}
                                 >
-                                    <span className="prn-product-name">{product.name}</span>
+                                    <span className={styles['prn-product-name']}>{product.name}</span>
                                     {product.selected && (
-                                        <span className="prn-check-icon">✓</span>
+                                        <span className={styles['prn-check-icon']}>✓</span>
                                     )}
                                 </div>
                             ))}
@@ -183,16 +186,16 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
                     </div>
 
                     {/* Right Panel */}
-                    <div className="prn-right-panel">
-                        <div className="prn-controls">
-                            <div className="prn-focus-filter">
-                                <span className="prn-filter-label">{_t('product_relations_network.focus')}</span>
-                                <div className="prn-focus-chips">
+                    <div className={styles['prn-right-panel']}>
+                        <div className={styles['prn-controls']}>
+                            <div className={styles['prn-focus-filter']}>
+                                <span className={styles['prn-filter-label']}>{_t('product_relations_network.focus')}</span>
+                                <div className={styles['prn-focus-chips']}>
                                     {focusProducts.map(productId => (
-                                        <div key={productId} className="prn-focus-chip">
+                                        <div key={productId} className={styles['prn-focus-chip']}>
                                             <span>{productId}</span>
                                             <button
-                                                className="prn-chip-remove"
+                                                className={styles['prn-chip-remove']}
                                                 onClick={() => removeFocusProduct(productId)}
                                             >
                                                 ×
@@ -201,20 +204,20 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
                                     ))}
                                 </div>
                             </div>
-                            <div className="prn-export-section">
+                            <div className={styles['prn-export-section']}>
                                 <Button
                                     text={_t('product_relations_network.export')}
                                     icon="download"
                                     type="default"
-                                    className="prn-export-btn"
+                                    className={styles['prn-export-btn']}
                                 />
-                                <div className="prn-total-items">
-                                    {_t('product_relations_network.total_items')} <span className="prn-total-count">72</span>
+                                <div className={styles['prn-total-items']}>
+                                    {_t('product_relations_network.total_items')} <span className={styles['prn-total-count']}>72</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="prn-table-container">
+                        <div className={styles['prn-table-container']}>
                             <DataGrid
                                 dataSource={mockTableData}
                                 columns={columns}
@@ -231,7 +234,7 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
                                     showInfo: true,
                                     showNavigationButtons: true
                                 }}
-                                className="prn-data-grid"
+                                className={styles['prn-data-grid']}
                             />
                         </div>
                     </div>

@@ -155,7 +155,7 @@
         "primary_key": "Primärschlüssel",
         "private_models": "Persönliche Modelle",
         "product_relations_network": {
-            "button": "Produktbeziehungen Netzwerk",
+            "button": "Siehe Beziehungen",
             "title": "Produktbeziehungen Netzwerk",
             "subtitle": "Beziehungsanalyse für {0} ausgewählte Produkte",
             "selected_products": "Ausgewählte Produkte",

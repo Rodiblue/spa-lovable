@@ -11,7 +11,7 @@ import { FilteringSelectBox } from '../../components/pages/productOverview/filte
 import CheckIcon from './../../assets/icons/Check-18.svg?react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../redux/reducers/decisionPool.reducer';
 import DecisionPoolIcon from './../../assets/sideMenu/BoxArrowDown-20.svg?react';
-import CirclesFourIcon from './../../assets/sideMenu/CirclesFour-20.svg?react';
+import TreeStructureIcon from './../../assets/icons/product-overview/tree-structure-icon.svg?react';
 import { TableColumnsSelectBox } from '../../components/pages/productOverview/tableColumnsSelectBox/tableColumnsSelectBox';
 import { ProductRelationsNetwork } from '../../components/pages/productOverview/productRelationsNetwork/ProductRelationsNetwork';
 import { _t } from '../../localization';
@@ -214,7 +214,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         buttonStyle='secondary'
                         buttonColor='primary-color'
                         onClick={onProductRelationsButtonClick}
-                        icon={<CirclesFourIcon/>}
+                        icon={<TreeStructureIcon/>}
                         buttonSize='small'
                     />
                     <MynrButton

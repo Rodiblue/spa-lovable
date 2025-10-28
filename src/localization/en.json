@@ -154,7 +154,7 @@
         "primary_key": "Primary key",
         "private_models": "Private Models",
         "product_relations_network": {
-            "button": "Product Relations Network",
+            "button": "See Relations",
             "title": "Product Relations Network",
             "subtitle": "Relationship analysis for {0} selected products",
             "selected_products": "Selected products",
