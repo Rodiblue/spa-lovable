@@ -155,7 +155,18 @@
         "private_models": "Private Models",
         "product_relations_network": {
             "button": "Product Relations Network",
-            "title": "Product Relations Network"
+            "title": "Product Relations Network",
+            "subtitle": "Relationship analysis for {0} selected products",
+            "selected_products": "Selected products",
+            "focus": "Focus:",
+            "export": "Export",
+            "total_items": "Total items:",
+            "search": "Search",
+            "entity": "Entity",
+            "linked_product": "Linked Product",
+            "impact_metric": "Impact metric",
+            "before": "Before",
+            "after": "After"
         },
         "profile": "Profile",
         "project_list": "Sphere list",
