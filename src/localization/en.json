@@ -153,6 +153,10 @@
         "performance_impact": "Performance Impact",
         "primary_key": "Primary key",
         "private_models": "Private Models",
+        "product_relations_network": {
+            "button": "Product Relations Network",
+            "title": "Product Relations Network"
+        },
         "profile": "Profile",
         "project_list": "Sphere list",
         "project_name": "Sphere name",

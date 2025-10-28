@@ -1,5 +1,6 @@
 import React from 'react';
 import { Popup } from 'devextreme-react/popup';
+import { _t } from '../../../../localization';
 
 interface ProductRelationsNetworkProps {
     visible: boolean;
@@ -13,7 +14,7 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
             onHiding={onClose}
             dragEnabled={false}
             showTitle={true}
-            title="Product Relations Network"
+            title={_t('product_relations_network.title')}
             width={800}
             height={600}
             showCloseButton={true}

@@ -14,6 +14,7 @@ import DecisionPoolIcon from './../../assets/sideMenu/BoxArrowDown-20.svg?react'
 import CirclesFourIcon from './../../assets/sideMenu/CirclesFour-20.svg?react';
 import { TableColumnsSelectBox } from '../../components/pages/productOverview/tableColumnsSelectBox/tableColumnsSelectBox';
 import { ProductRelationsNetwork } from '../../components/pages/productOverview/productRelationsNetwork/ProductRelationsNetwork';
+import { _t } from '../../localization';
 
 interface IProductOverviewProps {};
 
@@ -209,7 +210,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                 <div className={styles['after-part']}>
                     {/* Popup for product relations network */}
                     <MynrButton
-                        text='Product Relations Network'
+                        text={_t('product_relations_network.button')}
                         buttonStyle='secondary'
                         buttonColor='primary-color'
                         onClick={onProductRelationsButtonClick}

@@ -154,6 +154,10 @@
         "performance_impact": "Performance-Impact",
         "primary_key": "Primärschlüssel",
         "private_models": "Persönliche Modelle",
+        "product_relations_network": {
+            "button": "Produktbeziehungen Netzwerk",
+            "title": "Produktbeziehungen Netzwerk"
+        },
         "profile": "Profil",
         "project_list": "Liste von Spheres",
         "project_name": "Sphere Name",
