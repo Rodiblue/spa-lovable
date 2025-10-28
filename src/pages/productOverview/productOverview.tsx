@@ -210,7 +210,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                 <div className={styles['after-part']}>
                     {/* Popup for product relations network */}
                     <MynrButton
-                        text={_t('product_relations_network.button')}
+                        text={_t('product_relations_button')}
                         buttonStyle='secondary'
                         buttonColor='primary-color'
                         onClick={onProductRelationsButtonClick}

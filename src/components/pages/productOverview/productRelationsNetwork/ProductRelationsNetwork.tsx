@@ -80,7 +80,7 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
     const columns = [
         {
             dataField: 'entity',
-            caption: _t('product_relations_network.entity'),
+            caption: _t('product_relations_entity'),
             width: 150,
             cellTemplate: (cellData: any) => (
                 <a href="#" style={{ color: '#0078d4', textDecoration: 'underline' }}>
@@ -90,23 +90,23 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
         },
         {
             dataField: 'linkedProduct',
-            caption: _t('product_relations_network.linked_product'),
+            caption: _t('product_relations_linked_product'),
             width: 120
         },
         {
             dataField: 'impactMetric',
-            caption: _t('product_relations_network.impact_metric'),
+            caption: _t('product_relations_impact_metric'),
             width: 120
         },
         {
             dataField: 'before',
-            caption: _t('product_relations_network.before'),
+            caption: _t('product_relations_before'),
             width: 100,
             dataType: 'number' as const
         },
         {
             dataField: 'after',
-            caption: _t('product_relations_network.after'),
+            caption: _t('product_relations_after'),
             width: 100,
             dataType: 'number' as const
         }
@@ -129,8 +129,8 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
                     <div className={styles['prn-title-section']}>
                         <div className={styles['prn-icon']}><TreeStructureIcon/></div>
                         <div className={styles['prn-title-subtitle']}>
-                            <h6 className={styles['prn-title']}>{_t('product_relations_network.title')}</h6>
-                            <p className={`${styles['prn-subtitle']} 'h8'`}>{_t('product_relations_network.subtitle', selectedProducts.length.toString())}</p>
+                            <h6 className={styles['prn-title']}>{_t('product_relations_title')}</h6>
+                            <div className={`${styles['prn-subtitle']} 'h8'`}>{_t('product_relations_subtitle', selectedProducts.length.toString())}</div>
                         </div>
                     </div>
                     <IconButton
@@ -159,12 +159,12 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
                 <div className={styles['prn-content']}>
                     {/* Left Panel */}
                     <div className={styles['prn-left-panel']}>
-                        <h3 className={styles['prn-panel-title']}>{_t('product_relations_network.selected_products')}</h3>
+                        <h3 className={styles['prn-panel-title']}>{_t('product_relations_selected_products')}</h3>
                         <div className={styles['prn-search-container']}>
                             <TextBox
                                 value={searchTerm}
                                 onValueChanged={(e) => setSearchTerm(e.value)}
-                                placeholder={_t('product_relations_network.search')}
+                                placeholder={_t('product_relations_search')}
                                 showClearButton={true}
                                 className={styles['prn-search-input']}
                             />
@@ -189,7 +189,7 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
                     <div className={styles['prn-right-panel']}>
                         <div className={styles['prn-controls']}>
                             <div className={styles['prn-focus-filter']}>
-                                <span className={styles['prn-filter-label']}>{_t('product_relations_network.focus')}</span>
+                                <span className={styles['prn-filter-label']}>{_t('product_relations_focus')}</span>
                                 <div className={styles['prn-focus-chips']}>
                                     {focusProducts.map(productId => (
                                         <div key={productId} className={styles['prn-focus-chip']}>
@@ -206,13 +206,13 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
                             </div>
                             <div className={styles['prn-export-section']}>
                                 <Button
-                                    text={_t('product_relations_network.export')}
+                                    text={_t('product_relations_export')}
                                     icon="download"
                                     type="default"
                                     className={styles['prn-export-btn']}
                                 />
                                 <div className={styles['prn-total-items']}>
-                                    {_t('product_relations_network.total_items')} <span className={styles['prn-total-count']}>72</span>
+                                    {_t('product_relations_total_items')} <span className={styles['prn-total-count']}>72</span>
                                 </div>
                             </div>
                         </div>
