@@ -15,6 +15,7 @@ import DecisionPoolIcon from './../../assets/sideMenu/BoxArrowDown-20.svg?react'
 // import { TableColumnsSelectBox } from '../../components/pages/productOverview/tableColumnsSelectBox/tableColumnsSelectBox';
 import { ThunkDispatch, UnknownAction } from '@reduxjs/toolkit';
 import { productOverviewActions } from '../../redux/actions';
+import ArrowDownIcon from './../../assets/icons/arrow-down.svg?react';
 // import { SearchField } from '../../components/pages/productOverview/searchField/searchField';
 // import FunnelIcon from './../../assets/icons/Funnel-24.svg?react';
 // import { FilteringPopup } from '../../components/pages/productOverview/filteringPopup/filteringPopup';
@@ -132,9 +133,10 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     const dropDownCellRender = (e: any): ReactNode => {
         // console.log(e)
         return (
-            <div className={styles['header-data']}>
-                <div className={styles['header-text']}>{e.value}</div>
-            </div>
+            <button className={styles['drop-down-data-button']}>
+                <div className={styles['drop-down-button-text']}>{e.value}</div>
+                <div className={styles['drop-down-button-text']}>{e.value}</div>
+            </button>
         );
     };
 
