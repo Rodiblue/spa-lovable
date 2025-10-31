@@ -1,73 +1,116 @@
-import React, { Dispatch } from 'react';
+import React, { ReactNode } from 'react';
 import styles from './productOverview.module.scss';
 import { MynrButton } from '../../components/templates/mynrButton/mynrButton';
 import ExportIcon from './../../assets/icons/export-20.svg?react';
 import { DataGrid } from 'devextreme-react';
-import { Column, DataGridRef, Pager, Paging, Selection } from 'devextreme-react/cjs/data-grid';
+import { Column, ColumnChooser, ColumnChooserSearch, ColumnChooserSelection, DataGridRef, FilterRow, HeaderFilter, Pager, Paging, Position, Selection } from 'devextreme-react/cjs/data-grid';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../redux/reducers';
-import { EProductOverviewContentType, IProductOverviewManagerFunctions, IProductOverviewState } from '../../redux/reducers/productOverview.reducer';
-import { FilteringSelectBox } from '../../components/pages/productOverview/filteringSelectBox/filteringSelectBox';
-import CheckIcon from './../../assets/icons/Check-18.svg?react';
+import { EProductOverviewContentType, IProductOverviewState } from '../../redux/reducers/productOverview.reducer';
+// import CheckIcon from './../../assets/icons/Check-18.svg?react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../redux/reducers/decisionPool.reducer';
+import DownRightIcon from './../../assets/icons/DownRight.svg?react';
+import UpRightIcon from './../../assets/icons/UpRight.svg?react';
 import DecisionPoolIcon from './../../assets/sideMenu/BoxArrowDown-20.svg?react';
-import { TableColumnsSelectBox } from '../../components/pages/productOverview/tableColumnsSelectBox/tableColumnsSelectBox';
-import { UnknownAction } from '@reduxjs/toolkit';
+// import { TableColumnsSelectBox } from '../../components/pages/productOverview/tableColumnsSelectBox/tableColumnsSelectBox';
+import { ThunkDispatch, UnknownAction } from '@reduxjs/toolkit';
 import { productOverviewActions } from '../../redux/actions';
-import { SearchField } from '../../components/pages/productOverview/searchField/searchField';
+// import { SearchField } from '../../components/pages/productOverview/searchField/searchField';
+// import FunnelIcon from './../../assets/icons/Funnel-24.svg?react';
+// import { FilteringPopup } from '../../components/pages/productOverview/filteringPopup/filteringPopup';
 
 interface IProductOverviewProps {};
 
 export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
     //REDUX
-    const dispatch: Dispatch<UnknownAction> = useDispatch();
+    const dispatch = useDispatch<ThunkDispatch<RootState, unknown, UnknownAction>>();
     // ProductOverview
     const isLoadingInProductOverview: boolean = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).isLoading);
     const productOverviewContentType: EProductOverviewContentType = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).contentType);
     const dataTables: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).dataTables);
-    const productOverviewManagerFunctions: IProductOverviewManagerFunctions = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewManagerFunctions);
+    // const productOverviewManagerFunctions: IProductOverviewManagerFunctions = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewManagerFunctions);
     const updateProductOverviewContentType = (content_type: EProductOverviewContentType) => {
         dispatch(productOverviewActions.updateContentType(content_type));
+    };
+    const columnStateTables: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).columnStateTables);
+    const contentType: EProductOverviewContentType = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).contentType);
+    const trendReferenceColumnTables: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).trendReferenceColumnTables);
+    const dropDownColumnTables: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).dropDownColumnTables);
+    const selectedElements: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).selectedElements);
+    const updateSelectedElements = (selected_elements: {productOverview: any[]; productOverviewFamily: any[];}) => {
+        dispatch(productOverviewActions.updateSelectedElements(selected_elements));
     };
     // DecisionPool
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
     // STATE
+    // const [dataInfo] = React.useState<{isFilteringPopupVisible: boolean; lastHeaderColumnIndex: number;}>({isFilteringPopupVisible: false, lastHeaderColumnIndex: 0});
+    // const [selectedColumn, setSelectedColumn] = React.useState<string>('');
+    const [trendColumns, setTrendColumns] = React.useState<Map<string, string>>(new Map());
+    const [dropDownColumns, setDropDownColumns] = React.useState<Set<string>>(new Set());
 
     // METHODS
     
     const onExportButtonClick = () => {
-        productOverviewManagerFunctions.exportDataToCsvFile();
+        productOverviewActions.exportDataToCsvFile()
     };
 
     const onTabButtonClick = (content_type: EProductOverviewContentType) => {
         updateProductOverviewContentType(content_type);
     };
 
-    const selectedHeaderCellRender = () => {
-        return (
-            <div className={styles['selected-check-box']}>
-                <div className={styles['icon-container']}>
-                    <CheckIcon/>
-                </div>
-            </div>
-        );
+    const onSelectionChanged = (e: any) => {
+        const newSelectedEleemnts: {productOverview: any[]; productOverviewFamily: any[];} = {...selectedElements};
+        newSelectedEleemnts[contentType] = e.selectedRowsData;
+        updateSelectedElements(newSelectedEleemnts);
     };
 
-    const selectedCellRender = () => {
-        return (
-            <div className={styles['selected-check-box']}>
-                <div className={styles['icon-container']}>
-                    <CheckIcon/>
-                </div>
-            </div>
-        );
-    };
+    // const selectedHeaderCellRender = () => {
+    //     return (
+    //         <div className={styles['selected-check-box']}>
+    //             <div className={styles['icon-container']}>
+    //                 <CheckIcon/>
+    //             </div>
+    //         </div>
+    //     );
+    // };
 
-    const idCellRender = (value: any) => {
+    // const selectedCellRender = () => {
+    //     return (
+    //         <div className={styles['selected-check-box']}>
+    //             <div className={styles['icon-container']}>
+    //                 <CheckIcon/>
+    //             </div>
+    //         </div>
+    //     );
+    // };
+
+    // const headerCellRender = (e: any, item: any): ReactNode => {
+    //     return (
+    //         <div className={styles['header-data']}>
+    //             <div className={styles['header-text']}>{e.column.name}</div>
+    //             {item.state === 1 ? <FunnelIcon/> : <></>}
+    //         </div>
+    //     );
+    // };
+
+    const productIdCellRender = (value: any) => {
         return (
             <div className={styles['id-cell-content']}>
-                {decisionPoolDataMap.has(value.data.object_id) &&
+                {decisionPoolDataMap.has(value.data.product_id) &&
+                    <div className={styles['decision-pool-icon-container']}>
+                        <DecisionPoolIcon/>
+                    </div>
+                }
+                <div className={styles['id-cell-text']}>{value.value}</div>
+            </div>
+        );
+    };
+    
+    const productFamilyIdCellRender = (value: any) => {
+        return (
+            <div className={styles['id-cell-content']}>
+                {decisionPoolDataMap.has(value.data.product_family_id) &&
                     <div className={styles['decision-pool-icon-container']}>
                         <DecisionPoolIcon/>
                     </div>
@@ -77,65 +120,210 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         );
     };
 
-    // const TableColumns = () => {
-    //     const tableColumns: JSX.Element[] = [];
-    //     tableColumns.push(
-    //         <Column
-    //             key={0}
-    //             // allowSorting={false}
-    //             caption={'Impact'}
-    //             dataField={'selected'}
-    //             alignment="left"
-    //             headerCellRender={selectedHeaderCellRender}
-    //             cellRender={selectedCellRender}
-    //             width={'44.5px'}
-    //         />
-    //     );
-    //     allTableColumns.forEach((tableColumnName: string, index: number) => {
-    //         if (tableColumnName === 'status') {
-    //             tableColumns.push(
-    //                 <Column
-    //                     key={index + 1}
-    //                     allowSorting={true}
-    //                     caption={tableColumnName}
-    //                     dataField={tableColumnName}
-    //                     alignment="left"
-    //                     // cellRender={statusCellRender}
-    //                     minWidth={120}
-    //                     width={'auto'}
-    //                 />
-    //             );
+    const cellRender = (e: any): ReactNode => {
+        // console.log(e)
+        return (
+            <div className={styles['header-data']}>
+                <div className={styles['header-text']}>{e.value}</div>
+            </div>
+        );
+    };
+
+    const dropDownCellRender = (e: any): ReactNode => {
+        // console.log(e)
+        return (
+            <div className={styles['header-data']}>
+                <div className={styles['header-text']}>{e.value}</div>
+            </div>
+        );
+    };
+
+    const trendCellRender = (e: any): ReactNode => {
+        // console.log(e)
+        return (
+            <div className={styles['trend-cell-data']}>
+                <div className={styles['trend-icon-container']}>
+                    {e.data[trendColumns.get(e.column.name)!] === 'down' ?
+                        <DownRightIcon/>
+                        :
+                        <UpRightIcon/>
+                    }
+                </div>
+                <div className={styles['cell-text']}>{e.value}</div>
+            </div>
+        );
+    };
+
+    const TableColumns = () => {
+        const tableColumns: JSX.Element[] = [];
+        columnStateTables[contentType].forEach((item: any, index: number) => {
+            if (item.state === 1) {
+                if (trendColumns.has(item.column_name)) {
+                    tableColumns.push(
+                        <Column
+                            key={index}
+                            allowSorting={true}
+                            caption={item.column_name}
+                            dataField={item.column_name}
+                            alignment="left"
+                            cellRender={trendCellRender}
+                            // headerCellRender={(e: any) => headerCellRender(e, item)}
+                            minWidth={120}
+                            width={'auto'}
+                        />
+                    );
+                }
+                else if (item.column_name === 'product_id') {
+                    tableColumns.push(
+                        <Column
+                            key={index}
+                            allowSorting={true}
+                            caption={item.column_name}
+                            dataField={item.column_name}
+                            alignment="left"
+                            cellRender={productIdCellRender}
+                            // headerCellRender={(e: any) => headerCellRender(e, item)}
+                            minWidth={120}
+                            width={'auto'}
+                        />
+                    );
+                }
+                else if (item.column_name === 'product_family_id') {
+                    tableColumns.push(
+                        <Column
+                            key={index}
+                            allowSorting={true}
+                            caption={item.column_name}
+                            dataField={item.column_name}
+                            alignment="left"
+                            cellRender={productFamilyIdCellRender}
+                            // headerCellRender={(e: any) => headerCellRender(e, item)}
+                            minWidth={120}
+                            width={'auto'}
+                        />
+                    );
+                }
+                else if (dropDownColumns.has(item.column_name)) {
+                    tableColumns.push(
+                        <Column
+                            key={index}
+                            allowSorting={true}
+                            caption={item.column_name}
+                            dataField={item.column_name}
+                            alignment="left"
+                            cellRender={dropDownCellRender}
+                            // headerCellRender={(e: any) => headerCellRender(e, item)}
+                            minWidth={120}
+                            width={'auto'}
+                        />
+                    );
+                }
+                else {
+                    tableColumns.push(
+                        <Column
+                            key={index}
+                            allowSorting={true}
+                            caption={item.column_name}
+                            dataField={item.column_name}
+                            alignment="left"
+                            cellRender={cellRender}
+                            // headerCellRender={(e: any) => headerCellRender(e, item)}
+                            minWidth={120}
+                            width={'auto'}
+                        />
+                    );
+                }
+            }
+        });
+        // allTableColumns.forEach((tableColumnName: string, index: number) => {
+        //     if (tableColumnName === 'status') {
+        //         tableColumns.push(
+        //             <Column
+        //                 key={index + 1}
+        //                 allowSorting={true}
+        //                 caption={tableColumnName}
+        //                 dataField={tableColumnName}
+        //                 alignment="left"
+        //                 // cellRender={statusCellRender}
+        //                 minWidth={120}
+        //                 width={'auto'}
+        //             />
+        //         );
+        //     }
+        //     else if (tableColumnName === 'object_id') {
+        //         tableColumns.push(
+        //             <Column
+        //                 key={index + 1}
+        //                 allowSorting={true}
+        //                 caption={tableColumnName}
+        //                 dataField={tableColumnName}
+        //                 alignment="left"
+        //                 cellRender={idCellRender}
+        //                 minWidth={120}
+        //                 width={'auto'}
+        //             />
+        //         );
+        //     }
+        //     else if (tableColumnName !== 'sdafk' && tableColumnName !== 'qoiwoi') {
+        //         tableColumns.push(
+        //             <Column
+        //                 key={index + 1}
+        //                 allowSorting={true}
+        //                 caption={tableColumnName}
+        //                 dataField={tableColumnName}
+        //                 alignment="left"
+        //                 // cellRender={textCellRender}
+        //                 minWidth={120}
+        //                 width={'auto'}
+        //             />
+        //         );
+        //     }
+        // });
+        return tableColumns;
+    };
+
+    // const onCellClick = (e: any) => {
+    //     console.log(e)
+    //     if (e.rowType === 'header') {
+    //         // console.log(dataInfo)
+    //         if (e.columnIndex > 0) {
+    //             setSelectedColumn(e.column.name);
     //         }
-    //         else if (tableColumnName === 'object_id') {
-    //             tableColumns.push(
-    //                 <Column
-    //                     key={index + 1}
-    //                     allowSorting={true}
-    //                     caption={tableColumnName}
-    //                     dataField={tableColumnName}
-    //                     alignment="left"
-    //                     cellRender={idCellRender}
-    //                     minWidth={120}
-    //                     width={'auto'}
-    //                 />
-    //             );
+    //         var rect = e.cellElement.getBoundingClientRect();
+    //         // console.log(rect);
+    //         const filteringPopupComponent = document.getElementById('product-overview-filtering-popup-12-09058');
+    //         const body = document.getElementsByTagName('body')[0];
+    //         // console.log(body.clientWidth)
+    //         filteringPopupComponent!.style.left = `${rect.left}px`;
+    //         filteringPopupComponent!.style.top = `${rect.top + e.cellElement.offsetHeight + 6}px`;
+    //         dataInfo.isFilteringPopupVisible = true;
+    //         // console.log(filteringPopupComponent!)
+    //         // console.log(filteringPopupComponent!.style.visibility)
+    //         const testValue: string = filteringPopupComponent!.style.visibility;
+    //         // console.log(testValue);
+    //         if (testValue === 'hidden') {
+    //             filteringPopupComponent!.style.visibility = 'visible';
     //         }
-    //         else if (tableColumnName !== 'sdafk' && tableColumnName !== 'qoiwoi') {
-    //             tableColumns.push(
-    //                 <Column
-    //                     key={index + 1}
-    //                     allowSorting={true}
-    //                     caption={tableColumnName}
-    //                     dataField={tableColumnName}
-    //                     alignment="left"
-    //                     // cellRender={textCellRender}
-    //                     minWidth={120}
-    //                     width={'auto'}
-    //                 />
-    //             );
+    //         // console.log(e.columnIndex === dataInfo.lastHeaderColumnIndex)
+    //         if (testValue === 'visible' && e.columnIndex === dataInfo.lastHeaderColumnIndex) {
+    //             // console.log('SSS')
+    //             filteringPopupComponent!.style.visibility = 'hidden';
     //         }
-    //     });
-    //     return tableColumns;
+    //         dataInfo.lastHeaderColumnIndex = e.columnIndex;
+    //         console.log(e.columnIndex)
+    //         //
+    //         if (e.cellElement.offsetWidth + rect.left > body.clientWidth - 16) {
+    //             filteringPopupComponent!.style.width = `${body.clientWidth - 16 - rect.left}px`;
+    //         }
+    //         else {
+    //             filteringPopupComponent!.style.width = `${e.cellElement.offsetWidth}px`;
+    //         }
+
+    //         // const table = document.getElementsByClassName('dx-datagrid-content')[1];
+    //         // console.log(table)
+    //         // const filteringPopupComponent = document.getElementById('product-overview-filtering-popup-12-09058');
+    //         // table.appendChild(filteringPopupComponent!);
+    //     }
     // };
 
     const TableLoader = React.useMemo(() => {
@@ -155,19 +343,52 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         }
     }, [isLoadingInProductOverview]);
 
-    const resizeFunc = () => {
-        const sideMenuComponent = document.getElementById('side-menu-1040391');
-        const productOverviewPageComponent = document.getElementById('product-overview-page-23010833');
-        if (sideMenuComponent !== null && productOverviewPageComponent !== null) {
-            productOverviewPageComponent!.style.width = `calc(100vw - ${sideMenuComponent!.offsetWidth}px)`;   
-        }
-    };
+    // const clickFunc = () => {
+    //     const filteringPopupComponent = document.getElementById('product-overview-filtering-popup-12-09058');
+    //     // filteringPopupComponent!.style.visibility = 'hidden';
+    //     console.log('click')
+    //     if (dataInfo.isFilteringPopupVisible) {
+    //         dataInfo.isFilteringPopupVisible = false;
+    //     }
+    //     else {
+    //         filteringPopupComponent!.style.visibility = 'hidden'
+    //     }
+    // };
+
+    // const scrollFunc = () => {
+    //     console.log('SCROLL')
+    //     const filteringPopupComponent = document.getElementById('product-overview-filtering-popup-12-09058');
+    //     filteringPopupComponent!.style.visibility = 'hidden'
+    // };
+
+    
 
     React.useEffect(() => {
-        resizeFunc();
-        window.addEventListener('resize', resizeFunc);
+        const newDropDownColumns: Set<string> = new Set();
+        dropDownColumnTables[contentType].forEach((item: any) => {
+            newDropDownColumns.add(item.column_name);
+        });
+        setDropDownColumns(newDropDownColumns);
+    }, [contentType, dropDownColumnTables]);
+
+    React.useEffect(() => {
+        const newTrendColumns: Map<string, string> = new Map();
+        trendReferenceColumnTables[contentType].forEach((item: any) => {
+            newTrendColumns.set(item.column_name, item.trend_reference);
+        });
+        setTrendColumns(newTrendColumns);
+    }, [contentType, trendReferenceColumnTables]);
+
+    React.useEffect(() => {
+        // const scrollingComponent = document.getElementsByClassName('dx-scrollable-container')
+        // console.log(scrollingComponent)
+        // scrollingComponent[0].addEventListener('scroll', scrollFunc);
+
+        // document.addEventListener('click', clickFunc);
+        // document.addEventListener('scroll', scrollFunc);
         return () => {
-            window.removeEventListener('resize', resizeFunc);
+            // document.removeEventListener('click', clickFunc);
+            // scrollingComponent[0].removeEventListener('scroll', scrollFunc);
         };
     }, []);
 
@@ -196,16 +417,19 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         icon={<ExportIcon/>}
                         buttonSize='small'
                     />
-                    <TableColumnsSelectBox/>
+                    {/* <TableColumnsSelectBox/> */}
                 </div>
             </div>
-            <div className={styles['tools-row']}>
+            {/* <div className={styles['tools-row']}>
                 <div className={styles['before-part']}>
                     <SearchField/>
                 </div>
-            </div>
+            </div> */}
             <div className={styles['table-border-container']}>
                 <div className={styles['table-container']}>
+                    {/* <FilteringPopup
+                        selectedColumn={selectedColumn}
+                    /> */}
                     {TableLoader}
                     <DataGrid
                         ref={dataGridRef}
@@ -214,11 +438,35 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         showBorders={false}
                         dataSource={dataTables[productOverviewContentType]}
                         columnAutoWidth={true}
+                        // onCellClick={onCellClick}
+                        onSelectionChanged={onSelectionChanged}
                     >
+                        <FilterRow visible={true} />
+                        <HeaderFilter visible={true} />
+                        <ColumnChooser
+                            height='340px'
+                            enabled={true}
+                            mode={'select'}
+                        >
+                            <Position
+                                my="right top"
+                                at="right bottom"
+                                of=".dx-datagrid-column-chooser-button"
+                            />
+                            <ColumnChooserSearch
+                                enabled={true}
+                                editorOptions={{ placeholder: 'Search column' }}
+                            />
+                            <ColumnChooserSelection
+                                allowSelectAll={true}
+                                selectByClick={true}
+                                recursive={true}
+                            />
+                        </ColumnChooser>
                         <Paging defaultPageSize={50}/>
                         <Pager visible={true} showPageSizeSelector={true} allowedPageSizes={[20, 50, 100, 500]} showInfo={true}></Pager>
-                        <Selection mode="multiple" selectAllMode="page" showCheckBoxesMode='none'/>
-                        {/* {TableColumns()} */}
+                        <Selection mode="multiple" selectAllMode="allPages" showCheckBoxesMode='always'/>
+                        {TableColumns()}
                     </DataGrid>
                 </div>
             </div>

@@ -1,11 +1,11 @@
 .product-overview-page {
-  width: 100%;
+  width: 200px;
   height: 100%;
   padding: 10px;
   display: flex;
   position: relative;
   flex-direction: column;
-  max-width: 100%;
+  min-width: 100%;
     .content-row {
         position: relative;
         display: flex;
@@ -171,12 +171,14 @@
                 width: 100%;
                 .dx-row.dx-header-row {
                     td {
+                        position: relative;
                         padding: 5px 10px;
                         .dx-datagrid-text-content.dx-text-content-alignment-left {
                             line-height: 24px;
                             font-size: 11px;
                             font-weight: 500;
                             color: var(--Gray-400);
+                            overflow: visible;
                         }
                         .dx-datagrid-text-content.dx-text-content-alignment-left::first-letter {
                             text-transform: uppercase;
@@ -199,6 +201,8 @@
                     border-width: 0px;
                     cursor: pointer;
                     td {
+                        overflow: visible;
+                        position: relative;
                         border-width: 0px;
                         padding: 10px 12px;
                         line-height: 24px;
@@ -261,44 +265,66 @@
                     }
                 }
             }
-            .selected-check-box {
-                border: none;
-                background-color: transparent;
-                .icon-container {
-                    width: 18px;
-                    height: 18px;
-                    border-radius: 4px;
-                    position: relative;
-                    svg {
-                        visibility: hidden;
-                    }
+            .trend-cell-data {
+                display: flex;
+                flex-direction: row;
+                .trend-icon-container {
+                    width: 24px;
+                    height: 24px;
                 }
-                .icon-container::before {
-                    z-index: 21;
-                    content: '';
-                    position: absolute;
-                    top: 0px;
-                    left: 0px;
-                    width: 18px;
-                    height: 18px;
-                    border: 0.5px solid var(--Gray-200);
-                    border-radius: 4px;
-                    box-sizing: border-box;
-                }
-                .icon-container::after {
-                    z-index: 20;
-                    content: '';
-                    position: absolute;
-                    top: 0px;
-                    left: 0px;
-                    width: 18px;
-                    height: 18px;
-                    border: 0.5px solid var(--Gray-200);
-                    border-radius: 4px;
-                    box-sizing: border-box;
-                    transition: all 0.2s;
+                .cell-text {
+                    line-height: 24px;
+                    text-align: left;
                 }
             }
+            .header-data {
+                .header-text {
+                    line-height: 24px;
+                }
+                svg {
+                    position: absolute;
+                    top: 0px;
+                    right: 0px;
+                }
+            }
+            // .selected-check-box {
+            //     border: none;
+            //     background-color: transparent;
+            //     .icon-container {
+            //         width: 18px;
+            //         height: 18px;
+            //         border-radius: 4px;
+            //         position: relative;
+            //         svg {
+            //             visibility: hidden;
+            //         }
+            //     }
+            //     .icon-container::before {
+            //         z-index: 21;
+            //         content: '';
+            //         position: absolute;
+            //         top: 0px;
+            //         left: 0px;
+            //         width: 18px;
+            //         height: 18px;
+            //         border: 0.5px solid var(--Gray-200);
+            //         border-radius: 4px;
+            //         box-sizing: border-box;
+            //     }
+            //     .icon-container::after {
+            //         z-index: 20;
+            //         content: '';
+            //         position: absolute;
+            //         top: 0px;
+            //         left: 0px;
+            //         width: 18px;
+            //         height: 18px;
+            //         border: 0.5px solid var(--Gray-200);
+            //         border-radius: 4px;
+            //         box-sizing: border-box;
+            //         transition: all 0.2s;
+            //     }
+            // }
             // .selected-check-box:hover {
             //     .icon-container::before {
             //         border-color: var(--Primary-300);
@@ -313,17 +339,17 @@
             //         background-color: var(--Secondary-100);
             //     }
             // }
-            .selected-check-box.checked {
-                .icon-container {
-                    background-color: var(--Primary-300);
-                    svg {
-                        visibility: visible;
-                    }
-                }
-                .icon-container::before {
-                    border-color: var(--Primary-300);
-                }
-            }
+            // .selected-check-box.checked {
+            //     .icon-container {
+            //         background-color: var(--Primary-300);
+            //         svg {
+            //             visibility: visible;
+            //         }
+            //     }
+            //     .icon-container::before {
+            //         border-color: var(--Primary-300);
+            //     }
+            // }
             // .selected-check-box.checked:hover {
             //     .icon-container::before {
             //         background-color: transparent;

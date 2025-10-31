@@ -5,11 +5,6 @@ export enum EProductOverviewContentType {
     PRODUCT_OVERVIEW_FAMILY = 'productOverviewFamily'
 }
 
-export interface IProductOverviewManagerFunctions {
-    updateProductOverviewManagerData: () => void;
-    exportDataToCsvFile: () => void;
-}
-
 export interface IProductOverviewState {
     isLoading: boolean;
     contentType: EProductOverviewContentType;
@@ -20,7 +15,7 @@ export interface IProductOverviewState {
     trendReferenceColumnTables: {productOverview: any[]; productOverviewFamily: any[];};
     dropDownColumnTables: {productOverview: any[]; productOverviewFamily: any[];};
     filterSavingTables: {productOverview: any[]; productOverviewFamily: any[];};
-    productOverviewManagerFunctions: IProductOverviewManagerFunctions;
+    selectedElements: {productOverview: any[]; productOverviewFamily: any[];};
 };
 
 const initialState: IProductOverviewState = {
@@ -33,10 +28,7 @@ const initialState: IProductOverviewState = {
     trendReferenceColumnTables: {productOverview: [], productOverviewFamily: []},
     dropDownColumnTables: {productOverview: [], productOverviewFamily: []},
     filterSavingTables: {productOverview: [], productOverviewFamily: []},
-    productOverviewManagerFunctions: {
-        updateProductOverviewManagerData: () => {},
-        exportDataToCsvFile: () => {},
-    },
+    selectedElements: {productOverview: [], productOverviewFamily: []},
 };
 
 export function productOverview(state = initialState, action: any) {
@@ -50,6 +42,8 @@ export function productOverview(state = initialState, action: any) {
         case productOverviewConstants.UPDATE_FILTERING_DATA_TABLES:
             return {...state, filteringDataTables: action.filteringDataTables };
         case productOverviewConstants.UPDATE_TOTAL_RESULT_TABLES:
+            return {...state, totalResultTables: action.totalResultTables };
+        case productOverviewConstants.UPDATE_COLUMN_STATE_TABLES:
             return {...state, columnStateTables: action.columnStateTables };
         case productOverviewConstants.UPDATE_TREND_REFERENCE_COLUMN_TABLES:
             return {...state, trendReferenceColumnTables: action.trendReferenceColumnTables };
@@ -57,6 +51,8 @@ export function productOverview(state = initialState, action: any) {
             return {...state, dropDownColumnTables: action.dropDownColumnTables };
         case productOverviewConstants.UPDATE_FILTER_SAVING_TABLES:
             return {...state, filterSavingTables: action.filterSavingTables };
+        case productOverviewConstants.UPDATE_SELECTED_ELEMENTS:
+            return {...state, selectedElements: action.selectedElements};
         default:
             return state;
     }
