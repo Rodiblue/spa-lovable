@@ -16,6 +16,7 @@ import DecisionPoolIcon from './../../assets/sideMenu/BoxArrowDown-20.svg?react'
 import { ThunkDispatch, UnknownAction } from '@reduxjs/toolkit';
 import { productOverviewActions } from '../../redux/actions';
 import ArrowDownIcon from './../../assets/icons/arrow-down.svg?react';
+import { ToolPanel } from '../../components/pages/productOverview/toolsPanel/toolsPanel';
 // import { SearchField } from '../../components/pages/productOverview/searchField/searchField';
 // import FunnelIcon from './../../assets/icons/Funnel-24.svg?react';
 // import { FilteringPopup } from '../../components/pages/productOverview/filteringPopup/filteringPopup';
@@ -472,6 +473,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                     </DataGrid>
                 </div>
             </div>
+            <ToolPanel/>
         </div>
     );
 };
