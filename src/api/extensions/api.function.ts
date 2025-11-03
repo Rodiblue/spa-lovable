@@ -34,6 +34,20 @@ const extendApi = (api: any) => {
         return response;
     };
 
+    api.callProductRelationNetwork = async (functionCallDTO: any) => {
+        console.log("=== API Layer: POST Request ===");
+        console.log("Endpoint: ProductRelationNetwork/product_relation_network_call");
+        console.log("Request Body:", functionCallDTO);
+        console.log("Request Body (stringified):", JSON.stringify(functionCallDTO, null, 2));
+        
+        const response = await axios.post('ProductRelationNetwork/product_relation_network_call', functionCallDTO);
+        
+        console.log("=== API Layer: Response ===");
+        console.log("Response:", response);
+        
+        return response;
+    };
+
     api.startFunctionWorkflow = async (workspaceId: string) => {
         const response = await axios.post(`function/function_workflow/workspace/${workspaceId}/create?start=true`);
         return response;
