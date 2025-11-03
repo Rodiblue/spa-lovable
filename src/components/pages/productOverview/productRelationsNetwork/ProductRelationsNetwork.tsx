@@ -58,7 +58,7 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
     const [products, setProducts] = useState<Product[]>(mockProducts);
     const [selectedTab, setSelectedTab] = useState('customers');
     const [searchTerm, setSearchTerm] = useState('');
-    const [focusProducts, setFocusProducts] = useState<string[]>(['P5', 'P6']);
+    const focusProducts = products.filter(p => p.selected).map(p => p.id);
 
     const handleProductToggle = (productId: string) => {
         setProducts(prev => 
@@ -69,7 +69,11 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
     };
 
     const removeFocusProduct = (productId: string) => {
-        setFocusProducts(prev => prev.filter(id => id !== productId));
+        setProducts(prev => 
+            prev.map(p => 
+                p.id === productId ? { ...p, selected: false } : p
+            )
+        );
     };
 
     const selectedProducts = products.filter(p => p.selected);
