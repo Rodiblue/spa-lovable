@@ -1,9 +1,6 @@
-.product-relations-network-popup {
-  .dx-popup-content {
-    padding: 0;
-  }
+:global(.dx-popup-content) {
+  padding: 0;
 }
-
 .product-relations-network {
   display: flex;
   flex-direction: column;

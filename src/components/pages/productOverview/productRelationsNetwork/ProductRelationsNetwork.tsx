@@ -121,6 +121,7 @@ export const ProductRelationsNetwork: React.FC<ProductRelationsNetworkProps> = (
             width={980}
             height={600}
             showCloseButton={true}
+            focusStateEnabled={false}
             className={styles['product-relations-network-popup']}
         >
             <div className={styles['product-relations-network']}>
