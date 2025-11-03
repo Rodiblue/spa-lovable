@@ -66,17 +66,17 @@ function updateSelectedElements (selectedElements: {productOverview: any[]; prod
 function exportDataToCsvFile (): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     return async (dispatch, getState) => {
         const state: RootState = getState();
-        if (!state.productOverview.isLoading && state.productOverview.filteringDataTables[state.productOverview.contentType].length !== 0) {
+        if (!state.productOverview.isLoading && state.productOverview.selectedElements[state.productOverview.contentType].length !== 0) {
             dispatch(updateIsLoading(true));
             let exportData: string | string[] = [];
             const headerRow: string[] = [];
-            Object.keys(state.productOverview.filteringDataTables[state.productOverview.contentType][0]).forEach((key: any, index: number) => {
+            Object.keys(state.productOverview.selectedElements[state.productOverview.contentType][0]).forEach((key: any, index: number) => {
                 if (index !== 6) {
                     headerRow.push(key);
                 }
             });
             exportData.push(headerRow.join(','));
-            for (const row of state.productOverview.filteringDataTables[state.productOverview.contentType]) {
+            for (const row of state.productOverview.selectedElements[state.productOverview.contentType]) {
                 const newRow: string[] = [];
                 Object.values(row).forEach((value: any, index: number) => {
                     if (index !== 6) {
@@ -102,7 +102,6 @@ function exportDataToCsvFile (): ThunkAction<Promise<void>, RootState, unknown, 
 
 function updateProductOverviewData (): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     return async (dispatch, getState) => {
-        console.log('EPE')
         const state: RootState = getState();
         const productOverviewFunction: ICsFunction | undefined = state.csFunctions.csWsFunctions.find((func: ICsFunction) => func.csFunctionCategoryId === 18);
         if (state.appData.selectedWorkspace !== undefined && productOverviewFunction !== undefined) {
@@ -111,7 +110,6 @@ function updateProductOverviewData (): ThunkAction<Promise<void>, RootState, unk
             // Getting => dataTables
             const newDataTables: {productOverview: any[]; productOverviewFamily: any[];} = {productOverview: [], productOverviewFamily: []};
             const newProductOverviewDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_1`);
-            console.log(newProductOverviewDataTable);
             newDataTables.productOverview = newProductOverviewDataTable;
             const newProductOverviewFamilyDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_2`);
             newDataTables.productOverviewFamily = newProductOverviewFamilyDataTable;
@@ -135,26 +133,17 @@ function updateProductOverviewData (): ThunkAction<Promise<void>, RootState, unk
             // Getting => columnStateTables
             const newColumnStateTables: {productOverview: any[]; productOverviewFamily: any[];} = {productOverview: [], productOverviewFamily: []};
             const newProductOverviewColumnStateTables: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_4`);
-            console.log(newProductOverviewColumnStateTables)
             // sorting column state data
             const newProductOverviewColumnStateMap: Map<number, any> = new Map();
             const newProductOverviewFamilyColumnStateMap: Map<number, any> = new Map();
             newProductOverviewColumnStateTables.forEach((item: any) => {
-                if (item.table_name = `apdm_${changingFunctionId}_2`) {
-                    console.log(item.table_name)
-                    console.log(item.column_name)
-                    newProductOverviewFamilyColumnStateMap.set(item.order, item);
-                    console.log(newProductOverviewFamilyColumnStateMap)
-                }
-                if (item.table_name = `apdm_${changingFunctionId}_1`) {
-                    console.log(item.table_name)
-                    console.log(item.column_name)
+                if (item.table_name === `apdm_${changingFunctionId}_1`) {
                     newProductOverviewColumnStateMap.set(item.order, item);
-                    console.log(newProductOverviewColumnStateMap)
+                }
+                if (item.table_name === `apdm_${changingFunctionId}_2`) {
+                    newProductOverviewFamilyColumnStateMap.set(item.order, item);
                 }
             });
-            console.log(newProductOverviewColumnStateMap)
-            console.log(newProductOverviewFamilyColumnStateMap)
             const newProductOverviewColumnStateTable: any[] = [];
             const newProductOverviewFamilyColumnStateTable: any[] = [];
             for (let i: number= 0; i < newProductOverviewColumnStateMap.size; ++i) {
@@ -163,7 +152,6 @@ function updateProductOverviewData (): ThunkAction<Promise<void>, RootState, unk
             for (let i: number= 0; i < newProductOverviewFamilyColumnStateMap.size; ++i) {
                 newProductOverviewFamilyColumnStateTable.push(newProductOverviewFamilyColumnStateMap.get(i + 1));
             }
-            console.log(newColumnStateTables)
             newColumnStateTables.productOverview = newProductOverviewColumnStateTable;
             newColumnStateTables.productOverviewFamily = newProductOverviewFamilyColumnStateTable;
             dispatch(updateColumnStateTables(newColumnStateTables));
