@@ -289,12 +289,15 @@
       align-items: center;
       gap: 8px;
       flex: 1;
+      min-width: 0;
+      overflow: hidden;
 
       .prn-filter-label {
         font-size: 14px;
         font-weight: 500;
         color: #323130;
         white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .prn-focus-chips {
@@ -302,9 +305,28 @@
         gap: 6px;
         flex-wrap: nowrap;
         overflow-x: auto;
+        overflow-y: hidden;
         max-width: 100%;
         padding: 2px 0;
         scrollbar-width: thin;
+        scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+
+        &::-webkit-scrollbar {
+          height: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: rgba(0, 0, 0, 0.2);
+          border-radius: 3px;
+
+          &:hover {
+            background: rgba(0, 0, 0, 0.3);
+          }
+        }
 
         .prn-focus-chip {
           display: flex;
