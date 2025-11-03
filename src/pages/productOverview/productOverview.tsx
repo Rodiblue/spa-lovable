@@ -186,6 +186,15 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     }
   };
 
+  const onRowClick = (e: any) => {
+    if (e.rowType === 'data') {
+      const uuid = e.data?._uuid;
+      if (uuid) {
+        toggleProductSelection(uuid);
+      }
+    }
+  };
+
   const TableColumns = () => {
     const tableColumns: JSX.Element[] = [];
     tableColumns.push(
@@ -324,6 +333,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
             dataSource={filteringProductOverviewData}
             columnAutoWidth={true}
             onRowPrepared={onRowPrepared}
+            onRowClick={onRowClick}
           >
             <Paging defaultPageSize={50} />
             <Pager
