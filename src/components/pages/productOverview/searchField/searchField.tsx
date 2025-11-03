@@ -6,7 +6,7 @@ interface ISearchFieldProps {};
 
 export const SearchField: React.FC<ISearchFieldProps> = () => {
 
-    const handleInputNewThreadNameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const handleInputNewThreadNameChange = () => { // React.ChangeEvent<HTMLInputElement>
         // setNewThreadName(event.target.value);
     };
 
