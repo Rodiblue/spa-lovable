@@ -1,14 +1,39 @@
 :global(.dx-popup-content) {
   padding: 0;
 }
+
+// Globale DevExtreme DataGrid Styles für volle Breite
+:global {
+  .dx-widget.dx-visibility-change-handler {
+    width: 100% !important;
+    display: block !important;
+  }
+  
+  .dx-datagrid {
+    width: 100% !important;
+    
+    .dx-datagrid-rowsview,
+    .dx-datagrid-headers,
+    .dx-datagrid-total-footer {
+      width: 100% !important;
+    }
+    
+    .dx-scrollable-wrapper,
+    .dx-scrollable-container,
+    .dx-scrollable-content {
+      width: 100% !important;
+    }
+  }
+}
+
 .product-relations-network {
   display: flex;
   flex-direction: column;
   gap: 20px;
   height: 100%;
   border-radius: var(--border-radius-md);
-  background: var(--Background, #FEFEFE);
-  border: 1px solid var(--Gray-200, #D9D9D9);
+  background: var(--Background, #fefefe);
+  border: 1px solid var(--Gray-200, #d9d9d9);
   padding: 10px;
 
   // Header Section
@@ -25,7 +50,7 @@
         height: 32px;
         border-radius: var(--border-radius-sm);
         padding: 6px;
-        background: var(--Primary-100, #E0F0EA);
+        background: var(--Primary-100, #e0f0ea);
       }
 
       .prn-title-subtitle {
@@ -35,14 +60,13 @@
           font-weight: var(--font-bold-weight, 700);
           color: var(--Gray-900, #262626);
         }
-  
+
         .prn-subtitle {
           font-weight: var(--font-medium-weight, 500);
           color: var(--Gray-600, #737373);
         }
       }
     }
-
   }
 
   // Content Section
@@ -51,7 +75,7 @@
     flex-direction: column;
     flex: 1;
     min-height: 0;
-    gap: 10px;
+    gap: 4px;
 
     // Tabs Section
     .prn-tabs {
@@ -65,12 +89,12 @@
         flex-direction: row;
         position: relative;
         width: max-content;
-        
+
         .content {
           display: flex;
           position: relative;
           z-index: 11;
-          
+
           .tab-button {
             padding: 10px 16px;
             border: none;
@@ -110,10 +134,11 @@
           }
         }
       }
-      
-      .content-row::before, .tab-button::before {
+
+      .content-row::before,
+      .tab-button::before {
         z-index: 10;
-        content: '';
+        content: "";
         position: absolute;
         top: 0px;
         left: 0px;
@@ -213,209 +238,255 @@
     }
   }
 
-  // Right Panel
-  .prn-right-panel {
+  // Right Panel Container (outer wrapper)
+  .prn-controls {
     flex: 1;
-    padding: 20px;
     display: flex;
     flex-direction: column;
     min-width: 0;
+  }
 
-    .prn-controls {
+  // Right Panel Cover (inner wrapper)
+  .prn-right-panel-cover {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+  }
+
+  // Controls Box (full width with border)
+  .prn-right-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    gap: 16px;
+    border-bottom: 1px solid #e1e5e9;
+    background: #faf9f8;
+    width: 100%;
+
+    .prn-focus-filter {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 16px;
-      gap: 16px;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
 
-      .prn-focus-filter {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex: 1;
-
-        .prn-filter-label {
-          font-size: 14px;
-          font-weight: 500;
-          color: #323130;
-          white-space: nowrap;
-        }
-
-        .prn-focus-chips {
-          display: flex;
-          gap: 6px;
-          flex-wrap: wrap;
-
-          .prn-focus-chip {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 8px;
-            background: #e6f7ff;
-            border: 1px solid #91d5ff;
-            border-radius: 12px;
-            font-size: 12px;
-            color: #0078d4;
-
-            .prn-chip-remove {
-              background: none;
-              border: none;
-              color: #0078d4;
-              cursor: pointer;
-              font-size: 14px;
-              line-height: 1;
-              padding: 0;
-              width: 16px;
-              height: 16px;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-
-              &:hover {
-                background: #0078d4;
-                color: white;
-                border-radius: 50%;
-              }
-            }
-          }
-        }
+      .prn-filter-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #323130;
+        white-space: nowrap;
       }
 
-      .prn-export-section {
+      .prn-focus-chips {
         display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 8px;
+        gap: 6px;
+        flex-wrap: wrap;
 
-        .prn-export-btn {
-          .dx-button-content {
-            padding: 6px 12px;
-            font-size: 14px;
-          }
-        }
-
-        .prn-total-items {
+        .prn-focus-chip {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          padding: 0px 6px 0px 10px;
+          gap: 6px;
+          height: 18px;
+          background: #e0f0ea;
+          border: none;
+          border-radius: 16px;
           font-size: 12px;
-          color: #605e5c;
+          color: #323130;
+          flex: none;
 
-          .prn-total-count {
-            color: #0078d4;
-            font-weight: 600;
+          span {
+            font-family: 'Source Sans 3', sans-serif;
+            font-style: normal;
+            font-weight: 700;
+            font-size: 11px;
+            line-height: 16px;
+            color: #067a5e;
+            flex: none;
+            order: 0;
+            flex-grow: 0;
+          }
+
+          .prn-chip-remove {
+            background: none;
+            border: none;
+            color: #323130;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1;
+            padding: 0;
+            width: 14px;
+            height: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+
+            &:hover {
+              background: #107c10;
+              color: white;
+              border-radius: 50%;
+            }
           }
         }
       }
     }
 
-    .prn-table-container {
-      flex: 1;
-      min-height: 0;
+    .prn-export-section {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
 
-      .prn-data-grid {
+      .prn-total-items {
+        font-size: 12px;
+        color: #605e5c;
+
+        .prn-total-count {
+          color: #0078d4;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  // Table Container (below the controls)
+  .prn-table-container {
+    flex: 1;
+    padding: 5px;
+    min-height: 0;
+    background: #f3f2f1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+
+    .prn-data-grid {
+      height: 100%;
+      width: 100% !important;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+
+      :global(.dx-datagrid) {
         height: 100%;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border: 1px solid #d2d0ce;
+        border-radius: 4px;
+        background: white;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 
-        .dx-datagrid {
-          border: 1px solid #d2d0ce;
-          border-radius: 4px;
+        :global(.dx-datagrid-headers) {
+          background: #faf9f8;
+          border-bottom: 1px solid #d2d0ce;
+          flex-shrink: 0;
 
-          .dx-datagrid-headers {
-            background: #faf9f8;
-            border-bottom: 1px solid #d2d0ce;
-
-            .dx-header-row {
-              .dx-datagrid-table {
-                .dx-row {
-                  .dx-header-cell {
-                    padding: 12px 8px;
-                    font-weight: 600;
-                    color: #323130;
-                    border-right: 1px solid #d2d0ce;
-
-                    &:last-child {
-                      border-right: none;
-                    }
-
-                    .dx-datagrid-text-content {
-                      display: flex;
-                      align-items: center;
-                      gap: 4px;
-
-                      &::after {
-                        content: "↑";
-                        font-size: 12px;
-                        color: #605e5c;
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-
-          .dx-datagrid-rowsview {
-            .dx-row {
-              &:hover {
-                background: #f3f2f1;
-              }
-
-              .dx-data-row {
-                .dx-cell {
-                  padding: 8px;
+          .dx-header-row {
+            .dx-datagrid-table {
+              .dx-row {
+                .dx-header-cell {
+                  padding: 12px 8px;
+                  font-weight: 600;
+                  color: #323130;
                   border-right: 1px solid #d2d0ce;
-                  font-size: 14px;
 
                   &:last-child {
                     border-right: none;
                   }
 
-                  a {
-                    color: #0078d4;
-                    text-decoration: underline;
+                  .dx-datagrid-text-content {
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
 
-                    &:hover {
-                      text-decoration: none;
+                    &::after {
+                      content: "↑";
+                      font-size: 12px;
+                      color: #605e5c;
                     }
                   }
                 }
               }
             }
           }
+        }
 
-          .dx-datagrid-pager {
-            border-top: 1px solid #d2d0ce;
-            background: #faf9f8;
-            padding: 8px 12px;
+        :global(.dx-datagrid-rowsview) {
+          flex: 1;
+          overflow-y: auto;
+          min-height: 0;
+          
+          .dx-row {
+            &:hover {
+              background: #f3f2f1;
+            }
 
-            .dx-pages {
-              .dx-page {
-                .dx-page-size {
-                  .dx-selectbox {
-                    .dx-texteditor-input {
-                      padding: 4px 8px;
-                      font-size: 12px;
-                    }
-                  }
+            .dx-data-row {
+              .dx-cell {
+                padding: 8px;
+                border-right: 1px solid #d2d0ce;
+                font-size: 14px;
+
+                &:last-child {
+                  border-right: none;
                 }
 
-                .dx-info {
-                  font-size: 12px;
-                  color: #605e5c;
-                }
-
-                .dx-navigate-button {
-                  padding: 4px 8px;
-                  font-size: 12px;
-                  border: 1px solid #d2d0ce;
-                  background: white;
+                a {
+                  color: #0078d4;
+                  text-decoration: underline;
 
                   &:hover {
-                    background: #f3f2f1;
+                    text-decoration: none;
                   }
+                }
+              }
+            }
+          }
+        }
 
-                  &.dx-selection {
-                    background: #0078d4;
-                    color: white;
-                    border-color: #0078d4;
+        :global(.dx-datagrid-pager) {
+          position: sticky;
+          bottom: 0;
+          flex-shrink: 0;
+          z-index: 10;
+          border-top: 1px solid #d2d0ce;
+          background: #faf9f8;
+          padding: 8px 12px;
+
+          .dx-pages {
+            .dx-page {
+              .dx-page-size {
+                .dx-selectbox {
+                  .dx-texteditor-input {
+                    padding: 4px 8px;
+                    font-size: 12px;
                   }
+                }
+              }
+
+              .dx-info {
+                font-size: 12px;
+                color: #605e5c;
+              }
+
+              .dx-navigate-button {
+                padding: 4px 8px;
+                font-size: 12px;
+                border: 1px solid #d2d0ce;
+                background: white;
+
+                &:hover {
+                  background: #f3f2f1;
+                }
+
+                &.dx-selection {
+                  background: #0078d4;
+                  color: white;
+                  border-color: #0078d4;
                 }
               }
             }
@@ -440,5 +511,27 @@
         }
       }
     }
+  }
+}
+
+  .prn-table-container {
+    flex: 1;
+    padding: 5px;
+    min-height: 0;
+    background: #f3f2f1;
+
+    .prn-data-grid {
+      height: 100%;
+      width: 100%;
+    }
+  }
+
+// Außerhalb von .product-relations-network
+:global(.prn-data-grid) {
+  :global(.dx-datagrid) {
+    height: 100%;
+    border: 1px solid #d2d0ce;
+    border-radius: 4px;
+    background: white;
   }
 }
