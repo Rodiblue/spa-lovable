@@ -5,7 +5,7 @@ import SeeRelationsIcon from './../../../../assets/icons/TreeStructure.svg?react
 import { EProductOverviewContentType, IProductOverviewState } from '../../../../redux/reducers/productOverview.reducer';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
-import PlusIcon from './../../../../assets/icons/plusIcon.svg?react';
+import PlusIcon from './../../../../assets/icons/plus-icon.svg?react';
 
 interface IToolsPanelProps {};
 
