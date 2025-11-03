@@ -21,18 +21,24 @@ import {
 import DecisionPoolIcon from "./../../assets/sideMenu/BoxArrowDown-20.svg?react";
 import TreeStructureIcon from "./../../assets/icons/product-overview/tree-structure-icon.svg?react";
 import { TableColumnsSelectBox } from "../../components/pages/productOverview/tableColumnsSelectBox/tableColumnsSelectBox";
-import { ProductRelationsNetwork } from "../../components/pages/productOverview/productRelationsNetwork/ProductRelationsNetwork";
+import {
+  ProductRelationsNetwork,
+  ProductRelationSelectionItem,
+} from "../../components/pages/productOverview/productRelationsNetwork/ProductRelationsNetwork";
 import { _t } from "../../localization";
 
-interface IProductOverviewProps {}
+type ProductOverviewRow = {
+  _uuid?: string;
+  [key: string]: unknown;
+};
 
-export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
-  const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
+export const ProductOverviewPage: React.FC = () => {
+  const dataGridRef: React.Ref<DataGridRef<object, string>> = React.createRef();
   //REDUX
-  const filteringProductOverviewData: Object[] = useSelector(
+  const filteringProductOverviewData = useSelector(
     (state: RootState) =>
-      (state.productOverview as IProductOverviewState)
-        .filteringProductOverviewData
+      ((state.productOverview as IProductOverviewState)
+        .filteringProductOverviewData ?? []) as ProductOverviewRow[]
   );
   const isLoadingInProductOverview: boolean = useSelector(
     (state: RootState) =>
@@ -53,6 +59,60 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     Set<string>
   >(new Set());
 
+  const getProductId = React.useCallback((item: ProductOverviewRow): string => {
+    if (!item || typeof item !== "object") {
+      return "";
+    }
+    const candidate =
+      item.product_id ??
+      item.productId ??
+      item.object_id ??
+      item.objectId ??
+      item.id ??
+      item._uuid;
+    if (candidate === undefined || candidate === null) {
+      return "";
+    }
+    return String(candidate);
+  }, []);
+
+  const selectedProductsForRelations = React.useMemo<
+    ProductRelationSelectionItem[]
+  >(() => {
+    if (selectedProductIds.size === 0) {
+      return [];
+    }
+    const next: ProductRelationSelectionItem[] = [];
+    const seenUuid = new Set<string>();
+    filteringProductOverviewData.forEach((item: ProductOverviewRow) => {
+      if (!item || typeof item !== "object") {
+        return;
+      }
+      const uuid = item._uuid;
+      if (!uuid || seenUuid.has(uuid) || !selectedProductIds.has(uuid)) {
+        return;
+      }
+      const productId = getProductId(item) || uuid;
+      next.push({
+        uuid,
+        productId,
+        label:
+          typeof item.name === "string"
+            ? item.name
+            : typeof item.description === "string"
+            ? item.description
+            : undefined,
+        data: item,
+      });
+      seenUuid.add(uuid);
+    });
+    return next;
+  }, [
+    filteringProductOverviewData,
+    selectedProductIds,
+    getProductId,
+  ]);
+
   // METHODS
 
   const onExportButtonClick = () => {
@@ -60,35 +120,40 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
       !isLoadingInProductOverview &&
       filteringProductOverviewData.length !== 0
     ) {
-      let exportData: string | string[] = [];
       const headerRow: string[] = [];
-      Object.keys(filteringProductOverviewData[0]).forEach(
-        (key: any, index: number) => {
+      const firstRow = filteringProductOverviewData[0];
+      if (firstRow) {
+        Object.keys(firstRow).forEach((key, index) => {
           if (index !== 6) {
             headerRow.push(key);
           }
-        }
-      );
-      exportData.push(headerRow.join(","));
-      for (const row of filteringProductOverviewData) {
-        const newRow: string[] = [];
-        Object.values(row).forEach((value: any, index: number) => {
-          if (index !== 6) {
-            newRow.push(value);
-          }
         });
-        exportData.push(newRow.join(","));
       }
-      exportData = exportData.join("\n");
+      const exportRows: string[] = [headerRow.join(",")];
+      filteringProductOverviewData.forEach((row) => {
+        const serializedRow = Object.values(row).reduce<string[]>(
+          (accumulator, value, index) => {
+            if (index !== 6) {
+              const cellValue =
+                value === null || value === undefined ? "" : String(value);
+              accumulator.push(cellValue);
+            }
+            return accumulator;
+          },
+          []
+        );
+        exportRows.push(serializedRow.join(","));
+      });
+      const exportData = exportRows.join("\n");
       const CSVFile = new Blob([exportData], { type: "text/csv" });
-      let temp_link = document.createElement("a");
-      temp_link.download = "Decision_Pool_Data.csv";
-      let url = window.URL.createObjectURL(CSVFile);
-      temp_link.href = url;
-      temp_link.style.display = "none";
-      document.body.appendChild(temp_link);
-      temp_link.click();
-      document.body.removeChild(temp_link);
+      const tempLink = document.createElement("a");
+      tempLink.download = "Decision_Pool_Data.csv";
+      const url = window.URL.createObjectURL(CSVFile);
+      tempLink.href = url;
+      tempLink.style.display = "none";
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
     }
   };
 
@@ -104,9 +169,12 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     if (selectedProductIds.size === filteringProductOverviewData.length) {
       setSelectedProductIds(new Set());
     } else {
-      const allIds = new Set(
-        filteringProductOverviewData.map((item: any) => item._uuid)
-      );
+      const allIds = new Set<string>();
+      filteringProductOverviewData.forEach((item) => {
+        if (typeof item._uuid === "string") {
+          allIds.add(item._uuid);
+        }
+      });
       setSelectedProductIds(allIds);
     }
   };
@@ -298,8 +366,17 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
 
   // Debug: Log selected products
   React.useEffect(() => {
-    console.log("Selected product IDs:", Array.from(selectedProductIds));
-  }, [selectedProductIds]);
+    const selectedIdsArray = Array.from(selectedProductIds);
+    if (selectedIdsArray.length === 0) {
+      console.log("Selected product IDs:", []);
+      return;
+    }
+    const productIds = filteringProductOverviewData
+      .filter((item: any) => item?._uuid && selectedProductIds.has(item._uuid))
+      .map((item: any) => getProductId(item))
+      .filter((id: string) => id);
+    console.log("Selected product IDs:", productIds);
+  }, [selectedProductIds, filteringProductOverviewData, getProductId]);
 
   return (
     <div
@@ -366,6 +443,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
       <ProductRelationsNetwork
         visible={isProductRelationsPopupVisible}
         onClose={onProductRelationsPopupClose}
+        selectedProducts={selectedProductsForRelations}
       />
     </div>
   );

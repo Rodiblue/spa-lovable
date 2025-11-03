@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo, useCallback, useEffect } from "react";
 import { Popup } from "devextreme-react/popup";
 import { DataGrid } from "devextreme-react/data-grid";
 import { TextBox } from "devextreme-react/text-box";
@@ -9,162 +9,101 @@ import TreeStructureIcon from "./../../../../assets/icons/product-overview/tree-
 import { IconButton } from "../../../templates/iconButton/iconButton";
 import XIcon from "./../../../../assets/icons/x-icon.svg?react";
 
+export interface ProductRelationSelectionItem {
+  uuid: string;
+  productId: string;
+  label?: string;
+  data: Record<string, unknown>;
+}
+
 interface ProductRelationsNetworkProps {
   visible: boolean;
   onClose: () => void;
+  selectedProducts: ProductRelationSelectionItem[];
 }
-
-interface Product {
-  id: string;
-  name: string;
-  selected: boolean;
-}
-
-interface TableData {
-  entity: string;
-  linkedProduct: string;
-  impactMetric: string;
-  before: number;
-  after: number;
-}
-
-const mockProducts: Product[] = [
-  { id: "P1", name: "P1", selected: false },
-  { id: "P2", name: "P2", selected: false },
-  { id: "P3", name: "P3", selected: false },
-  { id: "P4", name: "P4", selected: false },
-  { id: "P5", name: "P5", selected: true },
-  { id: "P6", name: "P6", selected: true },
-];
-
-const mockTableData: TableData[] = [
-  {
-    entity: "3411_c",
-    linkedProduct: "P5",
-    impactMetric: "Revenue",
-    before: 3.9,
-    after: 4.6,
-  },
-  {
-    entity: "100815_c",
-    linkedProduct: "P6",
-    impactMetric: "Revenue",
-    before: 2.5,
-    after: 3.1,
-  },
-  {
-    entity: "67038_c",
-    linkedProduct: "P5",
-    impactMetric: "Revenue",
-    before: 2.1,
-    after: 2.6,
-  },
-  {
-    entity: "113514_c",
-    linkedProduct: "P6",
-    impactMetric: "Revenue",
-    before: 3.5,
-    after: 3.6,
-  },
-  {
-    entity: "12012_c",
-    linkedProduct: "P5",
-    impactMetric: "Revenue",
-    before: 4.1,
-    after: 5.0,
-  },
-  {
-    entity: "17019_c",
-    linkedProduct: "P6",
-    impactMetric: "Revenue",
-    before: 3.3,
-    after: 3.9,
-  },
-  {
-    entity: "17829_c",
-    linkedProduct: "P5",
-    impactMetric: "Revenue",
-    before: 3.1,
-    after: 4.2,
-  },
-];
-
-const tabs = [
-  { key: "products", label: "Products (6)", count: 6 },
-  { key: "customers", label: "Customers (72)", count: 72 },
-  { key: "materials", label: "Materials (654)", count: 654 },
-  { key: "suppliers", label: "Suppliers (78)", count: 78 },
-];
 
 export const ProductRelationsNetwork: React.FC<
   ProductRelationsNetworkProps
-> = ({ visible, onClose }) => {
-  const [products, setProducts] = useState<Product[]>(mockProducts);
-  const [selectedTab, setSelectedTab] = useState("customers");
+> = ({ visible, onClose, selectedProducts }) => {
+  const [selectedTab, setSelectedTab] = useState("products");
   const [searchTerm, setSearchTerm] = useState("");
-  
-  const focusProducts = useMemo(
-    () => products.filter((p) => p.selected).map((p) => p.id),
-    [products]
-  );
 
-  const handleProductToggle = useCallback((productId: string) => {
-    setProducts((prev) =>
-      prev.map((p) =>
-        p.id === productId ? { ...p, selected: !p.selected } : p
-      )
-    );
+  const [focusProductIds, setFocusProductIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    const latestIds = selectedProducts.map((item) => item.productId);
+    setFocusProductIds((previous) => {
+      const preserved = previous.filter((id) => latestIds.includes(id));
+      const additions = latestIds.filter((id) => !previous.includes(id));
+      return [...preserved, ...additions];
+    });
+  }, [selectedProducts]);
+
+  const filteredProducts = useMemo(() => {
+    const term = searchTerm.trim().toLowerCase();
+    if (!term) {
+      return selectedProducts;
+    }
+    return selectedProducts.filter((product) => {
+      const idMatch = product.productId.toLowerCase().includes(term);
+      const labelMatch = product.label
+        ? product.label.toLowerCase().includes(term)
+        : false;
+      return idMatch || labelMatch;
+    });
+  }, [selectedProducts, searchTerm]);
+
+  const toggleFocusProduct = useCallback((productId: string) => {
+    setFocusProductIds((prev) => {
+      if (prev.includes(productId)) {
+        return prev.filter((id) => id !== productId);
+      }
+      return [...prev, productId];
+    });
   }, []);
 
   const removeFocusProduct = useCallback((productId: string) => {
-    setProducts((prev) =>
-      prev.map((p) => (p.id === productId ? { ...p, selected: false } : p))
-    );
+    setFocusProductIds((prev) => prev.filter((id) => id !== productId));
   }, []);
 
-  const selectedProducts = useMemo(
-    () => products.filter((p) => p.selected),
-    [products]
-  );
-  
-  const filteredProducts = useMemo(
-    () => products.filter((p) =>
-      p.name.toLowerCase().includes(searchTerm.toLowerCase())
-    ),
-    [products, searchTerm]
+  const focusProducts = useMemo(
+    () =>
+      focusProductIds.filter((id) =>
+        selectedProducts.some((product) => product.productId === id)
+      ),
+    [focusProductIds, selectedProducts]
   );
 
-  const columns = useMemo(
+  const tableColumns = useMemo(() => {
+    if (selectedProducts.length === 0) {
+      return [] as { dataField: string; caption: string }[];
+    }
+    const sample = selectedProducts[0].data || {};
+    return Object.keys(sample)
+      .filter((key) => key !== "_uuid")
+      .map((key) => ({
+        dataField: key,
+        caption: key.replace(/_/g, " "),
+      }));
+  }, [selectedProducts]);
+
+  const tableDataSource = useMemo(
+    () =>
+      selectedProducts.map((product) => ({
+        _uuid: product.uuid,
+        ...product.data,
+      })),
+    [selectedProducts]
+  );
+
+  const tabs = useMemo(
     () => [
-      {
-        dataField: "entity",
-        caption: _t("product_relations_entity"),
-        cellTemplate: (cellData: any) => (
-          <a href="#" style={{ color: "#0078d4", textDecoration: "underline" }}>
-            {cellData.value}
-          </a>
-        ),
-      },
-      {
-        dataField: "linkedProduct",
-        caption: _t("product_relations_linked_product"),
-      },
-      {
-        dataField: "impactMetric",
-        caption: _t("product_relations_impact_metric"),
-      },
-      {
-        dataField: "before",
-        caption: _t("product_relations_before"),
-        dataType: "number" as const,
-      },
-      {
-        dataField: "after",
-        caption: _t("product_relations_after"),
-        dataType: "number" as const,
-      },
+      { key: "products", label: `Products (${selectedProducts.length})` },
+      { key: "customers", label: "Customers (72)" },
+      { key: "materials", label: "Materials (654)" },
+      { key: "suppliers", label: "Suppliers (78)" },
     ],
-    []
+    [selectedProducts.length]
   );
 
   return (
@@ -251,22 +190,38 @@ export const ProductRelationsNetwork: React.FC<
                 />
               </div>
               <div className={styles["prn-product-list"]}>
-                {filteredProducts.map((product) => (
-                  <div
-                    key={product.id}
-                    className={`${styles["prn-product-item"]} ${
-                      product.selected ? styles["selected"] : ""
-                    }`}
-                    onClick={() => handleProductToggle(product.id)}
-                  >
-                    <span className={styles["prn-product-name"]}>
-                      {product.name}
-                    </span>
-                    {product.selected && (
-                      <span className={styles["prn-check-icon"]}>✓</span>
-                    )}
+                {filteredProducts.length === 0 ? (
+                  <div className={styles["prn-empty-state"]}>
+                    No products selected yet
                   </div>
-                ))}
+                ) : (
+                  filteredProducts.map((product) => {
+                    const isFocused = focusProductIds.includes(product.productId);
+                    return (
+                      <div
+                        key={product.uuid}
+                        className={`${styles["prn-product-item"]} ${
+                          isFocused ? styles["selected"] : ""
+                        }`}
+                        onClick={() => toggleFocusProduct(product.productId)}
+                      >
+                        <div className={styles["prn-product-info"]}>
+                          <span className={styles["prn-product-name"]}>
+                            {product.productId}
+                          </span>
+                          {product.label && product.label !== product.productId && (
+                            <span className={styles["prn-product-label"]}>
+                              {product.label}
+                            </span>
+                          )}
+                        </div>
+                        {isFocused && (
+                          <span className={styles["prn-check-icon"]}>✓</span>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
               </div>
             </div>
 
@@ -279,20 +234,29 @@ export const ProductRelationsNetwork: React.FC<
                       {_t("product_relations_focus")}
                     </span>
                     <div className={styles["prn-focus-chips"]}>
-                      {focusProducts.map((productId) => (
-                        <div
-                          key={productId}
-                          className={styles["prn-focus-chip"]}
-                        >
-                          <span>{productId}</span>
-                          <button
-                            className={styles["prn-chip-remove"]}
-                            onClick={() => removeFocusProduct(productId)}
-                          >
-                            ×
-                          </button>
+                      {focusProducts.length === 0 ? (
+                        <div className={styles["prn-focus-placeholder"]}>
+                          No focus selection
                         </div>
-                      ))}
+                      ) : (
+                        focusProducts.map((productId) => (
+                          <div
+                            key={productId}
+                            className={styles["prn-focus-chip"]}
+                          >
+                            <span>{productId}</span>
+                            <button
+                              className={styles["prn-chip-remove"]}
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                removeFocusProduct(productId);
+                              }}
+                            >
+                              ×
+                            </button>
+                          </div>
+                        ))
+                      )}
                     </div>
                   </div>
                   <div className={styles["prn-export-section"]}>
@@ -304,27 +268,34 @@ export const ProductRelationsNetwork: React.FC<
                 </div>
 
                 <div className={styles["prn-table-container"]}>
-                  <DataGrid
-                    key="product-relations-datagrid"
-                    dataSource={mockTableData}
-                    columns={columns}
-                    showBorders={true}
-                    showRowLines={true}
-                    showColumnLines={true}
-                    columnAutoWidth={true}
-                    width="100%"
-                    scrolling={{ mode: "virtual" }}
-                    paging={{ pageSize: 20 }}
-                    repaintChangesOnly={true}
-                    pager={{
-                      visible: true,
-                      allowedPageSizes: [10, 20, 50],
-                      showPageSizeSelector: true,
-                      showInfo: true,
-                      showNavigationButtons: true,
-                    }}
-                    className={styles["prn-data-grid"]}
-                  />
+                  {selectedProducts.length === 0 ? (
+                    <div className={styles["prn-empty-table"]}>
+                      No product data available for the current selection
+                    </div>
+                  ) : (
+                    <DataGrid
+                      key="product-relations-datagrid"
+                      dataSource={tableDataSource}
+                      columns={tableColumns}
+                      showBorders={true}
+                      showRowLines={true}
+                      showColumnLines={true}
+                      columnAutoWidth={true}
+                      width="100%"
+                      keyExpr="_uuid"
+                      scrolling={{ mode: "virtual" }}
+                      paging={{ pageSize: 20 }}
+                      repaintChangesOnly={true}
+                      pager={{
+                        visible: true,
+                        allowedPageSizes: [10, 20, 50],
+                        showPageSizeSelector: true,
+                        showInfo: true,
+                        showNavigationButtons: true,
+                      }}
+                      className={styles["prn-data-grid"]}
+                    />
+                  )}
                 </div>
               </div>
             </div>
