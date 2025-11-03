@@ -140,17 +140,11 @@ function updateProductOverviewData (): ThunkAction<Promise<void>, RootState, unk
             const newProductOverviewColumnStateMap: Map<number, any> = new Map();
             const newProductOverviewFamilyColumnStateMap: Map<number, any> = new Map();
             newProductOverviewColumnStateTables.forEach((item: any) => {
-                if (item.table_name = `apdm_${changingFunctionId}_2`) {
-                    console.log(item.table_name)
-                    console.log(item.column_name)
-                    newProductOverviewFamilyColumnStateMap.set(item.order, item);
-                    console.log(newProductOverviewFamilyColumnStateMap)
-                }
-                if (item.table_name = `apdm_${changingFunctionId}_1`) {
-                    console.log(item.table_name)
-                    console.log(item.column_name)
+                if (item.table_name === `apdm_${changingFunctionId}_1`) {
                     newProductOverviewColumnStateMap.set(item.order, item);
-                    console.log(newProductOverviewColumnStateMap)
+                }
+                if (item.table_name === `apdm_${changingFunctionId}_2`) {
+                    newProductOverviewFamilyColumnStateMap.set(item.order, item);
                 }
             });
             console.log(newProductOverviewColumnStateMap)
@@ -167,6 +161,7 @@ function updateProductOverviewData (): ThunkAction<Promise<void>, RootState, unk
             newColumnStateTables.productOverview = newProductOverviewColumnStateTable;
             newColumnStateTables.productOverviewFamily = newProductOverviewFamilyColumnStateTable;
             dispatch(updateColumnStateTables(newColumnStateTables));
+            console.log(newProductOverviewColumnStateTables);
             // Getting => trendReferenceColumnTables
             const newTrendReferenceColumnTables: {productOverview: any[]; productOverviewFamily: any[];} = {productOverview: [], productOverviewFamily: []};
             const newProductOverviewTrendReferenceColumnTables: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_5`);
