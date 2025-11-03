@@ -49,7 +49,9 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
   // STATE
   const [isProductRelationsPopupVisible, setIsProductRelationsPopupVisible] =
     React.useState<boolean>(false);
-  const [selectedProductIds, setSelectedProductIds] = React.useState<Set<string>>(new Set());
+  const [selectedProductIds, setSelectedProductIds] = React.useState<
+    Set<string>
+  >(new Set());
 
   // METHODS
 
@@ -122,16 +124,20 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
   };
 
   const selectedHeaderCellRender = () => {
-    const allSelected = selectedProductIds.size === filteringProductOverviewData.length && filteringProductOverviewData.length > 0;
-    
+    const allSelected =
+      selectedProductIds.size === filteringProductOverviewData.length &&
+      filteringProductOverviewData.length > 0;
+
     return (
-      <div 
-        className={`${styles["selected-check-box"]} ${allSelected ? styles["checked"] : ""}`}
+      <div
+        className={`${styles["selected-check-box"]} ${
+          allSelected ? styles["checked"] : ""
+        }`}
         onClick={(e: React.MouseEvent) => {
           e.stopPropagation();
           toggleSelectAll();
         }}
-        style={{ cursor: 'pointer' }}
+        style={{ cursor: "pointer" }}
       >
         <div className={styles["icon-container"]}>
           <CheckIcon />
@@ -146,7 +152,9 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
 
     return (
       <div
-        className={`${styles["selected-check-box"]} ${isSelected ? styles["checked"] : ""}`}
+        className={`${styles["selected-check-box"]} ${
+          isSelected ? styles["checked"] : ""
+        }`}
         onClick={(e: React.MouseEvent) => {
           e.stopPropagation();
           e.preventDefault();
@@ -154,7 +162,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
             toggleProductSelection(uuid);
           }
         }}
-        style={{ cursor: 'pointer' }}
+        style={{ cursor: "pointer" }}
       >
         <div className={styles["icon-container"]}>
           <CheckIcon />
@@ -177,17 +185,17 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
   };
 
   const onRowPrepared = (e: any) => {
-    if (e.rowType === 'data') {
+    if (e.rowType === "data") {
       const uuid = e.data?._uuid;
       if (uuid && selectedProductIds.has(uuid)) {
-        e.rowElement.classList.add('dx-selection');
-        e.rowElement.style.backgroundColor = 'rgba(51, 122, 183, 0.1)';
+        e.rowElement.classList.add("dx-selection");
+        e.rowElement.style.backgroundColor = "rgba(51, 122, 183, 0.1)";
       }
     }
   };
 
   const onRowClick = (e: any) => {
-    if (e.rowType === 'data') {
+    if (e.rowType === "data") {
       const uuid = e.data?._uuid;
       if (uuid) {
         toggleProductSelection(uuid);
@@ -303,14 +311,21 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
           <FilteringSelectBox />
         </div>
         <div className={styles["after-part"]}>
-          <MynrButton
-            text={_t("product_relations_button")}
-            buttonStyle="secondary"
-            buttonColor="primary-color"
-            onClick={onProductRelationsButtonClick}
-            icon={<TreeStructureIcon />}
-            buttonSize="small"
-          />
+          {selectedProductIds.size > 0 && (
+            <div className={styles["selection-toolbar"]}>
+              <div className={styles["selected-count"]}>
+                {selectedProductIds.size} selected
+              </div>
+              <MynrButton
+                text={_t("product_relations_button")}
+                buttonStyle="secondary"
+                buttonColor="primary-color"
+                onClick={onProductRelationsButtonClick}
+                icon={<TreeStructureIcon />}
+                buttonSize="small"
+              />
+            </div>
+          )}
           <MynrButton
             text="Export"
             buttonStyle="secondary"
@@ -318,6 +333,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
             onClick={onExportButtonClick}
             icon={<ExportIcon />}
             buttonSize="small"
+            disabled={selectedProductIds.size === 0}
           />
           <TableColumnsSelectBox />
         </div>
