@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
 import PlusIcon from './../../../../assets/icons/plusIcon.svg?react';
 
-// ...existing code...
+interface IToolsPanelProps {};
 
 export const ToolPanel: React.FC<IToolsPanelProps> = () => {
     // REDUX

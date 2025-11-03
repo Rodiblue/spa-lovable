@@ -133,7 +133,6 @@ export const SphereSpace: React.FC<ISphereSpaceProps> = (props) => {
                                 buttonSize={cardsType === ECardsType.LIST ? 'XS' : 'small'}
                                 buttonStyle='tertiary'
                                 buttonColor='primary-color'
-                                width='100%'
                             />
                         </div>
                     </div>
