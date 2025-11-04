@@ -344,26 +344,6 @@ export const ProductOverviewPage: React.FC = () => {
     }
   }, [isLoadingInProductOverview]);
 
-  const resizeFunc = () => {
-    const sideMenuComponent = document.getElementById("side-menu-1040391");
-    const productOverviewPageComponent = document.getElementById(
-      "product-overview-page-23010833"
-    );
-    if (sideMenuComponent !== null && productOverviewPageComponent !== null) {
-      productOverviewPageComponent!.style.width = `calc(100vw - ${
-        sideMenuComponent!.offsetWidth
-      }px)`;
-    }
-  };
-
-  React.useEffect(() => {
-    resizeFunc();
-    window.addEventListener("resize", resizeFunc);
-    return () => {
-      window.removeEventListener("resize", resizeFunc);
-    };
-  }, []);
-
   // Debug: Log selected products
   React.useEffect(() => {
     const selectedIdsArray = Array.from(selectedProductIds);

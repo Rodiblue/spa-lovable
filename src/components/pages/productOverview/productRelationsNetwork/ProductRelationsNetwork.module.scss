@@ -4,9 +4,16 @@
 
 // Globale DevExtreme DataGrid Styles für volle Breite
 :global {
-  .dx-widget.dx-visibility-change-handler {
+  .dx-popup-wrapper.dx-state-visible .dx-widget.dx-visibility-change-handler {
     width: 100% !important;
     display: block !important;
+  }
+
+  .dx-popup-wrapper > .dx-overlay-content {
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
   
   .dx-datagrid {

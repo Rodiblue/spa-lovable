@@ -299,8 +299,6 @@ export const ProductRelationsNetwork: React.FC<
       onHiding={onClose}
       dragEnabled={false}
       showTitle={false}
-      width={980}
-      height={600}
       showCloseButton={true}
       focusStateEnabled={false}
       className={styles["product-relations-network-popup"]}
