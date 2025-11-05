@@ -1,6 +1,6 @@
 #mynr-button-3200098348.XS {
     padding: 2px 8px;
-    min-height: 24px;
+    height: 24px;
     border-radius: 4px;
     .span {
         line-height: 18px;
@@ -14,7 +14,7 @@
 
 #mynr-button-3200098348.small {
     padding: 6px 12px;
-    min-height: 32px;
+    height: 32px;
     border-radius: 4px;
     span {
         line-height: 20px;
@@ -26,6 +26,7 @@
 }
 
 #mynr-button-3200098348.medium {
+    height: 40px;
     padding: 10px 16px;
     border-radius: 8px;
     span {
@@ -40,6 +41,7 @@
 #mynr-button-3200098348.large {
     padding: 14px 24px;
     border-radius: 8px;
+    height: 48px;
     span {
         line-height: 20px;
         font-size: 15px;

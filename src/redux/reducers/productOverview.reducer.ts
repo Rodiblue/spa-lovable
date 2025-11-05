@@ -1,53 +1,58 @@
 import { productOverviewConstants } from "../actions";
 
-export interface IProductOverviewManagerFunctions {
-    changeSelectedFamilies: (selected_families: Set<string>) => void;
-    changeSelectedTableColumns: (selected_table_columns: Set<string>) => void;
-    updateProductOverviewManagerData: () => void;
+export enum EProductOverviewContentType {
+    PRODUCT_OVERVIEW = 'productOverview',
+    PRODUCT_OVERVIEW_FAMILY = 'productOverviewFamily'
 }
 
 export interface IProductOverviewState {
     isLoading: boolean;
-    productOverviewData: Object[];
-    filteringProductOverviewData: Object[];
-    allFamilies: string[];
-    selectedFamilies: Set<string>;
-    allTableColumns: string[];
-    selectedTableColumns: Set<string>;
-    productOverviewManagerFunctions: IProductOverviewManagerFunctions;
+    contentType: EProductOverviewContentType;
+    dataTables: {productOverview: any[]; productOverviewFamily: any[];};
+    filteringDataTables: {productOverview: any[]; productOverviewFamily: any[];};
+    totalResultTables: {productOverview: any[]; productOverviewFamily: any[];};
+    columnStateTables: {productOverview: any[]; productOverviewFamily: any[];};
+    trendReferenceColumnTables: {productOverview: any[]; productOverviewFamily: any[];};
+    dropDownColumnTables: {productOverview: any[]; productOverviewFamily: any[];};
+    filterSavingTables: {productOverview: any[]; productOverviewFamily: any[];};
+    selectedElements: {productOverview: any[]; productOverviewFamily: any[];};
 };
 
 const initialState: IProductOverviewState = {
     isLoading: false,
-    productOverviewData: [],
-    filteringProductOverviewData: [],
-    allFamilies: [],
-    selectedFamilies: new Set(),
-    allTableColumns: [],
-    selectedTableColumns: new Set(),
-    productOverviewManagerFunctions: {
-        changeSelectedFamilies: (selected_families: Set<string>) => {selected_families},
-        changeSelectedTableColumns: (selected_table_columns: Set<string>) => {selected_table_columns},
-        updateProductOverviewManagerData: () => {},
-    },
+    contentType: EProductOverviewContentType.PRODUCT_OVERVIEW,
+    dataTables: {productOverview: [], productOverviewFamily: []},
+    filteringDataTables: {productOverview: [], productOverviewFamily: []},
+    totalResultTables: {productOverview: [], productOverviewFamily: []},
+    columnStateTables: {productOverview: [], productOverviewFamily: []},
+    trendReferenceColumnTables: {productOverview: [], productOverviewFamily: []},
+    dropDownColumnTables: {productOverview: [], productOverviewFamily: []},
+    filterSavingTables: {productOverview: [], productOverviewFamily: []},
+    selectedElements: {productOverview: [], productOverviewFamily: []},
 };
 
 export function productOverview(state = initialState, action: any) {
     switch (action.type) {
         case productOverviewConstants.UPDATE_IS_PRODUCT_OVERVIEW_LOADING:
             return { ...state, isLoading: action.isLoading };
-        case productOverviewConstants.UPDATE_PRODUCT_OVERVIEW_DATA:
-            return { ...state, productOverviewData: action.productOverviewData };
-        case productOverviewConstants.UPDATE_FILTERING_PRODUCT_OVERVIEW_DATA:
-            return { ...state, filteringProductOverviewData: action.filteringProductOverviewData };
-        case productOverviewConstants.UPDATE_ALL_FAMILIES:
-            return { ...state, allFamilies: action.allFamilies };
-        case productOverviewConstants.UPDATE_SELECTED_FAMILIES:
-            return { ...state, selectedFamilies: action.selectedFamilies };
-        case productOverviewConstants.UPDATE_ALL_TABLE_COLUMNS:
-            return { ...state, allTableColumns: action.allTableColumns };
-        case productOverviewConstants.UPDATE_SELECTED_TABLE_COLUMNS:
-            return { ...state, selectedTableColumns: action.selectedTableColumns };
+        case productOverviewConstants.UPDATE_CONTENT_TYPE:
+            return {...state, contentType: action.contentType };
+        case productOverviewConstants.UPDATE_DATA_TABLES:
+            return {...state, dataTables: action.dataTables };
+        case productOverviewConstants.UPDATE_FILTERING_DATA_TABLES:
+            return {...state, filteringDataTables: action.filteringDataTables };
+        case productOverviewConstants.UPDATE_TOTAL_RESULT_TABLES:
+            return {...state, totalResultTables: action.totalResultTables };
+        case productOverviewConstants.UPDATE_COLUMN_STATE_TABLES:
+            return {...state, columnStateTables: action.columnStateTables };
+        case productOverviewConstants.UPDATE_TREND_REFERENCE_COLUMN_TABLES:
+            return {...state, trendReferenceColumnTables: action.trendReferenceColumnTables };
+        case productOverviewConstants.UPDATE_DROP_DOWN_COLUMN_TABLES:
+            return {...state, dropDownColumnTables: action.dropDownColumnTables };
+        case productOverviewConstants.UPDATE_FILTER_SAVING_TABLES:
+            return {...state, filterSavingTables: action.filterSavingTables };
+        case productOverviewConstants.UPDATE_SELECTED_ELEMENTS:
+            return {...state, selectedElements: action.selectedElements};
         default:
             return state;
     }
