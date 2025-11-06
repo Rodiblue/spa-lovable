@@ -250,60 +250,62 @@ export const ProductRelationsNetwork: React.FC<
           {/* Main Content */}
           <div className={styles["prn-content"]}>
             {/* Left Panel */}
-            <div className={styles["prn-left-panel"]}>
-              <h3 className={styles["prn-panel-title"]}>
-                {_t("product_relations_selected_products")}
-              </h3>
-              <div className={styles["prn-search-container"]}>
-                <TextBox
-                  value={searchTerm}
-                  onValueChanged={(e) => setSearchTerm(e.value)}
-                  placeholder={_t("product_relations_search")}
-                  showClearButton={true}
-                  className={styles["prn-search-input"]}
-                />
-              </div>
-              <div className={styles["prn-product-list"]}>
-                {filteredProducts.length === 0 ? (
-                  <div className={styles["prn-empty-state"]}>
-                    No products selected yet
-                  </div>
-                ) : (
-                  filteredProducts.map((product, index) => {
-                    if (!product || typeof product !== "object") {
-                      return null;
-                    }
-                    const productId = String(product.productId || product.product_id || product.id || product._uuid || index);
-                    const label = String(product.label || product.name || product.description || "");
-                    const uuid = product.uuid || product._uuid || index;
-                    const isFocused = focusProductIds.includes(productId);
-                    return (
-                      <div
-                        key={uuid}
-                        className={`${styles["prn-product-item"]} ${
-                          isFocused ? styles["selected"] : ""
-                        }`}
-                        onClick={() => toggleFocusProduct(productId)}
-                      >
-                        <div className={styles["prn-product-info"]}>
-                          <span className={styles["prn-product-name"]}>
-                            {productId}
-                          </span>
-                          {label && label !== productId && (
-                            <span className={styles["prn-product-label"]}>
-                              {label}
+            {selectedTab !== "products" && (
+              <div className={styles["prn-left-panel"]}>
+                <h3 className={styles["prn-panel-title"]}>
+                  {_t("product_relations_selected_products")}
+                </h3>
+                <div className={styles["prn-search-container"]}>
+                  <TextBox
+                    value={searchTerm}
+                    onValueChanged={(e) => setSearchTerm(e.value)}
+                    placeholder={_t("product_relations_search")}
+                    showClearButton={true}
+                    className={styles["prn-search-input"]}
+                  />
+                </div>
+                <div className={styles["prn-product-list"]}>
+                  {filteredProducts.length === 0 ? (
+                    <div className={styles["prn-empty-state"]}>
+                      No products selected yet
+                    </div>
+                  ) : (
+                    filteredProducts.map((product, index) => {
+                      if (!product || typeof product !== "object") {
+                        return null;
+                      }
+                      const productId = String(product.productId || product.product_id || product.id || product._uuid || index);
+                      const label = String(product.label || product.name || product.description || "");
+                      const uuid = product.uuid || product._uuid || index;
+                      const isFocused = focusProductIds.includes(productId);
+                      return (
+                        <div
+                          key={uuid}
+                          className={`${styles["prn-product-item"]} ${
+                            isFocused ? styles["selected"] : ""
+                          }`}
+                          onClick={() => toggleFocusProduct(productId)}
+                        >
+                          <div className={styles["prn-product-info"]}>
+                            <span className={styles["prn-product-name"]}>
+                              {productId}
                             </span>
+                            {label && label !== productId && (
+                              <span className={styles["prn-product-label"]}>
+                                {label}
+                              </span>
+                            )}
+                          </div>
+                          {isFocused && (
+                            <span className={styles["prn-check-icon"]}>✓</span>
                           )}
                         </div>
-                        {isFocused && (
-                          <span className={styles["prn-check-icon"]}>✓</span>
-                        )}
-                      </div>
-                    );
-                  })
-                )}
+                      );
+                    })
+                  )}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Right Panel */}
             <div className={styles["prn-controls"]}>
