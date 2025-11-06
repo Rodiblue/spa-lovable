@@ -640,7 +640,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                     <SearchField/>
                 </div>
                 <div className={styles['after-part']}>
-                    {selectedElements.productOverview.length > 0 && (
+                    {selectedElements.productOverview.length >= 0 && (
                         <div className={styles["selection-toolbar"]}>
                             <div className={styles["selected-count"]}>
                                 {selectedElements.productOverview.length} selected

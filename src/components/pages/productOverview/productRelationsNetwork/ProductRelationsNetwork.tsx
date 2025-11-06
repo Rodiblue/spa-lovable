@@ -3,6 +3,11 @@ import { Popup } from "devextreme-react/popup";
 import { DataGrid } from "devextreme-react/data-grid";
 import { TextBox } from "devextreme-react/text-box";
 import { Button } from "devextreme-react/button";
+import { useDispatch, useSelector } from "react-redux";
+import { ThunkDispatch, UnknownAction } from "@reduxjs/toolkit";
+import { RootState } from "../../../../redux/reducers";
+import { IProductOverviewRelationNetworkState } from "../../../../redux/reducers/productOverviewRelationNetwork.reducer";
+import { productOverviewRelationNetworkActions } from "../../../../redux/actions";
 import { _t } from "../../../../localization";
 import styles from "./ProductRelationsNetwork.module.scss";
 import TreeStructureIcon from "./../../../../assets/icons/product-overview/tree-structure-icon.svg?react";
@@ -29,6 +34,12 @@ export const ProductRelationsNetwork: React.FC<
   const [searchTerm, setSearchTerm] = useState("");
   const [focusProductIds, setFocusProductIds] = useState<string[]>([]);
 
+  // REDUX
+  const dispatch = useDispatch<ThunkDispatch<RootState, unknown, UnknownAction>>();
+  const selectedWorkspace = useSelector((state: RootState) => state.appData.selectedWorkspace);
+  const isLoading = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).isLoading);
+  const dataTable2: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTable2);
+  const dataTable3: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTable3);
 
   // Process selectedProducts to create a flat table structure
   const processedTableData = useMemo(() => {
@@ -92,13 +103,24 @@ export const ProductRelationsNetwork: React.FC<
     return flatData;
   }, [selectedProducts]);
 
-  // Generate columns from processed data
+  // Determine which data source to use based on selectedTab
+  const tableData = useMemo(() => {
+    if (selectedTab === "products" && Array.isArray(dataTable2) && dataTable2.length > 0) {
+      return dataTable2;
+    }
+    if (selectedTab === "customers" && Array.isArray(dataTable3) && dataTable3.length > 0) {
+      return dataTable3;
+    }
+    return processedTableData;
+  }, [selectedTab, dataTable2, dataTable3, processedTableData]);
+
+  // Generate columns from table data
   const processedTableColumns = useMemo(() => {
-    if (processedTableData.length === 0) {
+    if (tableData.length === 0) {
       return [];
     }
 
-    const firstRow = processedTableData[0];
+    const firstRow = tableData[0];
     const columns = Object.keys(firstRow)
       .filter((key) => !key.startsWith("_"))
       .map((key) => ({
@@ -107,7 +129,7 @@ export const ProductRelationsNetwork: React.FC<
       }));
 
     return columns;
-  }, [processedTableData]);
+  }, [tableData]);
 
 
   useEffect(() => {
@@ -127,6 +149,13 @@ export const ProductRelationsNetwork: React.FC<
       return [...preserved, ...additions];
     });
   }, [selectedProducts]);
+
+  // Fetch data when popup becomes visible
+  useEffect(() => {
+    if (visible && selectedWorkspace !== undefined && !isLoading) {
+      dispatch(productOverviewRelationNetworkActions.updateProductOverviewRelationNetworkData());
+    }
+  }, [visible, selectedWorkspace, dispatch, isLoading]);
 
   const filteredProducts = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
@@ -250,7 +279,7 @@ export const ProductRelationsNetwork: React.FC<
           {/* Main Content */}
           <div className={styles["prn-content"]}>
             {/* Left Panel */}
-            {selectedTab !== "products" && (
+            {false && (
               <div className={styles["prn-left-panel"]}>
                 <h3 className={styles["prn-panel-title"]}>
                   {_t("product_relations_selected_products")}
@@ -344,20 +373,20 @@ export const ProductRelationsNetwork: React.FC<
                   <div className={styles["prn-export-section"]}>
                     <div className={styles["prn-total-items"]}>
                       {_t("product_relations_total_items")}{" "}
-                      <span className={styles["prn-total-count"]}>{processedTableData.length}</span>
+                      <span className={styles["prn-total-count"]}>{tableData.length}</span>
                     </div>
                   </div>
                 </div>
 
                 <div className={styles["prn-table-container"]}>
-                  {processedTableData.length === 0 ? (
+                  {tableData.length === 0 ? (
                     <div className={styles["prn-empty-table"]}>
                       No product data available for the current selection
                     </div>
                   ) : (
                     <DataGrid
                       key="product-relations-datagrid"
-                      dataSource={processedTableData}
+                      dataSource={tableData}
                       columns={processedTableColumns}
                       showBorders={true}
                       showRowLines={true}
