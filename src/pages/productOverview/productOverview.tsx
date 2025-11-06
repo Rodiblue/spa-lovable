@@ -20,7 +20,6 @@ import { ToolPanel } from '../../components/pages/productOverview/toolsPanel/too
 import { FilteringSelectBox } from '../../components/pages/productOverview/filteringSelectBox/filteringSelectBox';
 import {
   ProductRelationsNetwork,
-  ProductRelationSelectionItem,
 } from '../../components/pages/productOverview/productRelationsNetwork/ProductRelationsNetwork';
 import { _t } from '../../localization';
 import { SearchField } from '../../components/pages/productOverview/searchField/searchField';
@@ -89,38 +88,6 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     return String(candidate);
   }, []);
 
-    const selectedProductsForRelations = React.useMemo<ProductRelationSelectionItem[]>(() => {
-    if (selectedProductIds.size === 0) {
-      return [];
-    }
-    const next: ProductRelationSelectionItem[] = [];
-    const seenUuid = new Set<string>();
-    // filteringProductOverviewData.forEach((item: ProductOverviewRow) => {
-        const currentData = dataTables[contentType];
-        currentData.forEach((item: ProductOverviewRow) => {
-      if (!item || typeof item !== "object") {
-        return;
-      }
-      const uuid = item._uuid;
-      if (!uuid || seenUuid.has(uuid) || !selectedProductIds.has(uuid)) {
-        return;
-      }
-      const productId = getProductId(item) || uuid;
-      next.push({
-        uuid,
-        productId,
-        label:
-          typeof item.name === "string"
-            ? item.name
-            : typeof item.description === "string"
-            ? item.description
-            : undefined,
-        data: item,
-      });
-      seenUuid.add(uuid);
-    });
-    return next;
-    }, [dataTables, contentType, selectedProductIds, getProductId]);
 
   // METHODS
 
@@ -673,10 +640,10 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                     <SearchField/>
                 </div>
                 <div className={styles['after-part']}>
-                    {selectedProductIds.size > 0 && (
+                    {selectedElements.productOverview.length > 0 && (
                         <div className={styles["selection-toolbar"]}>
                             <div className={styles["selected-count"]}>
-                                {selectedProductIds.size} selected
+                                {selectedElements.productOverview.length} selected
                             </div>
                             <MynrButton
                                 text={_t("product_relations_button")}
@@ -738,7 +705,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
             <ProductRelationsNetwork
                 visible={isProductRelationsPopupVisible}
                 onClose={onProductRelationsPopupClose}
-                selectedProducts={selectedProductsForRelations}
+                selectedProducts={selectedElements.productOverview}
             />
         </div>
     );
