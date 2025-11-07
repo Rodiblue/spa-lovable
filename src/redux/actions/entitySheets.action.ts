@@ -1,0 +1,227 @@
+import { AnyAction, ThunkAction } from "@reduxjs/toolkit";
+import { ICsFunction } from "../../models";
+import { RootState } from "../reducers";
+import { entitySheetsConstants } from "./constants.action";
+import { dataService } from "../../services";
+import { TEntitySheetsCategoryData } from "../reducers/entitySheets.reducer";
+
+export const entitySheetsActions = {
+    updateIsPopupVisible,
+    updateIsLoading,
+    updateIsTableLoading,
+    updateEntitySheetsFunction,
+    updateBasicInformationTable,
+    updateElementId,
+    updateCategoriesData,
+    updateSelectedCategory,
+    updateSelectedTable,
+    updateSelectedDropDown,
+    updateDataTable,
+    updateVisualTable,
+    // THUNK
+    updateEntityShhetsData,
+    updateDataAfterTableChanging,
+    updateDataAfterCategoryChanging,
+};
+
+function updateIsPopupVisible (isPopupVisible: boolean) {
+    return {type: entitySheetsConstants.UPDATE_ENTITY_SHEETS_POPUP_VISIBILITY, isPopupVisible};
+};
+
+function updateIsLoading (isLoading: boolean) {
+    return {type: entitySheetsConstants.UPDATE_IS_LOADING, isLoading};
+};
+
+function updateIsTableLoading (isTableLoading: boolean) {
+    return {type: entitySheetsConstants.UPDATE_IS_TABLE_LOADING, isTableLoading};
+};
+
+function updateEntitySheetsFunction (entitySheetsFunction: ICsFunction | undefined) {
+    return {type: entitySheetsConstants.UPDATE_ENTITY_SHHETS_FUNCTION, entitySheetsFunction};
+};
+
+function updateBasicInformationTable (basicInformationTable: any[]) {
+    return {type: entitySheetsConstants.UPDATE_BASIC_INFORMATION_TABLE, basicInformationTable};
+};
+
+function updateElementId (elementId: string) {
+    return {type: entitySheetsConstants.UPDATE_ELEMENT_ID, elementId};
+};
+
+function updateCategoriesData (categoriesData: TEntitySheetsCategoryData) {
+    return {type: entitySheetsConstants.UPDATE_CATEGORIES_DATA, categoriesData};
+};
+
+function updateSelectedCategory (selectedCategory: string) {
+    return {type: entitySheetsConstants.UPDATE_SELECTED_CATEGORY, selectedCategory};
+};
+
+function updateSelectedTable (selectedTable: string) {
+    return {type: entitySheetsConstants.UPDATE_SELECTED_TABLE, selectedTable};
+};
+
+function updateSelectedDropDown (selectedDropDown: string) {
+    return {type: entitySheetsConstants.UPDATE_SELECTED_DROP_DOWN, selectedDropDown};
+};
+
+function updateDataTable (dataTable: any[]) {
+    return {type: entitySheetsConstants.UPDATE_DATA_TABLE, dataTable};
+};
+
+function updateVisualTable (visualTable: any[]) {
+    return {type: entitySheetsConstants.UPDATE_VISUAL_TABLE, visualTable};
+};
+
+// THUNK
+
+function updateEntityShhetsData (): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
+    return async (dispatch, getState) => {
+        const state: RootState = getState();
+        if (state.csFunctions.csWsFunctions.length !== 0) {
+            //
+            dispatch(updateSelectedCategory(''));
+            dispatch(updateSelectedTable(''));
+            dispatch(updateSelectedDropDown(''));
+            dispatch(updateDataTable([]));
+            dispatch(updateVisualTable([]));
+            dispatch(updateElementId(''));
+            //
+            dispatch(updateIsLoading(true));
+            const entitySheetsFunction: ICsFunction | undefined = state.csFunctions.csWsFunctions.find((func: ICsFunction) => func.csFunctionCategoryId === 20);
+            if (entitySheetsFunction !== undefined) {
+                const changingFunctionId: string = entitySheetsFunction.id.split('-').join('mynr');
+                // Getting => basicInformationTable
+                const newBasicInformationTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_1`);
+                // table sorting
+                const sortingBasicInformationTable: any[] = newBasicInformationTable.sort((a, b) => a.order - b.order);
+                dispatch(updateBasicInformationTable(sortingBasicInformationTable));
+                // Getting element
+                let newElementId: string = '';
+                newBasicInformationTable.forEach((item: any) => {
+                    if (item.column_name === 'product_id') {
+                        newElementId = item.value;
+                    }
+                });
+                dispatch(updateElementId(newElementId));
+                // Getting => navigationTable
+                const newNavigationTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_2`);
+                // Getting Categories (category_name, table_name, drop_down_name)
+                const newCategoriesDataMap: TEntitySheetsCategoryData = new Map();
+
+                newNavigationTable.forEach((item: any) => {
+                    if (newCategoriesDataMap.has(item.navigation_label)) {
+                        if (newCategoriesDataMap.get(item.navigation_label)?.has(item.tab_name)) {
+                            newCategoriesDataMap.get(item.navigation_label)?.get(item.tab_name)?.dropDownElementsData.set(item.drop_down, item.table_name);
+                            if (item.visual_table !== null) {
+                                newCategoriesDataMap.get(item.navigation_label)!.get(item.tab_name)!.visualTableName = item.visual_table;
+                            }
+                        }
+                        else {
+                            const dropDownElementData: {dropDownName: string; tableNameId: string} = item.drop_down !== null ? {dropDownName: item.drop_down, tableNameId: item.table_name} : {dropDownName: '', tableNameId: item.table_name};
+                            const visualTableName: string = item.visual_table !== null ? item.visual_table : '';
+                            newCategoriesDataMap.get(item.navigation_label)?.set(item.tab_name, {dropDownElementsData: new Map(), visualTableName: visualTableName});
+                            newCategoriesDataMap.get(item.navigation_label)?.get(item.tab_name)?.dropDownElementsData.set(dropDownElementData.dropDownName, dropDownElementData.tableNameId);
+                        }
+                    }
+                    else {
+                        newCategoriesDataMap.set(item.navigation_label, new Map());
+                        const dropDownElementData: {dropDownName: string; tableNameId: string} = item.drop_down !== null ? {dropDownName: item.drop_down, tableNameId: item.table_name} : {dropDownName: '', tableNameId: item.table_name};
+                        const visualTableName: string = item.visual_table !== null ? item.visual_table : '';
+                        newCategoriesDataMap.get(item.navigation_label)?.set(item.tab_name, {dropDownElementsData: new Map(), visualTableName: visualTableName});
+                        newCategoriesDataMap.get(item.navigation_label)?.get(item.tab_name)?.dropDownElementsData.set(dropDownElementData.dropDownName, dropDownElementData.tableNameId);
+                    }
+                });
+                dispatch(updateCategoriesData(newCategoriesDataMap));
+                // Second step
+                if (newCategoriesDataMap.size !== 0) {
+                    console.log(newCategoriesDataMap)
+                    const newSelectedCategory: string = newCategoriesDataMap.keys().next().value!;
+                    dispatch(updateSelectedCategory(newSelectedCategory));
+                    if (newCategoriesDataMap.get(newSelectedCategory)!.size !== 0) {
+                        const newSelectedTable: string = newCategoriesDataMap.get(newSelectedCategory)!.keys().next().value!;
+                        dispatch(updateSelectedTable(newSelectedTable));
+                        if (newCategoriesDataMap.get(newSelectedCategory)!.get(newSelectedTable)?.dropDownElementsData.size !== 0) {
+                            const newSelectedDropDown: string | undefined = newCategoriesDataMap.get(newSelectedCategory)!.get(newSelectedTable)?.dropDownElementsData.keys().next().value;
+                            dispatch(updateSelectedDropDown(newSelectedDropDown!));
+                            // Getting dataTable
+                            const dataTableNameId: string = newCategoriesDataMap.get(newSelectedCategory)!.get(newSelectedTable)!.dropDownElementsData.get(newSelectedDropDown!)!;
+                            const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, dataTableNameId);
+                            dispatch(updateDataTable(newDataTable));
+                            // Getting visualTable
+                            const visualTableNameId: string = newCategoriesDataMap.get(newSelectedCategory)!.get(newSelectedTable)!.visualTableName;
+                            if (visualTableNameId !== '') {
+                                const newVisualDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, visualTableNameId);
+                                dispatch(updateVisualTable(newVisualDataTable));
+                            }
+                        }
+                    }
+                }
+            }
+            dispatch(updateIsLoading(false));
+        }
+    };
+};
+
+function updateDataAfterTableChanging (selected_table: string): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
+    return async (dispatch, getState) => {
+        const state: RootState = getState();
+        if (state.entitySheets.isLoading) return;
+        dispatch(updateIsLoading(true));
+        dispatch(updateVisualTable([]));
+        dispatch(updateDataTable([]));
+        console.log(selected_table)
+        dispatch(updateSelectedTable(selected_table));
+        //
+        const selectedCategory: string = state.entitySheets.selectedCategory;
+        const newSelectedDropDown: string = state.entitySheets.categoriesData.get(selectedCategory).get(selected_table).dropDownElementsData.keys().next().value;
+        dispatch(updateSelectedDropDown(newSelectedDropDown));
+        const visualTableNameId: string = state.entitySheets.categoriesData.get(selectedCategory).get(selected_table).visualTableName;
+        if (visualTableNameId !== '') {
+            const newVisualTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, visualTableNameId);
+            dispatch(updateVisualTable(newVisualTable));
+        }
+        const newSelectedTableNameId: string = state.entitySheets.categoriesData.get(selectedCategory).get(selected_table).dropDownElementsData.get(newSelectedDropDown);
+        const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, newSelectedTableNameId);
+        dispatch(updateDataTable(newDataTable));
+        dispatch(updateIsLoading(false));
+    };
+};
+
+function updateDataAfterCategoryChanging (selected_category: string): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
+    return async (dispatch, getState) => {
+        const state: RootState = getState();
+        dispatch(updateIsLoading(true));
+        //
+        dispatch(updateVisualTable([]));
+        //
+        dispatch(updateSelectedCategory(selected_category));
+        const categoryTableNames: string[] = Array.from(state.entitySheets.categoriesData.get(selected_category).keys());
+        if (categoryTableNames.length !== 0) {
+            dispatch(updateSelectedTable(categoryTableNames[0]));
+            const dropDownNames: string[] = Array.from(state.entitySheets.categoriesData.get(selected_category).get(categoryTableNames[0]).dropDownElementsData.keys());
+            if (dropDownNames.length !== 0) {
+                dispatch(updateSelectedDropDown(dropDownNames[0]));
+                // Getting visualTable
+                if (state.entitySheets.categoriesData.get(selected_category).get(categoryTableNames[0]).visualTableName !== '') {
+                    const visualTableNameId: string = state.entitySheets.categoriesData.get(selected_category).get(categoryTableNames[0]).visualTableName;
+                    console.log(visualTableNameId)
+                    const newVisualTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, visualTableNameId);
+                    dispatch(updateVisualTable(newVisualTable));
+                }
+                // Getting dataTable
+                const tableNameId: string = state.entitySheets.categoriesData.get(selected_category).get(categoryTableNames[0]).dropDownElementsData.get(dropDownNames[0]);
+                console.log(tableNameId);
+                const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, tableNameId);
+                console.log(newDataTable);
+                dispatch(updateDataTable(newDataTable));
+            }
+            else {
+                // ADD CASE
+            }
+        }
+        else {
+            // ADD CASE
+        }
+        dispatch(updateIsLoading(false));
+    };
+};

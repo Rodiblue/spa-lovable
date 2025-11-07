@@ -17,6 +17,7 @@ import { ThunkDispatch, UnknownAction } from '@reduxjs/toolkit';
 import { productOverviewActions } from '../../redux/actions';
 // import ArrowDownIcon from './../../assets/icons/arrow-down.svg?react';
 import { ToolPanel } from '../../components/pages/productOverview/toolsPanel/toolsPanel';
+import { entitySheetsActions } from '../../redux/actions/entitySheets.action';
 // import { SearchField } from '../../components/pages/productOverview/searchField/searchField';
 // import FunnelIcon from './../../assets/icons/Funnel-24.svg?react';
 // import { FilteringPopup } from '../../components/pages/productOverview/filteringPopup/filteringPopup';
@@ -45,6 +46,10 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     };
     // DecisionPool
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
+    // Entity Sheets
+    const updateIsEntitySheetsPopupVisible = (is_popup_visible: boolean) => {
+        dispatch(entitySheetsActions.updateIsPopupVisible(is_popup_visible));
+    };
     // STATE
     // const [dataInfo] = React.useState<{isFilteringPopupVisible: boolean; lastHeaderColumnIndex: number;}>({isFilteringPopupVisible: false, lastHeaderColumnIndex: 0});
     // const [selectedColumn, setSelectedColumn] = React.useState<string>('');
@@ -55,6 +60,10 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     
     const onExportButtonClick = () => {
         productOverviewActions.exportDataToCsvFile()
+    };
+
+    const onEntitySheetsClick = () => {
+        updateIsEntitySheetsPopupVisible(true);
     };
 
     const onTabButtonClick = (content_type: EProductOverviewContentType) => {
@@ -416,6 +425,15 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         buttonStyle='secondary'
                         buttonColor='primary-color'
                         onClick={onExportButtonClick}
+                        iconPainting='fill-icon'
+                        icon={<ExportIcon/>}
+                        buttonSize='small'
+                    />
+                    <MynrButton
+                        text='Entity Sheets'
+                        buttonStyle='primary'
+                        buttonColor='primary-color'
+                        onClick={onEntitySheetsClick}
                         iconPainting='fill-icon'
                         icon={<ExportIcon/>}
                         buttonSize='small'
