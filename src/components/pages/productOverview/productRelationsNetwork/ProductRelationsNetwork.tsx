@@ -13,6 +13,7 @@ import styles from "./ProductRelationsNetwork.module.scss";
 import TreeStructureIcon from "./../../../../assets/icons/product-overview/tree-structure-icon.svg?react";
 import { IconButton } from "../../../templates/iconButton/iconButton";
 import XIcon from "./../../../../assets/icons/x-icon.svg?react";
+import productOverviewStyles from "../../../../pages/productOverview/productOverview.module.scss";
 
 export interface ProductRelationSelectionItem {
   uuid: string;
@@ -33,6 +34,7 @@ export const ProductRelationsNetwork: React.FC<
   const [selectedTab, setSelectedTab] = useState("products");
   const [searchTerm, setSearchTerm] = useState("");
   const [focusProductIds, setFocusProductIds] = useState<string[]>([]);
+  const isLoadingInProductOverviewRelationNetwork: boolean = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).isLoading);
 
   // REDUX
   const dispatch = useDispatch<ThunkDispatch<RootState, unknown, UnknownAction>>();
@@ -113,7 +115,13 @@ export const ProductRelationsNetwork: React.FC<
     if (selectedTab === "customers" && Array.isArray(dataTableCustomers) && dataTableCustomers.length > 0) {
       return dataTableCustomers;
     }
-    return processedTableData;
+    if (selectedTab === "materials" && Array.isArray(dataTableMaterials) && dataTableMaterials.length > 0) {
+      return dataTableMaterials;
+    }
+    if (selectedTab === "suppliers" && Array.isArray(dataTableSuppliers) && dataTableSuppliers.length > 0) {
+      return dataTableSuppliers;
+    }
+    return [];
   }, [selectedTab, dataTableProducts, dataTableCustomers, processedTableData]);
 
   // Generate columns from table data
@@ -203,6 +211,25 @@ export const ProductRelationsNetwork: React.FC<
     [focusProductIds, selectedProducts]
   );
 
+  
+      // taken from the OverviewPage
+      const TableLoader = React.useMemo(() => {
+        if (isLoadingInProductOverviewRelationNetwork) {
+            return (
+                <div className={productOverviewStyles['loading-space']}>
+                    <div className={productOverviewStyles['loader-container']}>
+                        <div className={productOverviewStyles['loading-text']}>Loading</div>
+                        <div className={productOverviewStyles['loading-line-one']}></div>
+                        <div className={productOverviewStyles['loading-line-two']}></div>
+                    </div>
+                </div>
+            );
+        }
+        else {
+            return (<></>);
+        }
+    }, [isLoadingInProductOverviewRelationNetwork]);
+
   const productsCount = useMemo(
   () => Array.isArray(dataTableProducts) ? dataTableProducts.length : 0, [dataTableProducts]);
   const customersCount = useMemo(
@@ -212,15 +239,16 @@ export const ProductRelationsNetwork: React.FC<
   const suppliersCount = useMemo(
   () => Array.isArray(dataTableSuppliers) ? dataTableSuppliers.length : 0, [dataTableSuppliers]);
 
-  const tabs = useMemo(
-    () => [
-      { key: "products", label: `Products (${productsCount})` },
-      { key: "customers", label: `Customers (${customersCount})` },
-      { key: "materials", label: `Materials (${materialsCount})` },
-      { key: "suppliers", label: `Suppliers (${suppliersCount})` },
-    ],
-    [productsCount, customersCount, materialsCount, suppliersCount]
-  );
+  const tabs = useMemo(() => {
+    const allTabs = [
+      { key: "products", label: `Products (${productsCount})`, count: productsCount },
+      { key: "customers", label: `Customers (${customersCount})`, count: customersCount },
+      { key: "materials", label: `Materials (${materialsCount})`, count: materialsCount },
+      { key: "suppliers", label: `Suppliers (${suppliersCount})`, count: suppliersCount },
+    ];
+
+    return allTabs.filter(tab => tab.count > 0); // return only tabs that have content
+    }, [productsCount, customersCount, materialsCount, suppliersCount]);
 
 
   return (
@@ -393,7 +421,7 @@ export const ProductRelationsNetwork: React.FC<
                 <div className={styles["prn-table-container"]}>
                   {tableData.length === 0 ? (
                     <div className={styles["prn-empty-table"]}>
-                      No product data available for the current selection
+                      {TableLoader}
                     </div>
                   ) : (
                     <DataGrid
