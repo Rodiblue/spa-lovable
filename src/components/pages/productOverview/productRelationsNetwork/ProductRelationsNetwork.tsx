@@ -38,8 +38,8 @@ export const ProductRelationsNetwork: React.FC<
   const dispatch = useDispatch<ThunkDispatch<RootState, unknown, UnknownAction>>();
   const selectedWorkspace = useSelector((state: RootState) => state.appData.selectedWorkspace);
   const isLoading = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).isLoading);
-  const dataTableProducts: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableCustomers);
-  const dataTableCustomers: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableMaterials);
+  const dataTableProducts: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableProducts);
+  const dataTableCustomers: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableCustomers);
 
   // Process selectedProducts to create a flat table structure
   const processedTableData = useMemo(() => {

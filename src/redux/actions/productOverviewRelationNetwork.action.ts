@@ -68,25 +68,25 @@ function updateProductOverviewRelationNetworkData (): ThunkAction<Promise<void>,
             // Getting => dataTableProducts
             if (productsTableName) {
                 const newDataTableProducts: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, productsTableName);
-                console.log("newDataTableProducts", newDataTableProducts);
+                console.log("newDataTableProducts", newDataTableProducts, productsTableName);
                 dispatch(updateDataTableProducts(newDataTableProducts));
             }
             // Getting => dataTableCustomers
             if (customersTableName) {
                 const newDataTableCustomers: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, customersTableName);
-                console.log("newDataTableCustomers", newDataTableCustomers);
+                console.log("newDataTableCustomers", newDataTableCustomers, customersTableName);
                 dispatch(updateDataTableCustomers(newDataTableCustomers));
             }
             // Getting => dataTableMaterials
             if (materialsTableName) {
                 const newDataTableMaterials: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, materialsTableName);
-                console.log("newDataTableMaterials", newDataTableMaterials);
+                console.log("newDataTableMaterials", newDataTableMaterials, materialsTableName);
                 dispatch(updateDataTableMaterials(newDataTableMaterials));
             }
             // Getting => dataTableSuppliers
             if (suppliersTableName) {
                 const newDataTableSuppliers: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, suppliersTableName);
-                console.log("ewDataTableSuppliers", newDataTableSuppliers);
+                console.log("ewDataTableSuppliers", newDataTableSuppliers, suppliersTableName);
                 dispatch(updateDataTableSuppliers(newDataTableSuppliers));
             }
             dispatch(updateIsLoading(false));
