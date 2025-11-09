@@ -680,21 +680,6 @@ const handleRemoveProduct = useCallback((productId: string) => {
                     <SearchField/>
                 </div>
                 <div className={styles['after-part']}>
-                    {selectedElements.productOverview.length > 0 && (
-                        <div className={styles["selection-toolbar"]}>
-                            <div className={styles["selected-count"]}>
-                                {selectedElements[contentType].length} selected
-                            </div>
-                            <MynrButton
-                                text={_t("product_relations_button")}
-                                buttonStyle="secondary"
-                                buttonColor="primary-color"
-                                onClick={onProductRelationsButtonClick}
-                                icon={<TreeStructureIcon />}
-                                buttonSize="small"
-                            />
-                        </div>
-                    )}
                 </div>
             </div>
             <div className={styles['table-border-container']}>
