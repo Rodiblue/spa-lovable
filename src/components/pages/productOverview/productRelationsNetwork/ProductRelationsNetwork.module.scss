@@ -9,22 +9,22 @@
     display: block !important;
   }
 
-  .dx-popup-wrapper > .dx-overlay-content {
+  .dx-popup-wrapper>.dx-overlay-content {
     border: none !important;
     border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
   }
-  
+
   .dx-datagrid {
     width: 100% !important;
-    
+
     .dx-datagrid-rowsview,
     .dx-datagrid-headers,
     .dx-datagrid-total-footer {
       width: 100% !important;
     }
-    
+
     .dx-scrollable-wrapper,
     .dx-scrollable-container,
     .dx-scrollable-content {
@@ -483,7 +483,7 @@
           flex: 1;
           overflow-y: auto;
           min-height: 0;
-          
+
           .dx-row {
             &:hover {
               background: #f3f2f1;
@@ -578,17 +578,17 @@
   }
 }
 
-  .prn-table-container {
-    flex: 1;
-    padding: 5px;
-    min-height: 0;
-    background: #f3f2f1;
+.prn-table-container {
+  flex: 1;
+  padding: 5px;
+  min-height: 0;
+  background: #f3f2f1;
 
-    .prn-data-grid {
-      height: 100%;
-      width: 100%;
-    }
+  .prn-data-grid {
+    height: 100%;
+    width: 100%;
   }
+}
 
 // Außerhalb von .product-relations-network
 :global(.prn-data-grid) {
@@ -597,5 +597,94 @@
     border: 1px solid #d2d0ce;
     border-radius: 4px;
     background: white;
+  }
+}
+
+// Copied style from ProductOverview
+
+.loading-space {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #c0c0c030;
+  z-index: 50;
+
+  .loader-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: #fefefed9;
+    border: 0.5px solid var(--Gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .loading-text {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--Gray-700);
+      line-height: 22px;
+    }
+
+    @keyframes loader-rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes loader-rotate-two {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(-360deg);
+      }
+    }
+
+    .loading-line-one {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      border: 2px solid var(--Primary-300);
+      border-left-color: transparent;
+      border-right-color: transparent;
+      border-bottom-color: transparent;
+      animation-name: loader-rotate;
+      animation-duration: 1.2s;
+      animation-iteration-count: infinite;
+      // animation-timing-function: linear;
+    }
+
+    .loading-line-two {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px solid var(--Primary-300);
+      border-left-color: transparent;
+      border-right-color: transparent;
+      border-top-color: transparent;
+      animation-name: loader-rotate-two;
+      animation-duration: 1.2s;
+      animation-iteration-count: infinite;
+      animation-timing-function: linear;
+    }
   }
 }

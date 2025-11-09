@@ -23,6 +23,7 @@ import {
 } from '../../components/pages/productOverview/productRelationsNetwork/ProductRelationsNetwork';
 import { _t } from '../../localization';
 import { SearchField } from '../../components/pages/productOverview/searchField/searchField';
+import { useCallback } from 'react';
 
 interface IProductOverviewProps {}
 
@@ -32,7 +33,7 @@ type ProductOverviewRow = {
 };
 
 export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
-    const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
+    const dataGridRef = React.useRef<DataGridRef<any, any>>(null);
     //REDUX
     const dispatch = useDispatch<ThunkDispatch<RootState, unknown, UnknownAction>>();
     // ProductOverview
@@ -555,6 +556,31 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         }
     }, [isLoadingInProductOverview]);
 
+const handleRemoveProduct = useCallback((productId: string) => {
+    const itemToRemove = selectedElements[contentType].find((item: any) => {
+        const id = String(item?.productId ?? item?.product_id ?? item?.product_family_id ?? item?.id ?? item?._uuid ?? "");
+        return id === productId;
+    });
+
+    const updated = {
+        ...selectedElements,
+        [contentType]: selectedElements[contentType].filter((item: any) => {
+            const id = String(item?.productId ?? item?.product_id ?? item?.product_family_id ?? item?.id ?? item?._uuid ?? "");
+            return id !== productId;
+        })
+    };
+    updateSelectedElements(updated);
+
+    if (itemToRemove?._uuid) {
+        dataGridRef.current?.instance()?.deselectRows([itemToRemove._uuid]);
+        setSelectedProductIds(prev => {
+            const newSet = new Set(prev[contentType]);
+            newSet.delete(itemToRemove._uuid);
+            return { ...prev, [contentType]: newSet };
+        });
+    }
+}, [selectedElements, contentType, updateSelectedElements, setSelectedProductIds]);
+
     // const clickFunc = () => {
     //     const filteringPopupComponent = document.getElementById('product-overview-filtering-popup-12-09058');
     //     // filteringPopupComponent!.style.visibility = 'hidden';
@@ -676,6 +702,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                     {TableLoader}
                     <DataGrid
                         ref={dataGridRef}
+                        keyExpr="_uuid" // not sure about this one
                         id={'product-overview-table-34100982'}
                         height={'100%'}
                         showBorders={false}
@@ -722,6 +749,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                 visible={isProductRelationsPopupVisible}
                 onClose={onProductRelationsPopupClose}
                 selectedProducts={selectedElements[contentType]}
+                onRemoveProduct={handleRemoveProduct}
             />
         </div>
     );

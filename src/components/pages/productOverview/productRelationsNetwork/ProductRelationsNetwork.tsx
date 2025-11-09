@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback, useEffect } from "react";
+import React, { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { Popup } from "devextreme-react/popup";
 import { DataGrid } from "devextreme-react/data-grid";
 import { TextBox } from "devextreme-react/text-box";
@@ -28,15 +28,15 @@ interface ProductRelationsNetworkProps {
   visible: boolean;
   onClose: () => void;
   selectedProducts: any[];
+  onRemoveProduct?: (productId: string) => void;
 }
 
 export const ProductRelationsNetwork: React.FC<
   ProductRelationsNetworkProps
-> = ({ visible, onClose, selectedProducts }) => {
+> = ({ visible, onClose, selectedProducts, onRemoveProduct }) => {
   const [selectedTab, setSelectedTab] = useState("products");
   const [searchTerm, setSearchTerm] = useState("");
   const [focusProductIds, setFocusProductIds] = useState<string[]>([]);
-  const isLoadingInProductOverviewRelationNetwork: boolean = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).isLoading);
 
   // REDUX
   const dispatch = useDispatch<ThunkDispatch<RootState, unknown, UnknownAction>>();
@@ -47,12 +47,14 @@ export const ProductRelationsNetwork: React.FC<
   const dataTableMaterials: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableMaterials);
   const dataTableSuppliers: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableSuppliers);
 
+  const calculationTriggeredRef = useRef(false);
+  const previousProductIdsRef = useRef<string[]>([]);
 
-    const csWsFunctions: ICsFunction[] = useSelector(
+  const csWsFunctions: ICsFunction[] = useSelector(
     (state: RootState) => state.csFunctions.csWsFunctions
   );
   const productRelationNetworkFunc = useSelector(
-    (state: RootState) => 
+    (state: RootState) =>
       (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).productRelationNetworkFunc
   );
   const lastFunctionCall = useSelector(
@@ -71,25 +73,46 @@ export const ProductRelationsNetwork: React.FC<
     }
   }, [csWsFunctions, productRelationNetworkFunc, dispatch]);
 
-  // Trigger calculation, when popup opens
+  // Trigger calculation, when popup opens OR when products change
   useEffect(() => {
     console.log('selectedProducts:', selectedProducts)
+    
+    const currentProductIds = selectedProducts.map(p => 
+      String(p.productId || p.id || p.product_id || p.product_family_id || p._uuid || '')
+    ).sort();
+    
+    const previousProductIds = previousProductIdsRef.current;
+    const productsChanged = JSON.stringify(currentProductIds) !== JSON.stringify(previousProductIds);
+    
     if (visible && selectedProducts.length > 0 && productRelationNetworkFunc && selectedWorkspace) {
-      console.log('Triggering product relation network calculation...', {
-        productsCount: selectedProducts.length,
-        functionId: productRelationNetworkFunc.id
-      });
-      
-      dispatch(
-        productOverviewRelationNetworkActions.triggerProductRelationNetworkCalculation(
-          selectedProducts
-        )
-      );
+      // Trigger calculation if:
+      // 1. Never triggered before (!calculationTriggeredRef.current)
+      // 2. Products have changed (productsChanged)
+      if (!calculationTriggeredRef.current || productsChanged) {
+        console.log('Triggering product relation network calculation...', {
+          productsCount: selectedProducts.length,
+          functionId: productRelationNetworkFunc.id,
+          reason: !calculationTriggeredRef.current ? 'initial' : 'products changed'
+        });
+
+        calculationTriggeredRef.current = true;
+        previousProductIdsRef.current = currentProductIds;
+
+        dispatch(
+          productOverviewRelationNetworkActions.triggerProductRelationNetworkCalculation(
+            selectedProducts
+          )
+        );
+      }
+    }
+    if (!visible) {
+      calculationTriggeredRef.current = false;
+      previousProductIdsRef.current = [];
     }
   }, [visible, selectedProducts, productRelationNetworkFunc, selectedWorkspace, dispatch]);
 
-    // Wait for function to complete and wait
-    useEffect(() => {
+  // Wait for function to complete and wait
+  useEffect(() => {
     if (
       lastFunctionCall.answer === FunctionAnswer.EXECUTED &&
       productRelationNetworkFunc &&
@@ -97,7 +120,7 @@ export const ProductRelationsNetwork: React.FC<
       selectedWorkspace
     ) {
       console.log('Product relation calculation completed, loading data...');
-      
+
       setTimeout(() => {
         dispatch(
           productOverviewRelationNetworkActions.updateProductOverviewRelationNetworkData()
@@ -221,12 +244,12 @@ export const ProductRelationsNetwork: React.FC<
     });
   }, [selectedProducts]);
 
-/*   // Fetch data when popup becomes visible
-  useEffect(() => {
-    if (visible && selectedWorkspace !== undefined && !isLoading) {
-      dispatch(productOverviewRelationNetworkActions.updateProductOverviewRelationNetworkData());
-    }
-  }, [visible, selectedWorkspace, dispatch, isLoading]); */
+  /*   // Fetch data when popup becomes visible
+    useEffect(() => {
+      if (visible && selectedWorkspace !== undefined && !isLoading) {
+        dispatch(productOverviewRelationNetworkActions.updateProductOverviewRelationNetworkData());
+      }
+    }, [visible, selectedWorkspace, dispatch, isLoading]); */
 
   const filteredProducts = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
@@ -256,7 +279,14 @@ export const ProductRelationsNetwork: React.FC<
 
   const removeFocusProduct = useCallback((productId: string) => {
     setFocusProductIds((prev) => prev.filter((id) => id !== productId));
-  }, []);
+    
+    // Reset calculation trigger to allow recalculation
+    calculationTriggeredRef.current = false;
+    
+    if (onRemoveProduct) {
+      onRemoveProduct(productId);
+    }
+  }, [onRemoveProduct]);
 
   const focusProducts = useMemo(
     () =>
@@ -272,33 +302,33 @@ export const ProductRelationsNetwork: React.FC<
     [focusProductIds, selectedProducts]
   );
 
-  
-      // taken from the OverviewPage
-      const TableLoader = React.useMemo(() => {
-        if (isLoadingInProductOverviewRelationNetwork) {
-            return (
-                <div className={productOverviewStyles['loading-space']}>
-                    <div className={productOverviewStyles['loader-container']}>
-                        <div className={productOverviewStyles['loading-text']}>Loading</div>
-                        <div className={productOverviewStyles['loading-line-one']}></div>
-                        <div className={productOverviewStyles['loading-line-two']}></div>
-                    </div>
-                </div>
-            );
-        }
-        else {
-            return (<></>);
-        }
-    }, [isLoadingInProductOverviewRelationNetwork]);
+
+  // taken from the OverviewPage
+  const TableLoader = React.useMemo(() => {
+    if (isLoading) {
+      return (
+        <div className={styles['loading-space']}>
+          <div className={styles['loader-container']}>
+            <div className={styles['loading-text']}>Loading</div>
+            <div className={styles['loading-line-one']}></div>
+            <div className={styles['loading-line-two']}></div>
+          </div>
+        </div>
+      );
+    }
+    else {
+      return (<></>);
+    }
+  }, [isLoading]);
 
   const productsCount = useMemo(
-  () => Array.isArray(dataTableProducts) ? dataTableProducts.length : 0, [dataTableProducts]);
+    () => Array.isArray(dataTableProducts) ? dataTableProducts.length : 0, [dataTableProducts]);
   const customersCount = useMemo(
-  () => Array.isArray(dataTableCustomers) ? dataTableCustomers.length : 0, [dataTableCustomers]); 
+    () => Array.isArray(dataTableCustomers) ? dataTableCustomers.length : 0, [dataTableCustomers]);
   const materialsCount = useMemo(
-  () => Array.isArray(dataTableMaterials) ? dataTableMaterials.length : 0, [dataTableMaterials]);
+    () => Array.isArray(dataTableMaterials) ? dataTableMaterials.length : 0, [dataTableMaterials]);
   const suppliersCount = useMemo(
-  () => Array.isArray(dataTableSuppliers) ? dataTableSuppliers.length : 0, [dataTableSuppliers]);
+    () => Array.isArray(dataTableSuppliers) ? dataTableSuppliers.length : 0, [dataTableSuppliers]);
 
   const tabs = useMemo(() => {
     const allTabs = [
@@ -309,7 +339,7 @@ export const ProductRelationsNetwork: React.FC<
     ];
 
     return allTabs.filter(tab => tab.count > 0); // return only tabs that have content
-    }, [productsCount, customersCount, materialsCount, suppliersCount]);
+  }, [productsCount, customersCount, materialsCount, suppliersCount]);
 
 
   return (
@@ -359,9 +389,8 @@ export const ProductRelationsNetwork: React.FC<
                 {tabs.map((tab) => (
                   <button
                     key={tab.key}
-                    className={`${styles["tab-button"]}${
-                      selectedTab === tab.key ? ` ${styles["selected"]}` : ""
-                    }`}
+                    className={`${styles["tab-button"]}${selectedTab === tab.key ? ` ${styles["selected"]}` : ""
+                      }`}
                     onClick={() => setSelectedTab(tab.key)}
                   >
                     {tab.label}
@@ -411,9 +440,8 @@ export const ProductRelationsNetwork: React.FC<
                       return (
                         <div
                           key={uuid}
-                          className={`${styles["prn-product-item"]} ${
-                            isFocused ? styles["selected"] : ""
-                          }`}
+                          className={`${styles["prn-product-item"]} ${isFocused ? styles["selected"] : ""
+                            }`}
                           onClick={() => toggleFocusProduct(productId)}
                         >
                           <div className={styles["prn-product-info"]}>
@@ -463,6 +491,7 @@ export const ProductRelationsNetwork: React.FC<
                                 event.stopPropagation();
                                 removeFocusProduct(productId);
                               }}
+                              disabled={isLoading}
                             >
                               ×
                             </button>
@@ -480,9 +509,9 @@ export const ProductRelationsNetwork: React.FC<
                 </div>
 
                 <div className={styles["prn-table-container"]}>
+                  {TableLoader}
                   {tableData.length === 0 ? (
                     <div className={styles["prn-empty-table"]}>
-                      {TableLoader}
                     </div>
                   ) : (
                     <DataGrid
