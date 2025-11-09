@@ -6,6 +6,7 @@ import { EProductOverviewContentType, IProductOverviewState } from '../../../../
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
 import PlusIcon from './../../../../assets/icons/plus-icon.svg?react';
+import { _t } from '../../../../localization';
 
 interface IToolsPanelProps {
     onSeeRelationsClick?: () => void;
@@ -110,7 +111,7 @@ export const ToolPanel: React.FC<IToolsPanelProps> = ({ onSeeRelationsClick, onA
                 >
                     <div className={styles['selected-elements-amount']}>{selectedElements[contentType].length} selected</div>
                     <MynrButton
-                        text='See Relations'
+                        text={_t("product_relations_button")}
                         buttonStyle='secondary'
                         buttonColor='primary-color'
                         onClick={handleSeeRelationsClick}
