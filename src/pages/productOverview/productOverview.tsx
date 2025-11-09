@@ -19,7 +19,7 @@ import { productOverviewActions } from '../../redux/actions';
 import { ToolPanel } from '../../components/pages/productOverview/toolsPanel/toolsPanel';
 import { FilteringSelectBox } from '../../components/pages/productOverview/filteringSelectBox/filteringSelectBox';
 import {
-  ProductRelationsNetwork,
+    ProductRelationsNetwork,
 } from '../../components/pages/productOverview/productRelationsNetwork/ProductRelationsNetwork';
 import { _t } from '../../localization';
 import { SearchField } from '../../components/pages/productOverview/searchField/searchField';
@@ -27,13 +27,13 @@ import { SearchField } from '../../components/pages/productOverview/searchField/
 interface IProductOverviewProps {}
 
 type ProductOverviewRow = {
-  _uuid?: string;
-  [key: string]: unknown;
+    _uuid?: string;
+    [key: string]: unknown;
 };
 
 export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
-  //REDUX
+    //REDUX
     const dispatch = useDispatch<ThunkDispatch<RootState, unknown, UnknownAction>>();
     // ProductOverview
     const isLoadingInProductOverview: boolean = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).isLoading);
@@ -64,34 +64,34 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         dispatch(productOverviewActions.updateContentType(content_type)); */
     // DecisionPool
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
-  // STATE
+    // STATE
     const [trendColumns, setTrendColumns] = React.useState<Map<string, string>>(new Map());
     const [dropDownColumns, setDropDownColumns] = React.useState<Set<string>>(new Set());
     // Product Relations (from HEAD)
     const [isProductRelationsPopupVisible, setIsProductRelationsPopupVisible] = React.useState<boolean>(false);
     const [selectedProductIds, setSelectedProductIds] = React.useState<Set<string>>(new Set());
 
-  const getProductId = React.useCallback((item: ProductOverviewRow): string => {
-    if (!item || typeof item !== "object") {
-      return "";
-    }
-    const candidate =
-      item.product_id ??
-      item.productId ??
-      item.object_id ??
-      item.objectId ??
-      item.id ??
-      item._uuid;
-    if (candidate === undefined || candidate === null) {
-      return "";
-    }
-    return String(candidate);
-  }, []);
+    const getProductId = React.useCallback((item: ProductOverviewRow): string => {
+        if (!item || typeof item !== "object") {
+            return "";
+        }
+        const candidate =
+            item.product_id ??
+            item.productId ??
+            item.object_id ??
+            item.objectId ??
+            item.id ??
+            item._uuid;
+        if (candidate === undefined || candidate === null) {
+            return "";
+        }
+        return String(candidate);
+    }, []);
 
 
-  // METHODS
+    // METHODS
 
-  const onExportButtonClick = () => {
+    const onExportButtonClick = () => {
         productOverviewActions.exportDataToCsvFile()
 
         /* if (
@@ -147,64 +147,64 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     };
 
     // Product Relations methods (from HEAD)
-  const onProductRelationsButtonClick = () => {
-    setIsProductRelationsPopupVisible(true);
-  };
+    const onProductRelationsButtonClick = () => {
+        setIsProductRelationsPopupVisible(true);
+    };
 
-  const onProductRelationsPopupClose = () => {
-    setIsProductRelationsPopupVisible(false);
-  };
+    const onProductRelationsPopupClose = () => {
+        setIsProductRelationsPopupVisible(false);
+    };
 
-  const toggleSelectAll = () => {
-    // if (selectedProductIds.size === filteringProductOverviewData.length) {    
-    const currentData = dataTables[contentType];
-        if (selectedProductIds.size === currentData.length) {
-      setSelectedProductIds(new Set());
-    } else {
-      const allIds = new Set<string>();
-      // filteringProductOverviewData.forEach((item) => {      
-      currentData.forEach((item: ProductOverviewRow) => {
-        if (typeof item._uuid === "string") {
-          allIds.add(item._uuid);
-        }
-      });
-      setSelectedProductIds(allIds);
-    }
-  };
-
-  const toggleProductSelection = (uuid: string) => {
-    setSelectedProductIds((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(uuid)) {
-        newSet.delete(uuid);
-      } else {
-        newSet.add(uuid);
-      }
-      return newSet;
-    });
-  };
-
-  const selectedHeaderCellRender = () => {
+    const toggleSelectAll = () => {
+        // if (selectedProductIds.size === filteringProductOverviewData.length) {    
         const currentData = dataTables[contentType];
-    const allSelected =
-    // selectedProductIds.size === filteringProductOverviewData.length &&
-      // filteringProductOverviewData.length > 0;        
-    selectedProductIds.size === currentData.length &&
+        if (selectedProductIds.size === currentData.length) {
+            setSelectedProductIds(new Set());
+        } else {
+            const allIds = new Set<string>();
+            // filteringProductOverviewData.forEach((item) => {      
+            currentData.forEach((item: ProductOverviewRow) => {
+                if (typeof item._uuid === "string") {
+                    allIds.add(item._uuid);
+                }
+            });
+            setSelectedProductIds(allIds);
+        }
+    };
+
+    const toggleProductSelection = (uuid: string) => {
+        setSelectedProductIds((prev) => {
+            const newSet = new Set(prev);
+            if (newSet.has(uuid)) {
+                newSet.delete(uuid);
+            } else {
+                newSet.add(uuid);
+            }
+            return newSet;
+        });
+    };
+
+    const selectedHeaderCellRender = () => {
+        const currentData = dataTables[contentType];
+        const allSelected =
+            // selectedProductIds.size === filteringProductOverviewData.length &&
+            // filteringProductOverviewData.length > 0;        
+            selectedProductIds.size === currentData.length &&
             currentData.length > 0;
 
-    return (
-      <div
+        return (
+            <div
         className={`${styles["selected-check-box"]} ${
           allSelected ? styles["checked"] : ""
-        }`}
-        onClick={(e: React.MouseEvent) => {
-          e.stopPropagation();
-          toggleSelectAll();
-        }}
-        style={{ cursor: "pointer" }}
-      >
-        <div className={styles["icon-container"]}>
-          <CheckIcon />
+                    }`}
+                onClick={(e: React.MouseEvent) => {
+                    e.stopPropagation();
+                    toggleSelectAll();
+                }}
+                style={{ cursor: "pointer" }}
+            >
+                <div className={styles["icon-container"]}>
+                    <CheckIcon />
                 </div>
             </div>
         );
@@ -218,7 +218,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
             <div
                 className={`${styles["selected-check-box"]} ${
                     isSelected ? styles["checked"] : ""
-                }`}
+                    }`}
                 onClick={(e: React.MouseEvent) => {
                     e.stopPropagation();
                     e.preventDefault();
@@ -291,7 +291,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
             </div>
         );
     };
-    
+
     const productFamilyIdCellRender = (value: any) => {
         return (
             <div className={styles['id-cell-content']}>
@@ -560,7 +560,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     //     filteringPopupComponent!.style.visibility = 'hidden'
     // };
 
-    
+
 
     React.useEffect(() => {
         const newDropDownColumns: Set<string> = new Set();
@@ -701,7 +701,9 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                     </DataGrid>
                 </div>
             </div>
-            <ToolPanel/>
+            {selectedElements.productOverview.length > 0 && (
+                <ToolPanel onSeeRelationsClick={onProductRelationsButtonClick} />
+            )}
             <ProductRelationsNetwork
                 visible={isProductRelationsPopupVisible}
                 onClose={onProductRelationsPopupClose}
