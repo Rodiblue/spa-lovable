@@ -40,6 +40,8 @@ export const ProductRelationsNetwork: React.FC<
   const isLoading = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).isLoading);
   const dataTableProducts: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableProducts);
   const dataTableCustomers: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableCustomers);
+  const dataTableMaterials: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableMaterials);
+  const dataTableSuppliers: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableSuppliers);
 
   // Process selectedProducts to create a flat table structure
   const processedTableData = useMemo(() => {
@@ -201,15 +203,25 @@ export const ProductRelationsNetwork: React.FC<
     [focusProductIds, selectedProducts]
   );
 
+  const productsCount = useMemo(
+  () => Array.isArray(dataTableProducts) ? dataTableProducts.length : 0, [dataTableProducts]);
+  const customersCount = useMemo(
+  () => Array.isArray(dataTableCustomers) ? dataTableCustomers.length : 0, [dataTableCustomers]); 
+  const materialsCount = useMemo(
+  () => Array.isArray(dataTableMaterials) ? dataTableMaterials.length : 0, [dataTableMaterials]);
+  const suppliersCount = useMemo(
+  () => Array.isArray(dataTableSuppliers) ? dataTableSuppliers.length : 0, [dataTableSuppliers]);
+
   const tabs = useMemo(
     () => [
-      { key: "products", label: `Products (${selectedProducts.length})` },
-      { key: "customers", label: "Customers (72)" },
-      { key: "materials", label: "Materials (654)" },
-      { key: "suppliers", label: "Suppliers (78)" },
+      { key: "products", label: `Products (${productsCount})` },
+      { key: "customers", label: `Customers (${customersCount})` },
+      { key: "materials", label: `Materials (${materialsCount})` },
+      { key: "suppliers", label: `Suppliers (${suppliersCount})` },
     ],
-    [selectedProducts.length]
+    [productsCount, customersCount, materialsCount, suppliersCount]
   );
+
 
   return (
     <Popup
