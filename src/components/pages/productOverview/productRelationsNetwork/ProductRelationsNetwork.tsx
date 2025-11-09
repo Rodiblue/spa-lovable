@@ -208,7 +208,7 @@ export const ProductRelationsNetwork: React.FC<
     const latestIds: string[] = [];
     selectedProducts.forEach((item) => {
       if (item && typeof item === "object") {
-        const id = item.productId || item.product_id || item.id || item._uuid || JSON.stringify(item);
+        const id = item.productId || item.id || item.product_id || item.product_family_id || item._uuid || '';
         if (id) {
           latestIds.push(String(id));
         }
@@ -237,7 +237,7 @@ export const ProductRelationsNetwork: React.FC<
       if (!product || typeof product !== "object") {
         return false;
       }
-      const id = String(product.productId || product.product_id || product.id || product._uuid || "");
+      const id = String(product.productId || product.id || product.product_id || product.product_family_id || product._uuid || '');
       const label = String(product.label || product.name || product.description || "");
       const idMatch = id.toLowerCase().includes(term);
       const labelMatch = label.toLowerCase().includes(term);
@@ -265,7 +265,7 @@ export const ProductRelationsNetwork: React.FC<
           if (!product || typeof product !== "object") {
             return false;
           }
-          const productId = String(product.productId || product.product_id || product.id || product._uuid || "");
+          const productId = String(product.productId || product.id || product.product_id || product.product_family_id || product._uuid || "");
           return productId === id;
         })
       ),

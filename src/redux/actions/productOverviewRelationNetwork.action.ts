@@ -66,8 +66,8 @@ function triggerProductRelationNetworkCalculation(
 
         try {
             const selectedObjects = selectedProducts.map(product => {
-                const productId = product.productId || product.id || product.product_id || product._uuid || '';
-                const entityType = product.entityType || 'dim_product';
+                const productId = product.productId || product.id || product.product_id || product.product_family_id || product._uuid || '';
+                const entityType = product.entity || '';
                 
                 return { [productId]: entityType };
             });

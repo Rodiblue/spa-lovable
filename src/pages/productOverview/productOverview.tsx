@@ -69,7 +69,13 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     const [dropDownColumns, setDropDownColumns] = React.useState<Set<string>>(new Set());
     // Product Relations (from HEAD)
     const [isProductRelationsPopupVisible, setIsProductRelationsPopupVisible] = React.useState<boolean>(false);
-    const [selectedProductIds, setSelectedProductIds] = React.useState<Set<string>>(new Set());
+    const [selectedProductIds, setSelectedProductIds] = React.useState<{
+        productOverview: Set<string>;
+        productOverviewFamily: Set<string>;
+    }>({
+        productOverview: new Set(),
+        productOverviewFamily: new Set()
+    });
 
     const getProductId = React.useCallback((item: ProductOverviewRow): string => {
         if (!item || typeof item !== "object") {
@@ -156,10 +162,13 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     };
 
     const toggleSelectAll = () => {
-        // if (selectedProductIds.size === filteringProductOverviewData.length) {    
+        // if (selectedProductIds.size === filteringProductOverviewData.length) {  
         const currentData = dataTables[contentType];
-        if (selectedProductIds.size === currentData.length) {
-            setSelectedProductIds(new Set());
+        if (selectedProductIds[contentType].size === currentData.length) {
+            setSelectedProductIds(prev => ({
+                ...prev,
+                [contentType]: new Set()
+            }));
         } else {
             const allIds = new Set<string>();
             // filteringProductOverviewData.forEach((item) => {      
@@ -168,19 +177,25 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                     allIds.add(item._uuid);
                 }
             });
-            setSelectedProductIds(allIds);
+            setSelectedProductIds(prev => ({
+                ...prev,
+                [contentType]: allIds
+            }));
         }
     };
 
     const toggleProductSelection = (uuid: string) => {
         setSelectedProductIds((prev) => {
-            const newSet = new Set(prev);
+            const newSet = new Set(prev[contentType]);
             if (newSet.has(uuid)) {
                 newSet.delete(uuid);
             } else {
                 newSet.add(uuid);
             }
-            return newSet;
+            return {
+                ...prev,
+                [contentType]: newSet
+            };
         });
     };
 
@@ -189,13 +204,12 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         const allSelected =
             // selectedProductIds.size === filteringProductOverviewData.length &&
             // filteringProductOverviewData.length > 0;        
-            selectedProductIds.size === currentData.length &&
+            selectedProductIds[contentType].size === currentData.length &&
             currentData.length > 0;
 
         return (
             <div
-        className={`${styles["selected-check-box"]} ${
-          allSelected ? styles["checked"] : ""
+                className={`${styles["selected-check-box"]} ${allSelected ? styles["checked"] : ""
                     }`}
                 onClick={(e: React.MouseEvent) => {
                     e.stopPropagation();
@@ -212,12 +226,11 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
 
     const selectedCellRender = (element: any) => {
         const uuid = element.data?._uuid;
-        const isSelected = uuid && selectedProductIds.has(uuid);
+        const isSelected = uuid && selectedProductIds[contentType].has(uuid);
 
         return (
             <div
-                className={`${styles["selected-check-box"]} ${
-                    isSelected ? styles["checked"] : ""
+                className={`${styles["selected-check-box"]} ${isSelected ? styles["checked"] : ""
                     }`}
                 onClick={(e: React.MouseEvent) => {
                     e.stopPropagation();
@@ -238,7 +251,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     const onRowPrepared = (e: any) => {
         if (e.rowType === "data") {
             const uuid = e.data?._uuid;
-            if (uuid && selectedProductIds.has(uuid)) {
+            if (uuid && selectedProductIds[contentType].has(uuid)) {
                 e.rowElement.classList.add("dx-selection");
                 e.rowElement.style.backgroundColor = "rgba(51, 122, 183, 0.1)";
             }
@@ -593,17 +606,18 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
 
     // Debug: Log selected products (from HEAD)
     React.useEffect(() => {
-        const selectedIdsArray = Array.from(selectedProductIds);
+        Array.from(selectedProductIds[contentType]);
+        const selectedIdsArray = Array.from(selectedProductIds[contentType]);
         if (selectedIdsArray.length === 0) {
             console.log("Selected product IDs:", []);
             return;
         }
         const currentData = dataTables[contentType];
         const productIds = currentData
-            .filter((item: any) => item?._uuid && selectedProductIds.has(item._uuid))
+            .filter((item: any) => item?._uuid && selectedProductIds[contentType].has(item._uuid))
             .map((item: any) => getProductId(item))
             .filter((id: string) => id);
-        console.log("Selected product IDs:", productIds);
+        console.log(`Selected ${contentType} IDs:`, productIds);
     }, [selectedProductIds, dataTables, contentType, getProductId]);
 
     return (
@@ -640,10 +654,10 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                     <SearchField/>
                 </div>
                 <div className={styles['after-part']}>
-                    {selectedElements.productOverview.length >= 0 && (
+                    {selectedElements.productOverview.length > 0 && (
                         <div className={styles["selection-toolbar"]}>
                             <div className={styles["selected-count"]}>
-                                {selectedElements.productOverview.length} selected
+                                {selectedElements[contentType].length} selected
                             </div>
                             <MynrButton
                                 text={_t("product_relations_button")}
@@ -701,13 +715,13 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                     </DataGrid>
                 </div>
             </div>
-            {selectedElements.productOverview.length > 0 && (
+            {selectedElements[contentType].length > 0 && (
                 <ToolPanel onSeeRelationsClick={onProductRelationsButtonClick} />
             )}
             <ProductRelationsNetwork
                 visible={isProductRelationsPopupVisible}
                 onClose={onProductRelationsPopupClose}
-                selectedProducts={selectedElements.productOverview}
+                selectedProducts={selectedElements[contentType]}
             />
         </div>
     );
