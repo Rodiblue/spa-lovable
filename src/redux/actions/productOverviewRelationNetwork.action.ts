@@ -40,22 +40,55 @@ function updateProductOverviewRelationNetworkData (): ThunkAction<Promise<void>,
     return async (dispatch, getState) => {
         const state: RootState = getState();
         const productOverviewRelationNetworkFunction: ICsFunction | undefined = state.csFunctions.csWsFunctions.find((func: ICsFunction) => func.csFunctionCategoryId === 19);
+            
         if (state.appData.selectedWorkspace !== undefined && productOverviewRelationNetworkFunction !== undefined) {
             const changingFunctionId: string = productOverviewRelationNetworkFunction.id.split('-').join('mynr');
+
+            // [ ] Catch Errors maybe
+            // help functions
+                // get the index table
+            const indexTable: any[] = await dataService.getTableDataForWorkspace(
+                state.appData.selectedWorkspace.id, 
+                `apdm_${changingFunctionId}_index`
+                );
+                
+                const tableMapping: Map<string, string> = new Map();
+                indexTable.forEach((row: any) => {
+                    if (row.table_label_name && row.table_name) {
+                        tableMapping.set(row.table_label_name, row.table_name);
+                    }
+                });
+
+            const productsTableName = tableMapping.get('dim_product');
+            const customersTableName = tableMapping.get('dim_customer');
+            const materialsTableName = tableMapping.get('dim_material');
+            const suppliersTableName = tableMapping.get('dim_supplier');
+
             dispatch(updateIsLoading(true));
             // Getting => dataTableProducts
-            const newDataTableProducts: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_1`);
-            dispatch(updateDataTableProducts(newDataTableProducts));
+            if (productsTableName) {
+                const newDataTableProducts: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, productsTableName);
+                console.log("newDataTableProducts", newDataTableProducts);
+                dispatch(updateDataTableProducts(newDataTableProducts));
+            }
             // Getting => dataTableCustomers
-            const newDataTableCustomers: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_2`);
-            console.log("newDataTable2", newDataTable2);
-            dispatch(updateDataTableCustomers(newDataTableCustomers));
+            if (customersTableName) {
+                const newDataTableCustomers: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, customersTableName);
+                console.log("newDataTableCustomers", newDataTableCustomers);
+                dispatch(updateDataTableCustomers(newDataTableCustomers));
+            }
             // Getting => dataTableMaterials
-            const newDataTableMaterials: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_3`);
-            dispatch(updateDataTableMaterials(newDataTableMaterials));
+            if (materialsTableName) {
+                const newDataTableMaterials: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, materialsTableName);
+                console.log("newDataTableMaterials", newDataTableMaterials);
+                dispatch(updateDataTableMaterials(newDataTableMaterials));
+            }
             // Getting => dataTableSuppliers
-            const newDataTableSuppliers: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_4`);
-            dispatch(updateDataTableSuppliers(newDataTableSuppliers));
+            if (suppliersTableName) {
+                const newDataTableSuppliers: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, suppliersTableName);
+                console.log("ewDataTableSuppliers", newDataTableSuppliers);
+                dispatch(updateDataTableSuppliers(newDataTableSuppliers));
+            }
             dispatch(updateIsLoading(false));
         }
     };
