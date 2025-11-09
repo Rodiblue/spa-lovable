@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { Popup } from "devextreme-react/popup";
-import { DataGrid } from "devextreme-react/data-grid";
+import { DataGrid, Paging, Pager } from "devextreme-react/data-grid";
 import { TextBox } from "devextreme-react/text-box";
 import { Button } from "devextreme-react/button";
 import { useDispatch, useSelector } from "react-redux";
@@ -13,7 +13,6 @@ import styles from "./ProductRelationsNetwork.module.scss";
 import TreeStructureIcon from "./../../../../assets/icons/product-overview/tree-structure-icon.svg?react";
 import { IconButton } from "../../../templates/iconButton/iconButton";
 import XIcon from "./../../../../assets/icons/x-icon.svg?react";
-import productOverviewStyles from "../../../../pages/productOverview/productOverview.module.scss";
 import { FunctionAnswer } from '../../../../redux/reducers/csFunction.reducer';
 import { ICsFunction } from "../../../../models";
 
@@ -76,14 +75,14 @@ export const ProductRelationsNetwork: React.FC<
   // Trigger calculation, when popup opens OR when products change
   useEffect(() => {
     console.log('selectedProducts:', selectedProducts)
-    
-    const currentProductIds = selectedProducts.map(p => 
+
+    const currentProductIds = selectedProducts.map(p =>
       String(p.productId || p.id || p.product_id || p.product_family_id || p._uuid || '')
     ).sort();
-    
+
     const previousProductIds = previousProductIdsRef.current;
     const productsChanged = JSON.stringify(currentProductIds) !== JSON.stringify(previousProductIds);
-    
+
     if (visible && selectedProducts.length > 0 && productRelationNetworkFunc && selectedWorkspace) {
       // Trigger calculation if:
       // 1. Never triggered before (!calculationTriggeredRef.current)
@@ -279,10 +278,10 @@ export const ProductRelationsNetwork: React.FC<
 
   const removeFocusProduct = useCallback((productId: string) => {
     setFocusProductIds((prev) => prev.filter((id) => id !== productId));
-    
+
     // Reset calculation trigger to allow recalculation
     calculationTriggeredRef.current = false;
-    
+
     if (onRemoveProduct) {
       onRemoveProduct(productId);
     }
@@ -518,23 +517,22 @@ export const ProductRelationsNetwork: React.FC<
                       key="product-relations-datagrid"
                       dataSource={tableData}
                       columns={processedTableColumns}
-                      showBorders={true}
-                      showRowLines={true}
-                      showColumnLines={true}
-                      columnAutoWidth={true}
+                      showBorders
+                      showRowLines
+                      showColumnLines
+                      columnAutoWidth
                       width="100%"
-                      scrolling={{ mode: "virtual" }}
-                      paging={{ pageSize: 20 }}
-                      repaintChangesOnly={true}
-                      pager={{
-                        visible: true,
-                        allowedPageSizes: [10, 20, 50],
-                        showPageSizeSelector: true,
-                        showInfo: true,
-                        showNavigationButtons: true,
-                      }}
                       className={styles["prn-data-grid"]}
-                    />
+                    >
+                      <Paging defaultPageSize={20} />
+                      <Pager
+                        visible
+                        showPageSizeSelector
+                        showInfo
+                        showNavigationButtons
+                        allowedPageSizes={[10, 20, 50]}
+                      />
+                    </DataGrid>
                   )}
                 </div>
               </div>
