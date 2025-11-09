@@ -38,8 +38,8 @@ export const ProductRelationsNetwork: React.FC<
   const dispatch = useDispatch<ThunkDispatch<RootState, unknown, UnknownAction>>();
   const selectedWorkspace = useSelector((state: RootState) => state.appData.selectedWorkspace);
   const isLoading = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).isLoading);
-  const dataTable2: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTable2);
-  const dataTable3: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTable3);
+  const dataTableProducts: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableCustomers);
+  const dataTableCustomers: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableMaterials);
 
   // Process selectedProducts to create a flat table structure
   const processedTableData = useMemo(() => {
@@ -105,14 +105,14 @@ export const ProductRelationsNetwork: React.FC<
 
   // Determine which data source to use based on selectedTab
   const tableData = useMemo(() => {
-    if (selectedTab === "products" && Array.isArray(dataTable2) && dataTable2.length > 0) {
-      return dataTable2;
+    if (selectedTab === "products" && Array.isArray(dataTableProducts) && dataTableProducts.length > 0) {
+      return dataTableProducts;
     }
-    if (selectedTab === "customers" && Array.isArray(dataTable3) && dataTable3.length > 0) {
-      return dataTable3;
+    if (selectedTab === "customers" && Array.isArray(dataTableCustomers) && dataTableCustomers.length > 0) {
+      return dataTableCustomers;
     }
     return processedTableData;
-  }, [selectedTab, dataTable2, dataTable3, processedTableData]);
+  }, [selectedTab, dataTableProducts, dataTableCustomers, processedTableData]);
 
   // Generate columns from table data
   const processedTableColumns = useMemo(() => {
