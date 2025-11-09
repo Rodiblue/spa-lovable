@@ -7,6 +7,7 @@ export interface IProductOverviewRelationNetworkState {
     dataTableCustomers: any[];
     dataTableMaterials: any[];
     dataTableSuppliers: any[];
+    productRelationNetworkFunc: ICsFunction | undefined;
 }
 
 const initialState: IProductOverviewRelationNetworkState = {
@@ -15,12 +16,15 @@ const initialState: IProductOverviewRelationNetworkState = {
     dataTableCustomers: [],
     dataTableMaterials: [],
     dataTableSuppliers: [],
+    productRelationNetworkFunc: undefined,
 };
 
 export function productOverviewRelationNetwork(state = initialState, action: any) {
     switch (action.type) {
         case productOverviewRelationNetworkConstants.UPDATE_IS_PRODUCT_OVERVIEW_RELATION_NETWORK_LOADING:
             return { ...state, isLoading: action.isLoading };
+        case productOverviewRelationNetworkConstants.UPDATE_PRODUCT_RELATION_NETWORK_FUNC:
+            return { ...state, productRelationNetworkFunc: action.productRelationNetworkFunc };
         case productOverviewRelationNetworkConstants.UPDATE_DATA_TABLE_PRODUCTS:
             return { ...state, dataTableProducts: action.dataTableProducts };
         case productOverviewRelationNetworkConstants.UPDATE_DATA_TABLE_CUSTOMERS:

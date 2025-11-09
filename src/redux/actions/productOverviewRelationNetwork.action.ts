@@ -1,8 +1,11 @@
-import { AnyAction, ThunkAction } from "@reduxjs/toolkit";
+import { Action, ThunkAction } from "@reduxjs/toolkit";
 import { productOverviewRelationNetworkConstants } from "./constants.action";
 import { RootState } from "../reducers";
 import { dataService } from "../../services";
 import { ICsFunction } from "../../models";
+import { ICsFunctionParameter } from "../../models";
+import { csFunctionActions } from "./csFunction.action";
+import { csFunctionService } from "../../services/csFunction.service";
 
 export const productOverviewRelationNetworkActions = {
     updateIsLoading,
@@ -10,7 +13,9 @@ export const productOverviewRelationNetworkActions = {
     updateDataTableCustomers,
     updateDataTableMaterials,
     updateDataTableSuppliers,
+    updateProductRelationNetworkFunc,
     // THUNK
+    triggerProductRelationNetworkCalculation,
     updateProductOverviewRelationNetworkData,
 };
 
@@ -34,9 +39,75 @@ function updateDataTableSuppliers (dataTableSuppliers: any[]) {
     return { type: productOverviewRelationNetworkConstants.UPDATE_DATA_TABLE_SUPPLIERS, dataTableSuppliers };
 }
 
+function updateProductRelationNetworkFunc(productRelationNetworkFunc: ICsFunction | undefined) {
+    return { 
+        type: productOverviewRelationNetworkConstants.UPDATE_PRODUCT_RELATION_NETWORK_FUNC, 
+        productRelationNetworkFunc 
+    };
+}
+
 // THUNK
 
-function updateProductOverviewRelationNetworkData (): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
+function triggerProductRelationNetworkCalculation(
+    selectedProducts: any[]
+): ThunkAction<Promise<void>, RootState, unknown, Action> {  // ← Action statt AnyAction
+    return async (dispatch, getState) => {
+        const state: RootState = getState();
+        const productRelationNetworkFunc = state.productOverviewRelationNetwork.productRelationNetworkFunc;
+        const selectedWorkspace = state.appData.selectedWorkspace;
+        const userId = state.authentication.user.id;
+
+        if (!productRelationNetworkFunc || !selectedWorkspace || selectedProducts.length === 0) {
+            console.error("Missing required data for product relation network calculation");
+            return;
+        }
+
+        dispatch(updateIsLoading(true));
+
+        try {
+            const selectedObjects = selectedProducts.map(product => {
+                const productId = product.productId || product.id || product.product_id || product._uuid || '';
+                const entityType = product.entityType || 'dim_product';
+                
+                return { [productId]: entityType };
+            });
+
+            console.log('Selected Objects:', selectedObjects);
+
+            productRelationNetworkFunc.csFunctionParameters.forEach((param: ICsFunctionParameter) => {
+                if (param.parameterName === 'selected_objects') {
+                    param.defaultValue = JSON.stringify(selectedObjects);
+                }
+            });
+
+            const functionId: string = productRelationNetworkFunc.id;
+
+            const response = await csFunctionService.updateFunctionDict(
+                functionId, 
+                productRelationNetworkFunc
+            );
+
+            console.log('Product Relation Network - Function Dict Update:', response);
+
+            if (response.success) {
+                await dispatch(csFunctionActions.callFunction(
+                    functionId,
+                    productRelationNetworkFunc.csFunctionCategoryId,
+                    userId,
+                    selectedWorkspace.id,
+                    productRelationNetworkFunc.csFunctionParameters,
+                    true,  // showMessage
+                    false  // refreshDependent
+                ) as any);
+            }
+        } catch (error) {
+            console.error('product relation network calculation error:', error);
+            dispatch(updateIsLoading(false));
+        }
+    };
+}
+
+function updateProductOverviewRelationNetworkData (): ThunkAction<Promise<void>, RootState, unknown, Action> {
     return async (dispatch, getState) => {
         const state: RootState = getState();
         const productOverviewRelationNetworkFunction: ICsFunction | undefined = state.csFunctions.csWsFunctions.find((func: ICsFunction) => func.csFunctionCategoryId === 19);

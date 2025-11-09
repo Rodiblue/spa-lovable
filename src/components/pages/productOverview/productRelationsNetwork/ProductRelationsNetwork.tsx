@@ -14,6 +14,8 @@ import TreeStructureIcon from "./../../../../assets/icons/product-overview/tree-
 import { IconButton } from "../../../templates/iconButton/iconButton";
 import XIcon from "./../../../../assets/icons/x-icon.svg?react";
 import productOverviewStyles from "../../../../pages/productOverview/productOverview.module.scss";
+import { FunctionAnswer } from '../../../../redux/reducers/csFunction.reducer';
+import { ICsFunction } from "../../../../models";
 
 export interface ProductRelationSelectionItem {
   uuid: string;
@@ -44,6 +46,65 @@ export const ProductRelationsNetwork: React.FC<
   const dataTableCustomers: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableCustomers);
   const dataTableMaterials: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableMaterials);
   const dataTableSuppliers: any[] = useSelector((state: RootState) => (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).dataTableSuppliers);
+
+
+    const csWsFunctions: ICsFunction[] = useSelector(
+    (state: RootState) => state.csFunctions.csWsFunctions
+  );
+  const productRelationNetworkFunc = useSelector(
+    (state: RootState) => 
+      (state.productOverviewRelationNetwork as IProductOverviewRelationNetworkState).productRelationNetworkFunc
+  );
+  const lastFunctionCall = useSelector(
+    (state: RootState) => state.csFunctions.lastFunctionCall
+  );
+
+  // Set ProductRelationNetwork Function
+  useEffect(() => {
+    const func = csWsFunctions.find(
+      (f: ICsFunction) => f.csFunctionCategoryId === 19
+    );
+    if (func && func.id !== productRelationNetworkFunc?.id) {
+      dispatch(
+        productOverviewRelationNetworkActions.updateProductRelationNetworkFunc(func)
+      );
+    }
+  }, [csWsFunctions, productRelationNetworkFunc, dispatch]);
+
+  // Trigger calculation, when popup opens
+  useEffect(() => {
+    console.log('selectedProducts:', selectedProducts)
+    if (visible && selectedProducts.length > 0 && productRelationNetworkFunc && selectedWorkspace) {
+      console.log('Triggering product relation network calculation...', {
+        productsCount: selectedProducts.length,
+        functionId: productRelationNetworkFunc.id
+      });
+      
+      dispatch(
+        productOverviewRelationNetworkActions.triggerProductRelationNetworkCalculation(
+          selectedProducts
+        )
+      );
+    }
+  }, [visible, selectedProducts, productRelationNetworkFunc, selectedWorkspace, dispatch]);
+
+    // Wait for function to complete and wait
+    useEffect(() => {
+    if (
+      lastFunctionCall.answer === FunctionAnswer.EXECUTED &&
+      productRelationNetworkFunc &&
+      lastFunctionCall.functionId === productRelationNetworkFunc.id &&
+      selectedWorkspace
+    ) {
+      console.log('Product relation calculation completed, loading data...');
+      
+      setTimeout(() => {
+        dispatch(
+          productOverviewRelationNetworkActions.updateProductOverviewRelationNetworkData()
+        );
+      }, 1000);
+    }
+  }, [lastFunctionCall, productRelationNetworkFunc, selectedWorkspace, dispatch]);
 
   // Process selectedProducts to create a flat table structure
   const processedTableData = useMemo(() => {
@@ -160,12 +221,12 @@ export const ProductRelationsNetwork: React.FC<
     });
   }, [selectedProducts]);
 
-  // Fetch data when popup becomes visible
+/*   // Fetch data when popup becomes visible
   useEffect(() => {
     if (visible && selectedWorkspace !== undefined && !isLoading) {
       dispatch(productOverviewRelationNetworkActions.updateProductOverviewRelationNetworkData());
     }
-  }, [visible, selectedWorkspace, dispatch, isLoading]);
+  }, [visible, selectedWorkspace, dispatch, isLoading]); */
 
   const filteredProducts = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
