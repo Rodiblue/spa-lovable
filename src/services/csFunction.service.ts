@@ -2,6 +2,7 @@ import { API, ApiResult, handleResponse } from '../api/';
 import ICsFunctionCall from './../models/csFunctionCall';
 import ICsFunctionParameter, { CsFunctionParameter } from '../models/csFunctionParameter';
 import { getErrorMessage } from './serviceMethods';
+import ICommonFunctionCall from '../models/commonFunctionCall';
 
 export const csFunctionService = {
     getCsFunctionList,
@@ -9,6 +10,7 @@ export const csFunctionService = {
     getFunctionCaterories,
     getFunctionParameterTypes,
     callFunction,
+    callCommonFunction,
     createCsFunction,
     updateCsFunctionScript,
     updateFunctionDict,
@@ -94,6 +96,45 @@ async function callFunction(functionId: string, functioCategory: number, userId:
     };
 
     const response = await API.callFunction(functionCallDTO);
+    const result = handleResponse(response);
+    return result;
+}
+
+/**
+ * Call common function
+ *
+ * @param {string} userId UserId
+ * @param {string} workspaceId workspaceId
+ * @param {ICsFunctionParameter[]} parameters parameter
+ * @returns {Promise<ApiResult>} Result of request as ApiResult
+ */
+async function callCommonFunction(functioCategory: number, userId: string, workspaceId: string, parameters: ICsFunctionParameter[]): Promise<ApiResult> {
+    let funcParams: any = {};
+    parameters.forEach(param => {
+        funcParams[param.parameterName] = CsFunctionParameter.getCastValue(param.defaultValue, param.csFunctionParameterTypeType);
+    });
+
+
+    let functionCallDTO: ICommonFunctionCall = {
+        function_category: functioCategory,
+        user_id: userId,
+        workspace_id: workspaceId,
+        function_parameters: funcParams
+    };
+
+    let response = null;
+    console.log(functioCategory);
+    switch (functioCategory) {
+        case 18:
+            response = await API.callProductOverviewFunction(functionCallDTO);
+            break;
+        case 19:
+            response = await API.callProductRelationNetworkFunction(functionCallDTO);
+            break;
+        case 20:
+            response = await API.callEntitySheetsFunction(functionCallDTO);
+            break;
+    }
     const result = handleResponse(response);
     return result;
 }

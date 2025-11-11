@@ -105,9 +105,7 @@ function updateNewEntitySheetsDataStepOne (element_id: string): (dispatch: any, 
             const dictUpdateResponse: ApiResult = await csFunctionService.updateFunctionDict(state.entitySheets.entitySheetsFunction.id, state.entitySheets.entitySheetsFunction);
             console.log(dictUpdateResponse.success);
             if (dictUpdateResponse.success) {
-                const functionId: string = state.entitySheets.entitySheetsFunction.id;
-                dispatch(csFunctionActions.callFunction(
-                    functionId,
+                dispatch(csFunctionActions.callCommonFunction(
                     state.entitySheets.entitySheetsFunction!.csFunctionCategoryId,
                     state.authentication.user.id,
                     state.appData.selectedWorkspace!.workspaceId,
