@@ -4,11 +4,11 @@ import { DataGrid, Popup } from 'devextreme-react';
 import { RootState } from '../../../redux/reducers';
 import { useDispatch, useSelector } from 'react-redux';
 import { IEntitySheetsState, TEntitySheetsCategoryData } from '../../../redux/reducers/entitySheets.reducer';
-import { ThunkDispatch, UnknownAction } from '@reduxjs/toolkit';
+import { Dispatch, ThunkDispatch, UnknownAction } from '@reduxjs/toolkit';
 import { entitySheetsActions } from '../../../redux/actions/entitySheets.action';
 import CubeIcon from './../../../assets/icons/Cube.svg?react';
 import CloseIcon from './../../../assets/sideMenu/remove-16.svg?react';
-import { ICsFunction } from '../../../models';
+import { ICsFunction, ICsFunctionParameter, IWorkspace } from '../../../models';
 import ArrowDownIcon from './../../../assets/icons/arrow-down.svg?react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../../redux/reducers/decisionPool.reducer';
 import DecisionPoolIcon from './../../../assets/sideMenu/BoxArrowDown-20.svg?react';
@@ -16,20 +16,25 @@ import { FilterRow, Pager, Paging } from 'devextreme-react/cjs/data-grid';
 import { MynrButton } from '../../templates/mynrButton/mynrButton';
 import ExportIcon from './../../../assets/icons/export-20.svg?react';
 import { DropDown } from './components/dropDown/dropDown';
+import { FunctionAnswer } from '../../../redux/reducers/csFunction.reducer';
 
 interface IEntitySheetsProps {};
 
 export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     // REDUX
-    const dispatch = useDispatch<ThunkDispatch<RootState, unknown, UnknownAction>>();
+    const dispatch = useDispatch<Dispatch<any>>();
     // const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
     const csWsFunctions: ICsFunction[] = useSelector((state: RootState) => state.csFunctions.csWsFunctions);
+    // const userId: String = useSelector((state: RootState) => state.authentication.user.id);
+    const lastFunctionCall: {functionId: string; answer: FunctionAnswer;} = useSelector((state: RootState) => state.csFunctions.lastFunctionCall);
     // EntitySheets
+    // const isEntitySheetsLoading: boolean = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).isLoading);
     const basicInformationTable: any[] = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).basicInformationTable);
     const isEntitySheetsPopupVisible: boolean = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).isPopupVisible);
     const updateIsEntitySheetsPopupVisible = (is_popup_visible: boolean) => {
         dispatch(entitySheetsActions.updateIsPopupVisible(is_popup_visible));
     };
+    const entitySheetsFunction: ICsFunction | undefined = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).entitySheetsFunction);
     const columnId: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).elementId);
     const categoriesData: TEntitySheetsCategoryData = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).categoriesData);
     const selectedCategory: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).selectedCategory);
@@ -37,6 +42,8 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     const selectedDropDown: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).selectedDropDown);
     const dataTable: any[] = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).dataTable);
     const valualTable: any[] = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).visualTable);
+    // ProductOverview
+    // const productOverviewContentTupe: EProductOverviewContentType = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).contentType);
     // DecisionPool
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
     // STATE
@@ -74,7 +81,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     };
 
     const onDownloadButtonClick = () => {
-
+        
     };
 
     const CategoriesElementsComponent = React.memo(() => {
@@ -217,6 +224,14 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
             );
         }
     });
+
+    React.useEffect(() => {
+        if (entitySheetsFunction !== undefined
+            && lastFunctionCall.functionId === entitySheetsFunction.id
+        ) {
+            dispatch(entitySheetsActions.updateNewEntitySheetsDataStepTwo());
+        }
+    }, [lastFunctionCall]);
 
     React.useEffect(() => {
         dispatch(entitySheetsActions.updateEntityShhetsData());

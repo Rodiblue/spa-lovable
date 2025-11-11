@@ -113,7 +113,9 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         <DecisionPoolIcon/>
                     </div>
                 }
-                <div className={styles['id-cell-text']}>{value.value}</div>
+                <div className={styles['id-cell-text']}
+                    onClick={() => {console.log('1-1'); console.log(value.value); dispatch(entitySheetsActions.updateNewEntitySheetsDataStepOne(value.value))}}
+                >{value.value}</div>
             </div>
         );
     };
@@ -126,7 +128,9 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         <DecisionPoolIcon/>
                     </div>
                 }
-                <div className={styles['id-cell-text']}>{value.value}</div>
+                <div className={styles['id-cell-text']}
+                    onClick={() => {console.log('2-2'); dispatch(entitySheetsActions.updateNewEntitySheetsDataStepOne(value.value))}}
+                >{value.value}</div>
             </div>
         );
     };

@@ -6,7 +6,6 @@ export type TEntitySheetsCategoryData = Map<string, Map<string, {dropDownElement
 export interface IEntitySheetsState {
     isPopupVisible: boolean;
     isLoading: boolean;
-    isTableLoading: boolean;
     entitySheetsFunction: ICsFunction | undefined;
     basicInformationTable: any[];
     elementId: string;
@@ -21,7 +20,6 @@ export interface IEntitySheetsState {
 const initialState: IEntitySheetsState = {
     isPopupVisible: false,
     isLoading: false,
-    isTableLoading: false,
     entitySheetsFunction: undefined,
     basicInformationTable: [],
     elementId: '',
@@ -39,8 +37,6 @@ export function entitySheets (state = initialState, action: any) {
             return {...state, isPopupVisible: action.isPopupVisible};
         case entitySheetsConstants.UPDATE_IS_LOADING:
             return {...state, isLoading: action.isLoading};
-        case entitySheetsConstants.UPDATE_IS_TABLE_LOADING:
-            return {...state, isTableLoading: action.isTableLoading};
         case entitySheetsConstants.UPDATE_ENTITY_SHHETS_FUNCTION:
             return {...state, entitySheetsFunction: action.entitySheetsFunction};
         case entitySheetsConstants.UPDATE_BASIC_INFORMATION_TABLE:
