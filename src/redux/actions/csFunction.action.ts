@@ -7,6 +7,8 @@ import { CsFunctionParameter } from '../../models/csFunctionParameter';
 import { ICsFunctionParameter } from '../../models';
 import { FunctionAnswer } from '../reducers/csFunction.reducer';
 import { ISocketMessage } from '../../signalr';
+import { AnyAction, ThunkAction } from '@reduxjs/toolkit';
+import { RootState } from '../reducers';
 
 export const csFunctionActions = {
     getCsFunctionList,
@@ -51,11 +53,11 @@ export const csFunctionActions = {
  * @param {boolean} refreshDependent Whether to refresh dependent objects (like selectedCsFunction)
  * @returns {Function} Async action func
  */
-function getCsFunctionList(workspaceId?: string | undefined, showMessage: boolean = false, refreshDependent: boolean = false): Function {
+function getCsFunctionList(workspaceId?: string | undefined, showMessage: boolean = false, refreshDependent: boolean = false): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     if (workspaceId === undefined) {
         workspaceId = '00000000-0000-0000-0000-000000000000';
     }
-    return async (dispatch: Function) => {
+    return async (dispatch) => {
         dispatch(getCsFunctionListRequested(workspaceId!));
 
         const response = await csFunctionService.getCsFunctionList(workspaceId!);
@@ -234,7 +236,6 @@ function selectOptimizeCsFunction(csFunction: ICsFunction): any {
 
 
 function updateCsFuncUpdate(csFuncUpdate: {updated: boolean}): any {
-    console.log('STARTTTTTT')
     return (dispatch: Function) => {
         dispatch({ type: csFunctionConstants.UPDATE_CS_FUNC_UPDATE, csFuncUpdate });
     };

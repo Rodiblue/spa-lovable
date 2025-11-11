@@ -19,6 +19,7 @@ import { aiAssistentPage } from './aiAssistentPage.reducer';
 import { workflowProcessPage } from './workflowProcessPage.reducer';
 import { mainLayout } from './mainLayout.reducer';
 import { productOverview } from './productOverview.reducer';
+import { entitySheets } from './entitySheets.reducer';
 
 const rootReducer = combineReducers({
     alert,
@@ -40,6 +41,7 @@ const rootReducer = combineReducers({
     workflowProcessPage,
     decisionPool,
     productOverview,
+    entitySheets,
     mainLayout,
 });
 

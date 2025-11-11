@@ -12,6 +12,7 @@ import { GlobalDecisionPoolManager } from '../../components/pages/decisionWorksp
 import { StreeringCockpitPage } from '../steeringCockpit/steeringCockpit';
 import { ProductOverviewPage } from '../productOverview/productOverview';
 import { ProductOverviewManager } from '../../components/pages/productOverview/productOverviewManager';
+import { EntitySheets } from '../../components/pages/entitySheets/entitySheets';
 
 export const MainLayout: React.FC = () => {
 
@@ -56,6 +57,7 @@ export const MainLayout: React.FC = () => {
             <WorkflowProcessPageManager/>
             <GlobalDecisionPoolManager/>
             <ProductOverviewManager/>
+            <EntitySheets/>
         </div>
     );
 };
