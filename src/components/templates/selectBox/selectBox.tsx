@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './selectBox.module.scss';
-import ArrowDownIcon from '../../../assets/icons/arrow-down.svg?react';
+import DirectionDownIcon from '../../../assets/icons/direction-down.svg?react';
 
 // Constants
 const ELEMENT_HEIGHT = 36;
@@ -192,7 +192,7 @@ export const SelectBox = <T,>(props: SelectBoxProps<T>) => {
                     {props.selectedValue ? props.getLabel(props.selectedValue) : (props.placeholder || 'Select an option')}
                 </div>
                 <div className={styles['select-box_arrow-icon']}>
-                    <ArrowDownIcon/>
+                    <DirectionDownIcon/>
                 </div>
                 <div className={styles['select-box_blocking-glass']} />
             </div>
