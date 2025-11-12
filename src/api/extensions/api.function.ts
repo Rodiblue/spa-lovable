@@ -42,6 +42,7 @@ const extendApi = (api: any) => {
     };
 
     api.callEntitySheetsFunction = async (functionCallDTO: ICommonFunctionCall) => {
+        console.log(functionCallDTO);
         const response = await axios.post('function/entity_sheets_call', functionCallDTO);
         console.log(response);
         return response;

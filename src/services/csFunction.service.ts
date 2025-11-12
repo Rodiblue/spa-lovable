@@ -10,7 +10,7 @@ export const csFunctionService = {
     getFunctionCaterories,
     getFunctionParameterTypes,
     callFunction,
-    callCommonFunction,
+    callTemplateFunction,
     createCsFunction,
     updateCsFunctionScript,
     updateFunctionDict,
@@ -108,7 +108,7 @@ async function callFunction(functionId: string, functioCategory: number, userId:
  * @param {ICsFunctionParameter[]} parameters parameter
  * @returns {Promise<ApiResult>} Result of request as ApiResult
  */
-async function callCommonFunction(functioCategory: number, userId: string, workspaceId: string, parameters: ICsFunctionParameter[]): Promise<ApiResult> {
+async function callTemplateFunction(functioCategory: number, userId: string, workspaceId: string, parameters: ICsFunctionParameter[]): Promise<ApiResult> {
     let funcParams: any = {};
     parameters.forEach(param => {
         funcParams[param.parameterName] = CsFunctionParameter.getCastValue(param.defaultValue, param.csFunctionParameterTypeType);

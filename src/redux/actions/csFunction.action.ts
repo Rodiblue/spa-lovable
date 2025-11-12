@@ -20,7 +20,7 @@ export const csFunctionActions = {
     selectImpactCsFunction,
     selectAIAssistentCsFunction,
     callFunction,
-    callCommonFunction,
+    callTemplateFunction,
     createCsFunction,
     updateCsFunctionScript,
     updateFunctionDict,
@@ -322,12 +322,12 @@ export function callFunction(functionId: string, functionCategory: number, userI
  * @param {boolean} refreshDependent Whether to refresh dependent objects (like selectedProject)
  * @returns {Function} Async action func
  */
-export function callCommonFunction(functionCategory: number, userId: string, workspaceId: string, parameters: ICsFunctionParameter[], showMessage: boolean, refreshDependent: boolean): Function {
+export function callTemplateFunction(functionCategory: number, userId: string, workspaceId: string, parameters: ICsFunctionParameter[], showMessage: boolean, refreshDependent: boolean): Function {
     return async (dispatch: Function) => {
         console.log('111111')
         // dispatch(callFunctionRequested(userId));
 
-        const response = await csFunctionService.callCommonFunction(functionCategory, userId, workspaceId, parameters);
+        const response = await csFunctionService.callTemplateFunction(functionCategory, userId, workspaceId, parameters);
         console.log(response);
         if (!response.success) {
             dispatch(callFunctionFailed(response.errors));
