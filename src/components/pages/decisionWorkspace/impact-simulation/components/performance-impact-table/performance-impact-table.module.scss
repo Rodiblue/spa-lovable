@@ -38,6 +38,8 @@
 
         .dropdown-label {
           color: var(--Gray-400);
+          align-self: flex-start;
+          padding: 0 4px;
         }
 
         .dropdown {
@@ -167,6 +169,7 @@
             display: block;
             font-weight: var(--font-medium-weight);
             font-size: var(--h8-font-size);
+            align-self: flex-start;
 
             &.before {
               color: var(--Secondary-400, #15406A);
@@ -180,7 +183,7 @@
           .stat-value {
             font-weight: var(--font-medium-weight);
             font-size: var(--h6-font-size);
-            text-align: center;
+            text-align: left;
             word-break: break-word;
             overflow-wrap: break-word;
 
@@ -232,13 +235,14 @@
             font-weight: var(--font-bold-weight);
             display: flex;
             flex-direction: column;
-            align-items: center;
+            align-items: flex-start;
             word-break: break-word;
             overflow-wrap: break-word;
 
             .stat-value-number {
               font-weight: var(--font-bold-weight);
               font-size: var(--h4-font-size);
+              margin: 4px 0;
 
               &.impacted {
                 color: var(--Gray-900, #262626);
