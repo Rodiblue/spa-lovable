@@ -226,9 +226,11 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     });
 
     React.useEffect(() => {
-        if (entitySheetsFunction !== undefined
-            && lastFunctionCall.functionId === entitySheetsFunction.id
-        ) {
+        console.log('function finished')
+        console.log(lastFunctionCall)
+        console.log(entitySheetsFunction)
+        if (lastFunctionCall.functionId === '54b8bb09-09a8-4549-8848-132fda0072e5') {
+            console.log('step two start')
             dispatch(entitySheetsActions.updateNewEntitySheetsDataStepTwo());
         }
     }, [lastFunctionCall]);
