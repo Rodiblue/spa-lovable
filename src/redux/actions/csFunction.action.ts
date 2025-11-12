@@ -20,6 +20,7 @@ export const csFunctionActions = {
     selectImpactCsFunction,
     selectAIAssistentCsFunction,
     callFunction,
+    callTemplateFunction,
     createCsFunction,
     updateCsFunctionScript,
     updateFunctionDict,
@@ -281,6 +282,52 @@ export function callFunction(functionId: string, functionCategory: number, userI
 
         console.log(functionId);
         const response = await csFunctionService.callFunction(functionId, functionCategory, userId, workspaceId, parameters);
+        console.log(response);
+        if (!response.success) {
+            dispatch(callFunctionFailed(response.errors));
+            console.log('9999999999999999')
+        } else {
+            console.log('/EPPPPPPPPP');
+            const functionScript = response.data;
+            dispatch(callFunctionSuccess(functionScript));
+            console.log('2222222222');
+            if (showMessage) {
+                dispatch(alertActions.show(_t('function_called'), alertConstants.SUCCESS));
+                const csFuncUpdate: {updated: boolean} = {updated: true}
+                dispatch({ type: csFunctionConstants.UPDATE_CS_FUNC_UPDATE, csFuncUpdate });
+            }
+
+            if (refreshDependent) {
+                // TODO?!
+            }
+        }
+    };
+
+    // function callFunctionRequested(userId: string) {
+    //     return { type: csFunctionConstants.CALL_CSFUNCTION_REQUEST, userId };
+    // }
+    function callFunctionFailed(errors: string | string[] | undefined) {
+        return { type: csFunctionConstants.CALL_CSFUNCTION_FAILURE, errors };
+    }
+    function callFunctionSuccess(functionScript: any) {
+        return { type: csFunctionConstants.CALL_CSFUNCTION_SUCCESS, functionScript };
+    }
+}
+
+/**
+ * @param {string} userId UserId
+ * @param {string} workspaceId workspaceId
+ * @param {ICsFunctionParameter[]} parameters parameter
+ * @param {boolean} showMessage show alert message
+ * @param {boolean} refreshDependent Whether to refresh dependent objects (like selectedProject)
+ * @returns {Function} Async action func
+ */
+export function callTemplateFunction(functionCategory: number, userId: string, workspaceId: string, parameters: ICsFunctionParameter[], showMessage: boolean, refreshDependent: boolean): Function {
+    return async (dispatch: Function) => {
+        console.log('111111')
+        // dispatch(callFunctionRequested(userId));
+
+        const response = await csFunctionService.callTemplateFunction(functionCategory, userId, workspaceId, parameters);
         console.log(response);
         if (!response.success) {
             dispatch(callFunctionFailed(response.errors));
