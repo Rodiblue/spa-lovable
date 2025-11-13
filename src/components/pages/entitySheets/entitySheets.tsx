@@ -12,7 +12,7 @@ import { IWorkspace } from '../../../models';
 import ArrowDownIcon from './../../../assets/icons/arrow-down.svg?react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../../redux/reducers/decisionPool.reducer';
 import DecisionPoolIcon from './../../../assets/sideMenu/BoxArrowDown-20.svg?react';
-import { FilterRow, Pager, Paging } from 'devextreme-react/cjs/data-grid';
+import { Column, FilterRow, Pager, Paging } from 'devextreme-react/cjs/data-grid';
 import { MynrButton } from '../../templates/mynrButton/mynrButton';
 import ExportIcon from './../../../assets/icons/export-20.svg?react';
 import { DropDown } from './components/dropDown/dropDown';
@@ -39,6 +39,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     const selectedDropDown: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).selectedDropDown);
     const dataTable: any[] = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).dataTable);
     const valualTable: any[] = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).visualTable);
+    const invisibleColumns: Set<string> = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).invisibleColumns);
     // ProductOverview
     // const productOverviewContentTupe: EProductOverviewContentType = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).contentType);
     // DecisionPool
@@ -239,6 +240,28 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
         }
     });
 
+    const TableColumnsComponent = () => {
+        const tableColumns: JSX.Element[] = [];
+        if (dataTable.length !== 0) {
+            Object.keys(dataTable[0]).forEach((columnName: string, ) => {
+                if (!invisibleColumns.has(columnName)) {
+                    tableColumns.push(
+                        <Column
+                            key={tableColumns.length}
+                            allowSorting={true}
+                            caption={columnName}
+                            dataField={columnName}
+                            alignment="left"
+                            minWidth={120}
+                            width={'auto'}
+                        />
+                    );
+                }
+            });
+        }
+        return tableColumns;
+    };
+
     React.useEffect(() => {
         console.log('function finished')
         console.log(lastFunctionCall)
@@ -249,7 +272,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     }, [lastFunctionCall]);
 
     React.useEffect(() => {
-        dispatch(entitySheetsActions.updateEntityShhetsData());
+        dispatch(entitySheetsActions.updateEntitySheetsData());
     }, [selectedWorkspace]);
 
     return (
@@ -315,6 +338,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                                         <FilterRow visible={true} />
                                         <Paging defaultPageSize={50}/>
                                         <Pager visible={'auto'} showPageSizeSelector={true} allowedPageSizes={[50, 100, 500]} showInfo={true}></Pager>
+                                        {TableColumnsComponent()}
                                     </DataGrid>
                                 </div>
                             </div>

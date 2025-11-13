@@ -1,11 +1,10 @@
-import { AnyAction, Dispatch, ThunkAction } from "@reduxjs/toolkit";
-import { ICsFunction, ICsFunctionParameter } from "../../models";
+import { AnyAction, ThunkAction } from "@reduxjs/toolkit";
+import { ICsFunctionParameter } from "../../models";
 import { RootState } from "../reducers";
 import { entitySheetsConstants } from "./constants.action";
-import { csFunctionService, dataService } from "../../services";
+import { dataService } from "../../services";
 import { TEntitySheetsCategoryData } from "../reducers/entitySheets.reducer";
 import { EProductOverviewContentType } from "../reducers/productOverview.reducer";
-import { ApiResult } from "../../api";
 import { csFunctionActions } from "./csFunction.action";
 
 export const entitySheetsActions = {
@@ -14,6 +13,8 @@ export const entitySheetsActions = {
     updateBasicInformationTable,
     updateElementId,
     updateCategoriesData,
+    updateInvisibleColumnsTable,
+    updateInvisibleColumns,
     updateSelectedCategory,
     updateSelectedTable,
     updateSelectedDropDown,
@@ -23,7 +24,7 @@ export const entitySheetsActions = {
     exportDataToCsvFile,
     updateNewEntitySheetsDataStepOne,
     updateNewEntitySheetsDataStepTwo,
-    updateEntityShhetsData,
+    updateEntitySheetsData,
     updateDataAfterDropDownChanging,
     updateDataAfterTableChanging,
     updateDataAfterCategoryChanging,
@@ -47,6 +48,18 @@ function updateElementId (elementId: string) {
 
 function updateCategoriesData (categoriesData: TEntitySheetsCategoryData) {
     return {type: entitySheetsConstants.UPDATE_CATEGORIES_DATA, categoriesData};
+};
+
+function updateIndexTable (indexTable: any[]) {
+    return {type: entitySheetsConstants.UPDATE_INDEX_TABLE, indexTable};
+};
+
+function updateInvisibleColumnsTable (invisibleColumnsTable: any[]) {
+    return {type: entitySheetsConstants.UPDATE_INVISIBLE_COLUMNS_TABLE, invisibleColumnsTable};
+};
+
+function updateInvisibleColumns (invisibleColumns: Set<string>) {
+    return {type: entitySheetsConstants.UPDATE_INVISIBLE_COLUMNS, invisibleColumns};
 };
 
 function updateSelectedCategory (selectedCategory: string) {
@@ -122,6 +135,8 @@ function updateNewEntitySheetsDataStepOne (element_id: string): (dispatch: any, 
         dispatch(updateDataTable([]));
         dispatch(updateVisualTable([]));
         dispatch(updateElementId(''));
+        dispatch(updateInvisibleColumns(new Set()))
+        dispatch(updateInvisibleColumnsTable([]));
         //
         dispatch(updateIsLoading(true));
         const elementType: string = state.productOverview.contentType === EProductOverviewContentType.PRODUCT_OVERVIEW ? 'dim_product' : 'dim_family_product';
@@ -152,8 +167,27 @@ function updateNewEntitySheetsDataStepTwo (): (dispatch: any, getState: () => Ro
     return async (dispatch: any, getState: () => RootState) => {
         const state: RootState = getState();
         const changingFunctionId: string = entitySheetsConstants.ENTITY_FUNCTION_ID.split('-').join('mynr');
+        // Getting => indexTable
+        let basicInformationTableNameId: string = '';
+        let navigationTableNameId: string = '';
+        let columnsInvisibleTableNameId: string = '';
+        const newIndexTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_index`);
+        newIndexTable.forEach((item: any) => {
+            switch (item.table_label_name) {
+                case 'basic_information':
+                    basicInformationTableNameId = item.table_name;
+                    break;
+                case 'navigation':
+                    navigationTableNameId = item.table_name;
+                    break;
+                case 'columns_invisible':
+                    columnsInvisibleTableNameId = item.table_name;
+                    break;
+            }
+        });
+        dispatch(updateIndexTable(newIndexTable));
         // Getting => basicInformationTable
-        const newBasicInformationTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_1`);
+        const newBasicInformationTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, basicInformationTableNameId);
         // table sorting
         const sortingBasicInformationTable: any[] = newBasicInformationTable.sort((a, b) => a.order - b.order);
         dispatch(updateBasicInformationTable(sortingBasicInformationTable));
@@ -166,7 +200,7 @@ function updateNewEntitySheetsDataStepTwo (): (dispatch: any, getState: () => Ro
         });
         dispatch(updateElementId(newElementId));
         // Getting => navigationTable
-        const newNavigationTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_2`);
+        const newNavigationTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, navigationTableNameId);
         // Getting Categories (category_name, table_name, drop_down_name)
         const newCategoriesDataMap: TEntitySheetsCategoryData = new Map();
         newNavigationTable.forEach((item: any) => {
@@ -213,6 +247,18 @@ function updateNewEntitySheetsDataStepTwo (): (dispatch: any, getState: () => Ro
                         const newVisualDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, visualTableNameId);
                         dispatch(updateVisualTable(newVisualDataTable));
                     }
+                    // Getting invisibleColumnsTable
+                    const newinvisibleColumnsTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, columnsInvisibleTableNameId);
+                    dispatch(updateInvisibleColumnsTable(newinvisibleColumnsTable));
+                    // Getting invisibleColumns
+                    const newInvisibleColumns: Set<string> = new Set();
+                    console.log(dataTableNameId)
+                    newinvisibleColumnsTable.forEach((item: any) => {
+                        if (item.table_name === dataTableNameId) {
+                            newInvisibleColumns.add(item.table_column);
+                        }
+                    });
+                    dispatch(updateInvisibleColumns(newInvisibleColumns));
                 }
             }
         }
@@ -222,9 +268,10 @@ function updateNewEntitySheetsDataStepTwo (): (dispatch: any, getState: () => Ro
 
 
 
-function updateEntityShhetsData (): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
+function updateEntitySheetsData (): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     return async (dispatch, getState) => {
         const state: RootState = getState();
+        if (state.appData.selectedWorkspace === undefined) return;
         //
         dispatch(updateSelectedCategory(''));
         dispatch(updateSelectedTable(''));
@@ -235,8 +282,27 @@ function updateEntityShhetsData (): ThunkAction<Promise<void>, RootState, unknow
         //
         dispatch(updateIsLoading(true));
         const changingFunctionId: string = entitySheetsConstants.ENTITY_FUNCTION_ID.split('-').join('mynr');
+        // Getting => indexTable
+        let basicInformationTableNameId: string = '';
+        let navigationTableNameId: string = '';
+        let columnsInvisibleTableNameId: string = '';
+        const newIndexTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_index`);
+        newIndexTable.forEach((item: any) => {
+            switch (item.table_label_name) {
+                case 'basic_information':
+                    basicInformationTableNameId = item.table_name;
+                    break;
+                case 'navigation':
+                    navigationTableNameId = item.table_name;
+                    break;
+                case 'columns_invisible':
+                    columnsInvisibleTableNameId = item.table_name;
+                    break;
+            }
+        });
+        dispatch(updateIndexTable(newIndexTable));
         // Getting => basicInformationTable
-        const newBasicInformationTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_1`);
+        const newBasicInformationTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, basicInformationTableNameId);
         // table sorting
         const sortingBasicInformationTable: any[] = newBasicInformationTable.sort((a, b) => a.order - b.order);
         dispatch(updateBasicInformationTable(sortingBasicInformationTable));
@@ -249,7 +315,7 @@ function updateEntityShhetsData (): ThunkAction<Promise<void>, RootState, unknow
         });
         dispatch(updateElementId(newElementId));
         // Getting => navigationTable
-        const newNavigationTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_2`);
+        const newNavigationTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, navigationTableNameId);
         // Getting Categories (category_name, table_name, drop_down_name)
         const newCategoriesDataMap: TEntitySheetsCategoryData = new Map();
         newNavigationTable.forEach((item: any) => {
@@ -286,16 +352,28 @@ function updateEntityShhetsData (): ThunkAction<Promise<void>, RootState, unknow
                 if (newCategoriesDataMap.get(newSelectedCategory)!.get(newSelectedTable)?.dropDownElementsData.size !== 0) {
                     const newSelectedDropDown: string | undefined = newCategoriesDataMap.get(newSelectedCategory)!.get(newSelectedTable)?.dropDownElementsData.keys().next().value;
                     dispatch(updateSelectedDropDown(newSelectedDropDown!));
-                    // Getting dataTable
-                    const dataTableNameId: string = newCategoriesDataMap.get(newSelectedCategory)!.get(newSelectedTable)!.dropDownElementsData.get(newSelectedDropDown!)!;
-                    const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, dataTableNameId);
-                    dispatch(updateDataTable(newDataTable));
                     // Getting visualTable
                     const visualTableNameId: string = newCategoriesDataMap.get(newSelectedCategory)!.get(newSelectedTable)!.visualTableName;
                     if (visualTableNameId !== '') {
                         const newVisualDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, visualTableNameId);
                         dispatch(updateVisualTable(newVisualDataTable));
                     }
+                    // Getting dataTable
+                    const dataTableNameId: string = newCategoriesDataMap.get(newSelectedCategory)!.get(newSelectedTable)!.dropDownElementsData.get(newSelectedDropDown!)!;
+                    const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, dataTableNameId);
+                    dispatch(updateDataTable(newDataTable));
+                    // Getting invisibleColumnsTable
+                    const newinvisibleColumnsTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, columnsInvisibleTableNameId);
+                    dispatch(updateInvisibleColumnsTable(newinvisibleColumnsTable));
+                    // Getting invisibleColumns
+                    const newInvisibleColumns: Set<string> = new Set();
+                    console.log(dataTableNameId)
+                    newinvisibleColumnsTable.forEach((item: any) => {
+                        if (item.table_name === dataTableNameId) {
+                            newInvisibleColumns.add(item.table_column);
+                        }
+                    });
+                    dispatch(updateInvisibleColumns(newInvisibleColumns));
                 }
             }
         }
@@ -312,6 +390,7 @@ function updateDataAfterDropDownChanging (selected_drop_down: string): ThunkActi
         dispatch(updateVisualTable([]));
         dispatch(updateDataTable([]));
         dispatch(updateSelectedDropDown(''));
+        dispatch(updateInvisibleColumns(new Set()));
         //
         const selectedCategory: string = state.entitySheets.selectedCategory;
         const selectedTable: string = state.entitySheets.selectedTable;
@@ -321,9 +400,18 @@ function updateDataAfterDropDownChanging (selected_drop_down: string): ThunkActi
             const newVisualTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, visualTableNameId);
             dispatch(updateVisualTable(newVisualTable));
         }
+        // Getting ==> dataTable
         const newSelectedTableNameId: string = state.entitySheets.categoriesData.get(selectedCategory).get(selectedTable).dropDownElementsData.get(selected_drop_down);
         const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, newSelectedTableNameId);
         dispatch(updateDataTable(newDataTable));
+        // Getting ==> invisibleColumns
+        const newInvisibleColumns: Set<string> = new Set();
+        state.entitySheets.invisibleColumnsTable.forEach((item: any) => {
+            if (item.table_name === newSelectedTableNameId) {
+                newInvisibleColumns.add(item.table_column);
+            }
+        });
+        dispatch(updateInvisibleColumns(newInvisibleColumns));
         dispatch(updateIsLoading(false));
     };
 };
@@ -338,6 +426,7 @@ function updateDataAfterTableChanging (selected_table: string): ThunkAction<Prom
         dispatch(updateDataTable([]));
         dispatch(updateSelectedDropDown(''));
         dispatch(updateSelectedTable(selected_table));
+        dispatch(updateInvisibleColumns(new Set()));
         //
         const selectedCategory: string = state.entitySheets.selectedCategory;
         const newSelectedDropDown: string = state.entitySheets.categoriesData.get(selectedCategory).get(selected_table).dropDownElementsData.keys().next().value;
@@ -350,6 +439,15 @@ function updateDataAfterTableChanging (selected_table: string): ThunkAction<Prom
         const newSelectedTableNameId: string = state.entitySheets.categoriesData.get(selectedCategory).get(selected_table).dropDownElementsData.get(newSelectedDropDown);
         const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, newSelectedTableNameId);
         dispatch(updateDataTable(newDataTable));
+        // Getting ==> invisibleColumns
+        const newInvisibleColumns: Set<string> = new Set();
+        console.log(newSelectedTableNameId)
+        state.entitySheets.invisibleColumnsTable.forEach((item: any) => {
+            if (item.table_name === newSelectedTableNameId) {
+                newInvisibleColumns.add(item.table_column);
+            }
+        });
+        dispatch(updateInvisibleColumns(newInvisibleColumns));
         dispatch(updateIsLoading(false));
     };
 };
@@ -357,6 +455,7 @@ function updateDataAfterTableChanging (selected_table: string): ThunkAction<Prom
 function updateDataAfterCategoryChanging (selected_category: string): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     return async (dispatch, getState) => {
         const state: RootState = getState();
+        if (state.entitySheets.isLoading) return;
         dispatch(updateIsLoading(true));
         //
         dispatch(updateVisualTable([]));
@@ -368,17 +467,25 @@ function updateDataAfterCategoryChanging (selected_category: string): ThunkActio
             const dropDownNames: string[] = Array.from(state.entitySheets.categoriesData.get(selected_category).get(categoryTableNames[0]).dropDownElementsData.keys());
             if (dropDownNames.length !== 0) {
                 dispatch(updateSelectedDropDown(dropDownNames[0]));
-                // Getting visualTable
+                // Getting ==> visualTable
                 if (state.entitySheets.categoriesData.get(selected_category).get(categoryTableNames[0]).visualTableName !== '') {
                     const visualTableNameId: string = state.entitySheets.categoriesData.get(selected_category).get(categoryTableNames[0]).visualTableName;
                     console.log(visualTableNameId)
                     const newVisualTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, visualTableNameId);
                     dispatch(updateVisualTable(newVisualTable));
                 }
-                // Getting dataTable
+                // Getting ==> dataTable
                 const tableNameId: string = state.entitySheets.categoriesData.get(selected_category).get(categoryTableNames[0]).dropDownElementsData.get(dropDownNames[0]);
                 const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, tableNameId);
-                console.log(newDataTable);
+                // Getting ==> invisibleColumns
+                const newInvisibleColumns: Set<string> = new Set();
+                state.entitySheets.invisibleColumnsTable.forEach((item: any) => {
+                    if (item.table_name === tableNameId) {
+                        newInvisibleColumns.add(item.table_column);
+                    }
+                });
+                dispatch(updateInvisibleColumns(newInvisibleColumns));
+                dispatch(updateIsLoading(false));
                 dispatch(updateDataTable(newDataTable));
             }
             else {
