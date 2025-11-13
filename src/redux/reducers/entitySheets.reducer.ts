@@ -1,4 +1,3 @@
-import { ICsFunction } from "../../models";
 import { entitySheetsConstants } from "../actions";
 
 export type TEntitySheetsCategoryData = Map<string, Map<string, {dropDownElementsData: Map<string, string>, visualTableName: string;}>>;
@@ -6,7 +5,6 @@ export type TEntitySheetsCategoryData = Map<string, Map<string, {dropDownElement
 export interface IEntitySheetsState {
     isPopupVisible: boolean;
     isLoading: boolean;
-    entitySheetsFunction: ICsFunction | undefined;
     basicInformationTable: any[];
     elementId: string;
     categoriesData: TEntitySheetsCategoryData;
@@ -20,7 +18,6 @@ export interface IEntitySheetsState {
 const initialState: IEntitySheetsState = {
     isPopupVisible: false,
     isLoading: false,
-    entitySheetsFunction: undefined,
     basicInformationTable: [],
     elementId: '',
     categoriesData: new Map(),
@@ -37,8 +34,6 @@ export function entitySheets (state = initialState, action: any) {
             return {...state, isPopupVisible: action.isPopupVisible};
         case entitySheetsConstants.UPDATE_IS_LOADING:
             return {...state, isLoading: action.isLoading};
-        case entitySheetsConstants.UPDATE_ENTITY_SHHETS_FUNCTION:
-            return {...state, entitySheetsFunction: action.entitySheetsFunction};
         case entitySheetsConstants.UPDATE_BASIC_INFORMATION_TABLE:
             return {...state, basicInformationTable: action.basicInformationTable};
         case entitySheetsConstants.UPDATE_ELEMENT_ID:

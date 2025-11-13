@@ -17,13 +17,14 @@ import { MynrButton } from '../../templates/mynrButton/mynrButton';
 import ExportIcon from './../../../assets/icons/export-20.svg?react';
 import { DropDown } from './components/dropDown/dropDown';
 import { FunctionAnswer } from '../../../redux/reducers/csFunction.reducer';
+import { entitySheetsConstants } from '../../../redux/actions';
 
 interface IEntitySheetsProps {};
 
 export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     // REDUX
     const dispatch = useDispatch<Dispatch<any>>();
-    // const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
+    const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
     const csWsFunctions: ICsFunction[] = useSelector((state: RootState) => state.csFunctions.csWsFunctions);
     // const userId: String = useSelector((state: RootState) => state.authentication.user.id);
     const lastFunctionCall: {functionId: string; answer: FunctionAnswer;} = useSelector((state: RootState) => state.csFunctions.lastFunctionCall);
@@ -31,10 +32,6 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     // const isEntitySheetsLoading: boolean = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).isLoading);
     const basicInformationTable: any[] = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).basicInformationTable);
     const isEntitySheetsPopupVisible: boolean = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).isPopupVisible);
-    const updateIsEntitySheetsPopupVisible = (is_popup_visible: boolean) => {
-        dispatch(entitySheetsActions.updateIsPopupVisible(is_popup_visible));
-    };
-    const entitySheetsFunction: ICsFunction | undefined = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).entitySheetsFunction);
     const columnId: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).elementId);
     const categoriesData: TEntitySheetsCategoryData = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).categoriesData);
     const selectedCategory: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).selectedCategory);
@@ -60,7 +57,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     }, [categoriesData, selectedCategory, selectedTable, selectedDropDown]); 
     
     const onClose = () => {
-        updateIsEntitySheetsPopupVisible(false);
+        dispatch(entitySheetsActions.updateIsPopupVisible(false));
     };
 
     const changebasicInfoSectionVisibility = () => {
@@ -228,8 +225,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     React.useEffect(() => {
         console.log('function finished')
         console.log(lastFunctionCall)
-        console.log(entitySheetsFunction)
-        if (lastFunctionCall.functionId === '54b8bb09-09a8-4549-8848-132fda0072e5') {
+        if (lastFunctionCall.functionId === entitySheetsConstants.ENTITY_FUNCTION_ID) {
             console.log('step two start')
             dispatch(entitySheetsActions.updateNewEntitySheetsDataStepTwo());
         }
@@ -237,7 +233,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
 
     React.useEffect(() => {
         dispatch(entitySheetsActions.updateEntityShhetsData());
-    }, [csWsFunctions]);
+    }, [selectedWorkspace]);
 
     return (
         <Popup
