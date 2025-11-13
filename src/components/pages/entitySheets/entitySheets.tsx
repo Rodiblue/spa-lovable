@@ -78,7 +78,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     };
 
     const onDownloadButtonClick = () => {
-        
+        dispatch(entitySheetsActions.exportDataToCsvFile());
     };
 
     const CategoriesElementsComponent = React.memo(() => {

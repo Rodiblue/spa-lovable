@@ -20,6 +20,7 @@ export const entitySheetsActions = {
     updateDataTable,
     updateVisualTable,
     // THUNK
+    exportDataToCsvFile,
     updateNewEntitySheetsDataStepOne,
     updateNewEntitySheetsDataStepTwo,
     updateEntityShhetsData,
@@ -69,6 +70,43 @@ function updateVisualTable (visualTable: any[]) {
 };
 
 // THUNK
+
+function exportDataToCsvFile (): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
+    return async (dispatch, getState) => {
+        const state: RootState = getState();
+        if (!state.entitySheets.isLoading && state.entitySheets.dataTable.length !== 0) {
+            dispatch(updateIsLoading(true));
+            let exportData: string | string[] = [];
+            const headerRow: string[] = [];
+            Object.keys(state.entitySheets.dataTable[0]).forEach((key: any, index: number) => {
+                if (index !== 0) {
+                    headerRow.push(key);
+                }
+            });
+            exportData.push(headerRow.join(','));
+            for (const row of state.entitySheets.dataTable) {
+                const newRow: string[] = [];
+                Object.values(row).forEach((value: any, index: number) => {
+                    if (index !== 0) {
+                        newRow.push(value);
+                    }
+                });
+                exportData.push(newRow.join(','));
+            }
+            exportData = exportData.join('\n');
+            const CSVFile = new Blob([exportData], { type: 'text/csv' });
+            let temp_link = document.createElement('a');
+            temp_link.download = "Decision_Pool_Data.csv";
+            let url = window.URL.createObjectURL(CSVFile);
+            temp_link.href = url;
+            temp_link.style.display = "none";
+            document.body.appendChild(temp_link);
+            temp_link.click();
+            document.body.removeChild(temp_link);
+            dispatch(updateIsLoading(false));
+        }
+    };
+};
 
 function updateNewEntitySheetsDataStepOne (element_id: string): (dispatch: any, getState: () => RootState) => Promise<void> {
     return async (dispatch: any, getState: () => RootState) => {
