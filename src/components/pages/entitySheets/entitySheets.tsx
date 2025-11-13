@@ -70,7 +70,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     };
 
     const onDropDownButtonClick = (element: string) => {
-
+        dispatch(entitySheetsActions.updateDataAfterDropDownChanging(element));
     };
 
     const onTableButtonClick = (selected_table: string) => {
@@ -331,7 +331,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                                 <div className={styles['entity-info-section-title']}>Basic Information</div>
                                 <div className={styles['elements-container']}>
                                     {
-                                        isEntitySheetsLoading ?
+                                        isEntitySheetsLoading && selectedCategory === '' ?
                                             <div className={styles['loading-text']}>Loading...</div>
                                         :
                                         selectedCategory === '' ?

@@ -23,6 +23,7 @@ export const entitySheetsActions = {
     updateNewEntitySheetsDataStepOne,
     updateNewEntitySheetsDataStepTwo,
     updateEntityShhetsData,
+    updateDataAfterDropDownChanging,
     updateDataAfterTableChanging,
     updateDataAfterCategoryChanging,
 };
@@ -264,13 +265,40 @@ function updateEntityShhetsData (): ThunkAction<Promise<void>, RootState, unknow
     };
 };
 
+function updateDataAfterDropDownChanging (selected_drop_down: string): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
+    return async (dispatch, getState) => {
+        const state: RootState = getState();
+        if (state.entitySheets.isLoading) return;
+        //
+        dispatch(updateIsLoading(true));
+        dispatch(updateVisualTable([]));
+        dispatch(updateDataTable([]));
+        dispatch(updateSelectedDropDown(''));
+        //
+        const selectedCategory: string = state.entitySheets.selectedCategory;
+        const selectedTable: string = state.entitySheets.selectedTable;
+        dispatch(updateSelectedDropDown(selected_drop_down));
+        const visualTableNameId: string = state.entitySheets.categoriesData.get(selectedCategory).get(selectedTable).visualTableName;
+        if (visualTableNameId !== '') {
+            const newVisualTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, visualTableNameId);
+            dispatch(updateVisualTable(newVisualTable));
+        }
+        const newSelectedTableNameId: string = state.entitySheets.categoriesData.get(selectedCategory).get(selectedTable).dropDownElementsData.get(selected_drop_down);
+        const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, newSelectedTableNameId);
+        dispatch(updateDataTable(newDataTable));
+        dispatch(updateIsLoading(false));
+    };
+};
+
 function updateDataAfterTableChanging (selected_table: string): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     return async (dispatch, getState) => {
         const state: RootState = getState();
         if (state.entitySheets.isLoading) return;
+        //
         dispatch(updateIsLoading(true));
         dispatch(updateVisualTable([]));
         dispatch(updateDataTable([]));
+        dispatch(updateSelectedDropDown(''));
         dispatch(updateSelectedTable(selected_table));
         //
         const selectedCategory: string = state.entitySheets.selectedCategory;
