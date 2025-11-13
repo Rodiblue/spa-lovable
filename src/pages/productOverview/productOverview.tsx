@@ -342,7 +342,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     //     }
     // };
 
-    const TableLoader = React.useMemo(() => {
+    const TableLoader = React.memo(() => {
         if (isLoadingInProductOverview) {
             return (
                 <div className={styles['loading-space']}>
@@ -357,7 +357,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         else {
             return (<></>);
         }
-    }, [isLoadingInProductOverview]);
+    });
 
     // const clickFunc = () => {
     //     const filteringPopupComponent = document.getElementById('product-overview-filtering-popup-12-09058');
@@ -433,15 +433,6 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         icon={<ExportIcon/>}
                         buttonSize='small'
                     />
-                    <MynrButton
-                        text='Entity Sheets'
-                        buttonStyle='primary'
-                        buttonColor='primary-color'
-                        onClick={onEntitySheetsClick}
-                        iconPainting='fill-icon'
-                        icon={<ExportIcon/>}
-                        buttonSize='small'
-                    />
                     {/* <TableColumnsSelectBox/> */}
                 </div>
             </div>
@@ -455,7 +446,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                     {/* <FilteringPopup
                         selectedColumn={selectedColumn}
                     /> */}
-                    {TableLoader}
+                    {<TableLoader/>}
                     <DataGrid
                         ref={dataGridRef}
                         id={'product-overview-table-34100982'}

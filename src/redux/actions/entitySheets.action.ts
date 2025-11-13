@@ -76,6 +76,7 @@ function updateNewEntitySheetsDataStepOne (element_id: string): (dispatch: any, 
         if (state.entitySheets.isLoading) return;
         console.log('start one')
         //
+        dispatch(updateIsPopupVisible(true));
         dispatch(updateSelectedCategory(''));
         dispatch(updateSelectedTable(''));
         dispatch(updateSelectedDropDown(''));
