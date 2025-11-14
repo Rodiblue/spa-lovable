@@ -67,6 +67,9 @@
                 padding-right: 6px;
                 transition: padding-right 0.5s;
                 box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
                 .navigate-button {
                     border-radius: 4px;
                     position: relative;
@@ -115,32 +118,9 @@
                     background-color: var(--Gray-100);
                     border: none;
                 }
-                .selected, .selected:hover {
-                    background-color: var(--Primary-100);
-                    .icon-container {
-                        svg > path {
-                            fill: var(--Gray-900);
-                        }
-                    }
-                    .text {
-                        color: var(--Gray-900);
-                    }
-                    .arrow-container {
-                        svg > path {
-                            fill: var(--Gray-900);
-                        }
-                    }
-                }
-                .selected::before {
-                    content: '';
-                    position: absolute;
-                    top: 7px;
-                    left: 0px;
-                    width: 2px;
-                    height: 18px;
-                    border-radius: 0px 2px 2px 0px;
-                    background-color: var(--Primary-600);
-                    box-sizing: border-box;
+                .second-level-navigate-button {
+                    margin-left: 10px;
+                    width: calc(100% - 10px);
                 }
                 .selected, .selected:hover {
                     background-color: var(--Secondary-100);
@@ -171,6 +151,12 @@
                     border-radius: 0px 2px 2px 0px;
                     background-color: var(--Secondary-400);
                     box-sizing: border-box;
+                }
+                .second-level-navigate-button.selected, .second-level-navigate-button.selected:hover {
+                    background-color: var(--Primary-50);
+                }
+                .second-level-navigate-button.selected::before {
+                    background-color: var(--Primary-600);
                 }
             }
         }
@@ -232,7 +218,7 @@
         .account-settings-section:hover {
             background-color: var(--Gray-100);
         }
-        .selected, .selected:hover {
+        .selected-popup, .selected-popup:hover {
             background-color: var(--Secondary-100);
             .user-container {
                 .user-icon {
