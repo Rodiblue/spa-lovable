@@ -217,6 +217,10 @@
                         font-size: 13px;
                         font-weight: 500;
                         color: var(--Gray-900);
+                        cursor: default;
+                    }
+                    td:nth-child(1) {
+                        cursor: pointer;
                     }
                 }
                 .dx-row.dx-data-row.dx-column-lines.dx-selection {
@@ -380,6 +384,8 @@
                     color: var(--Secondary-300);
                     font-size: 13px;
                     font-weight: 500;
+                    text-decoration: underline;
+                    cursor: pointer;
                 }
             }
         }

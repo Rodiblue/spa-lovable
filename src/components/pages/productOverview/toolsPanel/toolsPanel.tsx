@@ -110,23 +110,27 @@ export const ToolPanel: React.FC<IToolsPanelProps> = ({ onSeeRelationsClick, onA
                     id={'tools-panel-32001915000'}
                 >
                     <div className={styles['selected-elements-amount']}>{selectedElements[contentType].length} selected</div>
-                    <MynrButton
-                        text={_t("product_relations_button")}
-                        buttonStyle='secondary'
-                        buttonColor='primary-color'
-                        onClick={handleSeeRelationsClick}
-                        iconPainting='fill-icon'
-                        icon={<SeeRelationsIcon/>}
-                        buttonSize='XS'
-                    />
-                    <MynrButton
-                        text='Add to Decision Pool'
-                        buttonStyle='secondary'
-                        buttonColor='primary-color'
-                        onClick={handleAddToDecisionPoolClick}
-                        icon={<PlusIcon/>}
-                        buttonSize='XS'
-                    />
+                    <div className={styles['button-wrap']}>
+                        <MynrButton
+                            text='See Relations'
+                            buttonStyle='secondary'
+                            buttonColor='primary-color'
+                            onClick={onSeeRelationsClick}
+                            iconPainting='fill-icon'
+                            icon={<SeeRelationsIcon/>}
+                            buttonSize='XS'
+                        />
+                    </div>
+                    <div className={styles['button-wrap']}>
+                        <MynrButton
+                            text='Add to Decision Pool'
+                            buttonStyle='secondary'
+                            buttonColor='primary-color'
+                            onClick={onAddToDecisiomPoolClick}
+                            icon={<PlusIcon/>}
+                            buttonSize='XS'
+                        />
+                    </div>
                 </div>
             </div>
         </div>

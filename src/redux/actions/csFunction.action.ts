@@ -7,6 +7,8 @@ import { CsFunctionParameter } from '../../models/csFunctionParameter';
 import { ICsFunctionParameter } from '../../models';
 import { FunctionAnswer } from '../reducers/csFunction.reducer';
 import { ISocketMessage } from '../../signalr';
+import { AnyAction, ThunkAction } from '@reduxjs/toolkit';
+import { RootState } from '../reducers';
 
 export const csFunctionActions = {
     getCsFunctionList,
@@ -18,6 +20,7 @@ export const csFunctionActions = {
     selectImpactCsFunction,
     selectAIAssistentCsFunction,
     callFunction,
+    callTemplateFunction,
     createCsFunction,
     updateCsFunctionScript,
     updateFunctionDict,
@@ -51,11 +54,11 @@ export const csFunctionActions = {
  * @param {boolean} refreshDependent Whether to refresh dependent objects (like selectedCsFunction)
  * @returns {Function} Async action func
  */
-function getCsFunctionList(workspaceId?: string | undefined, showMessage: boolean = false, refreshDependent: boolean = false): Function {
+function getCsFunctionList(workspaceId?: string | undefined, showMessage: boolean = false, refreshDependent: boolean = false): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     if (workspaceId === undefined) {
         workspaceId = '00000000-0000-0000-0000-000000000000';
     }
-    return async (dispatch: Function) => {
+    return async (dispatch) => {
         dispatch(getCsFunctionListRequested(workspaceId!));
 
         const response = await csFunctionService.getCsFunctionList(workspaceId!);
@@ -234,7 +237,6 @@ function selectOptimizeCsFunction(csFunction: ICsFunction): any {
 
 
 function updateCsFuncUpdate(csFuncUpdate: {updated: boolean}): any {
-    console.log('STARTTTTTT')
     return (dispatch: Function) => {
         dispatch({ type: csFunctionConstants.UPDATE_CS_FUNC_UPDATE, csFuncUpdate });
     };
@@ -280,6 +282,52 @@ export function callFunction(functionId: string, functionCategory: number, userI
 
         console.log(functionId);
         const response = await csFunctionService.callFunction(functionId, functionCategory, userId, workspaceId, parameters);
+        console.log(response);
+        if (!response.success) {
+            dispatch(callFunctionFailed(response.errors));
+            console.log('9999999999999999')
+        } else {
+            console.log('/EPPPPPPPPP');
+            const functionScript = response.data;
+            dispatch(callFunctionSuccess(functionScript));
+            console.log('2222222222');
+            if (showMessage) {
+                dispatch(alertActions.show(_t('function_called'), alertConstants.SUCCESS));
+                const csFuncUpdate: {updated: boolean} = {updated: true}
+                dispatch({ type: csFunctionConstants.UPDATE_CS_FUNC_UPDATE, csFuncUpdate });
+            }
+
+            if (refreshDependent) {
+                // TODO?!
+            }
+        }
+    };
+
+    // function callFunctionRequested(userId: string) {
+    //     return { type: csFunctionConstants.CALL_CSFUNCTION_REQUEST, userId };
+    // }
+    function callFunctionFailed(errors: string | string[] | undefined) {
+        return { type: csFunctionConstants.CALL_CSFUNCTION_FAILURE, errors };
+    }
+    function callFunctionSuccess(functionScript: any) {
+        return { type: csFunctionConstants.CALL_CSFUNCTION_SUCCESS, functionScript };
+    }
+}
+
+/**
+ * @param {string} userId UserId
+ * @param {string} workspaceId workspaceId
+ * @param {ICsFunctionParameter[]} parameters parameter
+ * @param {boolean} showMessage show alert message
+ * @param {boolean} refreshDependent Whether to refresh dependent objects (like selectedProject)
+ * @returns {Function} Async action func
+ */
+export function callTemplateFunction(functionCategory: number, userId: string, workspaceId: string, parameters: ICsFunctionParameter[], showMessage: boolean, refreshDependent: boolean): Function {
+    return async (dispatch: Function) => {
+        console.log('111111')
+        // dispatch(callFunctionRequested(userId));
+
+        const response = await csFunctionService.callTemplateFunction(functionCategory, userId, workspaceId, parameters);
         console.log(response);
         if (!response.success) {
             dispatch(callFunctionFailed(response.errors));

@@ -1,4 +1,6 @@
 import axios from 'axios';
+import { ICsFunctionCall } from '../../models';
+import ICommonFunctionCall from '../../models/commonFunctionCall';
 
 const extendApi = (api: any) => {
     // CSFunction
@@ -29,22 +31,25 @@ const extendApi = (api: any) => {
     };
 
     // POST
-    api.callFunction = async (functionCallDTO: any) => {
+    api.callFunction = async (functionCallDTO: ICsFunctionCall) => {
         const response = await axios.post('function/call', functionCallDTO);
         return response;
     };
 
-    api.callProductRelationNetwork = async (functionCallDTO: any) => {
-        console.log("=== API Layer: POST Request ===");
-        console.log("Endpoint: ProductRelationNetwork/product_relation_network_call");
-        console.log("Request Body:", functionCallDTO);
-        console.log("Request Body (stringified):", JSON.stringify(functionCallDTO, null, 2));
-        
-        const response = await axios.post('ProductRelationNetwork/product_relation_network_call', functionCallDTO);
-        
-        console.log("=== API Layer: Response ===");
-        console.log("Response:", response);
-        
+    api.callProductOverviewFunction = async (functionCallDTO: ICommonFunctionCall) => {
+        const response = await axios.post('function/product_overview_call', functionCallDTO);
+        return response;
+    };
+
+    api.callEntitySheetsFunction = async (functionCallDTO: ICommonFunctionCall) => {
+        console.log(functionCallDTO);
+        const response = await axios.post('function/entity_sheets_call', functionCallDTO);
+        console.log(response);
+        return response;
+    };
+
+    api.callProductRelationNetworkFunction = async (functionCallDTO: ICommonFunctionCall) => {
+        const response = await axios.post('function/product_relation_network_call', functionCallDTO);
         return response;
     };
 

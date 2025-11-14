@@ -17,6 +17,7 @@ import { TableColumnsSelectBox } from '../../components/pages/productOverview/ta
 import { ThunkDispatch, UnknownAction } from '@reduxjs/toolkit';
 import { productOverviewActions } from '../../redux/actions';
 import { ToolPanel } from '../../components/pages/productOverview/toolsPanel/toolsPanel';
+import { entitySheetsActions } from '../../redux/actions/entitySheets.action';
 import { FilteringSelectBox } from '../../components/pages/productOverview/filteringSelectBox/filteringSelectBox';
 import {
     ProductRelationsNetwork,
@@ -65,6 +66,10 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         dispatch(productOverviewActions.updateContentType(content_type)); */
     // DecisionPool
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
+    // Entity Sheets
+    const updateIsEntitySheetsPopupVisible = (is_popup_visible: boolean) => {
+        dispatch(entitySheetsActions.updateIsPopupVisible(is_popup_visible));
+    };
     // STATE
     const [trendColumns, setTrendColumns] = React.useState<Map<string, string>>(new Map());
     const [dropDownColumns, setDropDownColumns] = React.useState<Set<string>>(new Set());
@@ -141,6 +146,10 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
           document.body.removeChild(tempLink);
         }
       }; */
+    };
+
+    const onEntitySheetsClick = () => {
+        updateIsEntitySheetsPopupVisible(true);
     };
 
     const onTabButtonClick = (content_type: EProductOverviewContentType) => {
@@ -301,7 +310,9 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         <DecisionPoolIcon/>
                     </div>
                 }
-                <div className={styles['id-cell-text']}>{value.value}</div>
+                <div className={styles['id-cell-text']}
+                    onClick={() => {console.log('1-1'); console.log(value.value); dispatch(entitySheetsActions.updateNewEntitySheetsDataStepOne(value.value))}}
+                >{value.value}</div>
             </div>
         );
     };
@@ -314,7 +325,9 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         <DecisionPoolIcon/>
                     </div>
                 }
-                <div className={styles['id-cell-text']}>{value.value}</div>
+                <div className={styles['id-cell-text']}
+                    onClick={() => {console.log('2-2'); dispatch(entitySheetsActions.updateNewEntitySheetsDataStepOne(value.value))}}
+                >{value.value}</div>
             </div>
         );
     };
@@ -539,7 +552,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     //     }
     // };
 
-    const TableLoader = React.useMemo(() => {
+    const TableLoader = React.memo(() => {
         if (isLoadingInProductOverview) {
             return (
                 <div className={styles['loading-space']}>
@@ -554,7 +567,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         else {
             return (<></>);
         }
-    }, [isLoadingInProductOverview]);
+    });
 
 const handleRemoveProduct = useCallback((productId: string) => {
     const itemToRemove = selectedElements[contentType].find((item: any) => {
@@ -684,7 +697,10 @@ const handleRemoveProduct = useCallback((productId: string) => {
             </div>
             <div className={styles['table-border-container']}>
                 <div className={styles['table-container']}>
-                    {TableLoader}
+                    {/* <FilteringPopup
+                        selectedColumn={selectedColumn}
+                    /> */}
+                    {<TableLoader/>}
                     <DataGrid
                         ref={dataGridRef}
                         keyExpr="_uuid" // not sure about this one

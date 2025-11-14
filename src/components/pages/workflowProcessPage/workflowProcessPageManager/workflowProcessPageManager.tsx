@@ -95,6 +95,8 @@ const WorkflowProcessPageManager: React.FC<IWorkplacePageProps> = () => {
             });
             const functionId: string = agenticTeamFunc.id;
             // updateFunctionDict(userId, functionId, agenticTeamFunc, true, false);
+            console.log(functionId)
+            console.log(agenticTeamFunc)
             const response = await csFunctionService.updateFunctionDict(functionId, agenticTeamFunc);
             console.log(response);
             console.log(agenticTeamFunc);

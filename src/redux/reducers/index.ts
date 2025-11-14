@@ -19,6 +19,7 @@ import { aiAssistentPage } from './aiAssistentPage.reducer';
 import { workflowProcessPage } from './workflowProcessPage.reducer';
 import { mainLayout } from './mainLayout.reducer';
 import { productOverview } from './productOverview.reducer';
+import { entitySheets } from './entitySheets.reducer';
 import { productOverviewRelationNetwork } from './productOverviewRelationNetwork.reducer';
 
 const rootReducer = combineReducers({
@@ -42,6 +43,7 @@ const rootReducer = combineReducers({
     decisionPool,
     productOverview,
     productOverviewRelationNetwork,
+    entitySheets,
     mainLayout,
 });
 

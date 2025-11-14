@@ -28,9 +28,14 @@
                 font-weight: 500;
                 cursor: default;
             }
-            button:nth-last-child(1) {
-                svg > path {
-                    stroke-width: 1.2;
+            .button-wrap {
+                border-radius: 4px;
+                background-color: #FFFFFF;
+                button:nth-last-child(1) {
+
+                    svg > path {
+                        stroke-width: 0.7;
+                    }
                 }
             }
         }
