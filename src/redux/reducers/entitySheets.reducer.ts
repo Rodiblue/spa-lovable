@@ -8,6 +8,9 @@ export interface IEntitySheetsState {
     basicInformationTable: any[];
     elementId: string;
     categoriesData: TEntitySheetsCategoryData;
+    indexTable: any[];
+    invisibleColumnsTable: any[];
+    invisibleColumns: Set<string>;
     selectedCategory: string;
     selectedTable: string;
     selectedDropDown: string;
@@ -21,6 +24,9 @@ const initialState: IEntitySheetsState = {
     basicInformationTable: [],
     elementId: '',
     categoriesData: new Map(),
+    indexTable: [],
+    invisibleColumnsTable: [],
+    invisibleColumns: new Set(),
     selectedCategory: '',
     selectedTable: '',
     selectedDropDown: '',
@@ -40,6 +46,12 @@ export function entitySheets (state = initialState, action: any) {
             return {...state, elementId: action.elementId};
         case entitySheetsConstants.UPDATE_CATEGORIES_DATA:
             return {...state, categoriesData: action.categoriesData};
+        case entitySheetsConstants.UPDATE_INDEX_TABLE:
+            return {...state, indexTable: action.indexTable};
+        case entitySheetsConstants.UPDATE_INVISIBLE_COLUMNS_TABLE:
+            return {...state, invisibleColumnsTable: action.invisibleColumnsTable};
+        case entitySheetsConstants.UPDATE_INVISIBLE_COLUMNS:
+            return {...state, invisibleColumns: action.invisibleColumns};
         case entitySheetsConstants.UPDATE_SELECTED_CATEGORY:
             return {...state, selectedCategory: action.selectedCategory};
         case entitySheetsConstants.UPDATE_SELECTED_TABLE:

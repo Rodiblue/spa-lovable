@@ -124,6 +124,17 @@
                 display: flex;
                 flex-direction: column;
                 gap: 4px;
+                .loading-text {
+                    height: 100px;
+                    width: 100%;
+                    display: flex;
+                    flex: 1;
+                    justify-content: center;
+                    align-items: center;
+                    font-size: 15px;
+                    font-weight: 500;
+                    color: var(--Gray-900);
+                }
                 .category-element {
                     padding: 9px 10px;
                     border: none;
@@ -257,6 +268,76 @@
                         height: 100%;
                         overflow: hidden;
                         border-radius: 6px;
+                        .loading-space {
+                            position: absolute;
+                            top: 0px;
+                            left: 0px;
+                            width: 100%;
+                            height: 100%;
+                            overflow: hidden;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            background-color: #c0c0c030;
+                            z-index: 50;
+                            .loader-container {
+                                position: relative;
+                                width: 150px;
+                                height: 150px;
+                                border-radius: 50%;
+                                background-color: #fefefed9;
+                                border: 0.5px solid var(--Gray-200);
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                .loading-text {
+                                    font-size: 22px;
+                                    font-weight: 600;
+                                    color: var(--Gray-700);
+                                    line-height: 22px;
+                                }
+                                @keyframes loader-rotate {
+                                    0%   {transform: rotate(0deg);}
+                                    100% {transform: rotate(360deg);}
+                                }
+                                @keyframes loader-rotate-two {
+                                    0%   {transform: rotate(0deg);}
+                                    100% {transform: rotate(-360deg);}
+                                }
+                                .loading-line-one {
+                                    position: absolute;
+                                    top: 12px;
+                                    left: 12px;
+                                    width: 126px;
+                                    height: 126px;
+                                    border-radius: 50%;
+                                    border: 2px solid var(--Primary-300);
+                                    border-left-color: transparent;
+                                    border-right-color: transparent;
+                                    border-bottom-color: transparent;
+                                    animation-name: loader-rotate;
+                                    animation-duration: 1.2s;
+                                    animation-iteration-count: infinite;
+                                    // animation-timing-function: linear;
+                                }
+                                .loading-line-two {
+                                    position: absolute;
+                                    top: 5px;
+                                    left: 5px;
+                                    width: 140px;
+                                    height: 140px;
+                                    border-radius: 50%;
+                                    border: 2px solid var(--Primary-300);
+                                    border-left-color: transparent;
+                                    border-right-color: transparent;
+                                    border-top-color: transparent;
+                                    animation-name: loader-rotate-two;
+                                    animation-duration: 1.2s;
+                                    animation-iteration-count: infinite;
+                                    animation-timing-function: linear;
+                                }
+                            }
+                        }
                     }
                 }
                 .table-border-container::before {
@@ -347,6 +428,17 @@
                             &:hover {
                                 background-color: #636363;
                             }
+                        }
+                        .loading-text {
+                            height: 100px;
+                            width: 100%;
+                            display: flex;
+                            flex: 1;
+                            justify-content: center;
+                            align-items: center;
+                            font-size: 15px;
+                            font-weight: 500;
+                            color: var(--Gray-900);
                         }
                         .decision-pool-element {
                             padding: 6px 10px;
