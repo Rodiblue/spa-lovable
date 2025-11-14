@@ -103,7 +103,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
         const basicInformationElements: JSX.Element[] = [];
         let isInDecisionPool: boolean = false;
         basicInformationTable.forEach((item: any, index: number) => {
-            if (index > 0) {
+            if (index > 0 && item.column_name) {
                 const title: string = item.column_name.split('_').join(' ');
                 const value: any = item.value === null ? 'No data' : item.value;
                 switch (item.column_name) {
@@ -263,10 +263,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     };
 
     React.useEffect(() => {
-        console.log('function finished')
-        console.log(lastFunctionCall)
         if (lastFunctionCall.functionId === entitySheetsConstants.ENTITY_FUNCTION_ID) {
-            console.log('step two start')
             dispatch(entitySheetsActions.updateNewEntitySheetsDataStepTwo());
         }
     }, [lastFunctionCall]);
