@@ -7,12 +7,10 @@ $transition-duration: 0.1s;
 
 // Colors
 $color-text-primary: #444444;
-$color-text-secondary: #343E4A;
 $color-border-default: #e0e0e0;
 $color-border-hover: #0A6655;
-$color-background-hover: #A7EAD2;
-$color-background-dropdown: #FFFFFF;
-$color-border-divider: #0ED9A914;
+$color-background-dropdown: var(--Background, #FFFFFF);
+$color-border-divider: var(--Gray-200, #D9D9D9);
 
 // Z-index layers
 $z-index-border: 30;
@@ -53,13 +51,33 @@ $z-index-dropdown: 200;
             border-color: var(--Secondary-200);
             box-shadow: var(--shadow-down);
         }
+
+        .select-box_selected-element {
+            .select-box_arrow-icon {
+                color: var(--Secondary-600, #07080b);
+            }
+            .select-box_text {
+                color: var(--Secondary-600, #07080b);
+            }
+        }
     }
 
     // Open state rotates arrow (do not tie to focus)
     &.select-box--open {
+        background-color: var(--Gray-100, #F2F2F2);
+        border-radius: $border-radius $border-radius 0 0;
+
+        &::before {
+            border-radius: $border-radius $border-radius 0 0;
+        }
+
         .select-box_selected-element {
             .select-box_arrow-icon {
                 transform: rotate(180deg);
+                color: var(--Secondary-600, #07080b);
+            }
+            .select-box_text {
+                color: var(--Secondary-600, #07080b);
             }
             .select-box_blocking-glass {
                 visibility: visible;
@@ -67,9 +85,15 @@ $z-index-dropdown: 200;
         }
     }
 
-    &:focus::before,
-    &:focus:hover::before {
-        border: none;
+    &:focus {
+        .select-box_selected-element {
+            .select-box_arrow-icon {
+                color: var(--Secondary-600, #07080b);
+            }
+            .select-box_text {
+                color: var(--Secondary-600, #07080b);
+            }
+        }
     }
 
     // Disabled state
@@ -79,6 +103,15 @@ $z-index-dropdown: 200;
 
         &:hover::before {
             border: 0.5px solid $color-border-default;
+        }
+
+        .select-box_selected-element {
+            .select-box_arrow-icon {
+                color: var(--Gray-300, #bfbfbf);
+            }
+            .select-box_text {
+                color: var(--Gray-300, #bfbfbf);
+            }
         }
     }
 
@@ -103,6 +136,7 @@ $z-index-dropdown: 200;
             display: flex;
             align-items: center;
             transition: transform $transition-duration ease;
+            color: var(--Gray-700, #595959);
         }
 
         .select-box_blocking-glass {
@@ -130,19 +164,16 @@ $z-index-dropdown: 200;
         max-height: 180px;
         z-index: $z-index-dropdown;
         background-color: $color-background-dropdown;
+        border: 0px solid var(--Gray-100, #F2F2F2);
         border-radius: 0 0 $border-radius $border-radius;
-        box-shadow: 
-            0px 1px 2px 0px #2F2E381A,
-            0px 3px 3px 0px #2F2E3817,
-            0px 7px 4px 0px #2F2E380D,
-            0px 13px 5px 0px #2F2E3803,
-            0px 21px 6px 0px #2F2E3800;
+        box-shadow: var(--shadow-down);
         display: flex;
         flex-direction: column;
         transition: height $transition-duration ease;
 
         // Open state modifier
         &.select-box_elements-container--open {
+            border-width: 0px 1px 1px 1px;
             height: var(--dropdown-height, auto);
         }
 
@@ -173,23 +204,39 @@ $z-index-dropdown: 200;
                 left: 0;
                 width: 100%;
                 height: 100%;
-                border-radius: $border-radius;
                 z-index: $z-index-blocking-glass;
-                border-bottom: 0.75px solid $color-border-divider;
+                border-bottom: 0.5px solid $color-border-divider;
             }
 
             &:hover {
-                background-color: $color-background-hover;
+                .select-box_element-text {
+                    color: var(--Secondary-600, #07080b);
+                }
+            }
+
+            &:focus {
+                background-color: var(--Primary-100, #E0F0EA);
+
+                .select-box_element-text {
+                    color: var(--Primary-700, #034939);
+                }
+            }
+
+            // Clicked/active state (green background)
+            &.select-box_element--clicked {
+                background-color: var(--Primary-100, #E0F0EA);
+
+                .select-box_element-text {
+                    color: var(--Primary-700, #034939);
+                }
             }
 
             // Text element (first child of element)
             .select-box_element-text {
-                padding: 2px 4px;
-                line-height: 20px;
-                font-size: 14px;
-                font-weight: 400;
-                font-style: normal;
-                color: $color-text-secondary;
+                font-weight: var(--font-medium-weight);
+                font-size: var(--h7-font-size);
+                color: var(--Gray-500, #8c8c8c);
+                align-self: center;
             }
 
             // Free space element (second child of element)

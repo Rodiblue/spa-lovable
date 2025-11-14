@@ -29,19 +29,21 @@ interface SelectBoxProps<T> {
 /**
  * Custom hook to manage dropdown state and calculations
  */
-const useDropdownState = <T,>(elements: T[], selectedValue: T | null) => {
+const useDropdownState = <T,>(elements: T[]) => {
     const [isOneElement, setIsOneElement] = React.useState<boolean>(false);
     const [isOpen, setIsOpen] = React.useState<boolean>(false);
+    const [clickedElementKey, setClickedElementKey] = React.useState<string | null>(null);
 
     // Update one element state when data changes
     React.useEffect(() => {
         setIsOneElement(elements.length <= 1);
     }, [elements]);
 
-    // Calculate available elements (excluding selected)
+    // Calculate available elements (include selected element, keep original order)
     const availableElements = React.useMemo(() => {
-        return elements.filter(element => element !== selectedValue);
-    }, [elements, selectedValue]);
+        // Return all elements in their original order, including the selected one
+        return elements;
+    }, [elements]);
 
     // Calculate dropdown height
     const dropdownHeight = React.useMemo(() => {
@@ -63,7 +65,9 @@ const useDropdownState = <T,>(elements: T[], selectedValue: T | null) => {
         setIsOpen,
         availableElements,
         dropdownHeight,
-        needsScrollbar
+        needsScrollbar,
+        clickedElementKey,
+        setClickedElementKey
     };
 };
 
@@ -81,8 +85,10 @@ export const SelectBox = <T,>(props: SelectBoxProps<T>) => {
         setIsOpen,
         availableElements,
         dropdownHeight,
-        needsScrollbar
-    } = useDropdownState(props.elements, props.selectedValue || null);
+        needsScrollbar,
+        clickedElementKey,
+        setClickedElementKey
+    } = useDropdownState(props.elements);
 
     /**
      * Toggles the dropdown open/close on click
@@ -97,9 +103,19 @@ export const SelectBox = <T,>(props: SelectBoxProps<T>) => {
      * Handles element selection
      */
     const handleElementSelection = React.useCallback((selectedElement: T) => {
+        const elementKey = `${props.getValue(selectedElement)}`;
+        setClickedElementKey(elementKey);
         props.onChange(selectedElement);
-        setIsOpen(false);
-    }, [props, setIsOpen]);
+        
+        // Delay closing to show green color briefly
+        setTimeout(() => {
+            setIsOpen(false);
+            // Clear clicked state after dropdown closes
+            setTimeout(() => {
+                setClickedElementKey(null);
+            }, 50);
+        }, 150);
+    }, [props, setIsOpen, setClickedElementKey]);
 
     /**
      * Handles blur event on the select box
@@ -119,19 +135,28 @@ export const SelectBox = <T,>(props: SelectBoxProps<T>) => {
      * Renders the list of available elements
      */
     const renderElementsList = React.useCallback((): JSX.Element[] => {
-        return availableElements.map((element: T, index: number) => (
-            <div className={styles['select-box_element']} key={`${props.getValue(element)}-${index}`}>
-                <div className={styles['select-box_element-text']}>{props.getLabel(element)}</div>
-                <div className={styles['select-box_element-free-space']}></div>
-                <div 
-                    className={styles['select-box_element-active-glass']}
-                    onMouseDown={() => handleElementSelection(element)}
-                    role="button"
-                    tabIndex={-1}
-                />
-            </div>
-        ));
-    }, [availableElements, handleElementSelection, props]);
+        return availableElements.map((element: T, index: number) => {
+            const elementKey = `${props.getValue(element)}-${index}`;
+            const isClicked = clickedElementKey === `${props.getValue(element)}`;
+            const elementClasses = [
+                styles['select-box_element'],
+                isClicked ? styles['select-box_element--clicked'] : ''
+            ].filter(Boolean).join(' ');
+            
+            return (
+                <div className={elementClasses} key={elementKey}>
+                    <div className={styles['select-box_element-text']}>{props.getLabel(element)}</div>
+                    <div className={styles['select-box_element-free-space']}></div>
+                    <div 
+                        className={styles['select-box_element-active-glass']}
+                        onMouseDown={() => handleElementSelection(element)}
+                        role="button"
+                        tabIndex={-1}
+                    />
+                </div>
+            );
+        });
+    }, [availableElements, handleElementSelection, props, clickedElementKey]);
 
     /**
      * Gets the CSS classes for the select box

@@ -135,6 +135,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                             getValue={(diagram: IDiagram) => diagram.diagram_name}
                             getLabel={(diagram: IDiagram) => diagram.diagram_name}
                             onChange={(diagram: IDiagram) => selectChartsData(diagram)}
+                            selectedValue={selectedChartsData}
                         />
                     </div>
                 </div>
