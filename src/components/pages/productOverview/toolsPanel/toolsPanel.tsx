@@ -126,7 +126,7 @@ export const ToolPanel: React.FC<IToolsPanelProps> = ({ onSeeRelationsClick, onA
                             text='Add to Decision Pool'
                             buttonStyle='secondary'
                             buttonColor='primary-color'
-                            onClick={onAddToDecisiomPoolClick}
+                            onClick={onAddToDecisionPool}
                             icon={<PlusIcon/>}
                             buttonSize='XS'
                         />
