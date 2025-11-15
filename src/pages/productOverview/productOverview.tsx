@@ -257,7 +257,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
             </div>
         );
     };
-
+/* slows down the selection process
     const onRowPrepared = (e: any) => {
         if (e.rowType === "data") {
             const uuid = e.data?._uuid;
@@ -266,7 +266,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                 e.rowElement.style.backgroundColor = "rgba(51, 122, 183, 0.1)";
             }
         }
-    };
+    }; */
 
     const onRowClick = (e: any) => {
         if (e.rowType === "data") {
@@ -711,7 +711,7 @@ const handleRemoveProduct = useCallback((productId: string) => {
                         // dataSource={filteringProductOverviewData}
                         columnAutoWidth={true}
                         onSelectionChanged={onSelectionChanged}
-                        onRowPrepared={onRowPrepared}
+                        // onRowPrepared={onRowPrepared}
                         onRowClick={onRowClick}
                     >
                         <FilterRow visible={true} />
