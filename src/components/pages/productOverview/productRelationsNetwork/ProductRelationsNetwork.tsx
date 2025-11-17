@@ -338,6 +338,7 @@ export const ProductRelationsNetwork: React.FC<
 
 
   return (
+    <div className={styles.popupScope}>
     <Popup
       visible={visible}
       onHiding={onClose}
@@ -345,6 +346,8 @@ export const ProductRelationsNetwork: React.FC<
       showTitle={false}
       showCloseButton={true}
       focusStateEnabled={false}
+      height="auto"
+      width="90vw"
       className={styles["product-relations-network-popup"]}
     >
       <div className={styles["product-relations-network"]}>
@@ -517,7 +520,7 @@ export const ProductRelationsNetwork: React.FC<
                       showRowLines
                       showColumnLines
                       columnAutoWidth
-                      width="100%"
+                      height={300}
                       className={styles["prn-data-grid"]}
                     >
                       <Paging defaultPageSize={20} />
@@ -537,6 +540,7 @@ export const ProductRelationsNetwork: React.FC<
         </div>
       </div>
     </Popup>
+    </div>
   );
 };
 

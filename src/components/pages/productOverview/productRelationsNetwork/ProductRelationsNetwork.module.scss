@@ -1,37 +1,73 @@
-:global(.dx-popup-content) {
+.popupScope .dx-popup-content {
   padding: 0;
 }
 
-// Globale DevExtreme DataGrid Styles für volle Breite
-:global {
-  .dx-popup-wrapper.dx-state-visible .dx-widget.dx-visibility-change-handler {
-    width: 100% !important;
-    display: block !important;
-  }
+.popupScope .dx-popup-wrapper.dx-state-visible .dx-widget.dx-visibility-change-handler {
+  width: 100% !important;
+  display: block !important;
+}
 
-  .dx-popup-wrapper>.dx-overlay-content {
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
+.popupScope .dx-popup-wrapper > .dx-overlay-content {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
 
-  .dx-datagrid {
-    width: 100% !important;
+.popupScope .dx-popup-wrapper {
+  overflow: hidden !important;
+}
 
-    .dx-datagrid-rowsview,
-    .dx-datagrid-headers,
-    .dx-datagrid-total-footer {
-      width: 100% !important;
-    }
+.popupScope :global(.dx-overlay-content) {
+  overflow: hidden !important;
+}
 
-    .dx-scrollable-wrapper,
-    .dx-scrollable-container,
-    .dx-scrollable-content {
-      width: 100% !important;
-    }
+.popupScope .dx-datagrid {
+  width: 100% !important;
+}
+
+.popupScope .dx-datagrid .dx-datagrid-rowsview,
+.myPopupScope .dx-datagrid .dx-datagrid-headers,
+.myPopupScope .dx-datagrid .dx-datagrid-total-footer {
+  width: 100% !important;
+}
+
+.popupScope .dx-datagrid .dx-scrollable-wrapper,
+.popupScope .dx-datagrid .dx-scrollable-container,
+.popupScope .dx-datagrid .dx-scrollable-content {
+  width: 100% !important;
+}
+
+.popupScope {
+  :global(.dx-popup) {
+    --dx-popup-toolbar-item-padding-inline: 0px !important;
   }
 }
+
+.popupScope {
+  :global(.dx-popup-content) {
+    --dx-popup-toolbar-item-padding-inline: 0px;
+    --dx-list-item-padding-inline: 0px;
+    --dx-list-item-padding-block: 0px;
+    padding: 0 !important; // just in case
+  }
+
+  :global(.dx-popup-content-scrollable) {
+    --dx-popup-toolbar-item-padding-inline: 0px;
+    --dx-list-item-padding-inline: 0px;
+    --dx-list-item-padding-block: 0px;
+    padding: 0 !important;
+  }
+}
+
+.popupScope :global(.dx-popup-content),
+.popupScope :global(.dx-popup-content-scrollable) {
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
 
 .product-relations-network {
   display: flex;
@@ -483,6 +519,7 @@
           flex: 1;
           overflow-y: auto;
           min-height: 0;
+          margin-bottom: 60px; /* Platz für den Pager */
 
           .dx-row {
             &:hover {
@@ -513,8 +550,9 @@
         }
 
         :global(.dx-datagrid-pager) {
-          position: sticky;
+          position: absolute;
           bottom: 0;
+          width: 100%;
           flex-shrink: 0;
           z-index: 10;
           border-top: 1px solid #d2d0ce;
