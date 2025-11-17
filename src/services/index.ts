@@ -12,3 +12,4 @@ export * from './model.service';
 export * from './data.service';
 export * from './datagraph.service';
 export * from './decisionPool.service';
+export * from './productRelationNetwork.service';
