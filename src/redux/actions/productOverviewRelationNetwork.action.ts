@@ -74,10 +74,13 @@ function triggerProductRelationNetworkCalculation(
 
             console.log('Selected Objects:', selectedObjects);
 
+            let defaultVal: string | undefined;
             productRelationNetworkFunc.csFunctionParameters.forEach((param: ICsFunctionParameter) => {
+                const selectedObjectsParam = productRelationNetworkFunc.csFunctionParameters.find((param: ICsFunctionParameter) => param.parameterName === 'selected_objects');
                 if (param.parameterName === 'selected_objects') {
                     param.defaultValue = JSON.stringify(selectedObjects);
                 }
+                defaultVal = selectedObjectsParam.defaultValue !== undefined ? String(selectedObjectsParam.defaultValue) : undefined;
             });
 
             const functionId: string = productRelationNetworkFunc.id;
@@ -87,9 +90,28 @@ function triggerProductRelationNetworkCalculation(
                 productRelationNetworkFunc
             );
 
-            console.log('Product Relation Network - Function Dict Update:', response);
+            console.log('Product Relation Network - Function Dict Update:', response, defaultVal);
 
-            if (response.success) {
+            const csFunctionParameters: ICsFunctionParameter[] = [{
+            id : "cd730c3c-6a99-4c32-b071-daf99d083d13",
+            parameterNo: 1,
+            parameterGroup: 1,
+            parameterName: "selected_objects",
+            displayParameterName: "Select Object for Relations",
+            isRequired: true,
+            defaultValue: defaultVal ?? '[]',
+            csFunctionParameterTypeId: 1,
+            csFunctionParameterTypeType: "value_text",
+            setNewId: () => {}
+        }];
+        dispatch(csFunctionService.callTemplateFunction( // Service or Action?
+            19,
+            state.authentication.user.id,
+            state.appData.selectedWorkspace!.id,
+            csFunctionParameters,
+        ) as any);
+
+/*             if (response.success) {
                 await dispatch(csFunctionActions.callFunction(
                     functionId,
                     productRelationNetworkFunc.csFunctionCategoryId,
@@ -99,7 +121,7 @@ function triggerProductRelationNetworkCalculation(
                     true,  // showMessage
                     false  // refreshDependent
                 ) as any);
-            }
+            } */
         } catch (error) {
             console.error('product relation network calculation error:', error);
             dispatch(updateIsLoading(false));
@@ -113,7 +135,7 @@ function updateProductOverviewRelationNetworkData (): ThunkAction<Promise<void>,
         const productOverviewRelationNetworkFunction: ICsFunction | undefined = state.csFunctions.csWsFunctions.find((func: ICsFunction) => func.csFunctionCategoryId === 19);
             
         if (state.appData.selectedWorkspace !== undefined && productOverviewRelationNetworkFunction !== undefined) {
-            const changingFunctionId: string = productOverviewRelationNetworkFunction.id.split('-').join('mynr');
+            const changingFunctionId: string = productOverviewRelationNetworkConstants.PRODUCT_RELATION_FUNCTION_ID.split('-').join('mynr');
 
             // [ ] Catch Errors maybe
             // help functions

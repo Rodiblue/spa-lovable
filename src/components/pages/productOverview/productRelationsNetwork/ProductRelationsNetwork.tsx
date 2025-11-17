@@ -15,6 +15,7 @@ import { IconButton } from "../../../templates/iconButton/iconButton";
 import XIcon from "./../../../../assets/icons/x-icon.svg?react";
 import { FunctionAnswer } from '../../../../redux/reducers/csFunction.reducer';
 import { ICsFunction } from "../../../../models";
+import { productOverviewRelationNetworkConstants } from '../../../../redux/actions';
 
 export interface ProductRelationSelectionItem {
   uuid: string;
@@ -112,10 +113,19 @@ export const ProductRelationsNetwork: React.FC<
 
   // Wait for function to complete and wait
   useEffect(() => {
+    console.log(lastFunctionCall.answer);
+    console.log(productRelationNetworkFunc);
+    console.log(lastFunctionCall.functionId);
+      if (productRelationNetworkFunc) {
+      console.log(productRelationNetworkFunc.id);
+    }
+    console.log(selectedWorkspace);
+
+
     if (
       lastFunctionCall.answer === FunctionAnswer.EXECUTED &&
       productRelationNetworkFunc &&
-      lastFunctionCall.functionId === productRelationNetworkFunc.id &&
+      lastFunctionCall.functionId === productOverviewRelationNetworkConstants.PRODUCT_RELATION_FUNCTION_ID &&
       selectedWorkspace
     ) {
       console.log('Product relation calculation completed, loading data...');
