@@ -72,8 +72,6 @@ function triggerProductRelationNetworkCalculation(
                 return { [productId]: entityType };
             });
 
-            console.log('Selected Objects:', selectedObjects);
-
             let defaultVal: string | undefined;
             productRelationNetworkFunc.csFunctionParameters.forEach((param: ICsFunctionParameter) => {
                 const selectedObjectsParam = productRelationNetworkFunc.csFunctionParameters.find((param: ICsFunctionParameter) => param.parameterName === 'selected_objects');
@@ -89,8 +87,6 @@ function triggerProductRelationNetworkCalculation(
                 functionId, 
                 productRelationNetworkFunc
             );
-
-            console.log('Product Relation Network - Function Dict Update:', response, defaultVal);
 
             const csFunctionParameters: ICsFunctionParameter[] = [{
             id : "cd730c3c-6a99-4c32-b071-daf99d083d13",
@@ -161,25 +157,21 @@ function updateProductOverviewRelationNetworkData (): ThunkAction<Promise<void>,
             // Getting => dataTableProducts
             if (productsTableName) {
                 const newDataTableProducts: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, productsTableName);
-                console.log("newDataTableProducts", newDataTableProducts, productsTableName);
                 dispatch(updateDataTableProducts(newDataTableProducts));
             }
             // Getting => dataTableCustomers
             if (customersTableName) {
                 const newDataTableCustomers: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, customersTableName);
-                console.log("newDataTableCustomers", newDataTableCustomers, customersTableName);
                 dispatch(updateDataTableCustomers(newDataTableCustomers));
             }
             // Getting => dataTableMaterials
             if (materialsTableName) {
                 const newDataTableMaterials: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, materialsTableName);
-                console.log("newDataTableMaterials", newDataTableMaterials, materialsTableName);
                 dispatch(updateDataTableMaterials(newDataTableMaterials));
             }
             // Getting => dataTableSuppliers
             if (suppliersTableName) {
                 const newDataTableSuppliers: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, suppliersTableName);
-                console.log("ewDataTableSuppliers", newDataTableSuppliers, suppliersTableName);
                 dispatch(updateDataTableSuppliers(newDataTableSuppliers));
             }
             dispatch(updateIsLoading(false));

@@ -75,7 +75,6 @@ export const ProductRelationsNetwork: React.FC<
 
   // Trigger calculation, when popup opens OR when products change
   useEffect(() => {
-    console.log('selectedProducts:', selectedProducts)
 
     const currentProductIds = selectedProducts.map(p =>
       String(p.productId || p.id || p.product_id || p.product_family_id || p._uuid || '')
@@ -89,11 +88,6 @@ export const ProductRelationsNetwork: React.FC<
       // 1. Never triggered before (!calculationTriggeredRef.current)
       // 2. Products have changed (productsChanged)
       if (!calculationTriggeredRef.current || productsChanged) {
-        console.log('Triggering product relation network calculation...', {
-          productsCount: selectedProducts.length,
-          functionId: productRelationNetworkFunc.id,
-          reason: !calculationTriggeredRef.current ? 'initial' : 'products changed'
-        });
 
         calculationTriggeredRef.current = true;
         previousProductIdsRef.current = currentProductIds;
@@ -113,13 +107,6 @@ export const ProductRelationsNetwork: React.FC<
 
   // Wait for function to complete and wait
   useEffect(() => {
-    console.log(lastFunctionCall.answer);
-    console.log(productRelationNetworkFunc);
-    console.log(lastFunctionCall.functionId);
-      if (productRelationNetworkFunc) {
-      console.log(productRelationNetworkFunc.id);
-    }
-    console.log(selectedWorkspace);
 
 
     if (
@@ -128,7 +115,6 @@ export const ProductRelationsNetwork: React.FC<
       lastFunctionCall.functionId === productOverviewRelationNetworkConstants.PRODUCT_RELATION_FUNCTION_ID &&
       selectedWorkspace
     ) {
-      console.log('Product relation calculation completed, loading data...');
 
       setTimeout(() => {
         dispatch(
