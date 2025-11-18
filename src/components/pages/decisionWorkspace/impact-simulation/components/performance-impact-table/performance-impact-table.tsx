@@ -128,16 +128,14 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
             {/* Header with dropdown and percentage */}
             <div className={styles['dashboard-header']}>
                 <div className={styles['dropdowns-container']}>
-                    <div className={styles['dropdown-group']}>
-                        <label className={`${styles['dropdown-label']} h8`}>Change measure</label>
-                        <ImpactSelectBox
-                            elements={props.performanceData.diagrams}
-                            getValue={(diagram: IDiagram) => diagram.diagram_name}
-                            getLabel={(diagram: IDiagram) => diagram.diagram_name}
-                            onChange={(diagram: IDiagram) => selectChartsData(diagram)}
-                            selectedValue={selectedChartsData}
-                        />
-                    </div>
+                    <ImpactSelectBox
+                        elements={props.performanceData.diagrams}
+                        getValue={(diagram: IDiagram) => diagram.diagram_name}
+                        getLabel={(diagram: IDiagram) => diagram.diagram_name}
+                        onChange={(diagram: IDiagram) => selectChartsData(diagram)}
+                        selectedValue={selectedChartsData}
+                        label="Change measure"
+                    />
                 </div>
                 <div className={styles['percentage-container']}>
                     <div className={styles['percentage-display']}>

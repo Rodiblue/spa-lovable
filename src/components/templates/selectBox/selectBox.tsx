@@ -24,6 +24,8 @@ interface SelectBoxProps<T> {
   disabled?: boolean;
   /** Additional CSS class name */
   className?: string;
+  /** Optional label text to display above the select box */
+  label?: string;
 }
 
 /**
@@ -205,7 +207,7 @@ export const SelectBox = <T,>(props: SelectBoxProps<T>) => {
             : {};
     }, [isOpen, dropdownHeight]);
 
-    return (
+    const selectBoxButton = (
         <button 
             ref={rootRef}
             className={getSelectBoxClasses()}
@@ -233,4 +235,18 @@ export const SelectBox = <T,>(props: SelectBoxProps<T>) => {
             </div>
         </button>
     );
+
+    // If label is provided, wrap in group container
+    if (props.label) {
+        return (
+            <div className={styles['select-box-group']}>
+                <label className={`${styles['select-box-label']} h8`}>
+                    {props.label}
+                </label>
+                {selectBoxButton}
+            </div>
+        );
+    }
+
+    return selectBoxButton;
 };

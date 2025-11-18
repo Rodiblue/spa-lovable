@@ -337,3 +337,23 @@ $z-index-dropdown: 200;
         border: 0.5px solid var(--Secondary-200);
     }
 }
+
+.select-box-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+
+    .select-box-label {
+        color: var(--Gray-400);
+        align-self: flex-start;
+        padding: 0 4px;
+        transition: color $transition-duration ease;
+    }
+
+    &:hover {
+        .select-box-label {
+            color: var(--Gray-900, #262626);
+        }
+    }
+}
