@@ -125,14 +125,15 @@ function updateNewEntitySheetsDataStepOne (element_id: string): (dispatch: any, 
     return async (dispatch: any, getState: () => RootState) => {
         const state: RootState = getState();
         if (state.entitySheets.isLoading) return;
-        //
         dispatch(updateIsPopupVisible(true));
+        if (element_id === state.entitySheets.elementId) return;
+        //
         dispatch(updateSelectedCategory(''));
         dispatch(updateSelectedTable(''));
         dispatch(updateSelectedDropDown(''));
         dispatch(updateDataTable([]));
         dispatch(updateVisualTable([]));
-        dispatch(updateElementId(''));
+        dispatch(updateElementId(element_id));
         dispatch(updateInvisibleColumns(new Set()))
         dispatch(updateInvisibleColumnsTable([]));
         //
@@ -287,6 +288,12 @@ function updateEntitySheetsData (): ThunkAction<Promise<void>, RootState, unknow
         let navigationTableNameId: string = '';
         let columnsInvisibleTableNameId: string = '';
         const newIndexTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_index`);
+        // Checking or data exist
+        if (newIndexTable.length !== 0 && Object.keys(newIndexTable[0]).length === 0) {
+            dispatch(updateIsLoading(false));
+            return;
+        }
+        //
         newIndexTable.forEach((item: any) => {
             switch (item.table_label_name) {
                 case 'basic_information':

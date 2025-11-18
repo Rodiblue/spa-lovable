@@ -62,7 +62,6 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     };
 
     const changebasicInfoSectionVisibility = () => {
-        console.log(isBasicInfoSectionOpened)
         setIsBasicInfoSectionOpened(value => !value);
     };
 
@@ -94,10 +93,6 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
         });
         return (categoriesElements);
     });
-
-    React.useEffect(() => {
-        console.log(categoriesData)
-    }, [categoriesData])
 
     const BasicInformationElementsComponent = React.memo(() => {
         const basicInformationElements: JSX.Element[] = [];
@@ -241,7 +236,6 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     });
     
     const periodGroupCellRender = (e: any) => {
-        console.log(e)
         return e.value;
     };
 
