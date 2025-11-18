@@ -76,22 +76,22 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
         // Gap between middle and inner: 2.5px, inner stroke width: 6px
         const circles = [
             { 
-                radius: 60, 
-                strokeWidth: 6, 
+                radius: 57, 
+                strokeWidth: 10, 
                 range: [0, 100], 
-                color: value >= 0 ? "#10B981" : "#1E40AF" 
+                color: "var(--Primary-400)"
             }, // Inner layer: 0-100%
             { 
-                radius: 69.25, 
-                strokeWidth: 7.5, 
+                radius: 69, 
+                strokeWidth: 10, 
                 range: [100, 200], 
-                color: value >= 0 ? "#059669" : "#1D4ED8" 
+                color: "var(--Primary-500)"
             }, // Middle layer: 100-200%
             { 
-                radius: 81.75, 
-                strokeWidth: 8.5, 
+                radius: 81, 
+                strokeWidth: 10, 
                 range: [200, Infinity], 
-                color: value >= 0 ? "#047857" : "#1E3A8A" 
+                color: "var(--Primary-600)"
             } // Outer layer: 200%+
         ];
 
@@ -117,7 +117,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         cy={center}
                         r={circle.radius}
                         fill="none"
-                        stroke="#E5E7EB"
+                        stroke="var(--Gray-200)"
                         strokeWidth={circle.strokeWidth}
                     />
                     {/* Progress circle */}
