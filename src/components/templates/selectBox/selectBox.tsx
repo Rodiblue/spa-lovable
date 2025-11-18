@@ -45,11 +45,12 @@ const useDropdownState = <T,>(elements: T[]) => {
         return elements;
     }, [elements]);
 
-    // Calculate dropdown height
+    // Calculate dropdown height (content height + padding: 4px top + 4px bottom = 8px)
     const dropdownHeight = React.useMemo(() => {
         const elementCount = availableElements.length;
         const totalHeight = elementCount * ELEMENT_HEIGHT;
-        return Math.min(totalHeight, MAX_DROPDOWN_HEIGHT);
+        const contentHeight = Math.min(totalHeight, MAX_DROPDOWN_HEIGHT);
+        return contentHeight + 8; // Add 8px for padding (4px top + 4px bottom)
     }, [availableElements]);
 
     // Check if scrolling is needed
@@ -226,7 +227,9 @@ export const SelectBox = <T,>(props: SelectBoxProps<T>) => {
                 style={getElementsContainerStyles()}
                 onMouseDown={(e) => e.preventDefault()}
             >
-                {renderElementsList()}
+                <div className={styles['select-box_elements-scroll-container']}>
+                    {renderElementsList()}
+                </div>
             </div>
         </button>
     );
