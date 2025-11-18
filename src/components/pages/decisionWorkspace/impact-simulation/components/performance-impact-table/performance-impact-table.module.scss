@@ -10,6 +10,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 15px;
 
   .close-button {
@@ -27,7 +28,7 @@
 
     .dropdowns-container {
       display: flex;
-      gap: 24px;
+      gap: 6px;
       flex: 1;
       justify-content: flex-start;
 
@@ -140,7 +141,7 @@
 
       .before-after-container {
         display: flex;
-        gap: 12px;
+        gap: 6px;
 
         .stat-box {
           flex: 1;
@@ -148,7 +149,7 @@
           max-width: 50%; // Prevent from taking more than half the container
           display: flex;
           flex-direction: column;
-          align-items: center;
+          align-items: flex-start;
           justify-content: center;
           gap: 4px;
           min-width: 60px;
