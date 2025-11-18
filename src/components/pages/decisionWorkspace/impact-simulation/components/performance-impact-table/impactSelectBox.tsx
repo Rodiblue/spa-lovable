@@ -8,6 +8,7 @@ interface ImpactSelectBoxProps<T> {
   onChange: (element: T) => void;
   selectedValue?: T | null;
   label?: string;
+  disabled?: boolean;
 }
 
 export const ImpactSelectBox = <T,>(props: ImpactSelectBoxProps<T>) => {
@@ -20,6 +21,7 @@ export const ImpactSelectBox = <T,>(props: ImpactSelectBoxProps<T>) => {
       selectedValue={props.selectedValue}
       placeholder={_t('select_tab')}
       label={props.label}
+      disabled={props.disabled}
     />
   );
 };

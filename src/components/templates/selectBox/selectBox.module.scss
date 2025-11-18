@@ -1,6 +1,5 @@
 // Variables
 $select-box-height: 32px;
-$select-box-min-width: 220px;
 $element-height: 24px;
 $border-radius: var(--border-radius-md);
 $transition-duration: 0.1s;
@@ -17,7 +16,6 @@ $z-index-dropdown: 200;
 
 .select-box {
     height: $select-box-height;
-    min-width: $select-box-min-width;
     position: relative;
     border: none;
     padding: 0;

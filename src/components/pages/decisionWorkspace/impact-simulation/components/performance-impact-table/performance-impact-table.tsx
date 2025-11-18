@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import styles from './performance-impact-table.module.scss';
 import { IChart, IDiagram } from '../../../../../../models/impact-page/impactData';
 import { ImpactSelectBox } from './impactSelectBox';
@@ -12,18 +12,54 @@ interface IPerformanceImpactTableProps {
 }
 
 export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (props) => {
+    const [selectedEntity, setSelectedEntity] = React.useState<string | null>(null);
+    const [selectedMeasure, setSelectedMeasure] = React.useState<string | null>(null);
     const [selectedChartsData, setSelectedChartsData] = React.useState<IDiagram | undefined>(undefined);
 
-    const selectChartsData = (diagram: IDiagram) => {
-        setSelectedChartsData(diagram);
-    };
+    // Parse diagrams to extract entities and measures
+    const entityMeasureMap = useMemo(() => {
+        const map = new Map<string, Set<string>>(); // entity -> measures
+        props.performanceData.diagrams.forEach((diagram) => {
+            const parts = diagram.diagram_name.split('.');
+            if (parts.length === 2) {
+                const [entity, measure] = parts;
+                if (!map.has(entity)) {
+                    map.set(entity, new Set());
+                }
+                map.get(entity)!.add(measure);
+            }
+        });
+        return map;
+    }, [props.performanceData.diagrams]);
 
+    // Get unique entities
+    const entities = useMemo(() => {
+        return Array.from(entityMeasureMap.keys()).sort();
+    }, [entityMeasureMap]);
+
+    // Get measures for selected entity
+    const measures = useMemo(() => {
+        if (!selectedEntity) return [];
+        return Array.from(entityMeasureMap.get(selectedEntity) || []).sort();
+    }, [selectedEntity, entityMeasureMap]);
+
+    // Reset measure when entity changes
     React.useEffect(() => {
-        if (selectedChartsData !== undefined) {
-            const diagram: IDiagram = props.performanceData.diagrams.find((diagramOne: IDiagram) => diagramOne.diagram_name === selectedChartsData.diagram_name)!;
+        setSelectedMeasure(null);
+    }, [selectedEntity]);
+
+    // Find diagram when both entity and measure are selected
+    React.useEffect(() => {
+        if (selectedEntity && selectedMeasure) {
+            const diagramName = `${selectedEntity}.${selectedMeasure}`;
+            const diagram = props.performanceData.diagrams.find(
+                (d: IDiagram) => d.diagram_name === diagramName
+            );
             setSelectedChartsData(diagram);
+        } else {
+            setSelectedChartsData(undefined);
         }
-    }, [props.performanceData])
+    }, [selectedEntity, selectedMeasure, props.performanceData.diagrams]);
 
     const formatNumber = (num: number): string => {
         return num.toLocaleString();
@@ -129,12 +165,21 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
             <div className={styles['dashboard-header']}>
                 <div className={styles['dropdowns-container']}>
                     <ImpactSelectBox
-                        elements={props.performanceData.diagrams}
-                        getValue={(diagram: IDiagram) => diagram.diagram_name}
-                        getLabel={(diagram: IDiagram) => diagram.diagram_name}
-                        onChange={(diagram: IDiagram) => selectChartsData(diagram)}
-                        selectedValue={selectedChartsData}
+                        elements={entities}
+                        getValue={(entity: string) => entity}
+                        getLabel={(entity: string) => entity}
+                        onChange={(entity: string) => setSelectedEntity(entity)}
+                        selectedValue={selectedEntity}
+                        label="Select entity"
+                    />
+                    <ImpactSelectBox
+                        elements={measures}
+                        getValue={(measure: string) => measure}
+                        getLabel={(measure: string) => measure}
+                        onChange={(measure: string) => setSelectedMeasure(measure)}
+                        selectedValue={selectedMeasure}
                         label="Change measure"
+                        disabled={!selectedEntity}
                     />
                 </div>
                 <div className={styles['percentage-container']}>
