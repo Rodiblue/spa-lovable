@@ -1,14 +1,11 @@
 // Variables
-$select-box-height: 36px;
+$select-box-height: 32px;
 $select-box-min-width: 220px;
-$element-height: 36px;
+$element-height: 24px;
 $border-radius: var(--border-radius-md);
 $transition-duration: 0.1s;
 
 // Colors
-$color-text-primary: #444444;
-$color-border-default: #e0e0e0;
-$color-border-hover: #0A6655;
 $color-background-dropdown: var(--Background, #FFFFFF);
 $color-border-divider: var(--Gray-200, #D9D9D9);
 
@@ -99,10 +96,12 @@ $z-index-dropdown: 200;
     // Disabled state
     &.select-box--disabled {
         cursor: not-allowed;
-        opacity: 0.6;
+        background-color: var(--Gray-100, #F2F2F2);
+        box-shadow: none;
 
-        &:hover::before {
-            border: 0.5px solid $color-border-default;
+        &::before {
+            border: 0.5px solid var(--Gray-100, #F2F2F2);
+            box-shadow: none;
         }
 
         .select-box_selected-element {
@@ -111,6 +110,23 @@ $z-index-dropdown: 200;
             }
             .select-box_text {
                 color: var(--Gray-300, #bfbfbf);
+            }
+        }
+
+        // Ensure hover styles do not override disabled appearance
+        &:hover {
+            background-color: var(--Gray-100, #F2F2F2);
+
+            &::before {
+                border-color: var(--Gray-100, #F2F2F2);
+                box-shadow: none;
+            }
+
+            .select-box_selected-element {
+                .select-box_arrow-icon,
+                .select-box_text {
+                    color: var(--Gray-300, #bfbfbf);
+                }
             }
         }
     }
@@ -301,7 +317,7 @@ $z-index-dropdown: 200;
 
     // Hover state
     &:hover::before {
-        border: 0.5px solid $color-border-default;
+        border: 0.5px solid var(--Secondary-200);
     }
 
     &:focus {
@@ -318,6 +334,6 @@ $z-index-dropdown: 200;
 
     &:focus::before,
     &:focus:hover::before {
-        border: 0.5px solid $color-border-default;
+        border: 0.5px solid var(--Secondary-200);
     }
 }

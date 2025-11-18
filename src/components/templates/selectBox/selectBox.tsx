@@ -3,7 +3,7 @@ import styles from './selectBox.module.scss';
 import DirectionDownIcon from '../../../assets/icons/direction-down.svg?react';
 
 // Constants
-const ELEMENT_HEIGHT = 36;
+const ELEMENT_HEIGHT = 24;
 const MAX_ELEMENTS_VISIBLE = 5; // Maximum number of elements visible in dropdown
 const MAX_DROPDOWN_HEIGHT = ELEMENT_HEIGHT * MAX_ELEMENTS_VISIBLE;
 
