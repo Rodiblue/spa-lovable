@@ -12,7 +12,7 @@ import { IWorkspace } from '../../../models';
 import ArrowDownIcon from './../../../assets/icons/arrow-down.svg?react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../../redux/reducers/decisionPool.reducer';
 import DecisionPoolIcon from './../../../assets/sideMenu/BoxArrowDown-20.svg?react';
-import { Column, FilterRow, Pager, Paging } from 'devextreme-react/cjs/data-grid';
+import { Column, FilterRow, GroupItem, Pager, Paging, Summary } from 'devextreme-react/cjs/data-grid';
 import { MynrButton } from '../../templates/mynrButton/mynrButton';
 import ExportIcon from './../../../assets/icons/export-20.svg?react';
 import { DropDown } from './components/dropDown/dropDown';
@@ -239,12 +239,32 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
             return (<></>);
         }
     });
+    
+    const periodGroupCellRender = (e: any) => {
+        console.log(e)
+        return e.value;
+    };
 
     const TableColumnsComponent = () => {
         const tableColumns: JSX.Element[] = [];
         if (dataTable.length !== 0) {
+            if (Object.keys(dataTable[0]).find((item: string) => item === 'period') !== undefined) {
+                tableColumns.push(
+                    <Column
+                        key={tableColumns.length}
+                        allowSorting={true}
+                        caption={'period'}
+                        dataField={'period'}
+                        alignment="left"
+                        minWidth={120}
+                        width={'auto'}
+                        groupIndex={0}
+                        groupCellRender={periodGroupCellRender}
+                    />
+                );
+            }
             Object.keys(dataTable[0]).forEach((columnName: string, ) => {
-                if (!invisibleColumns.has(columnName)) {
+                if (!invisibleColumns.has(columnName) && columnName !== 'period') {
                     tableColumns.push(
                         <Column
                             key={tableColumns.length}
@@ -328,6 +348,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                                         // ref={dataGridRef}
                                         id={'entity-sheets-table-34100982'}
                                         height={'100%'}
+                                        width={'100%'}
                                         showBorders={false}
                                         dataSource={dataTable}
                                         columnAutoWidth={true}
@@ -336,6 +357,16 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                                         <Paging defaultPageSize={50}/>
                                         <Pager visible={'auto'} showPageSizeSelector={true} allowedPageSizes={[50, 100, 500]} showInfo={true}></Pager>
                                         {TableColumnsComponent()}
+                                        <Summary>
+                                            <GroupItem
+                                                column="net_revenue"
+                                                summaryType="sum"
+                                                valueFormat="currency"
+                                                displayFormat="{0}"
+                                                showInGroupFooter={true}
+                                                
+                                            />
+                                        </Summary>
                                     </DataGrid>
                                 </div>
                             </div>

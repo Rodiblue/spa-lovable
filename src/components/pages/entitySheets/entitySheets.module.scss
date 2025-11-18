@@ -338,6 +338,43 @@
                                 }
                             }
                         }
+                        :global #entity-sheets-table-34100982 {
+                            max-width: 100% !important;
+                            .dx-row.dx-column-lines.dx-datagrid-filter-row {
+                                td {
+                                    border-bottom-width: 0px;
+                                }
+                            }
+                            .dx-row.dx-data-row.dx-column-lines {
+                                font-size: 13px;
+                                color: var(--Gray-900);
+                                td {
+                                    border-right-color: transparent;
+                                }
+                                &:nth-child(2n) {
+                                    background-color: #FBFBFB;
+                                }
+                            }
+                            .dx-row.dx-column-lines.dx-group-row {
+                                .dx-group-cell {
+                                    color: #262626;
+                                    font-weight: 700;
+                                    font-size: 13px;
+                                    line-height: 18px;
+                                }
+                            }
+                            .dx-row.dx-column-lines.dx-datagrid-group-footer {
+                                td {
+                                    background-color: #F2F2F2;
+                                    .dx-datagrid-summary-item {
+                                        color: var(--Primary-500);
+                                        line-height: 16px;
+                                        font-weight: 700;
+                                        font-size: 11px;
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
                 .table-border-container::before {
