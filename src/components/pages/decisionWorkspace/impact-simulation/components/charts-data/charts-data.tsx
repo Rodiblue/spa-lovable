@@ -302,70 +302,69 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
 
         if (numColumns === 0) { return null; }
 
-        return (
-            <div className={styles['complexity-container']}>
-                <div className={styles['complexity-title']}>
-                    <h5 className={styles['complexity-title-text']}>{_t('complexity_impact')}</h5>
-                    <div className={`${styles['complexity-title-subtitle']} h7`}>{_t('effects')}</div>
-                </div>
-                <div className={styles['chart-row']}>
-                    <ImpactChart
-                        data={complexityDataDiagrams}
-                        onMouseMove={handleMouseMove}
-                        onMouseLeave={handleMouseLeave}
-                    />
-                </div>
-            </div>
-        );
-    };
-
-    const renderComplexityMetrics = () => {
         const headerRow: Record<string, any> | undefined = complexityDataTableData[0];
         const dataRows: any[] = complexityDataTableData.length > 0 ? complexityDataTableData.slice(1) : [];
+
         return (
-            <div className={styles['complexity-metrics-container']}>
-                <div className={styles['content-container']}>
-                    <div className={styles['metrics-table-container']}>
-                        {complexityDataTableData.length === 0 ? (
-                            <div style={{ padding: '2rem', textAlign: 'center', color: '#888' }}>No data available for the selected category.</div>
-                        ) : (
-                            <DataGrid
-                                id="complexity-metrics-table"
-                                className={styles['metrics-table']}
-                                dataSource={dataRows}
-                                showBorders={true}
-                                columnAutoWidth={true}
-                                showColumnLines={false}
-                                showRowLines={true}
-                                showColumnHeaders={true}
-                                height={'100%'}
-                            >
-                                <Selection mode="none" />
-                                <Column
-                                    width={'130px'}
-                                    caption={(headerRow && headerRow['0']) ? headerRow['0'] : 'Metrics'}
-                                    dataField="0"
-                                    cellRender={cellTypeRender}
-                                    alignment="left"
-                                ></Column>
-                                {Object.keys(complexityDataTableData[0]).map((_keyIndex: any, index: number) => {
-                                    if (index === 0) { return null; }
-                                    return (
+            <>
+                <div className={styles['complexity-container']}>
+                    <div className={styles['complexity-title']}>
+                        <h6 className={styles['complexity-title-text']}>{_t('complexity_impact')}</h6>
+                        <div className={`${styles['complexity-title-subtitle']} h7`}>{_t('effects')}</div>
+                    </div>
+                    <div className={styles['chart-row']}>
+                        <ImpactChart
+                            data={complexityDataDiagrams}
+                            onMouseMove={handleMouseMove}
+                            onMouseLeave={handleMouseLeave}
+                        />
+                    </div>
+                    <div className={styles['complexity-metrics-container']}>
+                        <div className={styles['content-container']}>
+                            <div className={styles['metrics-table-container']}>
+                                {complexityDataTableData.length === 0 ? (
+                                    <div style={{ padding: '2rem', textAlign: 'center', color: '#888' }}>No data available for the selected category.</div>
+                                ) : (
+                                    <DataGrid
+                                        id="complexity-metrics-table"
+                                        className={styles['metrics-table']}
+                                        dataSource={dataRows}
+                                        showBorders={true}
+                                        columnAutoWidth={true}
+                                        showColumnLines={false}
+                                        showRowLines={true}
+                                        showColumnHeaders={true}
+                                        height={'100%'}
+                                    >
+                                        <Selection mode="none" />
                                         <Column
-                                            key={index}
-                                            caption={headerRow && headerRow[`${index}`] ? headerRow[`${index}`] : `${index}`}
-                                            dataField={`${index}`}
-                                            cellRender={cellHeaderRender}
-                                            alignment="center"
-                                            width={'max'}
+                                            width={'130px'}
+                                            caption={(headerRow && headerRow['0']) ? headerRow['0'] : 'Metrics'}
+                                            dataField="0"
+                                            cellRender={cellTypeRender}
+                                            alignment="left"
                                         ></Column>
-                                    );
-                                })}
-                            </DataGrid>
-                        )}
+                                        {Object.keys(complexityDataTableData[0]).map((_keyIndex: any, index: number) => {
+                                            if (index === 0) { return null; }
+                                            return (
+                                                <Column
+                                                    key={index}
+                                                    caption={headerRow && headerRow[`${index}`] ? headerRow[`${index}`] : `${index}`}
+                                                    dataField={`${index}`}
+                                                    cellRender={cellHeaderRender}
+                                                    alignment="center"
+                                                    width={'max'}
+                                                ></Column>
+                                            );
+                                        })}
+                                    </DataGrid>
+                                )}
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+                
+            </>
         );
     };
 
@@ -394,7 +393,6 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
             {renderPerformance()}
             {renderOpenOpportunities()}
             {renderComplexity()}
-            {renderComplexityMetrics()}
             <Tooltip content={tooltipContent} visible={isTooltipHovered} position={tooltipPosition} />
         </div>
     );

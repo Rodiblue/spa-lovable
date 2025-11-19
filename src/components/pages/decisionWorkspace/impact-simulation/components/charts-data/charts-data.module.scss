@@ -511,6 +511,11 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    border: 0.5px solid var(--Gray-200);
+    border-radius: var(--border-radius-md);
+    background-color: var(--Background);
+    box-shadow: var(--shadow-down);
+    padding: 16px;
 
     .complexity-title {
       display: flex;
@@ -521,11 +526,11 @@
 
       .complexity-title-text {
         font-weight: var(--font-bold-weight, 700);
-        color: var(--Gray-900);
+        color: var(--Gray-900, #262626);
       }
 
       .complexity-title-subtitle {
-        color: var(--Gray-600);
+        color: var(--Gray-600, #737373);
       }
     }
 
@@ -617,20 +622,16 @@
       position: relative;
       height: 305px;
       padding: 16px;
+    }
+
+    .complexity-metrics-container {
+      width: 100%;
+      min-width: 560px;
       border: 0.5px solid var(--Gray-200);
       border-radius: var(--border-radius-md);
-      background-color: var(--Background);
-      box-shadow: var(--shadow-down);
+      padding: 6px;
+      background-color: var(--Gray-100);
     }
-  }
-
-  .complexity-metrics-container {
-    width: 100%;
-    min-width: 560px;
-    border: 0.5px solid var(--Gray-200);
-    border-radius: var(--border-radius-md);
-    padding: 6px;
-    background-color: var(--Gray-100);
   }
 }
 
