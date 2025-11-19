@@ -1,4 +1,4 @@
-import React, { useMemo, useCallback, useRef } from 'react';
+import React, { useMemo, useCallback, useRef, useEffect } from 'react';
 import styles from './impactChart.module.scss';
 import { BarInfoPopup } from './components/barInfoPopup/barInfoPopup';
 import { IDiagram } from '../../../../../../../../models/impact-page/impactData';
@@ -16,6 +16,7 @@ interface SupportingData {
 export const ImpactChart: React.FC<IChartProps> = (props) => {
     // Refs
     const chartRef = useRef<HTMLDivElement>(null);
+    const popupRef = useRef<HTMLDivElement>(null);
 
     // Props
     const selectedFamily: string = '';
@@ -26,29 +27,86 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
     const [hoverFamily, setHoverFamily] = React.useState<string>('');
     const [isPopupVisible, setIsPopupVisible] = React.useState<boolean>(false);
     const [popupPosition, setPopupPosition] = React.useState<{ top: number; left: number }>({ top: 0, left: 0 });
+    const lastHoverTargetRef = useRef<HTMLElement | null>(null);
+    const lastCursorYRef = useRef<number | undefined>(undefined);
+    
+    const calculatePopupPosition = useCallback((target: HTMLElement, cursorY?: number) => {
+        const rect = target.getBoundingClientRect();
+        const containerMidpoint = rect.top + rect.height / 2;
+        const y = cursorY ?? rect.top;
+        
+        // Determine if cursor is in top or bottom half
+        const isBottomHalf = y >= containerMidpoint;
+        
+        let top = y;
+        
+        // If in bottom half, position bottom-left at cursor
+        const popupElement = popupRef.current;
+        if (isBottomHalf && popupElement) {
+            const popupHeight = popupElement.offsetHeight;
+            if (popupHeight > 0) {
+                top = y - popupHeight;
+            }
+        }
 
-    // Helper function for tooltip values
-    const getTooltipValue = (value: number, comparedTo: number): string => {
-        return `${value} (${(value/comparedTo*100).toFixed(2)}%)`;
-    };
+        const anchorX = rect.left + rect.width / 2;
+        let left = anchorX;
+
+        if (popupElement) {
+            const popupWidth = popupElement.offsetWidth;
+            const viewportWidth = typeof window !== 'undefined' ? window.innerWidth : undefined;
+            const horizontalPadding = 16;
+
+            if (viewportWidth && popupWidth > 0) {
+                if (left + popupWidth > viewportWidth - horizontalPadding) {
+                    left = Math.max(horizontalPadding, anchorX - popupWidth);
+                }
+            }
+        }
+        
+        setPopupPosition({
+            top,
+            left
+        });
+    }, []);
+
+    const updatePopupPosition = useCallback((target: HTMLElement | null, cursorY?: number) => {
+        if (!target) return;
+        
+        // Store for recalculation after popup renders
+        lastHoverTargetRef.current = target;
+        lastCursorYRef.current = cursorY;
+
+        calculatePopupPosition(target, cursorY);
+    }, [calculatePopupPosition]);
+
+    // Recalculate position after popup renders to get accurate height
+    useEffect(() => {
+        if (isPopupVisible && popupRef.current && lastHoverTargetRef.current) {
+            calculatePopupPosition(lastHoverTargetRef.current, lastCursorYRef.current);
+        }
+    }, [calculatePopupPosition, isPopupVisible]);
 
     // Event handlers - defined before useMemo hooks that use them
     const handleBarHover = useCallback((event: React.MouseEvent, family: string) => {
         setHoverFamily(family);
         setIsPopupVisible(true);
-        
-        const rect = event.currentTarget.getBoundingClientRect();
-        
-        setPopupPosition({
-            top: rect.top,
-            left: rect.left + 40
-        });
-    }, []);
+        updatePopupPosition(event.currentTarget as HTMLElement, event.clientY);
+    }, [updatePopupPosition]);
 
     const handleBarLeave = useCallback(() => {
         setHoverFamily('');
         setIsPopupVisible(false);
     }, []);
+
+    const handleContainerMouseMove = useCallback((event: React.MouseEvent) => {
+        updatePopupPosition(event.currentTarget as HTMLElement, event.clientY);
+    }, [updatePopupPosition]);
+
+    const handleContainerMouseLeave = useCallback(() => {
+        handleBarLeave();
+        props.onMouseLeave?.();
+    }, [handleBarLeave, props.onMouseLeave]);
 
     // Memoized calculations
     const supportingData = useMemo((): SupportingData => {
@@ -102,49 +160,38 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
             const isSelected = selectedFamily !== '';
             const label = element.diagram_name || '';
 
+            const isHovered = hoverFamily === label;
+
             return (
                 <div
-                    className={styles['bar-container']}
+                    className={`${styles['bar-container']} ${isHovered ? styles['bar-container--hovered'] : ''}`}
                     key={label || `bar-${index}`}
                     data-family={label}
                     data-value={label}
+                    onMouseEnter={(event) => handleBarHover(event, label)}
+                    onMouseMove={handleContainerMouseMove}
+                    onMouseLeave={handleContainerMouseLeave}
                 >
                     <div className={styles['bar-group']}>
                         <div
                             className={`${styles['bar']} ${styles['bar--before']} ${isSelected ? styles['selected'] : ''}`}
                             style={{ height: `${beforeHeight}%` }}
                             onClick={() => onFamilyChange(label)}
-                            onMouseMove={props.onMouseMove ? (e) => props.onMouseMove!({ label: 'Before', value: getTooltipValue(element.before, element.before) }, e) : undefined}
-                            onMouseLeave={props.onMouseLeave || handleBarLeave}
-                            onMouseEnter={!props.onMouseMove ? (e) => handleBarHover(e, label) : undefined}
-                            title={`Before: ${Number(element.before).toLocaleString()}`}
                         />
                         <div
                             className={`${styles['bar']} ${styles['bar--after']} ${isSelected ? styles['selected'] : ''}`}
                             style={{ height: `${afterHeight}%` }}
                             onClick={() => onFamilyChange(label)}
-                            onMouseMove={props.onMouseMove ? (e) => props.onMouseMove!({ label: 'After', value: getTooltipValue(element.after, element.before) }, e) : undefined}
-                            onMouseLeave={props.onMouseLeave || handleBarLeave}
-                            onMouseEnter={!props.onMouseMove ? (e) => handleBarHover(e, label) : undefined}
-                            title={`After: ${Number(element.after).toLocaleString()}`}
                         />
                         <div
                             className={`${styles['bar']} ${styles['bar--impacted']} ${isSelected ? styles['selected'] : ''}`}
                             style={{ height: `${impactedHeight}%` }}
                             onClick={() => onFamilyChange(label)}
-                            onMouseMove={props.onMouseMove ? (e) => props.onMouseMove!({ label: 'Impacted', value: getTooltipValue(element.impacted, element.before) }, e) : undefined}
-                            onMouseLeave={props.onMouseLeave || handleBarLeave}
-                            onMouseEnter={!props.onMouseMove ? (e) => handleBarHover(e, label) : undefined}
-                            title={`Impacted: ${Number(element.impacted).toLocaleString()}`}
                         />
                         <div
                             className={`${styles['bar']} ${styles['bar--phased-out']} ${isSelected ? styles['selected'] : ''}`}
                             style={{ height: `${phasedOutHeight}%` }}
                             onClick={() => onFamilyChange(label)}
-                            onMouseMove={props.onMouseMove ? (e) => props.onMouseMove!({ label: 'Phased out', value: getTooltipValue(element.phased_out, element.before) }, e) : undefined}
-                            onMouseLeave={props.onMouseLeave || handleBarLeave}
-                            onMouseEnter={!props.onMouseMove ? (e) => handleBarHover(e, label) : undefined}
-                            title={`Phased out: ${Number(element.phased_out).toLocaleString()}`}
                         />
                     </div>
                     <div className={styles['bar-name']} title={label}>
@@ -153,7 +200,7 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
                 </div>
             );
         });
-    }, [props.data, selectedFamily, hoverFamily, supportingData.maxValue, onFamilyChange, handleBarHover, handleBarLeave]);
+    }, [props.data, selectedFamily, hoverFamily, supportingData.maxValue, onFamilyChange, handleBarHover, handleContainerMouseMove, handleContainerMouseLeave]);
 
     // Early return for empty data
     if (!props.data || props.data.length === 0) {
@@ -190,6 +237,7 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
             
             {isPopupVisible && hoverFamily && (
                 <BarInfoPopup
+                    ref={popupRef}
                     data={props.data}
                     hoverFamily={hoverFamily}
                     position={popupPosition}

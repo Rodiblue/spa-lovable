@@ -1,9 +1,9 @@
 // Variables
 $chart-border-color: #BDBDBD;
-$chart-background-color: #FBFBFB;
+$chart-background-color: var(--Gray-50, #fbfbfb);
 $chart-scrollbar-color: #E0E0E0;
 $bar-default-color: #E0F0EA;
-$bar-hover-color: #0ED9A9;
+$bar-hover-color: var(--Primary-600, #067A5E);
 $bar-selected-color: #0ED9A9;
 $bar-selected-hover-color: #BDBDBD;
 $text-color: #BDBDBD;
@@ -139,11 +139,22 @@ $grid-container-inside-padding-bottom: 32px;
             // Individual bar container
             .bar-container {
                 height: 100%;
-                padding: 0px 14px 0px 14px;
+                padding: 0px 15px;
                 position: relative;
                 @include flex-column;
                 justify-content: flex-end;
                 align-items: center;
+                border-width: 1px 1px 0px 1px;
+                border-style: solid;
+                border-color: transparent;
+                border-radius: var(--border-radius-md) var(--border-radius-md) 0px 0px;
+                transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
+
+                &--hovered {
+                    background-color: rgba($chart-background-color, 0.6);
+                    border-color: $bar-hover-color;
+                    box-shadow: 0px 0px 10px 0px rgba(var(--Gray-900, #262626), 0.2);
+                }
 
                 // Group wraps the four bars per diagram
                 .bar-group {
@@ -177,19 +188,6 @@ $grid-container-inside-padding-bottom: 32px;
                         transition: all 0.2s ease-in-out;
                     }
 
-                    // Hover state
-                    &:hover {
-                        background-color: $bar-hover-color;
-
-                        &::after {
-                            top: -6px;
-                            left: -6px;
-                            width: calc(100% + 8px);
-                            height: calc(100% + 6px);
-                            border-color: $bar-hover-color;
-                        }
-                    }
-
                     // Selected bar state
                     &.selected {
                         background-color: $bar-selected-color;
@@ -197,19 +195,6 @@ $grid-container-inside-padding-bottom: 32px;
                         &::after {
                             border: 2px solid $bar-selected-color;
                             border-bottom: none;
-                        }
-
-                        &:hover {
-                            background-color: $bar-selected-hover-color;
-
-                            &::after {
-                                top: -6px;
-                                left: -6px;
-                                width: calc(100% + 8px);
-                                height: calc(100% + 6px);
-                                border-color: $bar-selected-hover-color;
-                                border-bottom-color: transparent;
-                            }
                         }
                     }
                 }
