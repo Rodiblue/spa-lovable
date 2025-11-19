@@ -2,7 +2,7 @@ import { API, ApiResult, handleResponse } from '../api/';
 import ICsFunctionCall from './../models/csFunctionCall';
 import ICsFunctionParameter, { CsFunctionParameter } from '../models/csFunctionParameter';
 import { getErrorMessage } from './serviceMethods';
-import ICommonFunctionCall from '../models/commonFunctionCall';
+import ICommonFunctionCall from '../models/templateFunctionCall';
 
 export const csFunctionService = {
     getCsFunctionList,

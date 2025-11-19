@@ -243,6 +243,8 @@ export const AddTable: React.FC<IAddTableProps> = (props) => {
     }, [isDataUpdating]);
 
     const addElementsIntoDecisionPool = async () => {
+        console.log(dataGridRef.current!.instance().getSelectedRowsData())
+        console.log(filteringResultSectionData)
         updateElementsForAdding({
             data: dataGridRef.current!.instance().getSelectedRowsData(),
             categoryName: selectedDecisionPoolCategory,

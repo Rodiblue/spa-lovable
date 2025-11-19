@@ -71,6 +71,9 @@
                     }
 
                     .dx-row.dx-header-row {
+                        &:nth-child(even) {
+                            background-color: #FBFBFB;
+                        }
                         td {
                             padding: 5px 10px;
                             .dx-column-indicators {
