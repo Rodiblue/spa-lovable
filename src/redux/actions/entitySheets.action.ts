@@ -124,17 +124,16 @@ function exportDataToCsvFile (): ThunkAction<Promise<void>, RootState, unknown, 
 function updateNewEntitySheetsDataStepOne (element_id: string): (dispatch: any, getState: () => RootState) => Promise<void> {
     return async (dispatch: any, getState: () => RootState) => {
         const state: RootState = getState();
-        console.log(state.entitySheets.isLoading);
         if (state.entitySheets.isLoading) return;
-        console.log('start one')
-        //
         dispatch(updateIsPopupVisible(true));
+        if (element_id === state.entitySheets.elementId) return;
+        //
         dispatch(updateSelectedCategory(''));
         dispatch(updateSelectedTable(''));
         dispatch(updateSelectedDropDown(''));
         dispatch(updateDataTable([]));
         dispatch(updateVisualTable([]));
-        dispatch(updateElementId(''));
+        dispatch(updateElementId(element_id));
         dispatch(updateInvisibleColumns(new Set()))
         dispatch(updateInvisibleColumnsTable([]));
         //
@@ -172,6 +171,7 @@ function updateNewEntitySheetsDataStepTwo (): (dispatch: any, getState: () => Ro
         let navigationTableNameId: string = '';
         let columnsInvisibleTableNameId: string = '';
         const newIndexTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_index`);
+        //
         newIndexTable.forEach((item: any) => {
             switch (item.table_label_name) {
                 case 'basic_information':
@@ -240,7 +240,9 @@ function updateNewEntitySheetsDataStepTwo (): (dispatch: any, getState: () => Ro
                     // Getting dataTable
                     const dataTableNameId: string = newCategoriesDataMap.get(newSelectedCategory)!.get(newSelectedTable)!.dropDownElementsData.get(newSelectedDropDown!)!;
                     const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, dataTableNameId);
-                    dispatch(updateDataTable(newDataTable));
+                    // newDataTable sorting
+                    const sortingNewDataTable: any[] = newDataTable.sort((a, b) => a.position - b.position);
+                    dispatch(updateDataTable(sortingNewDataTable));
                     // Getting visualTable
                     const visualTableNameId: string = newCategoriesDataMap.get(newSelectedCategory)!.get(newSelectedTable)!.visualTableName;
                     if (visualTableNameId !== '') {
@@ -252,7 +254,6 @@ function updateNewEntitySheetsDataStepTwo (): (dispatch: any, getState: () => Ro
                     dispatch(updateInvisibleColumnsTable(newinvisibleColumnsTable));
                     // Getting invisibleColumns
                     const newInvisibleColumns: Set<string> = new Set();
-                    console.log(dataTableNameId)
                     newinvisibleColumnsTable.forEach((item: any) => {
                         if (item.table_name === dataTableNameId) {
                             newInvisibleColumns.add(item.table_column);
@@ -287,6 +288,12 @@ function updateEntitySheetsData (): ThunkAction<Promise<void>, RootState, unknow
         let navigationTableNameId: string = '';
         let columnsInvisibleTableNameId: string = '';
         const newIndexTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, `apdm_${changingFunctionId}_index`);
+        // Checking or data exist
+        if (newIndexTable.length !== 0 && Object.keys(newIndexTable[0]).length === 0) {
+            dispatch(updateIsLoading(false));
+            return;
+        }
+        //
         newIndexTable.forEach((item: any) => {
             switch (item.table_label_name) {
                 case 'basic_information':
@@ -361,13 +368,14 @@ function updateEntitySheetsData (): ThunkAction<Promise<void>, RootState, unknow
                     // Getting dataTable
                     const dataTableNameId: string = newCategoriesDataMap.get(newSelectedCategory)!.get(newSelectedTable)!.dropDownElementsData.get(newSelectedDropDown!)!;
                     const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, dataTableNameId);
-                    dispatch(updateDataTable(newDataTable));
+                    // newDataTable sorting
+                    const sortingNewDataTable: any[] = newDataTable.sort((a, b) => a.position - b.position);
+                    dispatch(updateDataTable(sortingNewDataTable));
                     // Getting invisibleColumnsTable
                     const newinvisibleColumnsTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, columnsInvisibleTableNameId);
                     dispatch(updateInvisibleColumnsTable(newinvisibleColumnsTable));
                     // Getting invisibleColumns
                     const newInvisibleColumns: Set<string> = new Set();
-                    console.log(dataTableNameId)
                     newinvisibleColumnsTable.forEach((item: any) => {
                         if (item.table_name === dataTableNameId) {
                             newInvisibleColumns.add(item.table_column);
@@ -384,7 +392,7 @@ function updateEntitySheetsData (): ThunkAction<Promise<void>, RootState, unknow
 function updateDataAfterDropDownChanging (selected_drop_down: string): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     return async (dispatch, getState) => {
         const state: RootState = getState();
-        if (state.entitySheets.isLoading) return;
+        if (state.entitySheets.isLoading || selected_drop_down === state.entitySheets.selectedDropDown) return;
         //
         dispatch(updateIsLoading(true));
         dispatch(updateVisualTable([]));
@@ -403,7 +411,9 @@ function updateDataAfterDropDownChanging (selected_drop_down: string): ThunkActi
         // Getting ==> dataTable
         const newSelectedTableNameId: string = state.entitySheets.categoriesData.get(selectedCategory).get(selectedTable).dropDownElementsData.get(selected_drop_down);
         const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, newSelectedTableNameId);
-        dispatch(updateDataTable(newDataTable));
+        // newDataTable sorting
+        const sortingNewDataTable: any[] = newDataTable.sort((a, b) => a.position - b.position);            
+        dispatch(updateDataTable(sortingNewDataTable));
         // Getting ==> invisibleColumns
         const newInvisibleColumns: Set<string> = new Set();
         state.entitySheets.invisibleColumnsTable.forEach((item: any) => {
@@ -419,7 +429,7 @@ function updateDataAfterDropDownChanging (selected_drop_down: string): ThunkActi
 function updateDataAfterTableChanging (selected_table: string): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     return async (dispatch, getState) => {
         const state: RootState = getState();
-        if (state.entitySheets.isLoading) return;
+        if (state.entitySheets.isLoading || selected_table === state.entitySheets.selectedTable) return;
         //
         dispatch(updateIsLoading(true));
         dispatch(updateVisualTable([]));
@@ -438,10 +448,11 @@ function updateDataAfterTableChanging (selected_table: string): ThunkAction<Prom
         }
         const newSelectedTableNameId: string = state.entitySheets.categoriesData.get(selectedCategory).get(selected_table).dropDownElementsData.get(newSelectedDropDown);
         const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, newSelectedTableNameId);
-        dispatch(updateDataTable(newDataTable));
+        // newDataTable sorting
+        const sortingNewDataTable: any[] = newDataTable.sort((a, b) => a.position - b.position);   
+        dispatch(updateDataTable(sortingNewDataTable));
         // Getting ==> invisibleColumns
         const newInvisibleColumns: Set<string> = new Set();
-        console.log(newSelectedTableNameId)
         state.entitySheets.invisibleColumnsTable.forEach((item: any) => {
             if (item.table_name === newSelectedTableNameId) {
                 newInvisibleColumns.add(item.table_column);
@@ -455,10 +466,11 @@ function updateDataAfterTableChanging (selected_table: string): ThunkAction<Prom
 function updateDataAfterCategoryChanging (selected_category: string): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     return async (dispatch, getState) => {
         const state: RootState = getState();
-        if (state.entitySheets.isLoading) return;
+        if (state.entitySheets.isLoading || selected_category === state.entitySheets.selectedCategory) return;
         dispatch(updateIsLoading(true));
         //
         dispatch(updateVisualTable([]));
+        dispatch(updateDataTable([]));
         //
         dispatch(updateSelectedCategory(selected_category));
         const categoryTableNames: string[] = Array.from(state.entitySheets.categoriesData.get(selected_category).keys());
@@ -470,13 +482,14 @@ function updateDataAfterCategoryChanging (selected_category: string): ThunkActio
                 // Getting ==> visualTable
                 if (state.entitySheets.categoriesData.get(selected_category).get(categoryTableNames[0]).visualTableName !== '') {
                     const visualTableNameId: string = state.entitySheets.categoriesData.get(selected_category).get(categoryTableNames[0]).visualTableName;
-                    console.log(visualTableNameId)
                     const newVisualTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, visualTableNameId);
                     dispatch(updateVisualTable(newVisualTable));
                 }
                 // Getting ==> dataTable
                 const tableNameId: string = state.entitySheets.categoriesData.get(selected_category).get(categoryTableNames[0]).dropDownElementsData.get(dropDownNames[0]);
                 const newDataTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, tableNameId);
+                // newDataTable sorting
+                const sortingNewDataTable: any[] = newDataTable.sort((a, b) => a.position - b.position);   
                 // Getting ==> invisibleColumns
                 const newInvisibleColumns: Set<string> = new Set();
                 state.entitySheets.invisibleColumnsTable.forEach((item: any) => {
@@ -486,7 +499,7 @@ function updateDataAfterCategoryChanging (selected_category: string): ThunkActio
                 });
                 dispatch(updateInvisibleColumns(newInvisibleColumns));
                 dispatch(updateIsLoading(false));
-                dispatch(updateDataTable(newDataTable));
+                dispatch(updateDataTable(sortingNewDataTable));
             }
             else {
                 // ADD CASE

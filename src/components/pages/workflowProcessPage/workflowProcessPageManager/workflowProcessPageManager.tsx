@@ -161,7 +161,6 @@ const WorkflowProcessPageManager: React.FC<IWorkplacePageProps> = () => {
                 newThreadsMap.set(row.thread_id, row.message_content);
             }
         });
-        console.log(newThreadsMap);
         updateThreadsList(newThreadsMap);
     };
 

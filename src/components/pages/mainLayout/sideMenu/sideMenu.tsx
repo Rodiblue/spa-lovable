@@ -21,9 +21,9 @@ import { ThemeContext } from '../../../../providers/ThemeProvider';
 import { EPageContentType } from '../../../../redux/reducers/mainLayout.reducer';
 import { mainLayoutActions } from '../../../../redux/actions';
 import { IChartSectionElement } from '../../../../redux/reducers/workflowProcessPage.reducer';
-import { IEntitySheetsState } from '../../../../redux/reducers/entitySheets.reducer';
-import CubeIcon from './../../../../assets/icons/Cube.svg?react';
-import { entitySheetsActions } from '../../../../redux/actions/entitySheets.action';
+//import { IEntitySheetsState } from '../../../../redux/reducers/entitySheets.reducer';
+// import CubeIcon from './../../../../assets/icons/Cube.svg?react';
+// import { entitySheetsActions } from '../../../../redux/actions/entitySheets.action';
 
 interface ISideMenuProps {}
 
@@ -65,7 +65,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
     const updatePageContentType = (pageContentType: EPageContentType) => {
         dispatch(mainLayoutActions.updatePageContentType(pageContentType));
     };
-    const isEntitySheetsPopupVisible: boolean = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).isPopupVisible);
+    // const isEntitySheetsPopupVisible: boolean = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).isPopupVisible);
     const chartSectionData: IChartSectionElement[] = useSelector((state: RootState) => state.workflowProcessPage.chartSectionData);
     // STATE
     const [isSideMenuOpened, setIsSideMenuOpened] = React.useState<boolean>(true);
@@ -88,10 +88,10 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
         setPopupContentType(EPopupContentType.SPHERE_SPACE);
     };
 
-    const changeEntitySheetsPopupVisibility = (e: any) => {
-        e.stopPropagation();
-        dispatch(entitySheetsActions.updateIsPopupVisible(!isEntitySheetsPopupVisible));
-    };
+    // const changeEntitySheetsPopupVisibility = (e: any) => {
+    //     e.stopPropagation();
+    //     dispatch(entitySheetsActions.updateIsPopupVisible(!isEntitySheetsPopupVisible));
+    // };
 
     // Method for button click (stops propagation and toggles data popup)
     const handleButtonClick = (type: EButtonType) => (e: any) => {
@@ -154,28 +154,28 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
         </div>
     );
 
-    const ProductOverviewNavButton: React.FC<NavButtonProps> = ({ selected, onClick, icon, text, arrow }) => (
-        <div className={styles['button-container']}>
-            <button
-                className={`${styles['navigate-button']}${selected ? ` ${styles['selected']}` : ''}`}
-                onClick={onClick}
-                type="button"
-            >
-                <div className={styles['icon-container']}>{icon}</div>
-                <div className={styles['text']}>{text}</div>
-                {arrow && <div className={styles['arrow-container']}><ArrowIcon /></div>}
-            </button>
-            <button
-                className={`${styles['navigate-button']} ${styles['second-level-navigate-button']}${isEntitySheetsPopupVisible ? ` ${styles['selected']}` : ''}`}
-                onClick={changeEntitySheetsPopupVisibility}
-                type="button"
-            >
-                <div className={styles['icon-container']}><CubeIcon/></div>
-                <div className={styles['text']}>Entity Sheets</div>
-                {arrow && <div className={styles['arrow-container']}><ArrowIcon /></div>}
-            </button>
-        </div>
-    );
+    // const ProductOverviewNavButton: React.FC<NavButtonProps> = ({ selected, onClick, icon, text, arrow }) => (
+    //     <div className={styles['button-container']}>
+    //         <button
+    //             className={`${styles['navigate-button']}${selected ? ` ${styles['selected']}` : ''}`}
+    //             onClick={onClick}
+    //             type="button"
+    //         >
+    //             <div className={styles['icon-container']}>{icon}</div>
+    //             <div className={styles['text']}>{text}</div>
+    //             {arrow && <div className={styles['arrow-container']}><ArrowIcon /></div>}
+    //         </button>
+    //         <button
+    //             className={`${styles['navigate-button']} ${styles['second-level-navigate-button']}${isEntitySheetsPopupVisible ? ` ${styles['selected']}` : ''}`}
+    //             onClick={changeEntitySheetsPopupVisibility}
+    //             type="button"
+    //         >
+    //             <div className={styles['icon-container']}><CubeIcon/></div>
+    //             <div className={styles['text']}>Entity Sheets</div>
+    //             {arrow && <div className={styles['arrow-container']}><ArrowIcon /></div>}
+    //         </button>
+    //     </div>
+    // );
 
     const HeaderImgComponent: JSX.Element = React.useMemo(() => {
         return theme === 'gray' ? <LogoGrayIcon /> : <LogoDarkIcon />;
@@ -225,7 +225,7 @@ export const SideMenu: React.FC<ISideMenuProps> = () => {
                                 icon={<WorkplaceIcon />}
                                 text="Workplace"
                             />
-                            <ProductOverviewNavButton
+                            <NavButton
                                 selected={pageContentType === EPageContentType.PRODUCT_OVERVIEW_PAGE}
                                 onClick={handleButtonClick(EButtonType.PRODUCT_OVERVIEW_PAGE)}
                                 icon={<ProductOverviewIcon />}
