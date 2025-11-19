@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { ICsFunctionCall } from '../../models';
-import ICommonFunctionCall from '../../models/commonFunctionCall';
+import ICommonFunctionCall from '../../models/templateFunctionCall';
 
 const extendApi = (api: any) => {
     // CSFunction
