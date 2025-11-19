@@ -347,25 +347,12 @@
                             }
                             .dx-row.dx-data-row.dx-column-lines {
                                 td {
-                                    font-size: 13px;
-                                    color: var(--Gray-900);
-                                    font-family: "Source Sans 3", sans-serif;
+                                    border-right-width: 0px;
                                     border-right-color: transparent;
-                                    padding: 13px 12px;
-                                }
-                                .dx-command-expand.dx-datagrid-group-space {
-                                    padding: 7px 0px 0px 0px;
+                                    padding: 0px;
                                 }
                                 &:nth-child(2n) {
                                     background-color: #FBFBFB;
-                                }
-                            }
-                            .dx-row.dx-column-lines.dx-group-row {
-                                .dx-group-cell {
-                                    color: #262626;
-                                    font-weight: 700;
-                                    font-size: 13px;
-                                    line-height: 18px;
                                 }
                             }
                             .dx-row.dx-column-lines.dx-datagrid-group-footer {
@@ -408,6 +395,35 @@
                                     }
                                 }
                             }
+                        }
+                        .period-cell {
+                            color: var(--Gray-900);
+                            font-size: 13px;
+                            font-weight: 700;
+                            line-height: 18px;
+                            padding: 13px 22px;
+                        }
+                        .period-subtotal-cell {
+                            font-size: 11px;
+                            line-height: 16px;
+                            padding: 6px 10px 6px 22px;
+                            background-color: var(--Gray-100);
+                        }
+                        .default-cell {
+                            padding: 13px 12px;
+                            font-size: 13px;
+                            line-height: 18px;
+                            color: var(--Gray-900);
+                            font-weight: 500;
+                        }
+                        .default-subtotal-cell {
+                            padding: 6px 12px;
+                            line-height: 16px;
+                            font-weight: 700;
+                            color: var(--Primary-500);
+                            font-size: 11px;
+                            background-color: var(--Gray-100);
+                            height: 28px;
                         }
                     }
                 }

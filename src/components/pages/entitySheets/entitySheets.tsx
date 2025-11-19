@@ -21,6 +21,21 @@ import { entitySheetsConstants } from '../../../redux/actions';
 
 interface IEntitySheetsProps {};
 
+const MonthsText: string[] = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December'
+]
+
 export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     // REDUX
     const dispatch = useDispatch<Dispatch<any>>();
@@ -32,7 +47,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     const isEntitySheetsLoading: boolean = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).isLoading);
     const basicInformationTable: any[] = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).basicInformationTable);
     const isEntitySheetsPopupVisible: boolean = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).isPopupVisible);
-    const columnId: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).elementId);
+    const elementId: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).elementId);
     const categoriesData: TEntitySheetsCategoryData = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).categoriesData);
     const selectedCategory: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).selectedCategory);
     const selectedTable: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).selectedTable);
@@ -46,6 +61,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
     // STATE
     const [isBasicInfoSectionOpened, setIsBasicInfoSectionOpened] = React.useState<boolean>(true);
+    const [supportingData] = React.useState<{dateValue: string}>({dateValue: ''});
     
     const dropDownElements = React.useMemo(() => {
         let elements: string[] = [];
@@ -235,8 +251,28 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
         }
     });
     
-    const periodGroupCellRender = (e: any) => {
-        return e.value;
+    const periodCellRender = (e: any) => {
+        const date: Date = new Date(e.value);
+        if (e.data.row_type === 'detail') {
+            if (e.data.position === 1 || dataTable[e.data.position - 2].period !== e.text) {
+                return <div className={styles['period-cell']}>{MonthsText[date.getMonth()] + ' ' + date.getFullYear()}</div>;
+            }
+            else {
+                return <div className={styles['period-empty-cell']}></div>;
+            }
+        }
+        else {
+            return <div className={styles['period-subtotal-cell']}>Subtotal</div>;
+        }
+    };
+
+    const defaultCellRender = (e: any) => {
+        if (e.data.row_type === undefined || e.data.row_type === 'detail') {
+            return <div className={styles['default-cell']}>{e.value}</div>;
+        }
+        else {
+            return <div className={styles['default-subtotal-cell']}>{e.value}</div>;
+        }
     };
 
     const TableColumnsComponent = () => {
@@ -252,8 +288,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                         alignment="left"
                         minWidth={120}
                         width={'auto'}
-                        groupIndex={0}
-                        groupCellRender={periodGroupCellRender}
+                        cellRender={periodCellRender}
                     />
                 );
             }
@@ -268,6 +303,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                             alignment="left"
                             minWidth={120}
                             width={'auto'}
+                            cellRender={defaultCellRender}
                         />
                     );
                 }
@@ -285,6 +321,10 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     React.useEffect(() => {
         dispatch(entitySheetsActions.updateEntitySheetsData());
     }, [selectedWorkspace]);
+
+    React.useEffect(() => {
+        supportingData.dateValue = '';
+    }, [elementId]);
 
     return (
         <Popup
@@ -304,7 +344,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                         </div>
                         <div className={styles['text-container']}>
                             <div className={styles['title']}>Product details</div>
-                            <div className={styles['description']}>Comprehensive product information and analytics for item<div className={styles['element-id-text']}>{columnId}</div></div>
+                            <div className={styles['description']}>Comprehensive product information and analytics for item<div className={styles['element-id-text']}>{elementId}</div></div>
                         </div>
                     </div>
                     <div className={styles['after-part']}>
@@ -351,16 +391,6 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                                         <Paging defaultPageSize={50}/>
                                         <Pager visible={'auto'} showPageSizeSelector={true} allowedPageSizes={[50, 100, 500]} showInfo={true}></Pager>
                                         {TableColumnsComponent()}
-                                        <Summary>
-                                            <GroupItem
-                                                column="net_revenue"
-                                                summaryType="sum"
-                                                valueFormat="currency"
-                                                displayFormat="{0}"
-                                                showInGroupFooter={true}
-                                                
-                                            />
-                                        </Summary>
                                     </DataGrid>
                                 </div>
                             </div>

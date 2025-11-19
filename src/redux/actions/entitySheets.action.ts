@@ -392,7 +392,7 @@ function updateEntitySheetsData (): ThunkAction<Promise<void>, RootState, unknow
 function updateDataAfterDropDownChanging (selected_drop_down: string): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     return async (dispatch, getState) => {
         const state: RootState = getState();
-        if (state.entitySheets.isLoading) return;
+        if (state.entitySheets.isLoading || selected_drop_down === state.entitySheets.selectedDropDown) return;
         //
         dispatch(updateIsLoading(true));
         dispatch(updateVisualTable([]));
@@ -429,7 +429,7 @@ function updateDataAfterDropDownChanging (selected_drop_down: string): ThunkActi
 function updateDataAfterTableChanging (selected_table: string): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     return async (dispatch, getState) => {
         const state: RootState = getState();
-        if (state.entitySheets.isLoading) return;
+        if (state.entitySheets.isLoading || selected_table === state.entitySheets.selectedTable) return;
         //
         dispatch(updateIsLoading(true));
         dispatch(updateVisualTable([]));
@@ -466,10 +466,11 @@ function updateDataAfterTableChanging (selected_table: string): ThunkAction<Prom
 function updateDataAfterCategoryChanging (selected_category: string): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     return async (dispatch, getState) => {
         const state: RootState = getState();
-        if (state.entitySheets.isLoading) return;
+        if (state.entitySheets.isLoading || selected_category === state.entitySheets.selectedCategory) return;
         dispatch(updateIsLoading(true));
         //
         dispatch(updateVisualTable([]));
+        dispatch(updateDataTable([]));
         //
         dispatch(updateSelectedCategory(selected_category));
         const categoryTableNames: string[] = Array.from(state.entitySheets.categoriesData.get(selected_category).keys());
