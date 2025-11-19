@@ -108,6 +108,21 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                             performanceData={performanceChart}
                         />
                     ))}
+                    <button
+                        type="button"
+                        className={styles['add-performance-card']}
+                        onClick={handleAddPerformanceCard}
+                        aria-label={_t('add_performance_card')}
+                    >
+                        <IconButton
+                            buttonSize='medium'
+                            icon={<PlusIcon/>}
+                            onClick={() => undefined}
+                            buttonStyle='tertiary'
+                            className={styles['add-performance-card-icon-button']}
+                            as='div'
+                        />
+                    </button>
                 </div>
             </div>
         );
