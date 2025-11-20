@@ -6,6 +6,7 @@ import { dataService } from "../../services";
 import { TEntitySheetsCategoryData } from "../reducers/entitySheets.reducer";
 import { EProductOverviewContentType } from "../reducers/productOverview.reducer";
 import { csFunctionActions } from "./csFunction.action";
+import { FunctionAnswer } from "../reducers/csFunction.reducer";
 
 export const entitySheetsActions = {
     updateIsPopupVisible,
@@ -162,9 +163,14 @@ function updateNewEntitySheetsDataStepOne (element_id: string): (dispatch: any, 
     };
 };
 
-function updateNewEntitySheetsDataStepTwo (): (dispatch: any, getState: () => RootState) => Promise<void> {
+function updateNewEntitySheetsDataStepTwo (functionId: string, callAnswer: FunctionAnswer): (dispatch: any, getState: () => RootState) => Promise<void> {
     return async (dispatch: any, getState: () => RootState) => {
         const state: RootState = getState();
+        if (functionId !== entitySheetsConstants.ENTITY_FUNCTION_ID) return;
+        if (callAnswer === 'EVENT_FUNCTION_ERROR') {
+            dispatch(updateIsLoading(false));
+            return;
+        }
         const changingFunctionId: string = entitySheetsConstants.ENTITY_FUNCTION_ID.split('-').join('mynr');
         // Getting => indexTable
         let basicInformationTableNameId: string = '';
@@ -191,14 +197,6 @@ function updateNewEntitySheetsDataStepTwo (): (dispatch: any, getState: () => Ro
         // table sorting
         const sortingBasicInformationTable: any[] = newBasicInformationTable.sort((a, b) => a.order - b.order);
         dispatch(updateBasicInformationTable(sortingBasicInformationTable));
-        // Getting element
-        let newElementId: string = '';
-        newBasicInformationTable.forEach((item: any) => {
-            if (item.column_name === 'product_id') {
-                newElementId = item.value;
-            }
-        });
-        dispatch(updateElementId(newElementId));
         // Getting => navigationTable
         const newNavigationTable: any[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, navigationTableNameId);
         // Getting Categories (category_name, table_name, drop_down_name)
