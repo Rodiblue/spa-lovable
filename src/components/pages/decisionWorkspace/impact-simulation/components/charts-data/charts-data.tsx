@@ -222,12 +222,15 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                     <CircleIcon className={styles['progress-bar-title-icon-before']}/>
                                     <span className={`${styles['progress-bar-title-text']} h7`}>Before</span>
                                 </div>
-                                <div 
-                                    className={`${styles['progress-bar']} ${styles['before']}`}
-                                    style={{ width: '100%' }}
-                                    onMouseMove={(e) => handleMouseMove({ label: 'Before', value: getTooltipValue(opportunitiesChartDiagrams.before, 100) }, e)}
-                                    onMouseLeave={handleMouseLeave}
-                                />
+                                <div className={styles['progress-bar-wrapper']}>
+                                    <div className={styles['progress-bar-background']} />
+                                    <div 
+                                        className={`${styles['progress-bar']} ${styles['before']}`}
+                                        style={{ width: '100%' }}
+                                        onMouseMove={(e) => handleMouseMove({ label: 'Before', value: getTooltipValue(opportunitiesChartDiagrams.before, 100) }, e)}
+                                        onMouseLeave={handleMouseLeave}
+                                    />
+                                </div>
                             </div>
                             {/* After Progress Bar */}
                             <div className={`${styles['progress-bar-container']} ${styles['after']}`}>
@@ -235,16 +238,19 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                     <CircleIcon className={styles['progress-bar-title-icon-after']}/>
                                     <span className={`${styles['progress-bar-title-text']} h7`}>After</span>
                                 </div>
-                                <div 
-                                    className={`${styles['progress-bar']} ${styles['after']}`}
-                                    style={{ width: `${opportunitiesChartDiagrams.after_rel * 100}%` }}
-                                    onMouseMove={(e) =>
-                                        handleMouseMove({
-                                            label: 'After',
-                                            value: getTooltipValue(opportunitiesChartDiagrams.after, parseFloat((opportunitiesChartDiagrams.after_rel * 100).toFixed(2)))
-                                        }, e)}
-                                    onMouseLeave={handleMouseLeave}
-                                />
+                                <div className={styles['progress-bar-wrapper']}>
+                                    <div className={styles['progress-bar-background']} />
+                                    <div 
+                                        className={`${styles['progress-bar']} ${styles['after']}`}
+                                        style={{ width: `${opportunitiesChartDiagrams.after_rel * 100}%` }}
+                                        onMouseMove={(e) =>
+                                            handleMouseMove({
+                                                label: 'After',
+                                                value: getTooltipValue(opportunitiesChartDiagrams.after, parseFloat((opportunitiesChartDiagrams.after_rel * 100).toFixed(2)))
+                                            }, e)}
+                                        onMouseLeave={handleMouseLeave}
+                                    />
+                                </div>
                             </div>
                             {/* Impacted Progress Bar */}
                             <div className={`${styles['progress-bar-container']} ${styles['impacted']}`}>
@@ -252,16 +258,19 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                     <CircleIcon className={styles['progress-bar-title-icon-impacted']}/>
                                     <span className={`${styles['progress-bar-title-text']} h7`}>Impacted</span>
                                 </div>
-                                <div 
-                                    className={`${styles['progress-bar']} ${styles['impacted']}`}
-                                    style={{ width: `${opportunitiesChartDiagrams.impacted_percent * 100}%` }}
-                                    onMouseMove={(e) =>
-                                        handleMouseMove({
-                                            label: 'Impacted',
-                                            value: getTooltipValue(opportunitiesChartDiagrams.impacted, parseFloat((opportunitiesChartDiagrams.impacted_percent * 100).toFixed(2)))
-                                        }, e)}
-                                    onMouseLeave={handleMouseLeave}
-                                />
+                                <div className={styles['progress-bar-wrapper']}>
+                                    <div className={styles['progress-bar-background']} />
+                                    <div 
+                                        className={`${styles['progress-bar']} ${styles['impacted']}`}
+                                        style={{ width: `${opportunitiesChartDiagrams.impacted_percent * 100}%` }}
+                                        onMouseMove={(e) =>
+                                            handleMouseMove({
+                                                label: 'Impacted',
+                                                value: getTooltipValue(opportunitiesChartDiagrams.impacted, parseFloat((opportunitiesChartDiagrams.impacted_percent * 100).toFixed(2)))
+                                            }, e)}
+                                        onMouseLeave={handleMouseLeave}
+                                    />
+                                </div>
                             </div>
                             {/* Phased Out Progress Bar */}
                             <div className={`${styles['progress-bar-container']} ${styles['phased-out']}`}>
@@ -269,16 +278,19 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                     <CircleIcon className={styles['progress-bar-title-icon-phased-out']}/>
                                     <span className={`${styles['progress-bar-title-text']} h7`}>Phased Out</span>
                                 </div>
-                                <div 
-                                    className={`${styles['progress-bar']} ${styles['phased-out']}`}
-                                    style={{ width: `${opportunitiesChartDiagrams.phased_out_percent * 100}%` }}
-                                    onMouseMove={(e) =>
-                                        handleMouseMove({
-                                            label: 'Phased Out',
-                                            value: getTooltipValue(opportunitiesChartDiagrams.phased_out, parseFloat((opportunitiesChartDiagrams.phased_out_percent * 100).toFixed(2)))
-                                        }, e)}
-                                    onMouseLeave={handleMouseLeave}
-                                />
+                                <div className={styles['progress-bar-wrapper']}>
+                                    <div className={styles['progress-bar-background']} />
+                                    <div 
+                                        className={`${styles['progress-bar']} ${styles['phased-out']}`}
+                                        style={{ width: `${opportunitiesChartDiagrams.phased_out_percent * 100}%` }}
+                                        onMouseMove={(e) =>
+                                            handleMouseMove({
+                                                label: 'Phased Out',
+                                                value: getTooltipValue(opportunitiesChartDiagrams.phased_out, parseFloat((opportunitiesChartDiagrams.phased_out_percent * 100).toFixed(2)))
+                                            }, e)}
+                                        onMouseLeave={handleMouseLeave}
+                                    />
+                                </div>
                             </div>
                         </div>
                     </div>
