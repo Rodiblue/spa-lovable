@@ -135,7 +135,7 @@ function updateNewEntitySheetsDataStepOne (element_id: string): (dispatch: any, 
         dispatch(updateDataTable([]));
         dispatch(updateVisualTable([]));
         dispatch(updateElementId(element_id));
-        dispatch(updateInvisibleColumns(new Set()))
+        dispatch(updateInvisibleColumns(new Set()));
         dispatch(updateInvisibleColumnsTable([]));
         //
         dispatch(updateIsLoading(true));

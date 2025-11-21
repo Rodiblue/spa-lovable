@@ -322,7 +322,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
             return <div className={styles['default-cell']}>{e.value}</div>;
         }
         else {
-            return <div className={styles['default-subtotal-cell']}>{e.value}</div>;
+            return <div className={styles['default-subtotal-cell']}>{e.text === '' ? '' : Number(e.text).toFixed(2)}</div>;
         }
     };
 
