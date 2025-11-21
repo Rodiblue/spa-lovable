@@ -7,6 +7,8 @@ interface IChartProps {
     data: IDiagram[];
     onMouseMove?: (content: { label: string; value: string }, event: React.MouseEvent) => void;
     onMouseLeave?: () => void;
+    onBarClick?: (diagramIndex: number) => void;
+    selectedDiagramIndex?: number | null;
 }
 
 interface SupportingData {
@@ -161,16 +163,18 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
             const label = element.diagram_name || '';
 
             const isHovered = hoverFamily === label;
+            const isSelectedBar = props.selectedDiagramIndex === index;
 
             return (
                 <div
-                    className={`${styles['bar-container']} ${isHovered ? styles['bar-container--hovered'] : ''}`}
+                    className={`${styles['bar-container']} ${(isHovered || isSelectedBar) ? styles['bar-container--hovered'] : ''}`}
                     key={label || `bar-${index}`}
                     data-family={label}
                     data-value={label}
                     onMouseEnter={(event) => handleBarHover(event, label)}
                     onMouseMove={handleContainerMouseMove}
                     onMouseLeave={handleContainerMouseLeave}
+                    onClick={() => props.onBarClick?.(index)}
                 >
                     <div className={styles['bar-group']}>
                         <div
@@ -200,7 +204,7 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
                 </div>
             );
         });
-    }, [props.data, selectedFamily, hoverFamily, supportingData.maxValue, onFamilyChange, handleBarHover, handleContainerMouseMove, handleContainerMouseLeave]);
+    }, [props.data, props.selectedDiagramIndex, selectedFamily, hoverFamily, supportingData.maxValue, onFamilyChange, handleBarHover, handleContainerMouseMove, handleContainerMouseLeave]);
 
     // Early return for empty data
     if (!props.data || props.data.length === 0) {

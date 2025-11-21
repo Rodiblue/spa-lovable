@@ -29,6 +29,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
     const [tooltipPosition, setTooltipPosition] = useState<TooltipPosition>({ top: 0, left: 0 });
     const [performanceCardIds, setPerformanceCardIds] = useState<number[]>([1, 2]);
     const [nextPerformanceCardId, setNextPerformanceCardId] = useState(3);
+    const [selectedColumnIndex, setSelectedColumnIndex] = useState<number | null>(null);
 
     const handleMouseMove = useCallback((content: TooltipContent, event: React.MouseEvent) => {
         const cursorX = event.clientX;
@@ -46,6 +47,11 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
 
     const handleMouseLeave = useCallback(() => {
         setIsTooltipHovered(false);
+    }, []);
+
+    const handleBarClick = useCallback((diagramIndex: number) => {
+        // Column index is diagram index + 1 (since column 0 is "Metrics")
+        setSelectedColumnIndex(diagramIndex + 1);
     }, []);
 
     const handleAddPerformanceCard = useCallback((): void => {
@@ -69,15 +75,11 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
         );
     };
 
-    const cellHeaderRender = (data: any) => {
+    const cellHeaderRender = (data: any, isSelected: boolean = false) => {
         const rowLabel = data?.data?.['0'];
-        if (rowLabel === 'Impacted' || rowLabel === 'Before' || rowLabel === 'Delta Percent') {
-            return (
-                <div style={{fontWeight: '600'}}>{data.value}</div>
-            );
-        }
+        const fontWeight = isSelected ? '700' : (rowLabel === 'Impacted' || rowLabel === 'Before' || rowLabel === 'Delta Percent' ? '600' : '400');
         return (
-            <div>{data.value}</div>
+            <div style={{fontWeight}}>{data.value}</div>
         );
     };
 
@@ -317,6 +319,8 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                             data={complexityDataDiagrams}
                             onMouseMove={handleMouseMove}
                             onMouseLeave={handleMouseLeave}
+                            onBarClick={handleBarClick}
+                            selectedDiagramIndex={selectedColumnIndex !== null ? selectedColumnIndex - 1 : null}
                         />
                     </div>
                     <div className={styles['complexity-metrics-container']}>
@@ -332,7 +336,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                         showBorders={true}
                                         columnAutoWidth={true}
                                         showColumnLines={false}
-                                        showRowLines={true}
+                                        showRowLines={false}
                                         showColumnHeaders={true}
                                         height={'100%'}
                                     >
@@ -346,14 +350,16 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                         ></Column>
                                         {Object.keys(complexityDataTableData[0]).map((_keyIndex: any, index: number) => {
                                             if (index === 0) { return null; }
+                                            const isSelected = selectedColumnIndex === index;
                                             return (
                                                 <Column
                                                     key={index}
                                                     caption={headerRow && headerRow[`${index}`] ? headerRow[`${index}`] : `${index}`}
                                                     dataField={`${index}`}
-                                                    cellRender={cellHeaderRender}
+                                                    cellRender={(data: any) => cellHeaderRender(data, isSelected)}
                                                     alignment="center"
                                                     width={'max'}
+                                                    cssClass={isSelected ? 'selected-column' : ''}
                                                 ></Column>
                                             );
                                         })}
