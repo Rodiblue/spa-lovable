@@ -302,13 +302,18 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         // console.log(e)
         return (
             <div className={styles['trend-cell-data']}>
-                <div className={styles['trend-icon-container']}>
-                    {e.data[trendColumns.get(e.column.name)!] === 'down' ?
-                        <DownRightIcon/>
-                        :
-                        <UpRightIcon/>
-                    }
-                </div>
+                {e.text !== '0' ?
+                    <div className={styles['trend-icon-container']}>
+                        {
+                            e.data[trendColumns.get(e.column.name)!] === 'down' ?
+                                <DownRightIcon/>
+                                :
+                                <UpRightIcon/>
+                        }
+                    </div>
+                    :
+                    <></>
+                }
                 <div className={styles['cell-text']}>{e.value}</div>
             </div>
         );
