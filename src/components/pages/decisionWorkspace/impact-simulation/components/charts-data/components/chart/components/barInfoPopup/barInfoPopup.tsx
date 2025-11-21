@@ -1,5 +1,6 @@
 import { useMemo, forwardRef } from 'react';
 import styles from './barInfoPopup.module.scss';
+import { _t } from '../../../../../../../../../../localization';
 
 interface IBarInfoPopupProps {
     data: any[];
@@ -51,25 +52,25 @@ export const BarInfoPopup = forwardRef<HTMLDivElement, IBarInfoPopupProps>((prop
     const metrics: MetricDescriptor[] = [
         {
             key: 'before',
-            label: 'Before',
+            label: _t('before'),
             absolute: Number(familyData.before) || 0,
             percent: baseValue === 0 ? 0 : 100
         },
         {
             key: 'after',
-            label: 'After',
+            label: _t('after'),
             absolute: Number(familyData.after) || 0,
             percent: baseValue === 0 ? 0 : (Number(familyData.after) / baseValue) * 100
         },
         {
             key: 'impacted',
-            label: 'Impacted',
+            label: _t('impacted'),
             absolute: Number(familyData.impacted) || 0,
             percent: baseValue === 0 ? 0 : (Number(familyData.impacted) / baseValue) * 100
         },
         {
             key: 'phasedOut',
-            label: 'Phased Out',
+            label: _t('phased_out'),
             absolute: Number(familyData.phased_out) || 0,
             percent: baseValue === 0 ? 0 : (Number(familyData.phased_out) / baseValue) * 100
         }

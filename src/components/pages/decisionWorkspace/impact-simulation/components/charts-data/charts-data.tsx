@@ -152,30 +152,30 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
 
         return (
             <div className={styles['open-opportunities-container']}>
-                <h5 className={styles['open-opportunities-title']}>Open Opportunities</h5>
+                <h5 className={styles['open-opportunities-title']}>{_t('open_opportunities')}</h5>
                 <div className={styles['open-opportunities-content']}>
                     <div className={styles['impact-summary-container']}>
                         <div className={`${styles['impact-summary-title']} h7`}>
-                            Impact Summary
+                            {_t('impact_summary')}
                         </div>
                         <div className={styles['impact-summary-content']}>
                             <div className={styles['before-vs-after-container']}>
                                 <div className={styles['before-vs-after-title']}>
                                     <CheckCircleIcon/>
-                                    <span className={`${styles['before-vs-after-title-text']} h7`}>Before vs After Analysis</span>                                    
+                                    <span className={`${styles['before-vs-after-title-text']} h7`}>{_t('before_vs_after_analysis')}</span>                                    
                                 </div>
                                 <div className={styles['before-vs-after-content']}>
                                     <div className={`${styles['card']} ${styles['before']}`}>
                                         <div className={styles['card-title']}>
                                             <CircleIcon className={styles['card-title-icon-before']}/>
-                                            <span className={`${styles['card-title-text']} ${styles['before']} h8`}>Before</span>
+                                            <span className={`${styles['card-title-text']} ${styles['before']} h8`}>{_t('before')}</span>
                                         </div>
                                         <h6 className={styles['card-content']}>{opportunitiesPerformanceChartDiagrams.before}</h6>
                                     </div>
                                     <div className={`${styles['card']} ${styles['after']}`}>
                                         <div className={styles['card-title']}>
                                             <CircleIcon className={styles['card-title-icon-after']}/>
-                                            <span className={`${styles['card-title-text']} ${styles['after']} h8`}>After</span>
+                                            <span className={`${styles['card-title-text']} ${styles['after']} h8`}>{_t('after')}</span>
                                         </div>
                                         <h6 className={styles['card-content']}>{opportunitiesPerformanceChartDiagrams.after}</h6>
                                     </div>
@@ -190,7 +190,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                     <div className={`${styles['card']} ${styles['impacted']}`}>
                                         <div className={styles['card-title']}>
                                             <CircleIcon className={styles['card-title-icon-impacted']}/>
-                                            <span className={`${styles['card-title-text']} ${styles['impacted']} h8`}>Impacted</span>
+                                            <span className={`${styles['card-title-text']} ${styles['impacted']} h8`}>{_t('impacted')}</span>
                                         </div>
                                         <div className={styles['card-content']}>
                                             <h4 className={`${styles['card-content-number-absolute']} ${styles['impacted']}`}>{opportunitiesPerformanceChartDiagrams.impacted}</h4>
@@ -200,7 +200,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                     <div className={`${styles['card']} ${styles['phased-out']}`}>
                                         <div className={styles['card-title']}>
                                             <CircleIcon className={styles['card-title-icon-phased-out']}/>
-                                            <span className={`${styles['card-title-text']} ${styles['phased-out']} h8`}>Phased Out</span>
+                                            <span className={`${styles['card-title-text']} ${styles['phased-out']} h8`}>{_t('phased_out')}</span>
                                         </div>
                                         <div className={styles['card-content']}>
                                             <h4 className={`${styles['card-content-number-absolute']} ${styles['phased-out']}`}>{opportunitiesPerformanceChartDiagrams.phased_out}</h4>
@@ -213,21 +213,21 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                     </div>
                     <div className={styles['progress-visualization-container']}>
                         <div className={`${styles['progress-visualization-title']} h7`}>
-                            Progress Visualization
+                            {_t('progress_visualization')}
                         </div>
                         <div className={styles['progress-visualization-content']}>
                             {/* Before Progress Bar */}
                             <div className={`${styles['progress-bar-container']} ${styles['before']}`}>
                                 <div className={styles['progress-bar-title']}>
                                     <CircleIcon className={styles['progress-bar-title-icon-before']}/>
-                                    <span className={`${styles['progress-bar-title-text']} h7`}>Before</span>
+                                    <span className={`${styles['progress-bar-title-text']} h7`}>{_t('before')}</span>
                                 </div>
                                 <div className={styles['progress-bar-wrapper']}>
                                     <div className={styles['progress-bar-background']} />
                                     <div 
                                         className={`${styles['progress-bar']} ${styles['before']}`}
                                         style={{ width: '100%' }}
-                                        onMouseMove={(e) => handleMouseMove({ label: 'Before', value: getTooltipValue(opportunitiesChartDiagrams.before, 100) }, e)}
+                                        onMouseMove={(e) => handleMouseMove({ label: _t('before'), value: getTooltipValue(opportunitiesChartDiagrams.before, 100) }, e)}
                                         onMouseLeave={handleMouseLeave}
                                     />
                                 </div>
@@ -236,7 +236,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                             <div className={`${styles['progress-bar-container']} ${styles['after']}`}>
                                 <div className={styles['progress-bar-title']}>
                                     <CircleIcon className={styles['progress-bar-title-icon-after']}/>
-                                    <span className={`${styles['progress-bar-title-text']} h7`}>After</span>
+                                    <span className={`${styles['progress-bar-title-text']} h7`}>{_t('after')}</span>
                                 </div>
                                 <div className={styles['progress-bar-wrapper']}>
                                     <div className={styles['progress-bar-background']} />
@@ -245,7 +245,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                         style={{ width: `${opportunitiesChartDiagrams.after_rel * 100}%` }}
                                         onMouseMove={(e) =>
                                             handleMouseMove({
-                                                label: 'After',
+                                                label: _t('after'),
                                                 value: getTooltipValue(opportunitiesChartDiagrams.after, parseFloat((opportunitiesChartDiagrams.after_rel * 100).toFixed(2)))
                                             }, e)}
                                         onMouseLeave={handleMouseLeave}
@@ -256,7 +256,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                             <div className={`${styles['progress-bar-container']} ${styles['impacted']}`}>
                                 <div className={styles['progress-bar-title']}>
                                     <CircleIcon className={styles['progress-bar-title-icon-impacted']}/>
-                                    <span className={`${styles['progress-bar-title-text']} h7`}>Impacted</span>
+                                    <span className={`${styles['progress-bar-title-text']} h7`}>{_t('impacted')}</span>
                                 </div>
                                 <div className={styles['progress-bar-wrapper']}>
                                     <div className={styles['progress-bar-background']} />
@@ -265,7 +265,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                         style={{ width: `${opportunitiesChartDiagrams.impacted_percent * 100}%` }}
                                         onMouseMove={(e) =>
                                             handleMouseMove({
-                                                label: 'Impacted',
+                                                label: _t('impacted'),
                                                 value: getTooltipValue(opportunitiesChartDiagrams.impacted, parseFloat((opportunitiesChartDiagrams.impacted_percent * 100).toFixed(2)))
                                             }, e)}
                                         onMouseLeave={handleMouseLeave}
@@ -276,7 +276,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                             <div className={`${styles['progress-bar-container']} ${styles['phased-out']}`}>
                                 <div className={styles['progress-bar-title']}>
                                     <CircleIcon className={styles['progress-bar-title-icon-phased-out']}/>
-                                    <span className={`${styles['progress-bar-title-text']} h7`}>Phased Out</span>
+                                    <span className={`${styles['progress-bar-title-text']} h7`}>{_t('phased_out')}</span>
                                 </div>
                                 <div className={styles['progress-bar-wrapper']}>
                                     <div className={styles['progress-bar-background']} />
@@ -285,7 +285,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                         style={{ width: `${opportunitiesChartDiagrams.phased_out_percent * 100}%` }}
                                         onMouseMove={(e) =>
                                             handleMouseMove({
-                                                label: 'Phased Out',
+                                                label: _t('phased_out'),
                                                 value: getTooltipValue(opportunitiesChartDiagrams.phased_out, parseFloat((opportunitiesChartDiagrams.phased_out_percent * 100).toFixed(2)))
                                             }, e)}
                                         onMouseLeave={handleMouseLeave}
@@ -339,7 +339,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                         <div className={styles['content-container']}>
                             <div className={styles['metrics-table-container']}>
                                 {complexityDataTableData.length === 0 ? (
-                                    <div style={{ padding: '2rem', textAlign: 'center', color: '#888' }}>No data available for the selected category.</div>
+                                    <div style={{ padding: '2rem', textAlign: 'center', color: '#888' }}>{_t('no_data_available_category')}</div>
                                 ) : (
                                     <DataGrid
                                         id="complexity-metrics-table"
@@ -355,7 +355,7 @@ export const ChartsData: React.FC<IChartsDataProps> = (props) => {
                                         <Selection mode="none" />
                                         <Column
                                             width={'130px'}
-                                            caption={(headerRow && headerRow['0']) ? headerRow['0'] : 'Metrics'}
+                                            caption={(headerRow && headerRow['0']) ? headerRow['0'] : _t('metrics')}
                                             dataField="0"
                                             cellRender={cellTypeRender}
                                             alignment="left"

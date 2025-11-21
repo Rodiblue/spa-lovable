@@ -2,6 +2,7 @@ import React, { useMemo, useCallback, useRef, useEffect } from 'react';
 import styles from './impactChart.module.scss';
 import { BarInfoPopup } from './components/barInfoPopup/barInfoPopup';
 import { IDiagram } from '../../../../../../../../models/impact-page/impactData';
+import { _t } from '../../../../../../../../localization';
 
 interface IChartProps {
     data: IDiagram[];
@@ -211,7 +212,7 @@ export const ImpactChart: React.FC<IChartProps> = (props) => {
         return (
             <div className={styles['chart']} ref={chartRef}>
                 <div className={styles['empty-state']}>
-                    <p>No data available</p>
+                    <p>{_t('no_data_available')}</p>
                 </div>
             </div>
         );

@@ -4,6 +4,7 @@ import { IChart, IDiagram } from '../../../../../../models/impact-page/impactDat
 import { ImpactSelectBox } from './impactSelectBox';
 import { IconButton } from '../../../../../templates/iconButton/iconButton';
 import XIcon from '../../../../../../assets/icons/x-icon.svg?react';
+import { _t } from '../../../../../../localization';
 
 interface IPerformanceImpactTableProps {
     performanceData: IChart;
@@ -143,7 +144,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                     {circles.map((circle, index) => renderCircle(circle, index))}
                 </svg>
                 <div className={styles['donut-center']}>
-                    <div className={styles['donut-total-label']}>Total:</div>
+                    <div className={styles['donut-total-label']}>{_t('total')}</div>
                     <div className={styles['donut-total-value']}>{value.toFixed(2)}%</div>
                 </div>
             </div>
@@ -170,7 +171,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         getLabel={(entity: string) => entity}
                         onChange={(entity: string) => setSelectedEntity(entity)}
                         selectedValue={selectedEntity}
-                        label="Select entity"
+                        label={_t('select_entity')}
                     />
                     <ImpactSelectBox
                         elements={measures}
@@ -178,7 +179,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         getLabel={(measure: string) => measure}
                         onChange={(measure: string) => setSelectedMeasure(measure)}
                         selectedValue={selectedMeasure}
-                        label="Change measure"
+                        label={_t('change_measure')}
                         disabled={!selectedEntity}
                     />
                 </div>
@@ -197,11 +198,11 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         {/* Before/After comparison */}
                         <div className={styles['before-after-container']}>
                             <div className={`${styles['stat-box']} ${styles['before']}`}>
-                                <span className={`${styles['stat-label']} ${styles['before']}`}>Before</span>
+                                <span className={`${styles['stat-label']} ${styles['before']}`}>{_t('before')}</span>
                                 <h6 className={styles['stat-value']}>{formatNumber(selectedChartsData.before)}</h6>
                             </div>
                             <div className={`${styles['stat-box']} ${styles['after']}`}>
-                                <span className={`${styles['stat-label']} ${styles['after']}`}>After</span>
+                                <span className={`${styles['stat-label']} ${styles['after']}`}>{_t('after')}</span>
                                 <h6 className={`${styles['stat-value']} ${styles['after']}`}>{formatNumber(selectedChartsData.after)}</h6>
                             </div>
                         </div>
@@ -209,7 +210,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         {/* Impacted/Phased out */}
                         <div className={styles['impact-container']}>
                             <div className={`${styles['stat-box']} ${styles['impacted']}`}>
-                                <span className={`${styles['stat-label']} ${styles['impacted']}`}>Impacted</span>
+                                <span className={`${styles['stat-label']} ${styles['impacted']}`}>{_t('impacted')}</span>
                                 <div className={styles['stat-value']}>
                                     <h4 className={`${styles['stat-value-number']} ${styles['impacted']}`}>{formatNumber(selectedChartsData.impacted)}</h4>
                                     <span className={`${styles['stat-percentage']} ${styles['impacted']}`}>
@@ -218,7 +219,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                                 </div>
                             </div>
                             <div className={`${styles['stat-box']} ${styles['phased-out']}`}>
-                                <span className={`${styles['stat-label']} ${styles['phased-out']}`}>Phased out</span>
+                                <span className={`${styles['stat-label']} ${styles['phased-out']}`}>{_t('phased_out_lowercase')}</span>
                                 <div className={styles['stat-value']}>
                                     <h4 className={`${styles['stat-value-number']} ${styles['phased-out']}`}>{formatNumber(selectedChartsData.phased_out)}</h4>
                                     <span className={`${styles['stat-percentage']} ${styles['phased-out']}`}>
