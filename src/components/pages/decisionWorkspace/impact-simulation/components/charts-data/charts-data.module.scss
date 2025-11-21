@@ -286,15 +286,19 @@
             .before-vs-after-title {
               display: flex;
               gap: 4px;
+              justify-content: flex-start;
+              align-items: center;
 
               .before-vs-after-title-text {
                 font-weight: var(--font-medium-weight, 500);
-                color: var(--Gray-700, #595959);                
+                color: var(--Gray-700, #595959);
+                text-align: left;
               }
             }
 
             .before-vs-after-content {
               display: flex;
+              flex-direction: row;
               gap: 10px;
 
               .card {
@@ -302,6 +306,7 @@
                 border: 0.3px solid;
                 border-radius: var(--border-radius-md, 8px);
                 padding: 8px;
+                text-align: left;
 
                 &.before {
                   border-color: var(--Secondary-300, #408CD9);
@@ -315,6 +320,8 @@
 
                 .card-title {
                   display: flex;
+                  justify-content: flex-start;
+                  align-items: center;
 
                   .card-title-icon-before {
                     color: var(--Secondary-200, #BFD9F2);
@@ -326,6 +333,7 @@
 
                   .card-title-text {
                     font-weight: var(--font-medium-weight, 500);
+                    text-align: left;
 
                     &.before {
                       color: var(--Secondary-400, #15406A);
@@ -340,6 +348,7 @@
                 .card-content {
                   font-weight: var(--font-medium-weight, 500);
                   color: var(--Gray-900, #262626);
+                  text-align: left;
                 }
               }
             }
@@ -353,10 +362,13 @@
             .impact-breakdown-title {
               display: flex;
               gap: 4px;
+              justify-content: flex-start;
+              align-items: center;
 
               .impact-breakdown-title-text {
                 font-weight: var(--font-medium-weight, 500);
-                color: var(--Gray-700, #595959);                
+                color: var(--Gray-700, #595959);
+                text-align: left;
               }
             }
 
@@ -369,6 +381,7 @@
                 flex: 1 1 auto;
                 border-radius: var(--border-radius-md, 8px);
                 padding: 8px;
+                text-align: left;
 
                 &.impacted {
                   background: var(--Gray-100, #F2F2F2);
@@ -380,6 +393,8 @@
   
                 .card-title {
                   display: flex;
+                  justify-content: flex-start;
+                  align-items: center;
   
                   .card-title-icon-impacted {
                     color: var(--Primary-500, #08AB84);
@@ -391,6 +406,7 @@
   
                   .card-title-text {
                     font-weight: var(--font-medium-weight, 500);
+                    text-align: left;
   
                     &.impacted {
                       color: var(--Gray-600, #737373);
@@ -403,8 +419,11 @@
                 }
 
                 .card-content {
+                  text-align: left;
+                  
                   .card-content-number-absolute {
                     font-weight: var(--font-bold-weight, 700);
+                    text-align: left;
 
                     &.impacted {
                       color: var(--Gray-900, #262626);
@@ -417,6 +436,7 @@
 
                   .card-content-number-percentage {
                     font-weight: var(--font-medium-weight, 500);
+                    text-align: left;
 
                     &.impacted {
                       color: var(--Gray-700, #595959);
