@@ -16,6 +16,7 @@ export interface IProductOverviewState {
     dropDownColumnTables: {productOverview: any[]; productOverviewFamily: any[];};
     filterSavingTables: {productOverview: any[]; productOverviewFamily: any[];};
     selectedElements: {productOverview: any[]; productOverviewFamily: any[];};
+    isAddElementsInDecisionPoolPopupVisible: boolean;
 };
 
 const initialState: IProductOverviewState = {
@@ -29,6 +30,7 @@ const initialState: IProductOverviewState = {
     dropDownColumnTables: {productOverview: [], productOverviewFamily: []},
     filterSavingTables: {productOverview: [], productOverviewFamily: []},
     selectedElements: {productOverview: [], productOverviewFamily: []},
+    isAddElementsInDecisionPoolPopupVisible: false,
 };
 
 export function productOverview(state = initialState, action: any) {
@@ -53,6 +55,8 @@ export function productOverview(state = initialState, action: any) {
             return {...state, filterSavingTables: action.filterSavingTables };
         case productOverviewConstants.UPDATE_SELECTED_ELEMENTS:
             return {...state, selectedElements: action.selectedElements};
+        case productOverviewConstants.UPDATE_IS_ADD_ELEMENTS_IN_DECISION_POOL_POPUP_VISIBLE:
+            return {...state, isAddElementsInDecisionPoolPopupVisible: action.isAddElementsInDecisionPoolPopupVisible};
         default:
             return state;
     }

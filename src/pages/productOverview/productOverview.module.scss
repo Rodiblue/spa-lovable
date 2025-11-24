@@ -21,6 +21,8 @@
         .before-part {
             .content {
                 position: relative;
+                display: flex;
+                flex-direction: row;
                 .tab-button {
                     background-color: transparent;
                     z-index: 11;
@@ -33,6 +35,9 @@
                     cursor: pointer;
                     position: relative;
                     border-radius: 20px;
+                    display: flex;
+                    flex-direction: row;
+                    gap: 8px;
                 }
                 .tab-button::before {
                     background-color: transparent;
@@ -47,6 +52,9 @@
                 .tab-button.selected {
                     color: var(--Secondary-50);
                     background-color: var(--Secondary-600);
+                    svg > path {
+                        fill: #FBFBFB;
+                    }
                 }
                 .tab-button.selected:hover::before {
                     border-color: var(--Secondary-600);
@@ -292,6 +300,8 @@
             .header-data {
                 .header-text {
                     line-height: 24px;
+                    font-weight: 500;
+                    font-size: 13px;
                 }
                 svg {
                     position: absolute;
