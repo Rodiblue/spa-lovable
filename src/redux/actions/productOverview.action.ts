@@ -16,6 +16,7 @@ export const productOverviewActions = {
     updateDropDownColumnTables,
     updateFilterSavingTables,
     updateSelectedElements,
+    updateIsAddElementsInDecisionPoolPopupVisible,
     // THUNK
     exportDataToCsvFile,
     updateProductOverviewData,
@@ -59,6 +60,10 @@ function updateFilterSavingTables (filterSavingTables: {productOverview: any[]; 
 
 function updateSelectedElements (selectedElements: {productOverview: any[]; productOverviewFamily: any[];}) {
     return {type: productOverviewConstants.UPDATE_SELECTED_ELEMENTS, selectedElements};
+};
+
+function updateIsAddElementsInDecisionPoolPopupVisible (isAddElementsInDecisionPoolPopupVisible: boolean) {
+    return {type: productOverviewConstants.UPDATE_IS_ADD_ELEMENTS_IN_DECISION_POOL_POPUP_VISIBLE, isAddElementsInDecisionPoolPopupVisible};
 };
 
 // THUNK
