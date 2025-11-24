@@ -1,8 +1,8 @@
 .tools-panel {
     position: absolute;
     z-index: 1000;
-    top: calc(100% - 134px);
-    left: calc(50% - 200px);
+    top: calc(100% - 72px);
+    left: calc(50% - 220px);
     .tools-panel-border {
         position: relative;
         border-radius: 8px;
@@ -55,6 +55,6 @@
         transition: background-color 1s;
     }
     .tools-panel-border:hover::before {
-        background-color: var(--Secondary-200);
+        background-color: #bfd9f23b;
     }
 }

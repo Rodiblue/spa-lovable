@@ -17,7 +17,7 @@ import { MynrButton } from '../../templates/mynrButton/mynrButton';
 import ExportIcon from './../../../assets/icons/export-20.svg?react';
 import { DropDown } from './components/dropDown/dropDown';
 import { FunctionAnswer } from '../../../redux/reducers/csFunction.reducer';
-import { entitySheetsConstants } from '../../../redux/actions';
+import CheckMark from './../../../assets/icons/CheckMark.svg?react';
 
 interface IEntitySheetsProps {};
 
@@ -35,6 +35,19 @@ const MonthsText: string[] = [
     'November',
     'December'
 ]
+
+const StatusColors: Map<string, {backgroundColor: string; textColor: string;}> = new Map(
+    [
+        ['activ', {backgroundColor: 'var(--Primary-100)', textColor: 'var(--Primary-700)'}],
+        ['obsolet', {backgroundColor: 'var(--Primary-100)', textColor: 'var(--Primary-700)'}]
+    ]
+);
+const LifeCyclePhaseColors: Map<string, {backgroundColor: string; textColor: string;}> = new Map(
+    [
+        ['Auslauf', {backgroundColor: 'var(--Accent-light)', textColor: 'var(--Accent-100)'}],
+        ['Wachstum', {backgroundColor: 'var(--Accent-light)', textColor: 'var(--Accent-100)'}],
+    ]
+);
 
 export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     // REDUX
@@ -116,7 +129,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
         basicInformationTable.forEach((item: any, index: number) => {
             if (index > 0 && item.column_name) {
                 const title: string = item.column_name.split('_').join(' ');
-                const value: any = item.value === null ? 'No data' : item.value;
+                const value: any = item.value === null ? '-' : item.value;
                 switch (item.column_name) {
                     case 'product_id':
                         isInDecisionPool = decisionPoolDataMap.has(item.value);
@@ -126,6 +139,44 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                             >
                                 <div className={styles['title']}>{title}</div>
                                 <div className={`${styles['value']} ${styles['id-value']}`}>{value}</div>
+                            </div>
+                        );
+                        break;
+                    case 'status':
+                        basicInformationElements.push(
+                            <div className={styles['default-element-container']}
+                                key={index + 1}
+                            >
+                                <div className={styles['title']}>{title}</div>
+                                <div className={styles['status-container']}
+                                    style={{backgroundColor: StatusColors.get(value)?.backgroundColor}}
+                                >
+                                    <path d="M0 0 L0 0 L0 0 Z"
+
+                                    />
+                                    <CheckMark
+                                        style={{}}
+                                    />
+                                    <div className={styles['text']}
+                                        style={{color: StatusColors.get(value)?.textColor}}
+                                    >{value}</div>
+                                </div>
+                            </div>
+                        );
+                        break;
+                    case 'lifecycle_phase':
+                        basicInformationElements.push(
+                            <div className={styles['default-element-container']}
+                                key={index + 1}
+                            >
+                                <div className={styles['title']}>{title}</div>
+                                <div className={styles['status-container']}
+                                    style={{backgroundColor: LifeCyclePhaseColors.get(value)?.backgroundColor}}
+                                >
+                                    <div className={styles['text']}
+                                        style={{color: LifeCyclePhaseColors.get(value)?.textColor}}
+                                    >{value}</div>
+                                </div>
                             </div>
                         );
                         break;
@@ -141,6 +192,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                 }
             }
         });
+
         if (isInDecisionPool) {
             basicInformationElements.unshift(
                 <div className={styles['decision-pool-element']}
@@ -153,7 +205,6 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
         }
         return (basicInformationElements);
     });
-
     const ToolsSectionComponent = React.memo(() => {
         if (valualTable.length === 0) {
             const tableElements: JSX.Element[] = [];
@@ -271,14 +322,15 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
             return <div className={styles['default-cell']}>{e.value}</div>;
         }
         else {
-            return <div className={styles['default-subtotal-cell']}>{e.value}</div>;
+            return <div className={styles['default-subtotal-cell']}>{e.text === '' ? '' : Number(e.text).toFixed(2)}</div>;
         }
     };
 
     const TableColumnsComponent = () => {
         const tableColumns: JSX.Element[] = [];
         if (dataTable.length !== 0) {
-            if (Object.keys(dataTable[0]).find((item: string) => item === 'period') !== undefined) {
+            const isNeedColumnSorting: boolean = Object.keys(dataTable[0]).find((item: string) => item === 'period') !== undefined;
+            if (isNeedColumnSorting) {
                 tableColumns.push(
                     <Column
                         key={tableColumns.length}
@@ -297,7 +349,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                     tableColumns.push(
                         <Column
                             key={tableColumns.length}
-                            allowSorting={true}
+                            allowSorting={isNeedColumnSorting ? false : true}
                             caption={columnName}
                             dataField={columnName}
                             alignment="left"
@@ -313,9 +365,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     };
 
     React.useEffect(() => {
-        if (lastFunctionCall.functionId === entitySheetsConstants.ENTITY_FUNCTION_ID) {
-            dispatch(entitySheetsActions.updateNewEntitySheetsDataStepTwo());
-        }
+        dispatch(entitySheetsActions.updateNewEntitySheetsDataStepTwo(lastFunctionCall.functionId, lastFunctionCall.answer));
     }, [lastFunctionCall]);
 
     React.useEffect(() => {

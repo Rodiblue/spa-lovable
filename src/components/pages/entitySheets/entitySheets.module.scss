@@ -402,12 +402,18 @@
                             font-weight: 700;
                             line-height: 18px;
                             padding: 13px 22px;
+                            background-color: #FFFFFF;
+                        }
+                        .period-empty-cell {
+                            height: 44px;
+                            background-color: #FFFFFF;
                         }
                         .period-subtotal-cell {
                             font-size: 11px;
                             line-height: 16px;
                             padding: 6px 10px 6px 22px;
                             background-color: var(--Gray-100);
+                            color: var(--Gray-600);
                         }
                         .default-cell {
                             padding: 13px 12px;
@@ -563,6 +569,24 @@
                             .id-value {
                                 font-weight: 700;
                                 color: var(--Secondary-300);
+                            }
+                            .status-container {
+                                border-radius: 4px;
+                                padding: 2px 8px;
+                                background-color: var(--Gray-100);
+                                display: flex;
+                                flex-direction: row;
+                                width: max-content;
+                                .text {
+                                    padding: 0px 6px;
+                                    color: var(--Gray-900);
+                                    line-height: 16px;
+                                    font-size: 11px;
+                                    font-weight: 500;
+                                }
+                                .text.title::first-letter {
+                                    text-transform: uppercase;
+                                }
                             }
                         }
                         .default-element-container::before {
