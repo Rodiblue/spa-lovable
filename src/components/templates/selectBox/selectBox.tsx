@@ -1,9 +1,9 @@
 import React from 'react';
 import styles from './selectBox.module.scss';
-import ArrowDownIcon from '../../../assets/icons/arrow-down.svg?react';
+import DirectionDownIcon from '../../../assets/icons/direction-down.svg?react';
 
 // Constants
-const ELEMENT_HEIGHT = 36;
+const ELEMENT_HEIGHT = 24;
 const MAX_ELEMENTS_VISIBLE = 5; // Maximum number of elements visible in dropdown
 const MAX_DROPDOWN_HEIGHT = ELEMENT_HEIGHT * MAX_ELEMENTS_VISIBLE;
 
@@ -24,30 +24,35 @@ interface SelectBoxProps<T> {
   disabled?: boolean;
   /** Additional CSS class name */
   className?: string;
+  /** Optional label text to display above the select box */
+  label?: string;
 }
 
 /**
  * Custom hook to manage dropdown state and calculations
  */
-const useDropdownState = <T,>(elements: T[], selectedValue: T | null) => {
+const useDropdownState = <T,>(elements: T[]) => {
     const [isOneElement, setIsOneElement] = React.useState<boolean>(false);
     const [isOpen, setIsOpen] = React.useState<boolean>(false);
+    const [clickedElementKey, setClickedElementKey] = React.useState<string | null>(null);
 
     // Update one element state when data changes
     React.useEffect(() => {
         setIsOneElement(elements.length <= 1);
     }, [elements]);
 
-    // Calculate available elements (excluding selected)
+    // Calculate available elements (include selected element, keep original order)
     const availableElements = React.useMemo(() => {
-        return elements.filter(element => element !== selectedValue);
-    }, [elements, selectedValue]);
+        // Return all elements in their original order, including the selected one
+        return elements;
+    }, [elements]);
 
-    // Calculate dropdown height
+    // Calculate dropdown height (content height + padding: 4px top + 4px bottom = 8px)
     const dropdownHeight = React.useMemo(() => {
         const elementCount = availableElements.length;
         const totalHeight = elementCount * ELEMENT_HEIGHT;
-        return Math.min(totalHeight, MAX_DROPDOWN_HEIGHT);
+        const contentHeight = Math.min(totalHeight, MAX_DROPDOWN_HEIGHT);
+        return contentHeight + 8; // Add 8px for padding (4px top + 4px bottom)
     }, [availableElements]);
 
     // Check if scrolling is needed
@@ -63,7 +68,9 @@ const useDropdownState = <T,>(elements: T[], selectedValue: T | null) => {
         setIsOpen,
         availableElements,
         dropdownHeight,
-        needsScrollbar
+        needsScrollbar,
+        clickedElementKey,
+        setClickedElementKey
     };
 };
 
@@ -81,8 +88,10 @@ export const SelectBox = <T,>(props: SelectBoxProps<T>) => {
         setIsOpen,
         availableElements,
         dropdownHeight,
-        needsScrollbar
-    } = useDropdownState(props.elements, props.selectedValue || null);
+        needsScrollbar,
+        clickedElementKey,
+        setClickedElementKey
+    } = useDropdownState(props.elements);
 
     /**
      * Toggles the dropdown open/close on click
@@ -97,9 +106,19 @@ export const SelectBox = <T,>(props: SelectBoxProps<T>) => {
      * Handles element selection
      */
     const handleElementSelection = React.useCallback((selectedElement: T) => {
+        const elementKey = `${props.getValue(selectedElement)}`;
+        setClickedElementKey(elementKey);
         props.onChange(selectedElement);
-        setIsOpen(false);
-    }, [props, setIsOpen]);
+        
+        // Delay closing to show green color briefly
+        setTimeout(() => {
+            setIsOpen(false);
+            // Clear clicked state after dropdown closes
+            setTimeout(() => {
+                setClickedElementKey(null);
+            }, 50);
+        }, 150);
+    }, [props, setIsOpen, setClickedElementKey]);
 
     /**
      * Handles blur event on the select box
@@ -119,19 +138,28 @@ export const SelectBox = <T,>(props: SelectBoxProps<T>) => {
      * Renders the list of available elements
      */
     const renderElementsList = React.useCallback((): JSX.Element[] => {
-        return availableElements.map((element: T, index: number) => (
-            <div className={styles['select-box_element']} key={`${props.getValue(element)}-${index}`}>
-                <div className={styles['select-box_element-text']}>{props.getLabel(element)}</div>
-                <div className={styles['select-box_element-free-space']}></div>
-                <div 
-                    className={styles['select-box_element-active-glass']}
-                    onMouseDown={() => handleElementSelection(element)}
-                    role="button"
-                    tabIndex={-1}
-                />
-            </div>
-        ));
-    }, [availableElements, handleElementSelection, props]);
+        return availableElements.map((element: T, index: number) => {
+            const elementKey = `${props.getValue(element)}-${index}`;
+            const isClicked = clickedElementKey === `${props.getValue(element)}`;
+            const elementClasses = [
+                styles['select-box_element'],
+                isClicked ? styles['select-box_element--clicked'] : ''
+            ].filter(Boolean).join(' ');
+            
+            return (
+                <div className={elementClasses} key={elementKey}>
+                    <div className={styles['select-box_element-text']}>{props.getLabel(element)}</div>
+                    <div className={styles['select-box_element-free-space']}></div>
+                    <div 
+                        className={styles['select-box_element-active-glass']}
+                        onMouseDown={() => handleElementSelection(element)}
+                        role="button"
+                        tabIndex={-1}
+                    />
+                </div>
+            );
+        });
+    }, [availableElements, handleElementSelection, props, clickedElementKey]);
 
     /**
      * Gets the CSS classes for the select box
@@ -179,7 +207,7 @@ export const SelectBox = <T,>(props: SelectBoxProps<T>) => {
             : {};
     }, [isOpen, dropdownHeight]);
 
-    return (
+    const selectBoxButton = (
         <button 
             ref={rootRef}
             className={getSelectBoxClasses()}
@@ -192,7 +220,7 @@ export const SelectBox = <T,>(props: SelectBoxProps<T>) => {
                     {props.selectedValue ? props.getLabel(props.selectedValue) : (props.placeholder || 'Select an option')}
                 </div>
                 <div className={styles['select-box_arrow-icon']}>
-                    <ArrowDownIcon/>
+                    <DirectionDownIcon/>
                 </div>
                 <div className={styles['select-box_blocking-glass']} />
             </div>
@@ -201,8 +229,24 @@ export const SelectBox = <T,>(props: SelectBoxProps<T>) => {
                 style={getElementsContainerStyles()}
                 onMouseDown={(e) => e.preventDefault()}
             >
-                {renderElementsList()}
+                <div className={styles['select-box_elements-scroll-container']}>
+                    {renderElementsList()}
+                </div>
             </div>
         </button>
     );
+
+    // If label is provided, wrap in group container
+    if (props.label) {
+        return (
+            <div className={styles['select-box-group']}>
+                <label className={`${styles['select-box-label']} h8`}>
+                    {props.label}
+                </label>
+                {selectBoxButton}
+            </div>
+        );
+    }
+
+    return selectBoxButton;
 };
