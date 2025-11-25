@@ -19,7 +19,6 @@ export const AddElementsInDecisionPoolPopup: React.FC<IAddEleementsInDecisionPoo
     // STATE
     const [isCreateCategoryAreaVisible, setIsCreateCategoryAreaVisible] = useState<boolean>(false);
     const [newCreatedCategory, setNewCreatedCategory] = useState<string>('');
-    const [newCategoryName, setNewCategoryName] = useState<string>('');
     const [selectedCategory, setSelectedCategory] = useState<string>('');
     
     const onCloseButtonclick = () => {
@@ -30,18 +29,22 @@ export const AddElementsInDecisionPoolPopup: React.FC<IAddEleementsInDecisionPoo
         setIsCreateCategoryAreaVisible((state) => !state);
     };
 
+    const onNewCategoryClick = (element: string) => {
+        setSelectedCategory(element);
+    };
+
     const decisionPoolCategories: string[] = useMemo(() => {
         const decisionPoolCategoriesSet: Set<string> = new Set();
         decisionPoolData.forEach((element: IDecisionPoolObject) => {
             decisionPoolCategoriesSet.add(element.category);
         });
         const newDecisionPoolCategoriesArray: string[] = Array.from(decisionPoolCategoriesSet);
-        if (newCategoryName !== '') {
-            newDecisionPoolCategoriesArray.push(newCategoryName);
-            setSelectedCategory(newCategoryName);
+        if (newCreatedCategory !== '') {
+            newDecisionPoolCategoriesArray.push(newCreatedCategory);
+            setSelectedCategory(newCreatedCategory);
         }
         return newDecisionPoolCategoriesArray;
-    }, [newCategoryName]);
+    }, [newCreatedCategory]);
 
     useEffect(() => {
         
@@ -69,8 +72,8 @@ export const AddElementsInDecisionPoolPopup: React.FC<IAddEleementsInDecisionPoo
                     {isCreateCategoryAreaVisible ?
                         <CreateCategory
                             setIsVisible={setIsCreateCategoryAreaVisible}
-                            newCategoryName={newCategoryName}
-                            setNewCategoryName={setNewCategoryName}
+                            newCreatedCategory={newCreatedCategory}
+                            setNewCreatedCategory={setNewCreatedCategory}
                         />
                         :
                         <>
@@ -80,7 +83,7 @@ export const AddElementsInDecisionPoolPopup: React.FC<IAddEleementsInDecisionPoo
                                     id={'select-new-product-overview-category-12956565'}
                                     selectedElement={selectedCategory}
                                     elements={decisionPoolCategories}
-                                    onSelectedElementChange={(element: string) => {}}
+                                    onSelectedElementChange={onNewCategoryClick}
                                 />
                             </div>
                             <div className={styles['buttons-row']}>

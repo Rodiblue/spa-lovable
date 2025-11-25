@@ -4,7 +4,6 @@ import { RootState } from "../reducers";
 import { dataService } from "../../services";
 import { ICsFunction } from "../../models";
 import { ICsFunctionParameter } from "../../models";
-import { csFunctionActions } from "./csFunction.action";
 import { csFunctionService } from "../../services/csFunction.service";
 
 export const productOverviewRelationNetworkActions = {
@@ -55,7 +54,7 @@ function triggerProductRelationNetworkCalculation(
         const state: RootState = getState();
         const productRelationNetworkFunc = state.productOverviewRelationNetwork.productRelationNetworkFunc;
         const selectedWorkspace = state.appData.selectedWorkspace;
-        const userId = state.authentication.user.id;
+        // const userId = state.authentication.user.id;
 
         if (!productRelationNetworkFunc || !selectedWorkspace || selectedProducts.length === 0) {
             console.error("Missing required data for product relation network calculation");
@@ -83,7 +82,8 @@ function triggerProductRelationNetworkCalculation(
 
             const functionId: string = productRelationNetworkFunc.id;
 
-            const response = await csFunctionService.updateFunctionDict(
+            // const response = 
+            await csFunctionService.updateFunctionDict(
                 functionId, 
                 productRelationNetworkFunc
             );

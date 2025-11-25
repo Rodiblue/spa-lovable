@@ -21,17 +21,17 @@ export const ToolPanel: React.FC<IToolsPanelProps> = (props) => {
     // STATE
     const [isAddElementsInDecisionPoolPopupVisible, setIsAddElementsInDecisionPoolPopupVisible] = React.useState<boolean>(false);
 
-    const handleSeeRelationsClick = (e: any) => {
-        e.stopPropagation();
-        e.preventDefault();
-        props.onSeeRelationsClick?.();
-    };
+    // const handleSeeRelationsClick = (e: any) => {
+    //     e.stopPropagation();
+    //     e.preventDefault();
+    //     props.onSeeRelationsClick?.();
+    // };
 
-    const handleAddToDecisionPoolClick = (e: any) => {
-        e.stopPropagation();
-        e.preventDefault();
-        // onAddToDecisionPool?.();
-    };
+    // const handleAddToDecisionPoolClick = (e: any) => {
+    //     e.stopPropagation();
+    //     e.preventDefault();
+    //     // onAddToDecisionPool?.();
+    // };
 
     const onAddToDecisionPool = () => {
         setIsAddElementsInDecisionPoolPopupVisible((state) => !state);

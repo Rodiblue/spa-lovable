@@ -10,6 +10,8 @@ export interface IDecisionPoolObject {
     category: string;
     main_entity: string;
     impact: string;
+    decision_category_state: string;
+    decision_item_state: string;
 }
 
 export interface IChategoryNameChanged {

@@ -7,8 +7,8 @@ import { RootState } from '../../../../../../redux/reducers';
 
 interface ICreateCategoryProps {
     setIsVisible: React.Dispatch<React.SetStateAction<boolean>>;
-    newCategoryName: string;
-    setNewCategoryName: React.Dispatch<React.SetStateAction<string>>;
+    newCreatedCategory: string;
+    setNewCreatedCategory: React.Dispatch<React.SetStateAction<string>>;
 };
 
 export const CreateCategory: React.FC<ICreateCategoryProps> = (props) => {
@@ -29,13 +29,13 @@ export const CreateCategory: React.FC<ICreateCategoryProps> = (props) => {
         props.setIsVisible((state) => !state);
     };
 
-    const onCreateButtonClick = (e: any) => {
+    const onCreateButtonClick = () => {
         const decisionPoolCategoriesSet: Set<string> = new Set();
         decisionPoolData.forEach((element: IDecisionPoolObject) => {
             decisionPoolCategoriesSet.add(element.category);
         });
-       if (!decisionPoolCategoriesSet.has(props.newCategoryName)) {
-            props.setNewCategoryName(newCategoryName);
+       if (!decisionPoolCategoriesSet.has(props.newCreatedCategory)) {
+            props.setNewCreatedCategory(newCategoryName);
             setNewCategoryName('');
             props.setIsVisible((state) => !state);
         }

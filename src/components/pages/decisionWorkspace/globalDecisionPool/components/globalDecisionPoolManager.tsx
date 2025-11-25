@@ -26,6 +26,8 @@ interface INewDecisionPoolObject {
     category: string;
     main_entity: string;
     impact: string;
+    decision_category_state: string;
+    decision_item_state: string;
 };
 
 export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps> = () => {
@@ -174,7 +176,9 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
                             source: 'workflow-proccess',
                             category: elementsForAdding.categoryName,
                             main_entity: '',
-                            impact: 'false'
+                            impact: 'false',
+                            decision_category_state: 'Pending',
+                            decision_item_state: 'Pending',
                         }
                     );
                 }
@@ -188,6 +192,8 @@ export const GlobalDecisionPoolManager: React.FC<IGlobalDecisionPoolManagerProps
                     impact: item.impact,
                     main_entity: item.main_entity,
                     basket_id: item.basket_id,
+                    decision_category_state: 'Pending',
+                    decision_item_state: 'Pending',
                 });
             });
             // const answer: any = 

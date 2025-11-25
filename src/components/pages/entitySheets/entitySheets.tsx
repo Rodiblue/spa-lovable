@@ -12,7 +12,7 @@ import { IWorkspace } from '../../../models';
 import ArrowDownIcon from './../../../assets/icons/arrow-down.svg?react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../../redux/reducers/decisionPool.reducer';
 import DecisionPoolIcon from './../../../assets/sideMenu/BoxArrowDown-20.svg?react';
-import { Column, FilterRow, GroupItem, Pager, Paging, Summary } from 'devextreme-react/cjs/data-grid';
+import { Column, FilterRow, Pager, Paging } from 'devextreme-react/cjs/data-grid';
 import { MynrButton } from '../../templates/mynrButton/mynrButton';
 import ExportIcon from './../../../assets/icons/export-20.svg?react';
 import { DropDown } from './components/dropDown/dropDown';

@@ -7,7 +7,7 @@ import { Column, ColumnChooser, ColumnChooserSearch, ColumnChooserSelection, Dat
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../redux/reducers';
 import { EProductOverviewContentType, IProductOverviewState } from '../../redux/reducers/productOverview.reducer';
-import CheckIcon from './../../assets/icons/Check-18.svg?react';
+// import CheckIcon from './../../assets/icons/Check-18.svg?react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../redux/reducers/decisionPool.reducer';
 import DownRightIcon from './../../assets/icons/DownRight.svg?react';
 import UpRightIcon from './../../assets/icons/UpRight.svg?react';
@@ -116,29 +116,6 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
 
     const onProductRelationsPopupClose = () => {
         setIsProductRelationsPopupVisible(false);
-    };
-
-    const toggleSelectAll = () => {
-        // if (selectedProductIds.size === filteringProductOverviewData.length) {  
-        const currentData = dataTables[contentType];
-        if (selectedProductIds[contentType].size === currentData.length) {
-            setSelectedProductIds(prev => ({
-                ...prev,
-                [contentType]: new Set()
-            }));
-        } else {
-            const allIds = new Set<string>();
-            // filteringProductOverviewData.forEach((item) => {      
-            currentData.forEach((item: ProductOverviewRow) => {
-                if (typeof item._uuid === "string") {
-                    allIds.add(item._uuid);
-                }
-            });
-            setSelectedProductIds(prev => ({
-                ...prev,
-                [contentType]: allIds
-            }));
-        }
     };
 
     const toggleProductSelection = (uuid: string) => {

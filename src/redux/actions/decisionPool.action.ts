@@ -1,6 +1,9 @@
+import { AnyAction, ThunkAction } from '@reduxjs/toolkit';
 import { _t } from '../../localization';
-import { IDecisionPoolObject } from '../reducers/decisionPool.reducer';
-import { decisionPoolConstants } from './../actions/constants.action';
+import { RootState } from '../reducers';
+import { IDecisionPoolObject, IDecisionPoolState } from '../reducers/decisionPool.reducer';
+import { decisionPoolConstants, productOverviewConstants } from './../actions/constants.action';
+import { dataService } from '../../services';
 export const decisionPoolActions = {
     setDecisionPoolData, 
     updateLoading,
@@ -15,8 +18,6 @@ export const decisionPoolActions = {
     updateIsDataUpdating,
     updateSelectedCategory,
     updateCategories,
-    // updateSelectedWorkflow,
-    // updateWorkflows,
     updateIsSelectedElementsVisible,
     updateIsUnselectedElementsVisible,
     updateDataFiltering,
@@ -24,6 +25,8 @@ export const decisionPoolActions = {
     updateElementsForRemoval,
     updateElementsForChangingStatus,
     updateElementsForAdding,
+    // THUNK
+    addElementsInDecisionPoolFromProductOverview,
 };
 
 function updateDecisionPoolData (decisionPoolData: IDecisionPoolObject[]): Function {
@@ -67,18 +70,6 @@ function updateCategories (categories: string[]) {
         dispatch({type: decisionPoolConstants.UPDATE_CATEGORIES, categories});
     }
 };
-
-// function updateSelectedWorkflow (selectedWorkflow: string) {
-//     return async (dispatch: Function) => {
-//         dispatch({type: decisionPoolConstants.UPDATE_SELECTED_WORKFLOW, selectedWorkflow});
-//     }
-// };
-
-// function updateWorkflows (workflows: string[]) {
-//     return async (dispatch: Function) => {
-//         dispatch({type: decisionPoolConstants.UPDATE_WORKFLOWS, workflows});
-//     }
-// };
 
 function updateIsSelectedElementsVisible (isSelectedElementsVisible: boolean) {
     return async (dispatch: Function) => {
@@ -157,4 +148,53 @@ function clearAllData () {
     return async(dispatch: Function) => {
         dispatch({type: decisionPoolConstants.CLEAR_ALL_DATA, clearAll});
     }
+};
+
+// THUNK
+
+function addElementsInDecisionPoolFromProductOverview (selected_category: string, product_overview_selected_elements: {productOverview: any[]; productOverviewFamily: any[];}): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
+    return async (dispatch, getState) => {
+        const state: RootState = getState();
+        const decisionPoolState: IDecisionPoolState = (state.decisionPool as IDecisionPoolState);
+        if ((state.decisionPool as IDecisionPoolState).isDataUpdating) return;
+        dispatch(decisionPoolActions.updateIsDataUpdating(true));
+        const productOverviewSelectedElements: {productOverview: any[]; productOverviewFamily: any[];} = {productOverview: product_overview_selected_elements.productOverview, productOverviewFamily: product_overview_selected_elements.productOverviewFamily};
+        const elementsForAdding: any[] = [];
+        productOverviewSelectedElements.productOverview.forEach((item: any) => {
+            if (!decisionPoolState.decisionPoolDataMap.has(item.product_id)) {
+                elementsForAdding.push(
+                    {
+                        basket_id: `${productOverviewConstants.PRDUCT_OVERVIEW_FUNCTION}   Product Overview`,
+                        object_id: item.product_id,
+                        entity: 'product',
+                        source: 'product-overview',
+                        category: selected_category,
+                        main_entity: '',
+                        impact: 'false',
+                        decision_category_state: 'Pending',
+                        decision_item_state: 'Pending',
+                    }
+                );
+            }
+        });
+        productOverviewSelectedElements.productOverviewFamily.forEach((item: any) => {
+            if (!decisionPoolState.decisionPoolDataMap.has(item.product_family_id)) {
+                elementsForAdding.push(
+                    {
+                        basket_id: `${productOverviewConstants.PRDUCT_OVERVIEW_FUNCTION}   Product Overview`,
+                        object_id: item.product_family_id,
+                        entity: 'product',
+                        source: 'product-overview',
+                        category: selected_category,
+                        main_entity: '',
+                        impact: 'false',
+                        decision_category_state: 'Pending',
+                        decision_item_state: 'Pending',
+                    }
+                );
+            }
+        });
+        await dataService.insertUserdatabaseDataRows(state.appData.selectedWorkspace.id, 'decision_pool', elementsForAdding);
+        dispatch(decisionPoolActions.updateIsDataUpdating(false));
+    };
 };
