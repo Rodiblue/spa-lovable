@@ -28,7 +28,49 @@
       width: 100%;
       display: flex;
       flex-wrap: wrap;
-      gap: 40px;
+      gap: 16px;
+
+      .add-performance-card {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 208px;
+        max-width: 444px;
+        height: 311px;
+        border-radius: var(--border-radius-md, 8px);
+        background: var(--Background, #FEFEFE);
+        border: 1px dashed var(--Gray-200, #D9D9D9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+
+        .add-performance-card-icon-button {
+          pointer-events: none;
+          background: transparent;
+          color: var(--Gray-900, #262626);
+          transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        &:hover,
+        &:active {
+          border-color: var(--Primary-500, #08AB84);
+        }
+
+        &:hover {
+          box-shadow: var(--shadow-down);
+
+          .add-performance-card-icon-button {
+            background-color: var(--Gray-100, #F2F2F2);
+          }
+        }
+
+        &:active {
+          .add-performance-card-icon-button {
+            background-color: var(--Primary-500, #08AB84);
+          }
+        }
+      }
     }
   }
 
@@ -246,15 +288,19 @@
             .before-vs-after-title {
               display: flex;
               gap: 4px;
+              justify-content: flex-start;
+              align-items: center;
 
               .before-vs-after-title-text {
                 font-weight: var(--font-medium-weight, 500);
-                color: var(--Gray-700, #595959);                
+                color: var(--Gray-700, #595959);
+                text-align: left;
               }
             }
 
             .before-vs-after-content {
               display: flex;
+              flex-direction: row;
               gap: 10px;
 
               .card {
@@ -262,6 +308,7 @@
                 border: 0.3px solid;
                 border-radius: var(--border-radius-md, 8px);
                 padding: 8px;
+                text-align: left;
 
                 &.before {
                   border-color: var(--Secondary-300, #408CD9);
@@ -275,6 +322,8 @@
 
                 .card-title {
                   display: flex;
+                  justify-content: flex-start;
+                  align-items: center;
 
                   .card-title-icon-before {
                     color: var(--Secondary-200, #BFD9F2);
@@ -286,6 +335,7 @@
 
                   .card-title-text {
                     font-weight: var(--font-medium-weight, 500);
+                    text-align: left;
 
                     &.before {
                       color: var(--Secondary-400, #15406A);
@@ -300,6 +350,7 @@
                 .card-content {
                   font-weight: var(--font-medium-weight, 500);
                   color: var(--Gray-900, #262626);
+                  text-align: left;
                 }
               }
             }
@@ -313,10 +364,13 @@
             .impact-breakdown-title {
               display: flex;
               gap: 4px;
+              justify-content: flex-start;
+              align-items: center;
 
               .impact-breakdown-title-text {
                 font-weight: var(--font-medium-weight, 500);
-                color: var(--Gray-700, #595959);                
+                color: var(--Gray-700, #595959);
+                text-align: left;
               }
             }
 
@@ -329,6 +383,7 @@
                 flex: 1 1 auto;
                 border-radius: var(--border-radius-md, 8px);
                 padding: 8px;
+                text-align: left;
 
                 &.impacted {
                   background: var(--Gray-100, #F2F2F2);
@@ -340,6 +395,8 @@
   
                 .card-title {
                   display: flex;
+                  justify-content: flex-start;
+                  align-items: center;
   
                   .card-title-icon-impacted {
                     color: var(--Primary-500, #08AB84);
@@ -351,6 +408,7 @@
   
                   .card-title-text {
                     font-weight: var(--font-medium-weight, 500);
+                    text-align: left;
   
                     &.impacted {
                       color: var(--Gray-600, #737373);
@@ -363,8 +421,11 @@
                 }
 
                 .card-content {
+                  text-align: left;
+                  
                   .card-content-number-absolute {
                     font-weight: var(--font-bold-weight, 700);
+                    text-align: left;
 
                     &.impacted {
                       color: var(--Gray-900, #262626);
@@ -377,6 +438,7 @@
 
                   .card-content-number-percentage {
                     font-weight: var(--font-medium-weight, 500);
+                    text-align: left;
 
                     &.impacted {
                       color: var(--Gray-700, #595959);
@@ -422,6 +484,8 @@
             .progress-bar-title {
               display: flex;
               gap: 4px;
+              justify-content: flex-start;
+              align-items: center;
 
               .progress-bar-title-icon-before {
                 color: var(--Secondary-200, #BFD9F2);
@@ -439,14 +503,40 @@
               .progress-bar-title-text {
                 font-weight: var(--font-medium-weight, 500);
                 color: var(--Gray-900, #262626);
+                text-align: left;
+              }
+            }
+
+            .progress-bar-wrapper {
+              position: relative;
+              width: 100%;
+              height: 20px;
+            }
+
+            .progress-bar-background {
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 20px;
+              border-radius: var(--border-radius-lg, 16px);
+              background: var(--Gray-100, #F2F2F2);
+              z-index: 1;
+            }
+
+            &.phased-out {
+              .progress-bar-background {
+                box-shadow: 0px 0px 2px 3px #0022441F;
               }
             }
 
             .progress-bar {
-              width: 100%;
+              position: absolute;
+              top: 0;
+              left: 0;
               height: 20px;
               border-radius: var(--border-radius-lg, 16px);
-              background-color: var(--Gray-100, #F2F2F2);
+              z-index: 2;
 
               &.before {
                 background-color: var(--Secondary-200, #BFD9F2);
@@ -471,6 +561,11 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    border: 0.5px solid var(--Gray-200);
+    border-radius: var(--border-radius-md);
+    background-color: var(--Background);
+    box-shadow: var(--shadow-down);
+    padding: 16px;
 
     .complexity-title {
       display: flex;
@@ -481,11 +576,11 @@
 
       .complexity-title-text {
         font-weight: var(--font-bold-weight, 700);
-        color: var(--Gray-900);
+        color: var(--Gray-900, #262626);
       }
 
       .complexity-title-subtitle {
-        color: var(--Gray-600);
+        color: var(--Gray-600, #737373);
       }
     }
 
@@ -511,9 +606,6 @@
           top: 0px;
           left: 0px;
           z-index: 10;
-  
-          #chart-grid {
-          }
         }
   
         .progress-bars-container {
@@ -580,20 +672,73 @@
       position: relative;
       height: 305px;
       padding: 16px;
+    }
+
+    .complexity-metrics-container {
+      width: 100%;
+      min-width: 560px;
       border: 0.5px solid var(--Gray-200);
       border-radius: var(--border-radius-md);
-      background-color: var(--Background);
-      box-shadow: var(--shadow-down);
-    }
-  }
+      padding: 6px;
+      background-color: var(--Gray-100);
 
-  .complexity-metrics-container {
-    width: 100%;
-    min-width: 560px;
-    border: 0.5px solid var(--Gray-200);
-    border-radius: var(--border-radius-md);
-    padding: 6px;
-    background-color: var(--Gray-100);
+      :global {
+        // Default header text color
+        .dx-datagrid-headers .dx-header-row td {
+          .dx-datagrid-text-content {
+            color: var(--Gray-400, #A6A6A6) !important;
+          }
+        }
+
+        // Selected column header text color
+        .dx-datagrid-headers .dx-header-row td.selected-column {
+          border-left: 0.5px solid var(--Primary-600, #067A5E) !important;
+          border-right: 0.5px solid var(--Primary-600, #067A5E) !important;
+          
+          // Make header text bold and dark
+          .dx-datagrid-text-content {
+            font-weight: var(--font-bold-weight, 700) !important;
+            color: var(--Gray-900, #262626) !important;
+          }
+        }
+
+        // Remove all row separators
+        .dx-datagrid-rowsview .dx-data-row {
+          border-bottom: none !important;
+        }
+
+        // Remove top border from first data row
+        .dx-datagrid-rowsview .dx-data-row:first-child td {
+          border-top: none !important;
+        }
+
+        // Add separator between header and content (only for non-selected columns)
+        .dx-datagrid-headers .dx-header-row td:not(.selected-column) {
+          border-bottom: 0.5px solid var(--Gray-200, #D9D9D9) !important;
+        }
+
+        // Remove header/content separator for selected column
+        .dx-datagrid-headers .dx-header-row td.selected-column {
+          border-bottom: none !important;
+        }
+
+        // Also remove border from first data row cell in selected column
+        .dx-datagrid-rowsview .dx-data-row:first-child td.selected-column {
+          border-top: none !important;
+        }
+
+        // Target data cells with selected-column class
+        .dx-datagrid-rowsview .dx-data-row td.selected-column {
+          border-left: 0.5px solid var(--Primary-600, #067A5E) !important;
+          border-right: 0.5px solid var(--Primary-600, #067A5E) !important;
+        }
+
+        // Target the last row's selected column cell
+        .dx-datagrid-rowsview .dx-data-row:last-child td.selected-column {
+          border-bottom: 0.5px solid var(--Primary-600, #067A5E) !important;
+        }
+      }
+    }
   }
 }
 
