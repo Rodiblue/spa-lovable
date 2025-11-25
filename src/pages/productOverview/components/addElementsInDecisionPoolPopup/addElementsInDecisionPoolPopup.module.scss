@@ -8,6 +8,7 @@
             position: relative;
             z-index: 1003;
             padding: 10px;
+            cursor: default;
             .header-row {
                 display: flex;
                 flex-direction: row;
@@ -60,6 +61,22 @@
                         border: 1.5px solid var(--Negative-red);
                     }
                 }
+            }
+            .element-container {
+                padding-bottom: 24px;
+                .element-title {
+                    line-height: 20px;
+                    font-size: 15px;
+                    font-weight: 500;
+                    color: var(--Gray-800);
+                    padding-bottom: 4px;
+                    text-align: left;
+                }
+
+            }
+            .buttons-row {
+                display: flex;
+                justify-content: flex-end;
             }
         }
     }

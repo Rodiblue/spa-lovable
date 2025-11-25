@@ -1,6 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import styles from './addElementsInDecisionPoolPopup.module.scss';
 import CloseIcon from './../../../../assets/sideMenu/remove-16.svg?react';
+import { CreateCategory } from './components/createCategory/createCategory';
+import { MynrButton } from '../../../../components/templates/mynrButton/mynrButton';
+import { IDecisionPoolObject } from '../../../../redux/reducers/decisionPool.reducer';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../../../redux/reducers';
+import { SelectBox as CustomeSelectBox } from './components/selectBox/selectBox';
 
 interface IAddEleementsInDecisionPoolPopupProps {
     isVisible: boolean;
@@ -8,13 +14,38 @@ interface IAddEleementsInDecisionPoolPopupProps {
 };
 
 export const AddElementsInDecisionPoolPopup: React.FC<IAddEleementsInDecisionPoolPopupProps> = (props) => {
+    // REDUX
+    const decisionPoolData: IDecisionPoolObject[] = useSelector((state: RootState) => state.decisionPool.decisionPoolData);
     // STATE
     const [isCreateCategoryAreaVisible, setIsCreateCategoryAreaVisible] = useState<boolean>(false);
     const [newCreatedCategory, setNewCreatedCategory] = useState<string>('');
-
+    const [newCategoryName, setNewCategoryName] = useState<string>('');
+    const [selectedCategory, setSelectedCategory] = useState<string>('');
+    
     const onCloseButtonclick = () => {
         props.onChangeVisibility((state) => !state);
     };
+
+    const onOpenCreateCategoryButtonClick = () => {
+        setIsCreateCategoryAreaVisible((state) => !state);
+    };
+
+    const decisionPoolCategories: string[] = useMemo(() => {
+        const decisionPoolCategoriesSet: Set<string> = new Set();
+        decisionPoolData.forEach((element: IDecisionPoolObject) => {
+            decisionPoolCategoriesSet.add(element.category);
+        });
+        const newDecisionPoolCategoriesArray: string[] = Array.from(decisionPoolCategoriesSet);
+        if (newCategoryName !== '') {
+            newDecisionPoolCategoriesArray.push(newCategoryName);
+            setSelectedCategory(newCategoryName);
+        }
+        return newDecisionPoolCategoriesArray;
+    }, [newCategoryName]);
+
+    useEffect(() => {
+        
+    }, []);
 
     return (
         <div className={styles['add-elements-in-decision-pool-popup']}
@@ -36,8 +67,32 @@ export const AddElementsInDecisionPoolPopup: React.FC<IAddEleementsInDecisionPoo
                         </div>
                     </div>
                     {isCreateCategoryAreaVisible ?
-                        <CreateCategory/>
-
+                        <CreateCategory
+                            setIsVisible={setIsCreateCategoryAreaVisible}
+                            newCategoryName={newCategoryName}
+                            setNewCategoryName={setNewCategoryName}
+                        />
+                        :
+                        <>
+                            <div className={styles['element-container']}>
+                                <div className={styles['element-title']}>Category</div>
+                                <CustomeSelectBox
+                                    id={'select-new-product-overview-category-12956565'}
+                                    selectedElement={selectedCategory}
+                                    elements={decisionPoolCategories}
+                                    onSelectedElementChange={(element: string) => {}}
+                                />
+                            </div>
+                            <div className={styles['buttons-row']}>
+                                <MynrButton
+                                    text='Create'
+                                    buttonStyle='primary'
+                                    buttonColor='primary-color'
+                                    onClick={onOpenCreateCategoryButtonClick}
+                                    buttonSize='small'
+                                />
+                            </div>
+                        </>
                     }
                 </div>
             </div>
