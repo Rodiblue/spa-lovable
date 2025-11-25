@@ -34,7 +34,7 @@ export const CreateCategory: React.FC<ICreateCategoryProps> = (props) => {
         decisionPoolData.forEach((element: IDecisionPoolObject) => {
             decisionPoolCategoriesSet.add(element.category);
         });
-       if (!decisionPoolCategoriesSet.has(props.newCreatedCategory)) {
+       if (!decisionPoolCategoriesSet.has(newCategoryName)) {
             props.setNewCreatedCategory(newCategoryName);
             setNewCategoryName('');
             props.setIsVisible((state) => !state);

@@ -27,21 +27,22 @@ export const decisionPoolActions = {
     updateElementsForAdding,
     // THUNK
     addElementsInDecisionPoolFromProductOverview,
+    updateDecisionPoolManagerData,
 };
 
-function updateDecisionPoolData (decisionPoolData: IDecisionPoolObject[]): Function {
+function updateDecisionPoolData (decisionPoolData: IDecisionPoolObject[]) {
     return async (dispatch: Function) => {
         dispatch({type: decisionPoolConstants.UPDATE_DECISION_POOL_DATA, decisionPoolData});
     }
 };
 
-function updateDecisionPoolDataMap (decisionPoolDataMap: Map<string, IDecisionPoolObject>): Function {
+function updateDecisionPoolDataMap (decisionPoolDataMap: Map<string, IDecisionPoolObject>) {
     return async (dispatch: Function) => {
         dispatch({type: decisionPoolConstants.UPDATE_DECISION_POOL_DATA_MAP, decisionPoolDataMap});
     }
 };
 
-function updateFilteringDecisionPoolData (filteringDecisionPoolData: IDecisionPoolObject[]): Function {
+function updateFilteringDecisionPoolData (filteringDecisionPoolData: IDecisionPoolObject[]) {
     return async (dispatch: Function) => {
         dispatch({type: decisionPoolConstants.UPDATE_FILTERING_DECISION_POOL_DATA, filteringDecisionPoolData});
     }
@@ -152,13 +153,96 @@ function clearAllData () {
 
 // THUNK
 
-function addElementsInDecisionPoolFromProductOverview (selected_category: string, product_overview_selected_elements: {productOverview: any[]; productOverviewFamily: any[];}): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
+function onDataFilteringChange (decision_pool_data?: IDecisionPoolObject[]): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
     return async (dispatch, getState) => {
         const state: RootState = getState();
         const decisionPoolState: IDecisionPoolState = (state.decisionPool as IDecisionPoolState);
-        if ((state.decisionPool as IDecisionPoolState).isDataUpdating) return;
+        dispatch(updateIsDataUpdating(true));
+        let newDecisionPoolData: IDecisionPoolObject[] = decisionPoolState.decisionPoolData;
+        if (decision_pool_data) {
+            newDecisionPoolData = decision_pool_data;
+        }
+        const newDataInfo: {selectedItemsAmount: number; unselectedItemsAmount: number;} = {selectedItemsAmount: 0, unselectedItemsAmount: 0};
+        const newFilteringDecisionPoolData: IDecisionPoolObject[] = [];
+        newDecisionPoolData.forEach((item: IDecisionPoolObject) => {
+            if (item.category !== decisionPoolState.dataFiltering.selectedCategory || decisionPoolState.dataFiltering.selectedCategory === '') {
+                return;
+            };
+            if (item.impact === 'true') {
+                newDataInfo.selectedItemsAmount = ++newDataInfo.selectedItemsAmount;
+            }
+            else {
+                newDataInfo.unselectedItemsAmount = ++newDataInfo.unselectedItemsAmount;
+            }
+            if (!decisionPoolState.dataFiltering.isSelectedElementsVisible && item.impact === 'true') {
+                return;
+            };
+            if (!decisionPoolState.dataFiltering.isUnselectedElementsVisible && item.impact === 'false') {
+                return;
+            };
+            newFilteringDecisionPoolData.push(item);
+        });
+        dispatch(updateDataInfo(newDataInfo));
+        dispatch(updateFilteringDecisionPoolData(newFilteringDecisionPoolData));
+        dispatch(updateIsDataUpdating(false));
+    };
+};
+
+function updateDecisionPoolManagerData (isUpdateContinues?: boolean): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
+    return async (dispatch, getState) => {
+        const state: RootState = getState();
+        const decisionPoolState: IDecisionPoolState = (state.decisionPool as IDecisionPoolState);
+        dispatch(updateIsDecisionPoolExist(false));
+        if (state.appData.selectedWorkspace !== undefined && (!decisionPoolState.isDataUpdating || isUpdateContinues)) {
+            dispatch(updateIsDecisionPoolExist(true));
+            if (!decisionPoolState.isDataUpdating) {
+                dispatch(updateIsDataUpdating(true));
+            }
+            dispatch(updateIsSelectedElementsVisible(true));
+            dispatch(updateIsUnselectedElementsVisible(true));
+            if (!isUpdateContinues) {
+                dispatch(updateFilteringDecisionPoolData([]));
+            }
+            dispatch(updateDecisionPoolData([]));
+            dispatch(updateDecisionPoolDataMap(new Map<string, IDecisionPoolObject>()));
+            const newDecisionPoolData: IDecisionPoolObject[] = await dataService.getTableDataForWorkspace(state.appData.selectedWorkspace.id, 'decision_pool');
+            const newDecisionPoolDataMap: Map<string, IDecisionPoolObject> = new Map<string, IDecisionPoolObject>();
+            newDecisionPoolData.forEach(item => {
+                newDecisionPoolDataMap.set(item.object_id, item);
+            });
+            dispatch(updateDecisionPoolDataMap(newDecisionPoolDataMap));
+            dispatch(updateDecisionPoolData(newDecisionPoolData));
+            //
+            // console.log('--LOOKING FOR CATEGORIES--')
+            const newCategoriesSet: Set<string> = new Set();
+            newDecisionPoolData.forEach((item: IDecisionPoolObject) => {
+                newCategoriesSet.add(item.category);
+            });
+            const newCategories: string[] = Array.from(newCategoriesSet);
+            dispatch(updateCategories(newCategories));
+            let newSelectedCategory: string = '';
+            const isNewSelectedCategoryInCategoriesList: boolean = newCategories.includes(decisionPoolState.selectedCategory);
+            if (isNewSelectedCategoryInCategoriesList) {
+                newSelectedCategory = decisionPoolState.selectedCategory
+            }
+            else if (newCategories.length > 0 && !isNewSelectedCategoryInCategoriesList) {
+                newSelectedCategory = newCategories[0];
+            };
+            dispatch(updateSelectedCategory(newSelectedCategory));
+            updateDataFiltering({selectedCategory: newSelectedCategory, isSelectedElementsVisible: decisionPoolState.isSelectedElementsVisible, isUnselectedElementsVisible: decisionPoolState.isUnselectedElementsVisible});
+            // END
+            dispatch(onDataFilteringChange(newDecisionPoolData));
+        }
+    };
+};
+
+function addElementsInDecisionPoolFromProductOverview (selected_category: string): ThunkAction<Promise<void>, RootState, unknown, AnyAction> {
+    return async (dispatch, getState) => {
+        const state: RootState = getState();
+        const decisionPoolState: IDecisionPoolState = (state.decisionPool as IDecisionPoolState);
+        if ((state.decisionPool as IDecisionPoolState).isDataUpdating || selected_category === '') return;
         dispatch(decisionPoolActions.updateIsDataUpdating(true));
-        const productOverviewSelectedElements: {productOverview: any[]; productOverviewFamily: any[];} = {productOverview: product_overview_selected_elements.productOverview, productOverviewFamily: product_overview_selected_elements.productOverviewFamily};
+        const productOverviewSelectedElements: {productOverview: any[]; productOverviewFamily: any[];} = {productOverview: state.productOverview.selectedElements.productOverview, productOverviewFamily: state.productOverview.selectedElements.productOverviewFamily};
         const elementsForAdding: any[] = [];
         productOverviewSelectedElements.productOverview.forEach((item: any) => {
             if (!decisionPoolState.decisionPoolDataMap.has(item.product_id)) {
@@ -195,6 +279,6 @@ function addElementsInDecisionPoolFromProductOverview (selected_category: string
             }
         });
         await dataService.insertUserdatabaseDataRows(state.appData.selectedWorkspace.id, 'decision_pool', elementsForAdding);
-        dispatch(decisionPoolActions.updateIsDataUpdating(false));
+        dispatch(decisionPoolActions.updateDecisionPoolManagerData(true));
     };
 };

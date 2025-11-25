@@ -564,7 +564,7 @@ const handleRemoveProduct = useCallback((productId: string) => {
         Array.from(selectedProductIds[contentType]);
         const selectedIdsArray = Array.from(selectedProductIds[contentType]);
         if (selectedIdsArray.length === 0) {
-            console.log("Selected product IDs:", []);
+            // console.log("Selected product IDs:", []);
             return;
         }
         const currentData = dataTables[contentType];

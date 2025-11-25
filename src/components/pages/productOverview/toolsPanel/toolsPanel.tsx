@@ -8,6 +8,7 @@ import { RootState } from '../../../../redux/reducers';
 import PlusIcon from './../../../../assets/icons/plus-icon.svg?react';
 import { _t } from '../../../../localization';
 import { AddElementsInDecisionPoolPopup } from '../../../../pages/productOverview/components/addElementsInDecisionPoolPopup/addElementsInDecisionPoolPopup';
+import { IDecisionPoolState } from '../../../../redux/reducers/decisionPool.reducer';
 
 interface IToolsPanelProps {
     onSeeRelationsClick?: () => void;
@@ -18,6 +19,7 @@ export const ToolPanel: React.FC<IToolsPanelProps> = (props) => {
     // REDUX
     const selectedElements: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).selectedElements);
     const contentType: EProductOverviewContentType = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).contentType);
+    const isDataUpdating: boolean = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).isDataUpdating);
     // STATE
     const [isAddElementsInDecisionPoolPopupVisible, setIsAddElementsInDecisionPoolPopupVisible] = React.useState<boolean>(false);
 
@@ -34,7 +36,9 @@ export const ToolPanel: React.FC<IToolsPanelProps> = (props) => {
     // };
 
     const onAddToDecisionPool = () => {
-        setIsAddElementsInDecisionPoolPopupVisible((state) => !state);
+        if (!isDataUpdating) {
+            setIsAddElementsInDecisionPoolPopupVisible((state) => !state);
+        }
     };
 
     // Draggable logic
