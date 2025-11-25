@@ -7,27 +7,34 @@ import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
 import PlusIcon from './../../../../assets/icons/plus-icon.svg?react';
 import { _t } from '../../../../localization';
+import { AddElementsInDecisionPoolPopup } from '../../../../pages/productOverview/components/addElementsInDecisionPoolPopup/addElementsInDecisionPoolPopup';
 
 interface IToolsPanelProps {
     onSeeRelationsClick?: () => void;
-    onAddToDecisionPool?: () => void;
+    // onAddToDecisionPool?: () => void;
 };
 
-export const ToolPanel: React.FC<IToolsPanelProps> = ({ onSeeRelationsClick, onAddToDecisionPool }) => {
+export const ToolPanel: React.FC<IToolsPanelProps> = (props) => {
     // REDUX
     const selectedElements: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).selectedElements);
     const contentType: EProductOverviewContentType = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).contentType);
-    
+    // STATE
+    const [isAddElementsInDecisionPoolPopupVisible, setIsAddElementsInDecisionPoolPopupVisible] = React.useState<boolean>(false);
+
     const handleSeeRelationsClick = (e: any) => {
         e.stopPropagation();
         e.preventDefault();
-        onSeeRelationsClick?.();
+        props.onSeeRelationsClick?.();
     };
 
     const handleAddToDecisionPoolClick = (e: any) => {
         e.stopPropagation();
         e.preventDefault();
-        onAddToDecisionPool?.();
+        // onAddToDecisionPool?.();
+    };
+
+    const onAddToDecisionPool = () => {
+        setIsAddElementsInDecisionPoolPopupVisible((state) => !state);
     };
 
     // Draggable logic
@@ -115,7 +122,7 @@ export const ToolPanel: React.FC<IToolsPanelProps> = ({ onSeeRelationsClick, onA
                             text='See Relations'
                             buttonStyle='secondary'
                             buttonColor='primary-color'
-                            onClick={onSeeRelationsClick}
+                            onClick={props.onSeeRelationsClick}
                             iconPainting='fill-icon'
                             icon={<SeeRelationsIcon/>}
                             buttonSize='XS'
@@ -132,6 +139,10 @@ export const ToolPanel: React.FC<IToolsPanelProps> = ({ onSeeRelationsClick, onA
                         />
                     </div>
                 </div>
+                <AddElementsInDecisionPoolPopup
+                    isVisible={isAddElementsInDecisionPoolPopupVisible}
+                    onChangeVisibility={setIsAddElementsInDecisionPoolPopupVisible}
+                />
             </div>
         </div>
     );

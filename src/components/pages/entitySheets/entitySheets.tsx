@@ -151,9 +151,9 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                                 <div className={styles['status-container']}
                                     style={{backgroundColor: StatusColors.get(value)?.backgroundColor}}
                                 >
-                                    <path d="M0 0 L0 0 L0 0 Z"
+                                    {/* <path d="M0 0 L0 0 L0 0 Z"
 
-                                    />
+                                    /> */}
                                     <CheckMark
                                         style={{}}
                                     />
