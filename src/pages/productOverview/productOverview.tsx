@@ -7,32 +7,50 @@ import { Column, ColumnChooser, ColumnChooserSearch, ColumnChooserSelection, Dat
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../redux/reducers';
 import { EProductOverviewContentType, IProductOverviewState } from '../../redux/reducers/productOverview.reducer';
-// import CheckIcon from './../../assets/icons/Check-18.svg?react';
+import CheckIcon from './../../assets/icons/Check-18.svg?react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../redux/reducers/decisionPool.reducer';
 import DownRightIcon from './../../assets/icons/DownRight.svg?react';
 import UpRightIcon from './../../assets/icons/UpRight.svg?react';
 import DecisionPoolIcon from './../../assets/sideMenu/BoxArrowDown-20.svg?react';
-// import { TableColumnsSelectBox } from '../../components/pages/productOverview/tableColumnsSelectBox/tableColumnsSelectBox';
+import TreeStructureIcon from './../../assets/icons/product-overview/tree-structure-icon.svg?react';
+import { TableColumnsSelectBox } from '../../components/pages/productOverview/tableColumnsSelectBox/tableColumnsSelectBox';
 import { ThunkDispatch, UnknownAction } from '@reduxjs/toolkit';
 import { productOverviewActions } from '../../redux/actions';
-// import ArrowDownIcon from './../../assets/icons/arrow-down.svg?react';
 import { ToolPanel } from '../../components/pages/productOverview/toolsPanel/toolsPanel';
 import { entitySheetsActions } from '../../redux/actions/entitySheets.action';
-// import { SearchField } from '../../components/pages/productOverview/searchField/searchField';
-// import FunnelIcon from './../../assets/icons/Funnel-24.svg?react';
-// import { FilteringPopup } from '../../components/pages/productOverview/filteringPopup/filteringPopup';
+import { FilteringSelectBox } from '../../components/pages/productOverview/filteringSelectBox/filteringSelectBox';
+import {
+    ProductRelationsNetwork,
+} from '../../components/pages/productOverview/productRelationsNetwork/ProductRelationsNetwork';
+import { _t } from '../../localization';
+import { SearchField } from '../../components/pages/productOverview/searchField/searchField';
+import { useCallback } from 'react';
 
-interface IProductOverviewProps {};
+interface IProductOverviewProps {}
+
+type ProductOverviewRow = {
+    _uuid?: string;
+    [key: string]: unknown;
+};
 
 export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
-    const dataGridRef: React.Ref<DataGridRef<any, any>> = React.createRef();
+    const dataGridRef = React.useRef<DataGridRef<any, any>>(null);
     //REDUX
     const dispatch = useDispatch<ThunkDispatch<RootState, unknown, UnknownAction>>();
     // ProductOverview
     const isLoadingInProductOverview: boolean = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).isLoading);
     const productOverviewContentType: EProductOverviewContentType = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).contentType);
+    /* const filteringProductOverviewData = useSelector(
+      (state: RootState) =>
+        ((state.productOverview as IProductOverviewState)
+          .filteringProductOverviewData ?? []) as ProductOverviewRow[]
+    );
+     const allTableColumns: string[] = useSelector(
+      (state: RootState) =>
+        (state.productOverview as IProductOverviewState).allTableColumns
+    );
+    */
     const dataTables: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).dataTables);
-    // const productOverviewManagerFunctions: IProductOverviewManagerFunctions = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).productOverviewManagerFunctions);
     const updateProductOverviewContentType = (content_type: EProductOverviewContentType) => {
         dispatch(productOverviewActions.updateContentType(content_type));
     };
@@ -44,6 +62,8 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     const updateSelectedElements = (selected_elements: {productOverview: any[]; productOverviewFamily: any[];}) => {
         dispatch(productOverviewActions.updateSelectedElements(selected_elements));
     };
+    /* const updateProductOverviewContentType = (content_type: EProductOverviewContentType) => {
+        dispatch(productOverviewActions.updateContentType(content_type)); */
     // DecisionPool
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
     // Entity Sheets
@@ -51,15 +71,81 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         dispatch(entitySheetsActions.updateIsPopupVisible(is_popup_visible));
     };
     // STATE
-    // const [dataInfo] = React.useState<{isFilteringPopupVisible: boolean; lastHeaderColumnIndex: number;}>({isFilteringPopupVisible: false, lastHeaderColumnIndex: 0});
-    // const [selectedColumn, setSelectedColumn] = React.useState<string>('');
     const [trendColumns, setTrendColumns] = React.useState<Map<string, string>>(new Map());
     const [dropDownColumns, setDropDownColumns] = React.useState<Set<string>>(new Set());
+    // Product Relations (from HEAD)
+    const [isProductRelationsPopupVisible, setIsProductRelationsPopupVisible] = React.useState<boolean>(false);
+    const [selectedProductIds, setSelectedProductIds] = React.useState<{
+        productOverview: Set<string>;
+        productOverviewFamily: Set<string>;
+    }>({
+        productOverview: new Set(),
+        productOverviewFamily: new Set()
+    });
+
+    const getProductId = React.useCallback((item: ProductOverviewRow): string => {
+        if (!item || typeof item !== "object") {
+            return "";
+        }
+        const candidate =
+            item.product_id ??
+            item.productId ??
+            item.object_id ??
+            item.objectId ??
+            item.id ??
+            item._uuid;
+        if (candidate === undefined || candidate === null) {
+            return "";
+        }
+        return String(candidate);
+    }, []);
+
 
     // METHODS
-    
+
     const onExportButtonClick = () => {
         productOverviewActions.exportDataToCsvFile()
+
+        /* if (
+          !isLoadingInProductOverview &&
+          filteringProductOverviewData.length !== 0
+        ) {
+          const headerRow: string[] = [];
+          const firstRow = filteringProductOverviewData[0];
+          if (firstRow) {
+            Object.keys(firstRow).forEach((key, index) => {
+              if (index !== 6) {
+                headerRow.push(key);
+              }
+            });
+          }
+          const exportRows: string[] = [headerRow.join(",")];
+          filteringProductOverviewData.forEach((row) => {
+            const serializedRow = Object.values(row).reduce<string[]>(
+              (accumulator, value, index) => {
+                if (index !== 6) {
+                  const cellValue =
+                    value === null || value === undefined ? "" : String(value);
+                  accumulator.push(cellValue);
+                }
+                return accumulator;
+              },
+              []
+            );
+            exportRows.push(serializedRow.join(","));
+          });
+          const exportData = exportRows.join("\n");
+          const CSVFile = new Blob([exportData], { type: "text/csv" });
+          const tempLink = document.createElement("a");
+          tempLink.download = "Decision_Pool_Data.csv";
+          const url = window.URL.createObjectURL(CSVFile);
+          tempLink.href = url;
+          tempLink.style.display = "none";
+          document.body.appendChild(tempLink);
+          tempLink.click();
+          document.body.removeChild(tempLink);
+        }
+      }; */
     };
 
     const onEntitySheetsClick = () => {
@@ -76,25 +162,120 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         updateSelectedElements(newSelectedEleemnts);
     };
 
-    // const selectedHeaderCellRender = () => {
-    //     return (
-    //         <div className={styles['selected-check-box']}>
-    //             <div className={styles['icon-container']}>
-    //                 <CheckIcon/>
-    //             </div>
-    //         </div>
-    //     );
-    // };
+    // Product Relations methods (from HEAD)
+    const onProductRelationsButtonClick = () => {
+        setIsProductRelationsPopupVisible(true);
+    };
 
-    // const selectedCellRender = () => {
-    //     return (
-    //         <div className={styles['selected-check-box']}>
-    //             <div className={styles['icon-container']}>
-    //                 <CheckIcon/>
-    //             </div>
-    //         </div>
-    //     );
-    // };
+    const onProductRelationsPopupClose = () => {
+        setIsProductRelationsPopupVisible(false);
+    };
+
+    const toggleSelectAll = () => {
+        // if (selectedProductIds.size === filteringProductOverviewData.length) {  
+        const currentData = dataTables[contentType];
+        if (selectedProductIds[contentType].size === currentData.length) {
+            setSelectedProductIds(prev => ({
+                ...prev,
+                [contentType]: new Set()
+            }));
+        } else {
+            const allIds = new Set<string>();
+            // filteringProductOverviewData.forEach((item) => {      
+            currentData.forEach((item: ProductOverviewRow) => {
+                if (typeof item._uuid === "string") {
+                    allIds.add(item._uuid);
+                }
+            });
+            setSelectedProductIds(prev => ({
+                ...prev,
+                [contentType]: allIds
+            }));
+        }
+    };
+
+    const toggleProductSelection = (uuid: string) => {
+        setSelectedProductIds((prev) => {
+            const newSet = new Set(prev[contentType]);
+            if (newSet.has(uuid)) {
+                newSet.delete(uuid);
+            } else {
+                newSet.add(uuid);
+            }
+            return {
+                ...prev,
+                [contentType]: newSet
+            };
+        });
+    };
+
+    const selectedHeaderCellRender = () => {
+        const currentData = dataTables[contentType];
+        const allSelected =
+            // selectedProductIds.size === filteringProductOverviewData.length &&
+            // filteringProductOverviewData.length > 0;        
+            selectedProductIds[contentType].size === currentData.length &&
+            currentData.length > 0;
+
+        return (
+            <div
+                className={`${styles["selected-check-box"]} ${allSelected ? styles["checked"] : ""
+                    }`}
+                onClick={(e: React.MouseEvent) => {
+                    e.stopPropagation();
+                    toggleSelectAll();
+                }}
+                style={{ cursor: "pointer" }}
+            >
+                <div className={styles["icon-container"]}>
+                    <CheckIcon />
+                </div>
+            </div>
+        );
+    };
+
+    const selectedCellRender = (element: any) => {
+        const uuid = element.data?._uuid;
+        const isSelected = uuid && selectedProductIds[contentType].has(uuid);
+
+        return (
+            <div
+                className={`${styles["selected-check-box"]} ${isSelected ? styles["checked"] : ""
+                    }`}
+                onClick={(e: React.MouseEvent) => {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    if (uuid) {
+                        toggleProductSelection(uuid);
+                    }
+                }}
+                style={{ cursor: "pointer" }}
+            >
+                <div className={styles["icon-container"]}>
+                    <CheckIcon />
+                </div>
+            </div>
+        );
+    };
+/* slows down the selection process
+    const onRowPrepared = (e: any) => {
+        if (e.rowType === "data") {
+            const uuid = e.data?._uuid;
+            if (uuid && selectedProductIds[contentType].has(uuid)) {
+                e.rowElement.classList.add("dx-selection");
+                e.rowElement.style.backgroundColor = "rgba(51, 122, 183, 0.1)";
+            }
+        }
+    }; */
+
+    const onRowClick = (e: any) => {
+        if (e.rowType === "data") {
+            const uuid = e.data?._uuid;
+            if (uuid) {
+                toggleProductSelection(uuid);
+            }
+        }
+    };
 
     // const headerCellRender = (e: any, item: any): ReactNode => {
     //     return (
@@ -104,6 +285,22 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     //         </div>
     //     );
     // };
+
+
+    /*
+    const idCellRender = (value: any) => {
+    return (
+      <div className={styles["id-cell-content"]}>
+        {decisionPoolDataMap.has(value.data.object_id) && (
+          <div className={styles["decision-pool-icon-container"]}>
+            <DecisionPoolIcon />
+          </div>
+        )}
+        <div className={styles["id-cell-text"]}>{value.value}</div>
+      </div>
+    );
+  };
+    */
 
     const productIdCellRender = (value: any) => {
         return (
@@ -119,7 +316,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
             </div>
         );
     };
-    
+
     const productFamilyIdCellRender = (value: any) => {
         return (
             <div className={styles['id-cell-content']}>
@@ -172,12 +369,25 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
 
     const TableColumns = () => {
         const tableColumns: JSX.Element[] = [];
+        // Add selection column (from HEAD)
+        tableColumns.push(
+            <Column
+                key={0}
+                caption={"Impact"}
+                dataField={"selected"}
+                alignment="left"
+                headerCellRender={selectedHeaderCellRender}
+                cellRender={selectedCellRender}
+                width={"44.5px"}
+                allowSorting={false}
+            />
+        );
         columnStateTables[contentType].forEach((item: any, index: number) => {
             if (item.state === 1) {
                 if (trendColumns.has(item.column_name)) {
                     tableColumns.push(
                         <Column
-                            key={index}
+                            key={index + 1}
                             allowSorting={true}
                             caption={item.column_name}
                             dataField={item.column_name}
@@ -192,7 +402,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                 else if (item.column_name === 'product_id') {
                     tableColumns.push(
                         <Column
-                            key={index}
+                            key={index + 1}
                             allowSorting={true}
                             caption={item.column_name}
                             dataField={item.column_name}
@@ -207,7 +417,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                 else if (item.column_name === 'product_family_id') {
                     tableColumns.push(
                         <Column
-                            key={index}
+                            key={index + 1}
                             allowSorting={true}
                             caption={item.column_name}
                             dataField={item.column_name}
@@ -222,7 +432,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                 else if (dropDownColumns.has(item.column_name)) {
                     tableColumns.push(
                         <Column
-                            key={index}
+                            key={index + 1}
                             allowSorting={true}
                             caption={item.column_name}
                             dataField={item.column_name}
@@ -237,7 +447,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                 else {
                     tableColumns.push(
                         <Column
-                            key={index}
+                            key={index + 1}
                             allowSorting={true}
                             caption={item.column_name}
                             dataField={item.column_name}
@@ -342,7 +552,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     //     }
     // };
 
-    const TableLoader = React.useMemo(() => {
+    const TableLoader = React.memo(() => {
         if (isLoadingInProductOverview) {
             return (
                 <div className={styles['loading-space']}>
@@ -357,7 +567,32 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         else {
             return (<></>);
         }
-    }, [isLoadingInProductOverview]);
+    });
+
+const handleRemoveProduct = useCallback((productId: string) => {
+    const itemToRemove = selectedElements[contentType].find((item: any) => {
+        const id = String(item?.productId ?? item?.product_id ?? item?.product_family_id ?? item?.id ?? item?._uuid ?? "");
+        return id === productId;
+    });
+
+    const updated = {
+        ...selectedElements,
+        [contentType]: selectedElements[contentType].filter((item: any) => {
+            const id = String(item?.productId ?? item?.product_id ?? item?.product_family_id ?? item?.id ?? item?._uuid ?? "");
+            return id !== productId;
+        })
+    };
+    updateSelectedElements(updated);
+
+    if (itemToRemove?._uuid) {
+        dataGridRef.current?.instance()?.deselectRows([itemToRemove._uuid]);
+        setSelectedProductIds(prev => {
+            const newSet = new Set(prev[contentType]);
+            newSet.delete(itemToRemove._uuid);
+            return { ...prev, [contentType]: newSet };
+        });
+    }
+}, [selectedElements, contentType, updateSelectedElements, setSelectedProductIds]);
 
     // const clickFunc = () => {
     //     const filteringPopupComponent = document.getElementById('product-overview-filtering-popup-12-09058');
@@ -377,7 +612,7 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
     //     filteringPopupComponent!.style.visibility = 'hidden'
     // };
 
-    
+
 
     React.useEffect(() => {
         const newDropDownColumns: Set<string> = new Set();
@@ -408,6 +643,22 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
         };
     }, []);
 
+    // Debug: Log selected products (from HEAD)
+    React.useEffect(() => {
+        Array.from(selectedProductIds[contentType]);
+        const selectedIdsArray = Array.from(selectedProductIds[contentType]);
+        if (selectedIdsArray.length === 0) {
+            console.log("Selected product IDs:", []);
+            return;
+        }
+        const currentData = dataTables[contentType];
+        const productIds = currentData
+            .filter((item: any) => item?._uuid && selectedProductIds[contentType].has(item._uuid))
+            .map((item: any) => getProductId(item))
+            .filter((id: string) => id);
+        console.log(`Selected ${contentType} IDs:`, productIds);
+    }, [selectedProductIds, dataTables, contentType, getProductId]);
+
     return (
         <div className={styles['product-overview-page']}
             id={'product-overview-page-23010833'}
@@ -433,38 +684,35 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                         icon={<ExportIcon/>}
                         buttonSize='small'
                     />
-                    <MynrButton
-                        text='Entity Sheets'
-                        buttonStyle='primary'
-                        buttonColor='primary-color'
-                        onClick={onEntitySheetsClick}
-                        iconPainting='fill-icon'
-                        icon={<ExportIcon/>}
-                        buttonSize='small'
-                    />
-                    {/* <TableColumnsSelectBox/> */}
+                    <TableColumnsSelectBox/>
                 </div>
             </div>
-            {/* <div className={styles['tools-row']}>
+            <div className={styles['tools-row']}>
                 <div className={styles['before-part']}>
+                    <FilteringSelectBox />
                     <SearchField/>
                 </div>
-            </div> */}
+                <div className={styles['after-part']}>
+                </div>
+            </div>
             <div className={styles['table-border-container']}>
                 <div className={styles['table-container']}>
                     {/* <FilteringPopup
                         selectedColumn={selectedColumn}
                     /> */}
-                    {TableLoader}
+                    {<TableLoader/>}
                     <DataGrid
                         ref={dataGridRef}
+                        keyExpr="_uuid" // not sure about this one
                         id={'product-overview-table-34100982'}
                         height={'100%'}
                         showBorders={false}
                         dataSource={dataTables[productOverviewContentType]}
+                        // dataSource={filteringProductOverviewData}
                         columnAutoWidth={true}
-                        // onCellClick={onCellClick}
                         onSelectionChanged={onSelectionChanged}
+                        // onRowPrepared={onRowPrepared}
+                        onRowClick={onRowClick}
                     >
                         <FilterRow visible={true} />
                         <HeaderFilter visible={true} />
@@ -495,7 +743,15 @@ export const ProductOverviewPage: React.FC<IProductOverviewProps> = () => {
                     </DataGrid>
                 </div>
             </div>
-            <ToolPanel/>
+            {selectedElements[contentType].length > 0 && (
+                <ToolPanel onSeeRelationsClick={onProductRelationsButtonClick} />
+            )}
+            <ProductRelationsNetwork
+                visible={isProductRelationsPopupVisible}
+                onClose={onProductRelationsPopupClose}
+                selectedProducts={selectedElements[contentType]}
+                onRemoveProduct={handleRemoveProduct}
+            />
         </div>
     );
 };

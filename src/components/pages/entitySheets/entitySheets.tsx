@@ -4,50 +4,64 @@ import { DataGrid, Popup } from 'devextreme-react';
 import { RootState } from '../../../redux/reducers';
 import { useDispatch, useSelector } from 'react-redux';
 import { IEntitySheetsState, TEntitySheetsCategoryData } from '../../../redux/reducers/entitySheets.reducer';
-import { Dispatch, ThunkDispatch, UnknownAction } from '@reduxjs/toolkit';
+import { Dispatch } from '@reduxjs/toolkit';
 import { entitySheetsActions } from '../../../redux/actions/entitySheets.action';
 import CubeIcon from './../../../assets/icons/Cube.svg?react';
 import CloseIcon from './../../../assets/sideMenu/remove-16.svg?react';
-import { ICsFunction, ICsFunctionParameter, IWorkspace } from '../../../models';
+import { IWorkspace } from '../../../models';
 import ArrowDownIcon from './../../../assets/icons/arrow-down.svg?react';
 import { IDecisionPoolObject, IDecisionPoolState } from '../../../redux/reducers/decisionPool.reducer';
 import DecisionPoolIcon from './../../../assets/sideMenu/BoxArrowDown-20.svg?react';
-import { FilterRow, Pager, Paging } from 'devextreme-react/cjs/data-grid';
+import { Column, FilterRow, GroupItem, Pager, Paging, Summary } from 'devextreme-react/cjs/data-grid';
 import { MynrButton } from '../../templates/mynrButton/mynrButton';
 import ExportIcon from './../../../assets/icons/export-20.svg?react';
 import { DropDown } from './components/dropDown/dropDown';
 import { FunctionAnswer } from '../../../redux/reducers/csFunction.reducer';
+import { entitySheetsConstants } from '../../../redux/actions';
 
 interface IEntitySheetsProps {};
+
+const MonthsText: string[] = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December'
+]
 
 export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     // REDUX
     const dispatch = useDispatch<Dispatch<any>>();
-    // const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
-    const csWsFunctions: ICsFunction[] = useSelector((state: RootState) => state.csFunctions.csWsFunctions);
+    const selectedWorkspace: IWorkspace | undefined = useSelector((state: RootState) => state.appData.selectedWorkspace);
+    // const csWsFunctions: ICsFunction[] = useSelector((state: RootState) => state.csFunctions.csWsFunctions);
     // const userId: String = useSelector((state: RootState) => state.authentication.user.id);
     const lastFunctionCall: {functionId: string; answer: FunctionAnswer;} = useSelector((state: RootState) => state.csFunctions.lastFunctionCall);
     // EntitySheets
-    // const isEntitySheetsLoading: boolean = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).isLoading);
+    const isEntitySheetsLoading: boolean = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).isLoading);
     const basicInformationTable: any[] = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).basicInformationTable);
     const isEntitySheetsPopupVisible: boolean = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).isPopupVisible);
-    const updateIsEntitySheetsPopupVisible = (is_popup_visible: boolean) => {
-        dispatch(entitySheetsActions.updateIsPopupVisible(is_popup_visible));
-    };
-    const entitySheetsFunction: ICsFunction | undefined = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).entitySheetsFunction);
-    const columnId: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).elementId);
+    const elementId: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).elementId);
     const categoriesData: TEntitySheetsCategoryData = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).categoriesData);
     const selectedCategory: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).selectedCategory);
     const selectedTable: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).selectedTable);
     const selectedDropDown: string = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).selectedDropDown);
     const dataTable: any[] = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).dataTable);
     const valualTable: any[] = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).visualTable);
+    const invisibleColumns: Set<string> = useSelector((state: RootState) => (state.entitySheets as IEntitySheetsState).invisibleColumns);
     // ProductOverview
     // const productOverviewContentTupe: EProductOverviewContentType = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).contentType);
     // DecisionPool
     const decisionPoolDataMap: Map<string, IDecisionPoolObject> = useSelector((state: RootState) => (state.decisionPool as IDecisionPoolState).decisionPoolDataMap);
     // STATE
     const [isBasicInfoSectionOpened, setIsBasicInfoSectionOpened] = React.useState<boolean>(true);
+    const [supportingData] = React.useState<{dateValue: string}>({dateValue: ''});
     
     const dropDownElements = React.useMemo(() => {
         let elements: string[] = [];
@@ -60,11 +74,10 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     }, [categoriesData, selectedCategory, selectedTable, selectedDropDown]); 
     
     const onClose = () => {
-        updateIsEntitySheetsPopupVisible(false);
+        dispatch(entitySheetsActions.updateIsPopupVisible(false));
     };
 
     const changebasicInfoSectionVisibility = () => {
-        console.log(isBasicInfoSectionOpened)
         setIsBasicInfoSectionOpened(value => !value);
     };
 
@@ -73,7 +86,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     };
 
     const onDropDownButtonClick = (element: string) => {
-
+        dispatch(entitySheetsActions.updateDataAfterDropDownChanging(element));
     };
 
     const onTableButtonClick = (selected_table: string) => {
@@ -81,7 +94,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
     };
 
     const onDownloadButtonClick = () => {
-        
+        dispatch(entitySheetsActions.exportDataToCsvFile());
     };
 
     const CategoriesElementsComponent = React.memo(() => {
@@ -97,15 +110,11 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
         return (categoriesElements);
     });
 
-    React.useEffect(() => {
-        console.log(categoriesData)
-    }, [categoriesData])
-
     const BasicInformationElementsComponent = React.memo(() => {
         const basicInformationElements: JSX.Element[] = [];
         let isInDecisionPool: boolean = false;
         basicInformationTable.forEach((item: any, index: number) => {
-            if (index > 0) {
+            if (index > 0 && item.column_name) {
                 const title: string = item.column_name.split('_').join(' ');
                 const value: any = item.value === null ? 'No data' : item.value;
                 switch (item.column_name) {
@@ -225,19 +234,97 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
         }
     });
 
+    const TableLoader = React.memo(() => {
+        if (isEntitySheetsLoading) {
+            return (
+                <div className={styles['loading-space']}>
+                    <div className={styles['loader-container']}>
+                        <div className={styles['loading-text']}>Loading</div>
+                        <div className={styles['loading-line-one']}></div>
+                        <div className={styles['loading-line-two']}></div>
+                    </div>
+                </div>
+            );
+        }
+        else {
+            return (<></>);
+        }
+    });
+    
+    const periodCellRender = (e: any) => {
+        const date: Date = new Date(e.value);
+        if (e.data.row_type === 'detail') {
+            if (e.data.position === 1 || dataTable[e.data.position - 2].period !== e.text) {
+                return <div className={styles['period-cell']}>{MonthsText[date.getMonth()] + ' ' + date.getFullYear()}</div>;
+            }
+            else {
+                return <div className={styles['period-empty-cell']}></div>;
+            }
+        }
+        else {
+            return <div className={styles['period-subtotal-cell']}>Subtotal</div>;
+        }
+    };
+
+    const defaultCellRender = (e: any) => {
+        if (e.data.row_type === undefined || e.data.row_type === 'detail') {
+            return <div className={styles['default-cell']}>{e.value}</div>;
+        }
+        else {
+            return <div className={styles['default-subtotal-cell']}>{e.value}</div>;
+        }
+    };
+
+    const TableColumnsComponent = () => {
+        const tableColumns: JSX.Element[] = [];
+        if (dataTable.length !== 0) {
+            if (Object.keys(dataTable[0]).find((item: string) => item === 'period') !== undefined) {
+                tableColumns.push(
+                    <Column
+                        key={tableColumns.length}
+                        allowSorting={true}
+                        caption={'period'}
+                        dataField={'period'}
+                        alignment="left"
+                        minWidth={120}
+                        width={'auto'}
+                        cellRender={periodCellRender}
+                    />
+                );
+            }
+            Object.keys(dataTable[0]).forEach((columnName: string, ) => {
+                if (!invisibleColumns.has(columnName) && columnName !== 'period') {
+                    tableColumns.push(
+                        <Column
+                            key={tableColumns.length}
+                            allowSorting={true}
+                            caption={columnName}
+                            dataField={columnName}
+                            alignment="left"
+                            minWidth={120}
+                            width={'auto'}
+                            cellRender={defaultCellRender}
+                        />
+                    );
+                }
+            });
+        }
+        return tableColumns;
+    };
+
     React.useEffect(() => {
-        console.log('function finished')
-        console.log(lastFunctionCall)
-        console.log(entitySheetsFunction)
-        if (lastFunctionCall.functionId === '54b8bb09-09a8-4549-8848-132fda0072e5') {
-            console.log('step two start')
+        if (lastFunctionCall.functionId === entitySheetsConstants.ENTITY_FUNCTION_ID) {
             dispatch(entitySheetsActions.updateNewEntitySheetsDataStepTwo());
         }
     }, [lastFunctionCall]);
 
     React.useEffect(() => {
-        dispatch(entitySheetsActions.updateEntityShhetsData());
-    }, [csWsFunctions]);
+        dispatch(entitySheetsActions.updateEntitySheetsData());
+    }, [selectedWorkspace]);
+
+    React.useEffect(() => {
+        supportingData.dateValue = '';
+    }, [elementId]);
 
     return (
         <Popup
@@ -257,7 +344,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                         </div>
                         <div className={styles['text-container']}>
                             <div className={styles['title']}>Product details</div>
-                            <div className={styles['description']}>Comprehensive product information and analytics for item<div className={styles['element-id-text']}>{columnId}</div></div>
+                            <div className={styles['description']}>Comprehensive product information and analytics for item<div className={styles['element-id-text']}>{elementId}</div></div>
                         </div>
                     </div>
                     <div className={styles['after-part']}>
@@ -272,7 +359,15 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                     <div className={styles['categories-section']}>
                         <div className={styles['title']}>Categories</div>
                         <div className={styles['categories-container']}>
-                            <CategoriesElementsComponent/>
+                            {
+                                isEntitySheetsLoading && selectedCategory === ''  ?
+                                    <div className={styles['loading-text']}>Loading...</div>
+                                :
+                                selectedCategory === '' ?
+                                <div>No Data</div>
+                                :
+                                <CategoriesElementsComponent/>
+                            }
                         </div>
                     </div>
                     <div className={styles['table-section']}>
@@ -282,10 +377,12 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                             </div>
                             <div className={styles['table-border-container']}>
                                 <div className={styles['table-container']}>
+                                    {<TableLoader/>}
                                     <DataGrid
                                         // ref={dataGridRef}
                                         id={'entity-sheets-table-34100982'}
                                         height={'100%'}
+                                        width={'100%'}
                                         showBorders={false}
                                         dataSource={dataTable}
                                         columnAutoWidth={true}
@@ -293,6 +390,7 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                                         <FilterRow visible={true} />
                                         <Paging defaultPageSize={50}/>
                                         <Pager visible={'auto'} showPageSizeSelector={true} allowedPageSizes={[50, 100, 500]} showInfo={true}></Pager>
+                                        {TableColumnsComponent()}
                                     </DataGrid>
                                 </div>
                             </div>
@@ -308,7 +406,15 @@ export const EntitySheets: React.FC<IEntitySheetsProps> = () => {
                             <div className={styles['data-section']}>
                                 <div className={styles['entity-info-section-title']}>Basic Information</div>
                                 <div className={styles['elements-container']}>
-                                    <BasicInformationElementsComponent/>
+                                    {
+                                        isEntitySheetsLoading && selectedCategory === '' ?
+                                            <div className={styles['loading-text']}>Loading...</div>
+                                        :
+                                        selectedCategory === '' ?
+                                        <div>No Data</div>
+                                        :
+                                        <BasicInformationElementsComponent/>
+                                    }
                                 </div>
                             </div>
                         </div>

@@ -6,22 +6,28 @@ import { EProductOverviewContentType, IProductOverviewState } from '../../../../
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/reducers';
 import PlusIcon from './../../../../assets/icons/plus-icon.svg?react';
+import { _t } from '../../../../localization';
 
-interface IToolsPanelProps {};
+interface IToolsPanelProps {
+    onSeeRelationsClick?: () => void;
+    onAddToDecisionPool?: () => void;
+};
 
-export const ToolPanel: React.FC<IToolsPanelProps> = () => {
+export const ToolPanel: React.FC<IToolsPanelProps> = ({ onSeeRelationsClick, onAddToDecisionPool }) => {
     // REDUX
     const selectedElements: {productOverview: any[]; productOverviewFamily: any[];} = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).selectedElements);
     const contentType: EProductOverviewContentType = useSelector((state: RootState) => (state.productOverview as IProductOverviewState).contentType);
     
-    const onSeeRelationsClick = (e: any) => {
+    const handleSeeRelationsClick = (e: any) => {
         e.stopPropagation();
         e.preventDefault();
+        onSeeRelationsClick?.();
     };
 
-    const onAddToDecisiomPoolClick = (e: any) => {
+    const handleAddToDecisionPoolClick = (e: any) => {
         e.stopPropagation();
         e.preventDefault();
+        onAddToDecisionPool?.();
     };
 
     // Draggable logic
@@ -104,23 +110,27 @@ export const ToolPanel: React.FC<IToolsPanelProps> = () => {
                     id={'tools-panel-32001915000'}
                 >
                     <div className={styles['selected-elements-amount']}>{selectedElements[contentType].length} selected</div>
-                    <MynrButton
-                        text='See Relations'
-                        buttonStyle='secondary'
-                        buttonColor='primary-color'
-                        onClick={onSeeRelationsClick}
-                        iconPainting='fill-icon'
-                        icon={<SeeRelationsIcon/>}
-                        buttonSize='XS'
-                    />
-                    <MynrButton
-                        text='Add to Decision Pool'
-                        buttonStyle='secondary'
-                        buttonColor='primary-color'
-                        onClick={onAddToDecisiomPoolClick}
-                        icon={<PlusIcon/>}
-                        buttonSize='XS'
-                    />
+                    <div className={styles['button-wrap']}>
+                        <MynrButton
+                            text='See Relations'
+                            buttonStyle='secondary'
+                            buttonColor='primary-color'
+                            onClick={onSeeRelationsClick}
+                            iconPainting='fill-icon'
+                            icon={<SeeRelationsIcon/>}
+                            buttonSize='XS'
+                        />
+                    </div>
+                    <div className={styles['button-wrap']}>
+                        <MynrButton
+                            text='Add to Decision Pool'
+                            buttonStyle='secondary'
+                            buttonColor='primary-color'
+                            onClick={onAddToDecisionPool}
+                            icon={<PlusIcon/>}
+                            buttonSize='XS'
+                        />
+                    </div>
                 </div>
             </div>
         </div>

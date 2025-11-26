@@ -20,5 +20,6 @@ export * from './decisionPool.action';
 export * from './discoverGraphs.action';
 export * from './aiAssistentPage.action';
 export * from './productOverview.action';
+export * from './productOverviewRelationNetwork.action';
 export * from './mainLayout.action';
 

@@ -9,7 +9,7 @@ import { Dispatch } from '@reduxjs/toolkit';
 import { csFunctionService, dataService } from '../../../../services';
 import { FunctionAnswer } from '../../../../redux/reducers/csFunction.reducer';
 
-interface IWorkplacePageProps {};
+interface IWorkplacePageProps { };
 
 const WorkflowProcessPageManager: React.FC<IWorkplacePageProps> = () => {
     // REDUX
@@ -22,7 +22,7 @@ const WorkflowProcessPageManager: React.FC<IWorkplacePageProps> = () => {
     const userId: string = useSelector((state: RootState) => state.authentication.user.id);
     const csWsFunctions: ICsFunction[] = useSelector((state: RootState) => state.csFunctions.csWsFunctions);
     const chartSectionData: IChartSectionElement[] = useSelector((state: RootState) => state.workflowProcessPage.chartSectionData);
-    const updateChartSectionData = (data: IChartSectionElement[]) => {  
+    const updateChartSectionData = (data: IChartSectionElement[]) => {
         dispatch(workflowProcessPageActions.updateChartSectionData(data));
     };
     const updateResultSectionData = (data: any[]) => {
@@ -57,7 +57,7 @@ const WorkflowProcessPageManager: React.FC<IWorkplacePageProps> = () => {
     const callFunction = (functionId: string, functionCategory: number, userId: string, workspaceId: string, parameters: ICsFunctionParameter[], showMessage: boolean, refreshDependent: boolean) => {
         dispatch(csFunctionActions.callFunction(functionId, functionCategory, userId, workspaceId, parameters, showMessage, refreshDependent));
     }
-    const lastFunctionCall: {functionId: string; answer: FunctionAnswer;} = useSelector((state: RootState) => state.csFunctions.lastFunctionCall);
+    const lastFunctionCall: { functionId: string; answer: FunctionAnswer; } = useSelector((state: RootState) => state.csFunctions.lastFunctionCall);
     const updateCsFunctionScript = (userId: string, functionId: string, functionScript: string, showMessage: boolean, refreshDependent: boolean) => {
         const is_script_updated: any = dispatch(csFunctionActions.updateCsFunctionScript(userId, functionId, functionScript, showMessage, refreshDependent));
         return is_script_updated;
@@ -161,7 +161,6 @@ const WorkflowProcessPageManager: React.FC<IWorkplacePageProps> = () => {
                 newThreadsMap.set(row.thread_id, row.message_content);
             }
         });
-        console.log(newThreadsMap);
         updateThreadsList(newThreadsMap);
     };
 
