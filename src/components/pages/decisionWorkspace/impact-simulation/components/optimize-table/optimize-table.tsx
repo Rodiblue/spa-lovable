@@ -342,8 +342,8 @@ class OptimizeTable extends React.Component<IOptimizeTableProps, IOptimizeTableS
         return (
             <div className='optimize-table-432'>
                 <div id='loading-container-437523' className='table-window-container-437523'>
-                    <div className='table-additional-header-123840'>
-                        <div className='tabs-wrapper-9923054'>
+                    <div className='table-header'>
+                        <div className='tabs-scroll-container'>
                             <Tabs
                                 className='tabs-432398'
                                 dataSource={this.state.functionsImpactData !== undefined ? this.state.functionsImpactData!.tabsNew : []}
@@ -355,20 +355,11 @@ class OptimizeTable extends React.Component<IOptimizeTableProps, IOptimizeTableS
                                 scrollByContent={true}
                                 visible={true}>
                             </Tabs>
-                        </div>
-                        <div className='options-menu-12307538'>
-                            <span className='options-buttons-348710'>
-                                {/* <Button icon='pulldown' onClick={(e: any) => console.log('') // this.updateCell(4, 'phase_out', 1)
-                                }></Button>
-                                <Button icon='increaselinespacing'></Button>
-                                <Button icon='preferences'></Button>
-                                <Button icon='fullscreen'></Button> */}
-                                <ExportButton
-                                    table={this.state.dataSource === undefined ? [] : this.state.dataSource}
-                                    table_name={'Impact data'}
-                                    topDemonstration={true}
-                                />
-                            </span>
+                            <ExportButton
+                                table={this.state.dataSource === undefined ? [] : this.state.dataSource}
+                                table_name={'Impact data'}
+                                topDemonstration={true}
+                            />
                         </div>
                     </div>
                     <div className='table-border-container'>

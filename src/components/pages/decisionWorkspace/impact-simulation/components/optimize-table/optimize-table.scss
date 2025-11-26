@@ -4,7 +4,6 @@
   }
   
 .optimize-table-432 {
-  margin: 15px;
   background-color: #FBFBFB;
   // Take all available height from the parent, but never grow beyond it
   height: 100%;
@@ -90,6 +89,7 @@
         .tabs-432398 {
           max-width: 100%;
           background-color: transparent;
+          white-space: wrap;
           .dx-item.dx-tab {
             padding: 6px 20px;
             background-color: #f7f7f7;
