@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import styles from './performance-impact-table.module.scss';
 import { IChart, IDiagram } from '../../../../../../models/impact-page/impactData';
 import { ImpactSelectBox } from './impactSelectBox';
 import { IconButton } from '../../../../../templates/iconButton/iconButton';
 import XIcon from '../../../../../../assets/icons/x-icon.svg?react';
+import { _t } from '../../../../../../localization';
 
 interface IPerformanceImpactTableProps {
     performanceData: IChart;
@@ -12,18 +13,54 @@ interface IPerformanceImpactTableProps {
 }
 
 export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (props) => {
+    const [selectedEntity, setSelectedEntity] = React.useState<string | null>(null);
+    const [selectedMeasure, setSelectedMeasure] = React.useState<string | null>(null);
     const [selectedChartsData, setSelectedChartsData] = React.useState<IDiagram | undefined>(undefined);
 
-    const selectChartsData = (diagram: IDiagram) => {
-        setSelectedChartsData(diagram);
-    };
+    // Parse diagrams to extract entities and measures
+    const entityMeasureMap = useMemo(() => {
+        const map = new Map<string, Set<string>>(); // entity -> measures
+        props.performanceData.diagrams.forEach((diagram) => {
+            const parts = diagram.diagram_name.split('.');
+            if (parts.length === 2) {
+                const [entity, measure] = parts;
+                if (!map.has(entity)) {
+                    map.set(entity, new Set());
+                }
+                map.get(entity)!.add(measure);
+            }
+        });
+        return map;
+    }, [props.performanceData.diagrams]);
 
+    // Get unique entities
+    const entities = useMemo(() => {
+        return Array.from(entityMeasureMap.keys()).sort();
+    }, [entityMeasureMap]);
+
+    // Get measures for selected entity
+    const measures = useMemo(() => {
+        if (!selectedEntity) return [];
+        return Array.from(entityMeasureMap.get(selectedEntity) || []).sort();
+    }, [selectedEntity, entityMeasureMap]);
+
+    // Reset measure when entity changes
     React.useEffect(() => {
-        if (selectedChartsData !== undefined) {
-            const diagram: IDiagram = props.performanceData.diagrams.find((diagramOne: IDiagram) => diagramOne.diagram_name === selectedChartsData.diagram_name)!;
+        setSelectedMeasure(null);
+    }, [selectedEntity]);
+
+    // Find diagram when both entity and measure are selected
+    React.useEffect(() => {
+        if (selectedEntity && selectedMeasure) {
+            const diagramName = `${selectedEntity}.${selectedMeasure}`;
+            const diagram = props.performanceData.diagrams.find(
+                (d: IDiagram) => d.diagram_name === diagramName
+            );
             setSelectedChartsData(diagram);
+        } else {
+            setSelectedChartsData(undefined);
         }
-    }, [props.performanceData])
+    }, [selectedEntity, selectedMeasure, props.performanceData.diagrams]);
 
     const formatNumber = (num: number): string => {
         return num.toLocaleString();
@@ -40,22 +77,22 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
         // Gap between middle and inner: 2.5px, inner stroke width: 6px
         const circles = [
             { 
-                radius: 60, 
-                strokeWidth: 6, 
+                radius: 57, 
+                strokeWidth: 10, 
                 range: [0, 100], 
-                color: value >= 0 ? "#10B981" : "#1E40AF" 
+                color: "var(--Primary-400)"
             }, // Inner layer: 0-100%
             { 
-                radius: 69.25, 
-                strokeWidth: 7.5, 
+                radius: 69, 
+                strokeWidth: 10, 
                 range: [100, 200], 
-                color: value >= 0 ? "#059669" : "#1D4ED8" 
+                color: "var(--Primary-500)"
             }, // Middle layer: 100-200%
             { 
-                radius: 81.75, 
-                strokeWidth: 8.5, 
+                radius: 81, 
+                strokeWidth: 10, 
                 range: [200, Infinity], 
-                color: value >= 0 ? "#047857" : "#1E3A8A" 
+                color: "var(--Primary-600)"
             } // Outer layer: 200%+
         ];
 
@@ -81,7 +118,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         cy={center}
                         r={circle.radius}
                         fill="none"
-                        stroke="#E5E7EB"
+                        stroke="var(--Gray-200)"
                         strokeWidth={circle.strokeWidth}
                     />
                     {/* Progress circle */}
@@ -107,7 +144,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                     {circles.map((circle, index) => renderCircle(circle, index))}
                 </svg>
                 <div className={styles['donut-center']}>
-                    <div className={styles['donut-total-label']}>Total:</div>
+                    <div className={styles['donut-total-label']}>{_t('total')}</div>
                     <div className={styles['donut-total-value']}>{value.toFixed(2)}%</div>
                 </div>
             </div>
@@ -128,15 +165,23 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
             {/* Header with dropdown and percentage */}
             <div className={styles['dashboard-header']}>
                 <div className={styles['dropdowns-container']}>
-                    <div className={styles['dropdown-group']}>
-                        <label className={`${styles['dropdown-label']} h8`}>Change measure</label>
-                        <ImpactSelectBox
-                            elements={props.performanceData.diagrams}
-                            getValue={(diagram: IDiagram) => diagram.diagram_name}
-                            getLabel={(diagram: IDiagram) => diagram.diagram_name}
-                            onChange={(diagram: IDiagram) => selectChartsData(diagram)}
-                        />
-                    </div>
+                    <ImpactSelectBox
+                        elements={entities}
+                        getValue={(entity: string) => entity}
+                        getLabel={(entity: string) => entity}
+                        onChange={(entity: string) => setSelectedEntity(entity)}
+                        selectedValue={selectedEntity}
+                        label={_t('select_entity')}
+                    />
+                    <ImpactSelectBox
+                        elements={measures}
+                        getValue={(measure: string) => measure}
+                        getLabel={(measure: string) => measure}
+                        onChange={(measure: string) => setSelectedMeasure(measure)}
+                        selectedValue={selectedMeasure}
+                        label={_t('change_measure')}
+                        disabled={!selectedEntity}
+                    />
                 </div>
                 <div className={styles['percentage-container']}>
                     <div className={styles['percentage-display']}>
@@ -153,11 +198,11 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         {/* Before/After comparison */}
                         <div className={styles['before-after-container']}>
                             <div className={`${styles['stat-box']} ${styles['before']}`}>
-                                <span className={`${styles['stat-label']} ${styles['before']}`}>Before</span>
+                                <span className={`${styles['stat-label']} ${styles['before']}`}>{_t('before')}</span>
                                 <h6 className={styles['stat-value']}>{formatNumber(selectedChartsData.before)}</h6>
                             </div>
                             <div className={`${styles['stat-box']} ${styles['after']}`}>
-                                <span className={`${styles['stat-label']} ${styles['after']}`}>After</span>
+                                <span className={`${styles['stat-label']} ${styles['after']}`}>{_t('after')}</span>
                                 <h6 className={`${styles['stat-value']} ${styles['after']}`}>{formatNumber(selectedChartsData.after)}</h6>
                             </div>
                         </div>
@@ -165,7 +210,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                         {/* Impacted/Phased out */}
                         <div className={styles['impact-container']}>
                             <div className={`${styles['stat-box']} ${styles['impacted']}`}>
-                                <span className={`${styles['stat-label']} ${styles['impacted']}`}>Impacted</span>
+                                <span className={`${styles['stat-label']} ${styles['impacted']}`}>{_t('impacted')}</span>
                                 <div className={styles['stat-value']}>
                                     <h4 className={`${styles['stat-value-number']} ${styles['impacted']}`}>{formatNumber(selectedChartsData.impacted)}</h4>
                                     <span className={`${styles['stat-percentage']} ${styles['impacted']}`}>
@@ -174,7 +219,7 @@ export const PerformanceImpactTable: React.FC<IPerformanceImpactTableProps> = (p
                                 </div>
                             </div>
                             <div className={`${styles['stat-box']} ${styles['phased-out']}`}>
-                                <span className={`${styles['stat-label']} ${styles['phased-out']}`}>Phased out</span>
+                                <span className={`${styles['stat-label']} ${styles['phased-out']}`}>{_t('phased_out_lowercase')}</span>
                                 <div className={styles['stat-value']}>
                                     <h4 className={`${styles['stat-value-number']} ${styles['phased-out']}`}>{formatNumber(selectedChartsData.phased_out)}</h4>
                                     <span className={`${styles['stat-percentage']} ${styles['phased-out']}`}>
