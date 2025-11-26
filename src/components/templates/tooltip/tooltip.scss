@@ -1,60 +1,55 @@
 .custom-tooltip {
     position: fixed;
-    background-color: #2b2e33; /* Dark background */
-    color: #ccc; /* Light text color */
+    background-color: var(--Gray-50, #FBFBFB);
+    color: var(--Gray-900, #262626);
     padding: 10px;
-    border-radius: 8px;
-    font-size: 14px;
-    min-width: 160px;
-    max-width: 200px;
-    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    border: 0.5px solid var(--Gray-200, #D9D9D9);
+    border-radius: var(--border-radius-sm, 4px);
+    min-width: 130px;
+    box-shadow: var(--shadow-up);
     z-index: 1000;
     pointer-events: none; /* Prevent tooltip from interfering with hover */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   
-    /* Tooltip triangle */
-    .tooltip-arrow {
-      position: absolute;
-      bottom: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 8px solid transparent;
-      border-right: 8px solid transparent;
-      border-top: 8px solid #2b2e33; /* Matches the tooltip background */
-    }
-  
-    .tooltip-date {
-      color: #aaa; /* Light gray for the date */
-      font-size: 12px;
-    }
-  
-    .tooltip-separator {
-      border: none;
-      border-bottom: 1px solid #555; /* Darker gray line */
-      margin: 8px 0;
-    }
-  
-    .tooltip-content {
+    .tooltip-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      padding: 0 4px 4px 4px;
+      gap: 6px;
+      border-bottom: 0.5px solid var(--Gray-200, #D9D9D9);
   
-      .tooltip-icon {
-        color: #357edd; /* Blue color for the circle */
-        margin-right: 8px;
-        font-size: 14px;
+      .tooltip-icon-circle {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--Secondary-300, #408CD9);
+        flex-shrink: 0;
       }
   
       .tooltip-label {
-        color: white;
-        font-weight: 600;
-        font-size: 14px;
+        color: var(--Gray-800, #404040);
       }
+    }
   
-      .tooltip-value {
-        color: #aaa; /* Light gray for the value */
-        font-size: 14px;
+    .tooltip-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+
+      .tooltip-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    
+        .tooltip-row-label {
+          padding: 0 4px;
+        }
+    
+        .tooltip-row-value {
+          padding: 0 4px;
+        }
       }
     }
   }
