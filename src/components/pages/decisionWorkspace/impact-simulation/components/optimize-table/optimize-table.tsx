@@ -371,44 +371,31 @@ class OptimizeTable extends React.Component<IOptimizeTableProps, IOptimizeTableS
                             </span>
                         </div>
                     </div>
-                    <div id='data-grid-018348' className='data-grid-018348'>
-                        <DataGrid
-                            ref={(ref) => this.gridRef = ref}
-                            className='data-grid-component-12987457'
-                            // repaintChangesOnly={true}
-                            id='dataGrid'
-                            dataSource={this.state.dataSource}
-                            allowColumnReordering={true}
-                            onOptionChanged={this.onOptionChanged}
-                            onCellClick={this.onCellClick}
-                            allowColumnResizing={true}
-                            remoteOperations={{paging: true, sorting: true, filtering: false, grouping: false}}
-                            keyExpr="_uuid"
-                            showBorders={false}
-                            columnAutoWidth={true}
-                            showColumnLines={false}
-                            showRowLines={false}
-                            focusedRowEnabled={true}
-                            onRowUpdated={() => this.clearFilter()}
-                            autoNavigateToFocusedRow={false}
-                            // noDataText={'Loading'}
-                            loadPanel={{enabled: true}}
-                        >
-                            <Paging defaultPageSize={50}/>
-                            <Pager visible={this.state.pagingVisible} showPageSizeSelector={true} allowedPageSizes={[50, 200, 500, 1000]} showInfo={true}></Pager>
-                            <Scrolling mode="standard" showScrollbar="always"></Scrolling>
-                            <Sorting mode="multiple"/>
-                            <FilterRow visible={true} />
-                            {
-                                table && table?.map((c, i) => {
-                                    if (c.name !== '_uuid'){
-                                        return this.getColumnJsx(c,i);
-                                    } else {
-                                        return null;
-                                    }
-                                })
-                            }
-                        </DataGrid>
+                    <div className='table-border-container'>
+                        <div className='table-container'>
+                            <DataGrid
+                                ref={(ref: any) => { this.gridRef = ref; }}
+                                id={'optimize-table-grid'}
+                                width={'100%'}
+                                height={'100%'}
+                                showBorders={false}
+                                dataSource={this.state.dataSource || []}
+                                onCellClick={this.onCellClick}
+                                onOptionChanged={this.onOptionChanged}
+                            >
+                                <Paging defaultPageSize={50}/>
+                                <Pager
+                                    visible={true}
+                                    showPageSizeSelector={true}
+                                    allowedPageSizes={[20, 50, 100, 500]}
+                                    showInfo={true}
+                                />
+                                <FilterRow visible={true} />
+                                <Sorting mode='multiple' />
+                                <Scrolling mode='standard' showScrollbar={'always'} />
+                                {table.map((col: IColum, index: number) => this.getColumnJsx(col, index))}
+                            </DataGrid>
+                        </div>
                     </div>
                 </div>
                 <LoadPanel visible={this.state.isLoading}

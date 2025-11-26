@@ -6,11 +6,18 @@
 .optimize-table-432 {
   margin: 15px;
   background-color: #FBFBFB;
-  height: calc(100vh - 160px);
+  // Take all available height from the parent, but never grow beyond it
+  height: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
   .table-window-container-437523 {
     height: 100%;
     padding: 10px;
     position: relative;
+    display: flex;
+    flex-direction: column;
+
     .first-header-box-0912090909 {
       height: 37px;
       width: 100%;
@@ -80,8 +87,6 @@
       margin-bottom: 10px;
       display: flex;
       .tabs-wrapper-9923054 {
-        // width: auto;
-        width: calc(100% - 300px);
         .tabs-432398 {
           max-width: 100%;
           background-color: transparent;
@@ -126,38 +131,58 @@
         }
       }
     }
-    .data-grid-018348 {
-      height: calc(100% - 52px);
-      .data-grid-component-12987457 {
-        // height: 600px;
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+
+      .tabs-scroll-container {
+        flex: 1 1 auto;
+        display: flex;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+
+        > div {
+          flex: 0 0 auto;
+          margin-right: 8px;
+        }
+
+        // optional: nicer, thinner scrollbar in WebKit-based browsers
+        &::-webkit-scrollbar {
+          height: 6px;
+        }
+        &::-webkit-scrollbar-thumb {
+          background-color: rgba(0, 0, 0, 0.2);
+          border-radius: 3px;
+        }
+      }
+
+      .tabs-scroll-container .dx-tabs {
+        min-width: max-content; // make tabs strip as wide as it needs
+      }
+    }
+
+    .table-border-container {
+      width: 100%;
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      padding: 6px;
+      .table-container {
+        z-index: 11;
+        position: relative;
+        width: 100%;
         height: 100%;
-        .dx-datagrid-rowsview .dx-row-focused.dx-data-row .dx-command-edit:not(.dx-focused) .dx-link,
-        .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
-        .dx-datagrid-rowsview .dx-row-focused.dx-data-row > tr > td:not(.dx-focused) {
-          background-color: #E8FFF7;
-          color: #333333;
-        }
-        .dx-datagrid-action.dx-cell-focus-disabled {
-          position: relative;
-          // .dx-column-indicators {
-          //     height: 30px;
-          //     width: 24px;
-          // }
-          >.dx-column-indicators {
-              >.dx-sort.dx-sort-down.dx-sort-index {
-                  width: 15px;
-                  span {
-                      visibility: hidden;
-                  }
-              }
-              .dx-sort.dx-sort-up.dx-sort-index {
-                  width: 15px;
-                  span {
-                      visibility: hidden;
-                  }
-              }
-          }
-        }
+        // let the DevExtreme DataGrid manage its own scrolling so that
+        // only the rows area is scrollable while headers, filter row,
+        // and pager stay visible
+        overflow: visible;
+        border-radius: 6px;
       }
     }
   }
